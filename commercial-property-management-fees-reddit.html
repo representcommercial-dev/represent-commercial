@@ -217,18 +217,6 @@
 .site-header .site-nav__link:hover,.site-header .site-nav__link:focus-visible,.site-header .site-nav__link.is-active{color:#fff}
 </style>
 <style>/* CTA label wrap (2026-10-24): longer labels wrap on phones instead of overflowing */@media (max-width:600px){.btn{white-space:normal;max-width:100%;text-align:center}}</style>
-<script>
-/* r4 page-scoped A2 fix: shared nav.v23.js adds is-dismissed on Escape but clears it only on mouseleave.
-   Re-arm a dismissed dropdown once keyboard focus leaves its group. Escape moving focus to the trigger
-   stays inside the group, so the menu does not reopen; while the pointer is over it, mouseleave re-arms. */
-document.addEventListener('focusout', function (e) {
-  var drop = e.target && e.target.closest ? e.target.closest('.nav-drop.is-dismissed') : null;
-  if (!drop) return;
-  if (e.relatedTarget && drop.contains(e.relatedTarget)) return;
-  if (drop.matches(':hover')) return;
-  drop.classList.remove('is-dismissed');
-});
-</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -348,6 +336,7 @@ document.addEventListener('focusout', function (e) {
       <a href="/buyers-agency-owner-occupiers" class="site-nav__link">Buy Premises</a>
       <a href="/tenant-representation" class="site-nav__link">Lease or Renew</a>
       <a href="/lease-vs-buy" class="site-nav__link">Lease vs Buy</a>
+      <a href="/property-owners-investors" class="site-nav__link">Property Owners</a>
       <a href="/insights" class="site-nav__link">Insights</a>
       <a href="/about" class="site-nav__link">About</a>
       <a href="/contact" class="btn btn--sm btn--gold site-nav__cta">Discuss Your Premises</a>
@@ -661,6 +650,6 @@ document.addEventListener('focusout', function (e) {
 <noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
 <script src="rc-attribution.v1.js"></script>
 <script src="rc-events.v3.js"></script>
-<script src="nav.v23.js" defer></script>
+<script src="nav.v24.js" defer></script>
 </body>
 </html>
