@@ -23,23 +23,24 @@
   var onWide = function () { if (wide.matches) setMenu(false, false); };
   if (wide.addEventListener) wide.addEventListener('change', onWide); else if (wide.addListener) wide.addListener(onWide);
 
-  /* Enquiry links move focus to the form heading */
-  var card = $('enquiry'), title = $('enquiry-title');
+  /* Start at the assessment introduction before the form fields. */
+  var brief = $('brief'), briefTitle = $('brief-title');
   Array.prototype.forEach.call(doc.querySelectorAll('[data-enquiry-link]'), function (a) {
     a.addEventListener('click', function (e) {
       if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
       setMenu(false, false);
       try { if (location.hash !== '#brief') history.pushState(null, '', '#brief'); } catch (_) {}
-      title.focus({ preventScroll: true });
+      briefTitle.focus({ preventScroll: true });
       var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      window.scrollTo({ top: card.getBoundingClientRect().top + window.scrollY - 16, behavior: reduce ? 'auto' : 'smooth' });
+      brief.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
     });
   });
 
   /* Enquiry form */
   var core = window.RCEnquiryCore;
   var form = $('enquiry-form'), submit = $('enquiry-submit'), notice = $('enquiry-notice');
+  var submitLabel = submit.textContent;
   var fields = { first: $('first-name'), email: $('email'), phone: $('phone'), asset: $('asset-class'), size: $('size') };
   var errIds = { first: 'first-name-error', email: 'email-error', phone: 'phone-error', asset: 'asset-class-error', size: 'size-error' };
   var baseDesc = { first: '', email: '', phone: '', asset: '', size: '' };
@@ -57,6 +58,19 @@
     var d = (baseDesc[k] + (msg ? ' ' + errIds[k] : '')).trim();
     if (d) input.setAttribute('aria-describedby', d); else input.removeAttribute('aria-describedby');
   }
+  function updateSizeOptions(selectedSize) {
+    var options = core ? core.sizeOptions(fields.asset.value) : [];
+    var placeholder = fields.size.options[0];
+    placeholder.textContent = options.length ? 'Select approximate size' : 'Select an asset class first';
+    fields.size.replaceChildren(placeholder);
+    options.forEach(function (size) {
+      var option = doc.createElement('option');
+      option.value = option.textContent = size;
+      fields.size.appendChild(option);
+    });
+    fields.size.value = options.indexOf(selectedSize) >= 0 ? selectedSize : '';
+    fields.size.disabled = options.length === 0;
+  }
   function phoneError(raw) {
     var v = String(raw || '').trim();
     if (!v) return '';
@@ -71,7 +85,7 @@
     else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.email.trim())) e.email = 'Enter a valid email address, such as name@business.com.au.';
     var pe = phoneError(c.phone); if (pe) e.phone = pe;
     if (core.ASSET_CLASSES.indexOf(c.asset)<0) e.asset='Select an asset class.';
-    if (core.SIZES.indexOf(c.size)<0) e.size='Select an approximate size.';
+    else if (core.sizeOptions(c.asset).indexOf(c.size) < 0) e.size='Select an approximate size.';
     return e;
   }
   function values() { return { first: fields.first.value, email: fields.email.value, phone: fields.phone.value, asset: fields.asset.value, size: fields.size.value }; }
@@ -79,7 +93,7 @@
   function render() {
     var connected = ready();
     submit.disabled = !connected || state !== 'idle';
-    submit.textContent = state === 'pending' ? 'Sending…' : 'Discuss My Purchase';
+    submit.textContent = state === 'pending' ? 'Sending…' : submitLabel;
     form.setAttribute('aria-busy', String(state === 'pending'));
     pending.hidden = state !== 'pending';
     uncertain.hidden = state !== 'uncertain';
@@ -118,6 +132,11 @@
       if (!$(errIds[k]).hidden) setError(k, '');
     });
   });
+  fields.asset.addEventListener('change', function () {
+    if (state !== 'idle') return;
+    updateSizeOptions('');
+    setError('size', '');
+  });
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     if (state !== 'idle' || !ready()) return;
@@ -137,6 +156,7 @@
     attempt(snapshot);
   });
 
-  if (ready()) notice.textContent = 'Choose the asset class and approximate size you need. No call is booked by submitting.';
+  updateSizeOptions(fields.size.value);
+  if (!ready()) notice.textContent = notice.getAttribute('data-unavailable-message');
   render();
 })();

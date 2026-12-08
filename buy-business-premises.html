@@ -108,6 +108,9 @@ a:hover { color: #002D18; }
 #enquiry-title:focus { outline: none; }
 #enquiry-title:focus-visible { outline: 3px solid #8C6E1A; }
 .notice { margin: 0 0 14px; color: #3E4A44; font-size: 15px; line-height: 1.5; }
+.assessment-credentials { display: grid; gap: 6px; margin: 0 0 18px; padding: 12px 14px; border-left: 2px solid #C9A84C; border-radius: 0 8px 8px 0; background: #F7F5F0; color: #004225; font-size: 14px; line-height: 1.4; }
+.assessment-credentials li { margin-left: 1em; padding-left: 2px; }
+.assessment-credentials li::marker { color: #8C6E1A; }
 .fields { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
 .fields .full { grid-column: 1 / -1; }
 #enquiry label { display: block; margin: 0 0 5px; color: #0E1A14; font: 600 13px/1.3 "Barlow Condensed", sans-serif; letter-spacing: 0.11em; text-transform: uppercase; }
@@ -203,6 +206,17 @@ a:hover { color: #002D18; }
 .closing .wrap > div { flex: 1 1 320px; }
 .closing h2 { font: 700 clamp(2rem, 3.7vw, 3.1rem)/1 "Barlow Condensed", "Arial Narrow", sans-serif; text-transform: uppercase; }
 .closing p { margin-top: 8px; color: #D7E1DA; }
+@media (max-width: 600px) {
+  .hero-copy { display: flex; flex-direction: column; }
+  .hero-lede { font-size: 16px; line-height: 1.45; }
+  .steps { order: 1; }
+  .hero-cta-row .btn-gold, .closing .btn-gold { width: 100%; text-align: center; }
+  .btn-gold svg { flex: none; }
+  .hero-cta-row p { flex-basis: 100%; }
+  .hero-geo, .hero h1 { margin-bottom: 12px; }
+  .hero-cta-row, .steps { margin-top: 16px; }
+  .steps li { padding: 5px 8px; }
+}
 .site-footer { border-top: 1px solid rgba(255,255,255,0.14); background: #002D18; color: #D6E1D9; }
 .site-footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; padding-block: 28px; font-size: 14px; }
 .site-footer .logo { color: #fff; }
@@ -224,7 +238,7 @@ a:hover { color: #002D18; }
         <a href="#faq">Questions</a>
       </nav>
       <div class="head-actions">
-        <a class="head-cta" href="#brief" data-cta="page" data-enquiry-link>Discuss your premises</a>
+        <a class="head-cta" href="#brief" data-cta="page" data-enquiry-link>Get an initial premises assessment</a>
         <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="mobile-menu">
           <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"></path><path d="M4 12h16"></path><path d="M4 18h16"></path></svg>
           <span>Menu</span>
@@ -259,7 +273,7 @@ a:hover { color: #002D18; }
           <li><b>03</b>Negotiate</li>
         </ol>
         <div class="hero-cta-row">
-          <a class="btn-gold" href="#brief" data-cta="page" data-enquiry-link>Discuss your premises<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+          <a class="btn-gold" href="#brief" data-cta="page" data-enquiry-link>Get an initial premises assessment<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
           <p>Short enquiry form · The initial discussion is complimentary</p>
         </div>
       </div>
@@ -281,15 +295,21 @@ a:hover { color: #002D18; }
   <section id="brief" class="section" aria-labelledby="brief-title">
     <div class="wrap brief-row">
       <div class="brief-intro">
-        <p class="eyebrow">Discuss your premises</p>
-        <h2 id="brief-title" class="h2">What does your next premises need?</h2>
-        <p class="muted">Select the asset class and approximate size your business needs. The initial discussion is complimentary.</p>
+        <p class="eyebrow">INITIAL PREMISES ASSESSMENT</p>
+        <h2 id="brief-title" class="h2" tabindex="-1">IS BUYING THE RIGHT MOVE FOR YOUR BUSINESS?</h2>
+        <p class="muted">Tell Nick what your business needs and where you are in the decision. He will review the brief and contact you to discuss whether buying now, buying ahead of your move or continuing to lease appears worth exploring.</p>
         <p class="direct">Prefer to call or email? <a href="tel:+61401825999" style="white-space: nowrap;">0401 825 999</a> · <a href="mailto:nick@represent.au">nick@represent.au</a></p>
       </div>
 
       <div id="enquiry">
-        <h3 id="enquiry-title" tabindex="-1">Discuss your premises purchase.</h3>
-        <p class="notice" id="enquiry-notice">Choose the asset class and approximate size you need. To enquire, please call or email Nick.</p>
+        <h3 id="enquiry-title" tabindex="-1">GET AN INITIAL PREMISES ASSESSMENT.</h3>
+        <p class="notice" id="enquiry-notice" data-unavailable-message="Choose the asset class and approximate size you need. To enquire, please call or email Nick.">Share the asset class and approximate size your business needs. Nick will review your brief and contact you to discuss whether buying is worth exploring. Submitting the form does not book a call or commit you to using Represent Commercial.</p>
+        <ul class="assessment-credentials" aria-label="About Represent Commercial">
+          <li>More than 20 years’ owner-side commercial property experience</li>
+          <li>Direct advice from Nick O’Toole, Founder &amp; Director</li>
+          <li>Independent buyer-side representation</li>
+          <li>Brisbane and South East Queensland</li>
+        </ul>
         <form id="enquiry-form" method="post" novalidate aria-labelledby="enquiry-title" aria-busy="false">
           <div class="fields">
             <div>
@@ -320,20 +340,14 @@ a:hover { color: #002D18; }
               <p id="asset-class-error" class="err" hidden></p>
             </div>            <div>
               <label for="size">Size (m²)</label>
-              <select id="size" name="size" required aria-invalid="false">
-                <option value="">Select approximate size</option>
-                <option value="Under 500 m²">Under 500 m²</option>
-                <option value="500 to 1,500 m²">500 to 1,500 m²</option>
-                <option value="1,500 to 3,000 m²">1,500 to 3,000 m²</option>
-                <option value="3,000 to 5,000 m²">3,000 to 5,000 m²</option>
-                <option value="Over 5,000 m²">Over 5,000 m²</option>
-                <option value="Not sure yet">Not sure yet</option>
+              <select id="size" name="size" required aria-invalid="false" disabled>
+                <option value="">Select an asset class first</option>
               </select>
               <p id="size-error" class="err" hidden></p>
             </div>
           </div>
           <div class="submit-row">
-            <button type="submit" class="submit form-submit" id="enquiry-submit" disabled>Discuss My Purchase</button>
+            <button type="submit" class="submit form-submit" id="enquiry-submit" disabled>Get My Initial Assessment</button>
             <p class="privacy">See our <a href="https://represent.au/privacy" style="white-space: nowrap;">Privacy Policy</a>.</p>
           </div>
         </form>
@@ -491,7 +505,7 @@ a:hover { color: #002D18; }
         <h2 id="closing-title">Could owning work for your business?</h2>
         <p>Tell Nick what the business needs, now or ahead of a future move.</p>
       </div>
-      <a class="btn-gold" href="#brief" data-cta="page" data-enquiry-link>Discuss your premises<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+      <a class="btn-gold" href="#brief" data-cta="page" data-enquiry-link>Get an initial premises assessment<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
     </div>
   </section>
 </main>
@@ -503,7 +517,7 @@ a:hover { color: #002D18; }
   </div>
 </footer>
 
-<script src="assets/buy-business-premises/enquiry-core.v2.js"></script>
+<script src="assets/buy-business-premises/enquiry-core.v2.js?v=asset-size"></script>
 <script src="assets/buy-business-premises/enquiry-delivery.v2.js"></script>
 <script src="/rc-attribution.v1.js"></script>
 <script src="/rc-events.v3.js"></script>
@@ -521,6 +535,6 @@ window.RCEnquiryTransport = window.RCEnquiryDeliveryFactory.create({
 });
 </script>
 <!-- BBP-TRANSPORT-CONFIG:END -->
-<script src="assets/buy-business-premises/page.v3.js"></script>
+<script src="assets/buy-business-premises/page.v3.js?v=asset-size"></script>
 </body>
 </html>
