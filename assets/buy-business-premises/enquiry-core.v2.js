@@ -25,8 +25,22 @@
 
   var ASSET_CLASSES=Object.freeze(["Industrial or warehouse", "Office", "Retail", "Showroom or bulky goods", "Other / not sure"]);
   var SIZES=Object.freeze(["Under 500 m²", "500 to 1,500 m²", "1,500 to 3,000 m²", "3,000 to 5,000 m²", "Over 5,000 m²", "Not sure yet"]);
+  var INDUSTRIAL_AND_SHOWROOM_SIZES = ["Under 250 m²", "250–499 m²", "500–999 m²", "1,000–1,999 m²", "2,000 m² or more"];
+  var SIZE_RANGES = {
+    "Industrial or warehouse": INDUSTRIAL_AND_SHOWROOM_SIZES,
+    "Office": ["Under 100 m²", "100–249 m²", "250–499 m²", "500–999 m²", "1,000 m² or more"],
+    "Retail": ["Under 50 m²", "50–99 m²", "100–249 m²", "250–499 m²", "500 m² or more"],
+    "Showroom or bulky goods": INDUSTRIAL_AND_SHOWROOM_SIZES
+  };
+
+  function sizeOptions(asset) {
+    if (ASSET_CLASSES.indexOf(asset) < 0) return [];
+    var ranges = SIZE_RANGES[asset];
+    return ranges ? ranges.concat("Not sure yet") : SIZES;
+  }
+
   function requirementText(contact) {
-    if(!contact || ASSET_CLASSES.indexOf(contact.asset)<0 || SIZES.indexOf(contact.size)<0) return null;
+    if (!contact || sizeOptions(contact.asset).indexOf(contact.size) < 0) return null;
     return "Asset class: "+contact.asset+"\nSize: "+contact.size;
   }
 
@@ -87,7 +101,7 @@
   }
 
   window.RCEnquiryCore = Object.freeze({
-    ASSET_CLASSES: ASSET_CLASSES, SIZES: SIZES,
+    ASSET_CLASSES: ASSET_CLASSES, SIZES: SIZES, sizeOptions: sizeOptions,
     FORM_STREAM: FORM_STREAM, CTA_CLICKED: CTA_CLICKED, REQUIREMENT_CAP: REQUIREMENT_CAP, ID_RX: ID_RX,
     requirementText: requirementText, buildSnapshot: buildSnapshot, classify: classify, deliver: deliver
   });
