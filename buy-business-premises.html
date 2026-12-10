@@ -113,6 +113,7 @@ a:hover { color: #002D18; }
 #enquiry label { display: block; margin: 0 0 5px; color: #0E1A14; font: 600 13px/1.3 "Barlow Condensed", sans-serif; letter-spacing: 0.11em; text-transform: uppercase; }
 #enquiry label .opt { color: #48564C; font-weight: 400; }
 #enquiry input, #enquiry select { display: block; width: 100%; min-height: 46px; margin: 0; padding: 10px 12px; border: 1px solid #DED8CB; border-radius: 9px; background: #F7F5F0; color: #0E1A14; font-size: 16px; line-height: normal; }
+#enquiry input { border-color: #718173; }
 #enquiry input[readonly], #enquiry select:disabled { background: #eeeae0; }
 #enquiry input[aria-invalid="true"], #enquiry select[aria-invalid="true"] { border-color: #A4262C; }
 #enquiry input:focus-visible, #enquiry select:focus-visible { outline: 2px solid #004225; outline-offset: 1px; }
@@ -513,9 +514,10 @@ a:hover { color: #002D18; }
 
 <script src="assets/buy-business-premises/enquiry-core.v2.js?v=asset-size"></script>
 <script src="assets/buy-business-premises/enquiry-delivery.v2.js"></script>
-<script src="/rc-attribution.v1.js"></script>
+<script src="assets/buy-business-premises/url-data.v1.js"></script>
+<script src="assets/buy-business-premises/attribution.safe.v1.js"></script>
 <script src="/rc-events.v3.js"></script>
-<script src="assets/buy-business-premises/measurement.live.v5.js"></script>
+<script src="assets/buy-business-premises/measurement.live.v6.js"></script>
 <!-- BBP-TRANSPORT-CONFIG:BEGIN -->
 <script>
 window.RCEnquiryTransport = window.RCEnquiryDeliveryFactory.create({
