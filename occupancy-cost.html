@@ -50,20 +50,20 @@
 <!-- End Meta Pixel Code -->
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Occupancy Cost Comparison Calculator | Represent Commercial</title>
-<meta name="description" content="Compare up to three commercial premises on effective annual occupancy cost, cost per m² and cost per person, net of incentives and fitout. Represent Commercial." />
+<title>How to Calculate Commercial Rent and Lease Costs | Represent Commercial</title>
+<meta name="description" content="Calculate annual and monthly commercial rent, compare net and gross quotes, outgoings and incentives, then test total occupancy costs with the existing calculator." />
 <meta name="robots" content="index, follow" />
 <link rel="canonical" href="https://represent.au/occupancy-cost" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://represent.au/occupancy-cost" />
-<meta property="og:title" content="Occupancy Cost Comparison Calculator | Represent Commercial" />
-<meta property="og:description" content="Compare up to three commercial premises on effective annual occupancy cost, cost per m² and cost per person, net of incentives and fitout. Represent Commercial." />
+<meta property="og:title" content="How to Calculate Commercial Rent and Lease Costs | Represent Commercial" />
+<meta property="og:description" content="Calculate annual and monthly commercial rent, compare net and gross quotes, outgoings and incentives, then test total occupancy costs with the existing calculator." />
 <meta property="og:image" content="https://represent.au/og-default.jpg" />
 <meta property="og:site_name" content="Represent Commercial" />
 <meta property="og:locale" content="en_AU" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Occupancy Cost Comparison Calculator | Represent Commercial" />
-<meta name="twitter:description" content="Compare up to three commercial premises on effective annual occupancy cost, cost per m² and cost per person, net of incentives and fitout. Represent Commercial." />
+<meta name="twitter:title" content="How to Calculate Commercial Rent and Lease Costs | Represent Commercial" />
+<meta name="twitter:description" content="Calculate annual and monthly commercial rent, compare net and gross quotes, outgoings and incentives, then test total occupancy costs with the existing calculator." />
 <meta name="twitter:image" content="https://represent.au/og-default.jpg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -195,6 +195,45 @@
 }
 </script>
 <link rel="stylesheet" href="lead.v1.css" />
+<style id="occupancy-formatting-r2">
+/* Page-only presentation: shared assumptions and the rent calculation guide. */
+#shared-assumptions .assumptions-grid{display:grid;grid-template-columns:minmax(120px,160px) minmax(150px,190px) minmax(120px,160px) minmax(240px,1fr);gap:24px;align-items:start}
+#shared-assumptions .field-row{display:contents}
+#shared-assumptions .field{margin:0;min-width:0}
+#shared-assumptions .input-shell{max-width:220px}
+#shared-assumptions .hint{max-width:32ch;line-height:1.55}
+#shared-assumptions .seg{max-width:340px}
+.rent-guide{max-width:820px}
+.rent-guide > h2{max-width:740px;margin-bottom:24px}
+.rent-guide p{margin:0 0 18px;line-height:1.8;max-width:760px}
+.rent-guide .rent-step{padding-top:32px;margin-top:32px;border-top:1px solid rgba(0,66,37,.14)}
+.rent-guide h3{font-family:var(--f-display);font-size:clamp(23px,2.4vw,29px);line-height:1.15;letter-spacing:.02em;text-transform:uppercase;color:var(--green);margin:0 0 18px}
+.rent-formulas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:26px 0 32px;padding:0}
+.rent-formulas > div{background:#fff;border:1px solid var(--border-light);border-radius:12px;padding:22px 24px}
+.rent-formulas dt{font-family:var(--f-display);text-transform:uppercase;letter-spacing:.08em;font-size:14px;font-weight:700;color:var(--green);margin-bottom:10px}
+.rent-formulas dd{font-family:var(--f-body);font-size:17px;line-height:1.5;color:var(--text-dark);margin:0}
+.rent-guide .rent-table-wrap{max-width:780px;margin:24px 0;overflow-x:auto;border:1px solid var(--border-light);border-radius:12px;background:#fff}
+.rent-guide .cg-t{margin:0;max-width:none;font-size:15px}
+.rent-guide .cg-t th,.rent-guide .cg-t td{padding:14px 18px;line-height:1.5}
+.rent-guide .cg-t thead th{background:#edf2ed;border-top:0}
+.rent-guide .rent-total th,.rent-guide .rent-total td{font-weight:700;background:#f3f5f2}
+.rent-guide .rent-result{padding:20px 24px;border-left:3px solid var(--gold);background:#fff;border-radius:0 10px 10px 0;margin:24px 0}
+.rent-guide .rent-result strong{color:var(--green)}
+.rent-guide .rent-example-inputs{margin:22px 0 0;padding:18px 22px;background:#fff;border:1px solid var(--border-light);border-radius:12px}
+.rent-guide .rent-example-inputs summary{font-family:var(--f-body);font-weight:600;color:var(--green);cursor:pointer;line-height:1.5}
+.rent-guide .rent-example-inputs ul{margin:16px 0 18px;padding-left:22px}
+.rent-guide .rent-example-inputs p:last-child{margin-bottom:0}
+.rent-guide a:focus-visible,.rent-guide summary:focus-visible{outline:3px solid var(--green);outline-offset:4px;border-radius:2px}
+@media(max-width:1050px){#shared-assumptions .assumptions-grid{grid-template-columns:minmax(0,240px) minmax(0,340px);gap:26px 32px}}
+@media(max-width:600px){#shared-assumptions .assumptions-grid{grid-template-columns:1fr;gap:24px}.rent-formulas{grid-template-columns:1fr}.rent-formulas > div{padding:20px}.rent-guide .rent-step{padding-top:26px;margin-top:26px}.rent-guide .cg-t th,.rent-guide .cg-t td{padding:12px 10px;font-size:14px}.rent-guide .rent-result{padding:18px}.rent-guide .rent-example-inputs{padding:18px}}
+</style>
+<style id="occupancy-enquiry-r3">
+.calc-cta .lead-aside__h{font-size:clamp(28px,3vw,38px);line-height:1.12;margin-bottom:20px}
+.calc-cta .lead-sub{line-height:1.65;margin:14px 0 18px}
+.calc-cta .lead-row--names label{height:18px;line-height:18px}
+.calc-cta .lead-required{font-family:var(--f-body);font-size:13px;line-height:1.5;color:#3E4A44;margin:0 0 18px}
+@media(max-width:600px){.calc-cta .lead-row--names{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.calc-cta .lead-row--names label{height:36px}}
+</style>
 </head>
 <body class="calc-page">
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1090298970505526&amp;ev=PageView&amp;noscript=1" alt="" /></noscript>
@@ -224,23 +263,22 @@
   <div class="circle" style="top: -76px; right: -76px; transform: none; width: 380px; height: 380px;"></div>
   <div class="circle" style="top: -44px; right: -44px; transform: none; width: 220px; height: 220px;"></div>
   <div class="container" style="position: relative; z-index: 1;">
-    <h1 class="h-1" style="color: #fff; margin-bottom: 32px; max-width: 980px;">
-      OCCUPANCY COST COMPARISON: WHICH PREMISES COSTS <span class="italic" style="color: var(--gold);">less?</span>
-    </h1>
+    <h1 class="h-1" style="color: #fff; margin-bottom: 32px; max-width: 980px;">How to calculate commercial rent <span class="italic" style="color: var(--gold);">and lease costs.</span></h1>
     <hr class="gold-rule" style="margin-bottom: 28px;" />
     <p class="lede" style="max-width: 660px;">
-      Headline rent is the least useful number in a premises decision. Outgoings, incentives, fitout and area all move the real cost. Compare up to three options on the same basis.
+      Calculate annual base rent by multiplying the area by the quoted rent per square metre per year. Then compare outgoings, incentives, parking and fit-out over the same term. Use the occupancy-cost calculator below for up to three premises, or read the worked calculations that follow.
     </p>
   </div>
 </section>
 
 <section class="calc-body">
   <div class="calc-wrap">
-    <div class="card">
+    <div class="card" id="shared-assumptions">
       <div class="card-head">
         <p class="card-label">Shared assumptions</p>
         <button type="button" class="reset-btn" id="reset-btn">Reset assumptions</button>
       </div>
+      <div class="assumptions-grid">
       <div class="field-row">
         <div class="field"><label for="term">Lease term</label><div class="input-shell"><input id="term" type="text" inputmode="numeric" autocomplete="off" value="5" /><span class="affix affix--suf">yrs</span></div><p class="hint">The comparison period. Each option is costed over the same term.</p></div>
         <div class="field"><label for="rev">Annual review</label><div class="input-shell"><input id="rev" type="text" inputmode="decimal" autocomplete="off" value="3.5" /><span class="affix affix--suf">% p.a.</span></div><p class="hint">Applied to rent and outgoings in every option.</p></div>
@@ -249,6 +287,7 @@
         <div class="field"><label for="staff">Headcount</label><div class="input-shell"><input id="staff" type="text" inputmode="numeric" autocomplete="off" value="42" /><span class="affix affix--suf">people</span></div><p class="hint">Drives the cost per person. Leave blank to ignore.</p></div>
         <div class="field"><label for="amort">Fitout treated as</label><div class="seg seg--full" id="amort-seg"><button type="button" data-amort="spread" class="is-on">Spread over term</button><button type="button" data-amort="upfront">Upfront cost</button></div><p class="hint">Both are included in the total either way; this changes how the annual figure reads.</p></div>
       </div>
+    </div>
     </div>
 
     <div class="card" style="margin-top:28px;">
@@ -343,6 +382,57 @@
 
 <section class="cg" aria-label="Guidance">
   <div class="calc-wrap">
+    <div class="cg-b rent-guide" id="calculate-commercial-rent">
+      <h2>How are commercial lease payments calculated?</h2>
+      <p>First confirm the units. A quote of $300/m² per annum for 200m² means $60,000 annual base rent, or $5,000 per month before any GST. A monthly quote must be annualised before comparing it with an annual rate. Confirm the measured area, payment schedule and review clauses in the proposed lease.</p>
+      <dl class="rent-formulas" aria-label="Base rent formulas">
+        <div><dt>Annual base rent</dt><dd>Area × annual rent per m²</dd></div>
+        <div><dt>Monthly base rent</dt><dd>Annual base rent ÷ 12</dd></div>
+      </dl>
+      <p>These formulas apply to a shop, office or warehouse quoted on that basis. They do not replace the payment terms in the lease.</p>
+      <section class="rent-step" aria-labelledby="rent-net-gross">
+        <h3 id="rent-net-gross">Net rent, gross rent and recoverable outgoings</h3>
+        <p>A net quote generally separates base rent from recoverable outgoings. A gross quote generally includes some outgoings, but check exactly which costs and adjustments it covers.</p>
+        <p>Ask for the current outgoings budget and the permitted recovery and reconciliation provisions. Do not add the same outgoing twice or assume every owner expense can be recovered. Retail lease rules and the particular lease need your solicitor’s review.</p>
+      </section>
+      <section class="rent-step" aria-labelledby="rent-worked-example">
+        <h3 id="rent-worked-example">Worked example: annual and monthly costs</h3>
+        <p id="rent-example-assumptions">Illustrative assumptions only, not a market quote: 200m² at $300/m² net per annum, plus recoverable outgoings of $60/m² per annum.</p>
+        <div class="rent-table-wrap" role="region" aria-label="Annual and monthly rent example" tabindex="0">
+          <table class="cg-t" aria-describedby="rent-example-assumptions">
+            <thead><tr><th scope="col">Cost</th><th scope="col" class="n">Annual</th><th scope="col" class="n">Monthly</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Base rent</th><td class="n">$60,000</td><td class="n">$5,000</td></tr>
+              <tr><th scope="row">Outgoings</th><td class="n">$12,000</td><td class="n">$1,000</td></tr>
+              <tr class="rent-total"><th scope="row">Before GST</th><td class="n">$72,000</td><td class="n">$6,000</td></tr>
+              <tr><th scope="row">GST, if applicable at 10%</th><td class="n">$7,200</td><td class="n">$600</td></tr>
+              <tr class="rent-total"><th scope="row">Cash payment, including this GST assumption</th><td class="n">$79,200</td><td class="n">$6,600</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The first three rows exclude GST, parking, fit-out and other business costs. The final two rows assume the full $72,000 is taxable at 10% GST. That is an explicit example assumption, not a statement that every lease payment has the same GST treatment.</p>
+        <p>GST and any entitlement to credits depend on the circumstances. See the <a href="https://www.ato.gov.au/businesses-and-organisations/assets-and-property/property/property-used-in-running-a-business/leasing-and-renting-commercial-premises">ATO guidance on leasing and renting commercial premises</a> and confirm your position with your accountant. This calculator excludes GST.</p>
+      </section>
+      <section class="rent-step" aria-labelledby="rent-effective">
+        <h3 id="rent-effective">Face rent versus effective rent</h3>
+        <p>With flat base rent of $60,000 a year over five years, face rent totals $300,000. Three months of base-rent-free occupation is worth $15,000, leaving $285,000 over the term. Outgoings are still payable in this example.</p>
+        <p class="rent-result"><strong>Effective base rent: $57,000 a year, or $285/m² per year.</strong><br>Rent reviews, a different incentive structure or a fit-out contribution change the calculation.</p>
+      </section>
+      <section class="rent-step" aria-labelledby="rent-total-cost">
+        <h3 id="rent-total-cost">Add the full occupancy costs</h3>
+        <p>For the same flat-rent example, $285,000 base rent plus five years of $12,000 outgoings and $30,000 tenant-funded fit-out totals $375,000.</p>
+        <p class="rent-result"><strong>Effective occupancy cost: $75,000 a year before GST.</strong><br>Parking, relocation, make-good, disruption and the time value of money are excluded.</p>
+        <details class="rent-example-inputs"><summary>Try these figures in the calculator</summary>
+          <ul><li>Lease term: 5 years; annual review: 0%.</li><li>Area: 200m²; net rent: $300/m²; outgoings: $60/m².</li><li>Rent free: 3 months; tenant fit-out: $30,000.</li><li>Car bays: 0; set the areas of the other two options to 0.</li></ul>
+          <p><a href="#shared-assumptions">Go to the calculator assumptions</a></p>
+        </details>
+      </section>
+      <section class="rent-step" aria-labelledby="rent-next-comparison">
+        <h3 id="rent-next-comparison">Compare the rest of the lease</h3>
+        <p>Use the <a href="/effective-rent">Effective Rent Calculator</a> for incentives, <a href="/rent-review">Rent Review Calculator</a> for escalation, and <a href="/renewal-vs-relocation">Lease Renewal vs Relocation Calculator</a> for moving costs.</p>
+        <p>An independent <a href="/tenant-representation">commercial tenant representative</a> can compare the commercial terms while your solicitor confirms the obligations.</p>
+      </section>
+    </div>
     <div class="cg-b">
       <h2>Why lower rent can cost more</h2>
       <p>Rent per square metre is only one part of what the business pays. Area, outgoings, incentives and fit-out all change the total. This calculator brings them onto one effective annual figure so different premises can be compared.</p>
@@ -371,27 +461,28 @@
 <section class="calc-cta">
   <div class="calc-wrap lead-wrap">
     <div class="lead-aside">
-      <p class="lead-p">A lower rent on more floor area with a shorter incentive is not a saving. Represent acts for occupiers in premises searches and lease negotiations, on the tenant&rsquo;s side of the table only.</p>
+      <h2 class="lead-aside__h">There’s more to negotiate than rent.</h2>
+      <p class="lead-p">Rent, outgoings and incentives are only part of the deal. Lease term, rent reviews, options, make-good, guarantees, fit-out obligations and flexibility can all affect the outcome.</p>
+      <p class="lead-p">Before you commit, speak with Nick about the premises and terms you’re considering. He can help you identify what deserves negotiation and compare staying, moving or buying.</p>
+      <p class="lead-p lead-p--sm">Represent acts for occupiers, on the tenant’s side of the table only.</p>
       <a class="lead-link" href="/tenant-representation">Explore Tenant Representation &rarr;</a>
     </div>
     <div class="lead-card">
       <div id="lead-intro">
-        <div class="lead-h">Tenants rarely compare like with like.</div>
-        <p class="lead-sub">Only your email is required.</p>
+        <div class="lead-h">Discuss your lease options with Nick.</div>
+        <p class="lead-sub">Find out which terms deserve a closer look before you commit. The initial discussion is complimentary. Advice and representation begin under a separately agreed scope and fee.</p>
+        <p class="lead-required">First name and email are required.</p>
         <form id="lead-form">
-          <div class="lead-row">
-            <div class="lead-field"><label for="occupancy-cost-first">First name <span class="lead-opt">(optional)</span></label><input id="occupancy-cost-first" name="first_name" autocomplete="given-name" autocapitalize="words" /></div>
-            <div class="lead-field"><label for="occupancy-cost-email">Email</label><input id="occupancy-cost-email" name="email" type="email" autocomplete="email" required /></div>
+          <div class="lead-row lead-row--names">
+            <div class="lead-field"><label for="occupancy-cost-first">First name</label><input id="occupancy-cost-first" name="first_name" autocomplete="given-name" autocapitalize="words" required pattern=".*\S.*" title="Enter your first name." /></div>
+            <div class="lead-field"><label for="occupancy-cost-last">Last name <span class="lead-opt">(optional)</span></label><input id="occupancy-cost-last" name="last_name" autocomplete="family-name" autocapitalize="words" /></div>
           </div>
-          <div class="lead-field"><label for="occupancy-cost-phone">Phone <span class="lead-opt">(optional)</span></label><input id="occupancy-cost-phone" name="phone" autocomplete="tel" /></div>
-          <details class="lead-more">
-            <summary><span>Add your last name <span class="lead-opt">(optional)</span></span><span class="lead-pm" aria-hidden="true"></span></summary>
-            <div class="lead-more__body">
-              <div class="lead-field"><label for="occupancy-cost-last">Last name <span class="lead-opt">(optional)</span></label><input id="occupancy-cost-last" name="last_name" autocomplete="family-name" autocapitalize="words" /></div>
-            </div>
-          </details>
+          <div class="lead-row">
+            <div class="lead-field"><label for="occupancy-cost-email">Email</label><input id="occupancy-cost-email" name="email" type="email" autocomplete="email" required /></div>
+            <div class="lead-field"><label for="occupancy-cost-phone">Phone <span class="lead-opt">(optional)</span></label><input id="occupancy-cost-phone" name="phone" autocomplete="tel" /></div>
+          </div>
           <div class="lead-actions">
-            <button type="submit" class="lead-btn" id="lead-btn">Discuss Your Premises</button>
+            <button type="submit" class="lead-btn" id="lead-btn">Discuss My Lease Options</button>
           </div>
           <div class="lead-msg err" id="lead-err" style="display:none;"></div>
           <p class="lead-privacy">By submitting, you agree to Represent Commercial contacting you about this enquiry. This does not subscribe you to a newsletter. Your details are handled in line with our <a href="/privacy">Privacy Policy</a>.</p>
