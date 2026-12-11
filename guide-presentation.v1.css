@@ -1,0 +1,14 @@
+/* Guide FAQ presentation only; no form or tracking selectors. */
+main details > summary { display:flex; align-items:center; justify-content:space-between; gap:20px; min-height:48px; padding:18px 0; cursor:pointer; list-style:none; }
+main details > summary::-webkit-details-marker { display:none; }
+main details > summary::marker { content:""; }
+main details > summary > h3 { flex:1; margin:0; }
+main details > summary:focus-visible { outline:3px solid #004225; outline-offset:4px; border-radius:3px; }
+main .guide-expander { position:relative; flex:0 0 20px; width:20px; height:20px; color:#004225; }
+main .guide-expander::before, main .guide-expander::after { content:""; position:absolute; left:2px; top:9px; width:16px; height:2px; background:currentColor; }
+main .guide-expander::after { transform:rotate(90deg); }
+main details[open] > summary .guide-expander::after { transform:rotate(0); }
+.ar .faq > details { border-top:1px solid rgba(0,66,37,.2); }
+.ar .faq > details:last-child { border-bottom:1px solid rgba(0,66,37,.2); }
+.ar .faq details .faq__a { padding:0 0 20px; }
+.ar .faq details .faq__a p { margin:0; }
