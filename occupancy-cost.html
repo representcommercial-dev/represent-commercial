@@ -234,6 +234,7 @@
 .calc-cta .lead-required{font-family:var(--f-body);font-size:13px;line-height:1.5;color:#3E4A44;margin:0 0 18px}
 @media(max-width:600px){.calc-cta .lead-row--names{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.calc-cta .lead-row--names label{height:36px}}
 </style>
+<link rel="stylesheet" href="/accessibility.v1.css" />
 </head>
 <body class="calc-page">
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1090298970505526&amp;ev=PageView&amp;noscript=1" alt="" /></noscript>
@@ -345,7 +346,7 @@
 
     <div class="card table-card">
       <p class="card-label">Option by option</p>
-      <div class="table-scroll">
+      <div class="table-scroll" tabindex="0" role="region" aria-label="How to calculate commercial rent and lease costs. — comparison table 1">
         <table class="yr">
           <thead>
             <tr>
@@ -357,7 +358,7 @@
       </div>
       <details class="fold">
         <summary><span>Year by year, all options</span><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
-        <div class="table-scroll"><table class="yr"><thead><tr id="yr-head"></tr></thead><tbody id="yr-rows"></tbody></table></div>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="How to calculate commercial rent and lease costs. — comparison table 2"><table class="yr"><thead><tr id="yr-head"></tr></thead><tbody id="yr-rows"></tbody></table></div>
       </details>
     </div>
 
@@ -811,7 +812,7 @@
 </script>
 <script src="rc-attribution.v1.js"></script>
 <script src="rc-events.v3.js"></script>
-<script src="nav.v24.js" defer></script>
+<script src="nav.v25.js" defer></script>
 <script>
 /* Live thousand separators for decimal inputs (integer part only; decimals kept) */
 (function(){function rcCaret(el,f,keepCls){var p=el.selectionStart==null?el.value.length:el.selectionStart,b=el.value.slice(0,p).replace(keepCls,'').length,v=f(el.value);if(v===el.value)return;el.value=v;var i=0,c=0;while(i<v.length&&c<b){if(!keepCls.test(v[i]))c++;i++}try{el.setSelectionRange(i,i)}catch(e){}}
