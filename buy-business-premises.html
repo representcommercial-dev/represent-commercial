@@ -220,6 +220,13 @@ a:hover { color: #002D18; }
 .site-footer .logo b { font-size: 24px; }
 .site-footer .logo span { font-size: 9px; }
 </style>
+<style id="a11y-state-contrast">
+/* Keep focus and explicit invalid-state styling; strengthen resting field boundaries. */
+input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=range]):not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid input),
+select:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid select),
+textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid textarea),
+.input-shell:not(:focus-within):not(.is-invalid){border-color:#718173 !important;}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>

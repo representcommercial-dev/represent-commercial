@@ -154,6 +154,23 @@
   }
 </style>
 <link rel="stylesheet" href="/accessibility.v1.css" />
+<style id="a11y-state-contrast">
+/* Scoped supporting-text and placeholder contrast corrections. */
+#referral-live > div:nth-of-type(1) > p:nth-of-type(1){color:#705518 !important;}
+#referral-live > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > label:nth-of-type(1) > span:nth-of-type(1){color:#705518 !important;}
+#referral-live > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > label:nth-of-type(1) > span:nth-of-type(1){color:#705518 !important;}
+#referral-live > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > label:nth-of-type(1) > span:nth-of-type(1){color:#705518 !important;}
+#f-phone::placeholder{color:#526057 !important;opacity:1 !important;}
+#f-rent::placeholder{color:#526057 !important;opacity:1 !important;}
+#f-owner-mobile::placeholder{color:#526057 !important;opacity:1 !important;}
+#referral-live > div:nth-of-type(2) > div:nth-of-type(3) > p:nth-of-type(2){color:#526057 !important;}
+#main-content > section:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > p:nth-of-type(1){color:#526057 !important;}
+/* Keep focus and explicit invalid-state styling; strengthen resting field boundaries. */
+input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=range]):not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid input),
+select:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid select),
+textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid textarea),
+.input-shell:not(:focus-within):not(.is-invalid){border-color:#718173 !important;}
+</style>
 </head>
 <body class="ref-page">
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1090298970505526&amp;ev=PageView&amp;noscript=1" alt="" /></noscript>
@@ -302,7 +319,8 @@
         <button type="button" class="form-submit" id="submit-btn">Accept &amp; submit the agreement
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
         </button>
-        <p class="form-error" id="form-error" role="alert" aria-live="assertive"></p>
+        <p id="referral-progress" role="status" tabindex="-1" style="display:none;">Sending your referral…</p>
+        <p class="form-error" id="form-error" tabindex="-1" role="alert" aria-live="assertive"></p>
       </div>
     </div>
 
@@ -423,6 +441,7 @@
   var btn = document.getElementById('submit-btn');
   var errEl = document.getElementById('form-error');
   var acceptBox = document.getElementById('accept-box');
+  var progress = document.getElementById('referral-progress');
   var LABEL = btn.innerHTML;
   var busy = false;
 
@@ -485,11 +504,13 @@
     if (f) f.classList.add('is-invalid');
   }
   function fail(message) {
+    progress.style.display = 'none';
     busy = false;
     btn.disabled = false;
     btn.innerHTML = LABEL;
     errEl.textContent = message;
     errEl.classList.add('is-shown');
+    try { errEl.focus({ preventScroll: true }); } catch (e) {}
   }
 
   btn.addEventListener('click', function () {
@@ -561,6 +582,8 @@
     busy = true;
     btn.disabled = true;
     btn.textContent = 'Sending…';
+    progress.style.display = 'block';
+    try { progress.focus({ preventScroll: true }); } catch (e) {}
 
     // Success requires ok + JSON content-type + success === true (Web3Forms contract).
     // Entered details are preserved on every failure path; no automatic retry.
@@ -584,6 +607,7 @@
       if (!body || body.success !== true) { fail(FAIL); return; }
       if (window.rcEvents) window.rcEvents.enquirySuccess(payload);
       confirmed = true;
+      progress.style.display = 'none';
       document.getElementById('success-text').textContent =
         'Your referral for ' + property + ' and the accepted reciprocal referral agreement have been submitted and recorded. ' +
         'Nick will provide a copy of the agreement separately and will be in touch to take the management instruction from here. ' +

@@ -119,6 +119,26 @@
 .enq-toggle--list{grid-template-columns:1fr!important}.enq-toggle--list .enq-opt{justify-content:flex-start;text-align:left;min-height:48px}
 </style>
 <link rel="stylesheet" href="/accessibility.v1.css" />
+<style id="a11y-state-contrast">
+/* Scoped supporting-text and placeholder contrast corrections. */
+#main-content > section:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1){color:#526057 !important;}
+#main-content > section:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1){color:#526057 !important;}
+#main-content > section:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(1){color:#526057 !important;}
+#intro-form > div:nth-of-type(1){color:#705518 !important;}
+#ref-name::placeholder{color:#526057 !important;opacity:1 !important;}
+#ref-firm::placeholder{color:#526057 !important;opacity:1 !important;}
+#ref-email::placeholder{color:#526057 !important;opacity:1 !important;}
+#ref-phone::placeholder{color:#526057 !important;opacity:1 !important;}
+#client-name::placeholder{color:#526057 !important;opacity:1 !important;}
+#client-email::placeholder{color:#526057 !important;opacity:1 !important;}
+#client-phone::placeholder{color:#526057 !important;opacity:1 !important;}
+#requirement::placeholder{color:#526057 !important;opacity:1 !important;}
+/* Keep focus and explicit invalid-state styling; strengthen resting field boundaries. */
+input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=range]):not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid input),
+select:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid select),
+textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid textarea),
+.input-shell:not(:focus-within):not(.is-invalid){border-color:#718173 !important;}
+</style>
 </head>
 <body>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1090298970505526&amp;ev=PageView&amp;noscript=1" alt="" /></noscript>
