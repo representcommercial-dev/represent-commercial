@@ -591,7 +591,8 @@
       document.getElementById('referral-live').style.display = 'none';
       var ok = document.getElementById('referral-success');
       ok.style.display = 'block';
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      var reduceMotion = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
       try { ok.focus({ preventScroll: true }); } catch (e) {}
       track('agent_referral_submit', { form_stream: 'referrals' });
     }).catch(function (err) {
