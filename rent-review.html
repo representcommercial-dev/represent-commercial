@@ -195,6 +195,7 @@
 }
 </script>
 <link rel="stylesheet" href="lead.v1.css" />
+<link rel="stylesheet" href="/accessibility.v1.css" />
 </head>
 <body class="calc-page">
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1090298970505526&amp;ev=PageView&amp;noscript=1" alt="" /></noscript>
@@ -403,7 +404,7 @@
 
     <div class="card table-card">
       <p class="card-label">Year by year</p>
-      <div class="table-scroll">
+      <div class="table-scroll" tabindex="0" role="region" aria-label="RENT REVIEW CALCULATOR: WHAT WILL THE RENT BE AT expiry? — comparison table 1">
         <table class="yr">
           <thead>
             <tr>
@@ -880,7 +881,7 @@
 </script>
 <script src="rc-attribution.v1.js"></script>
 <script src="rc-events.v3.js"></script>
-<script src="nav.v24.js" defer></script>
+<script src="nav.v25.js" defer></script>
 <script>
 /* Live thousand separators for decimal inputs (integer part only; decimals kept) */
 (function(){function rcCaret(el,f,keepCls){var p=el.selectionStart==null?el.value.length:el.selectionStart,b=el.value.slice(0,p).replace(keepCls,'').length,v=f(el.value);if(v===el.value)return;el.value=v;var i=0,c=0;while(i<v.length&&c<b){if(!keepCls.test(v[i]))c++;i++}try{el.setSelectionRange(i,i)}catch(e){}}

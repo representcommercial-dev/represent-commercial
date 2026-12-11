@@ -76,6 +76,7 @@
 <style>/* CTA label wrap (2026-10-24): longer labels wrap on phones instead of overflowing */@media (max-width:600px){.btn{white-space:normal;max-width:100%;text-align:center}}</style>
 <style>/* First and last name (2026-10-24): four contact fields sit in two rows */@media (min-width:701px){.lead-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}</style>
 <link rel="stylesheet" href="lead.v1.css" />
+<link rel="stylesheet" href="/accessibility.v1.css" />
 </head>
 <body class="calc-page">
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1090298970505526&amp;ev=PageView&amp;noscript=1" alt="" /></noscript>
@@ -209,7 +210,7 @@
 
     <div class="card table-card">
       <p class="card-label">How long can you afford to wait?</p>
-      <div class="table-scroll">
+      <div class="table-scroll" tabindex="0" role="region" aria-label="IS HOLDING OUT COSTING MORE THAN THE discount? — comparison table 1">
         <table class="yr">
           <thead><tr><th>Vacancy</th><th>Net income holding out</th><th>Against accepting now</th><th>Variance</th><th>Better course</th></tr></thead>
           <tbody id="vac-rows"></tbody>
@@ -217,7 +218,7 @@
       </div>
       <details class="fold">
         <summary><span>What each rent level is worth now</span><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
-        <div class="table-scroll"><table class="yr">
+        <div class="table-scroll" tabindex="0" role="region" aria-label="IS HOLDING OUT COSTING MORE THAN THE discount? — comparison table 2"><table class="yr">
           <thead><tr><th>Rent accepted now</th><th>Discount to target</th><th>Net income</th><th>Against holding out</th></tr></thead>
           <tbody id="rent-rows"></tbody></table></div>
       </details>
@@ -577,7 +578,7 @@
 </script>
 <script src="rc-attribution.v1.js"></script>
 <script src="rc-events.v3.js"></script>
-<script src="nav.v24.js" defer></script>
+<script src="nav.v25.js" defer></script>
 <script>
 /* Live thousand separators for decimal inputs (integer part only; decimals kept) */
 (function(){function rcCaret(el,f,keepCls){var p=el.selectionStart==null?el.value.length:el.selectionStart,b=el.value.slice(0,p).replace(keepCls,'').length,v=f(el.value);if(v===el.value)return;el.value=v;var i=0,c=0;while(i<v.length&&c<b){if(!keepCls.test(v[i]))c++;i++}try{el.setSelectionRange(i,i)}catch(e){}}

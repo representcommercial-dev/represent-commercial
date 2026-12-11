@@ -1,0 +1,18 @@
+/* Accessibility draft: presentation only; no form, transport or measurement logic. */
+.site-nav:not(.site-nav--mobile) .site-nav__link:not(.is-active):not(.site-nav__cta) { color:rgba(255,255,255,.75); }
+/* A two-colour ring remains distinct against light cards and dark headers. */
+:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible { outline:3px solid #004225 !important; outline-offset:3px !important; box-shadow:0 0 0 6px #fff !important; }
+.input-shell:focus-within { outline:3px solid #004225; outline-offset:3px; }
+.form-note { color:#526057; }
+.kc-head p, .kc-note p { color:#526057; }
+.kc-head a { color:#705518; }
+.calc-page { --calc-gold:#80611e; }
+.calc-page :is(.input-shell .affix,.hint,.grp-sum,.pos-k small,.adv-label,.adv-cross,.stat__v i,.stat__k,.kv-row--foot span,.kv-row--foot b,.calc-disclaimer p,.reset-btn,.yr th) { color:#595c50; }
+.calc-page .seg button:not(.is-on) { color:#595c50; }
+.calc-page table.yr :is(.adv--lease,.adv--off), .calc-page .kv-neg b { color:#705518; }
+.calc-page .chart-svg :is(.lbl,.tip-k) { fill:#595c50; }
+.calc-page .chart-svg .tip-v-lease { fill:#705518; }
+@media (prefers-reduced-motion:reduce) {
+ html { scroll-behavior:auto !important; }
+ *,*::before,*::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+}
