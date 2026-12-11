@@ -1,6 +1,7 @@
 // Production measurement gate. Load synchronously before all analytics and advertising tags.
 // Measurement runs only on the exact hostname represent.au and never in test mode.
-// ?rc_test=1 suppresses measurement for this tab's session; ?rc_test=0 clears it.
+// ?rc_test=1, utm_source=qa or utm_medium=tracking-test suppress measurement
+// for this tab's session. ?rc_test=0 clears it only without another QA marker.
 // This changes measurement only: forms, success messages and CRM delivery continue normally.
 (function (w) {
   'use strict';
@@ -8,8 +9,11 @@
   var KEY = 'rc_measurement_test', SENT = 'rc_measured_', test = false, submissionId = '', seen = {};
   var ID = /^[A-Za-z0-9._-]{8,128}$/;
   try {
-    var flag = new URLSearchParams(w.location.search).get('rc_test');
-    if (flag === '1') test = true;
+    var query = new URLSearchParams(w.location.search);
+    var flag = query.get('rc_test');
+    if (query.getAll('rc_test').indexOf('1') !== -1 ||
+        query.getAll('utm_source').some(function (v) { return normalise(v) === 'qa'; }) ||
+        query.getAll('utm_medium').some(function (v) { return normalise(v) === 'tracking test'; })) test = true;
     if (flag === '0') w.sessionStorage.removeItem(KEY);
     if (test) w.sessionStorage.setItem(KEY, '1');
     if (flag !== '0') test = test || w.sessionStorage.getItem(KEY) === '1';
@@ -19,6 +23,7 @@
     try { return String((typeof p.get === 'function' ? p.get(name) : p[name]) || '').trim(); }
     catch (e) { return ''; }
   }
+  function normalise(s) { return String(s || '').trim().toLowerCase().replace(/[ _-]+/g, ' '); }
   // Known internal QA identities. Checked locally only; never sent anywhere.
   var QA_EMAIL = [
     /^nick(?:\+[^@]+)?@represent\.au$/,
@@ -26,6 +31,22 @@
     /^nick\.otoole(?:\+[^@]+)?@gmail\.com$/,
     /@example\.(?:com|net|org)$/
   ];
+  function qaEmail(email) {
+    if (QA_EMAIL.some(function (r) { return r.test(email); }) || /@[^@]+\.invalid$/.test(email)) return true;
+    var at = email.lastIndexOf('@');
+    if (at <= 0 || at === email.length - 1) return false;
+    var mailbox = email.slice(0, at);
+    // Explicit mailbox tokens, not domain names or substrings such as "contest".
+    return /(?:^|[._+\-])(?:qa|test|testing)\d*(?:$|[._+\-])/.test(mailbox) ||
+      /(?:^|[._+\-])(?:websiteqa|website[ _-]*test|measurementtest|trackingtest|formtest|qatest|testenquiry|testsubmission)\d*(?:$|[._+\-])/.test(mailbox);
+  }
+  function qaLabel(p) {
+    var names = [value(p, 'name'), value(p, 'first_name'),
+      value(p, 'first_name') + ' ' + value(p, 'last_name')];
+    return names.some(function (s) {
+      return normalise(s) === 'rc tracking check' || /\b(?:website[ _-]*qa|live[ _-]*test|test[ _-]*enquiry)\b/i.test(s);
+    });
+  }
   function qaPhone(s) {
     var d = String(s || '').replace(/\D/g, '');
     return d === '0401825999' || d === '61401825999' || d === '401825999';
@@ -69,7 +90,7 @@
         submissionId = ID.test(id) ? id : '';
         var email = value(p, 'email').toLowerCase();
         var qa = value(p, 'rc_test') === '1' ||
-          QA_EMAIL.some(function (r) { return r.test(email); }) ||
+          qaEmail(email) || qaLabel(p) ||
           qaPhone(value(p, 'phone')) || qaPhone(value(p, 'referrer_phone'));
         if (qa) {
           test = true;

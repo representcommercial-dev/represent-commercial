@@ -28,6 +28,24 @@
   var FAIL = 'We could not send your enquiry. Your details are still here. Please try again, or call Nick on <a href="tel:+61401825999">0401 825 999</a>.';
   var UNCERTAIN = 'We could not confirm that your enquiry was received. It may have been. Your details are still here. Please call Nick on <a href="tel:+61401825999">0401 825 999</a> before sending it again.';
   var sent = false;
+  // Proposed reporting-only event. No Ads conversion label, import or key-event
+  // setting is added here. Account-side rules still require a separate review.
+  function reportAccepted(payload) {
+    try {
+      var gate = window.rcMeasurement;
+      if (!gate) return;
+      gate.enquiry(payload);
+      if (!gate.allowed() || typeof window.gtag !== 'function' ||
+          !/^[a-z0-9][a-z0-9-]{0,79}$/.test(STREAM) ||
+          !/^[A-Za-z0-9._-]{8,128}$/.test(payload.website_submission_id) ||
+          !gate.once('guide_ga4_accepted', payload.website_submission_id)) return;
+      // Explicit GA4 routing; never reuse the existing imported buyer event.
+      // Submission ID is used locally for deduplication, never sent to GA4.
+      window.gtag('event', 'guide_enquiry_accepted', {
+        send_to: 'G-D0RB6DF7H3', form_stream: STREAM
+      });
+    } catch (e) { /* Reporting must not interrupt confirmation or CRM delivery. */ }
+  }
   function focusMessage(el) { el.setAttribute('tabindex', '-1'); try { el.focus({ preventScroll: true }); } catch (e) {} }
   function fail(m) { btn.disabled = false; btn.textContent = LABEL; if (pv) pv.style.display = 'none'; errEl.innerHTML = m; errEl.style.display = 'block'; focusMessage(errEl); }
   form.addEventListener('submit', function (e) {
@@ -65,6 +83,7 @@
       if (!(res && res.success === true)) { fail(FAIL); return; }
       confirmed = true; sent = true;
       if (window.rcEvents) { try { window.rcEvents.enquirySuccess(payload); } catch (e) {} }
+      reportAccepted(payload);
       if (pv) pv.style.display = 'none';
       form.style.display = 'none';
       done.style.display = 'block';
@@ -91,7 +110,8 @@
           console.error('Represent CRM handoff:', crmErr);
         });
       } catch (crmErr) { console.error('Represent CRM handoff:', crmErr); }
-      // Preserve the shared accepted-only enquiry event hook above. No new GA4 or Ads route is configured here.
+      // The existing Meta/Clarity hook and proposed GA4 report run only after acceptance.
+      // Google Ads/ChatGPT conversion routing remains unconfigured and undecided.
     }).catch(function (err) {
       if (timer) clearTimeout(timer);
       if (confirmed) { console.error('Post-submit step failed:', err); return; }
