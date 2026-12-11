@@ -809,6 +809,13 @@ a{color:var(--gold-ink)}a:hover{color:var(--green)}
 .ba-scope strong{display:block;font-family:var(--f-display);font-weight:700;text-transform:uppercase;letter-spacing:.02em;font-size:19px;color:var(--green);margin-bottom:7px}
 </style>
 <link rel="stylesheet" href="/accessibility.v1.css" />
+<style id="a11y-state-contrast">
+/* Keep focus and explicit invalid-state styling; strengthen resting field boundaries. */
+input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=range]):not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid input),
+select:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid select),
+textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid textarea),
+.input-shell:not(:focus-within):not(.is-invalid){border-color:#718173 !important;}
+</style>
 </head>
 <body>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1090298970505526&amp;ev=PageView&amp;noscript=1" alt="" /></noscript>

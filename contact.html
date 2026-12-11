@@ -255,6 +255,26 @@ html{scroll-padding-top:84px}
 }
 </script>
 <link rel="stylesheet" href="/accessibility.v1.css" />
+<style id="a11y-state-contrast">
+/* Scoped supporting-text and placeholder contrast corrections. */
+#main-content > section:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1){color:#526057 !important;}
+#main-content > section:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1){color:#526057 !important;}
+#main-content > section:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(1){color:#526057 !important;}
+#main-content > section:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1){color:#526057 !important;}
+#main-content > section:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(5) > div:nth-of-type(1){color:#526057 !important;}
+#main-content > section:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(6) > div:nth-of-type(1){color:#526057 !important;}
+#main-content > section:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(7) > div:nth-of-type(1){color:#526057 !important;}
+#main-content > section:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(8) > div:nth-of-type(1){color:#526057 !important;}
+#appraisal-form > div:nth-of-type(1){color:#705518 !important;}
+#email::placeholder{color:#526057 !important;opacity:1 !important;}
+#phone::placeholder{color:#526057 !important;opacity:1 !important;}
+#notes::placeholder{color:#526057 !important;opacity:1 !important;}
+/* Keep focus and explicit invalid-state styling; strengthen resting field boundaries. */
+input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=range]):not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid input),
+select:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid select),
+textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid textarea),
+.input-shell:not(:focus-within):not(.is-invalid){border-color:#718173 !important;}
+</style>
 </head>
 <body>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1090298970505526&amp;ev=PageView&amp;noscript=1" alt="" /></noscript>
@@ -418,10 +438,10 @@ html{scroll-padding-top:84px}
                 </div>
             </details>
             <button type="submit" class="form-submit">Discuss Your Premises</button>
-            <div class="form-status" id="form-status" role="alert"></div>
+            <div class="form-status" id="form-status" role="alert" tabindex="-1"></div>
             <div class="form-note">No obligation. Nick responds personally within one business day.</div>
           </form>
-          <div class="form-success" id="form-success" style="display:none;">
+          <div class="form-success" id="form-success" tabindex="-1" style="display:none;">
             <div class="form-success__icon">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00A35E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
             </div>
@@ -597,7 +617,7 @@ html{scroll-padding-top:84px}
       e.preventDefault();
       if (submitBtn && submitBtn.disabled) return; // in-flight guard: one request at a time
       if (!form.reportValidity()) return;
-      if (status) status.textContent = '';
+      if (status) { status.textContent = 'Sending your enquiry…'; status.focus({ preventScroll: true }); }
       if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Sending…'; }
       var payload = new FormData(form);
       payload.set('name', [payload.get('first_name'), payload.get('last_name')].map(function (s) { return String(s || '').trim(); }).filter(Boolean).join(' '));
@@ -624,6 +644,7 @@ html{scroll-padding-top:84px}
           form.style.display = 'none';
           success.style.display = 'block';
           success.setAttribute('role', 'status');
+          try { success.focus({ preventScroll: true }); } catch (e) {}
           // ChatGPT Ads: buying business premises only, once per confirmed submission.
           try {
             if (code === 'buy' && !form.__rcLeadMeasured && typeof window.oaiq === 'function' && window.rcMeasurement && window.rcMeasurement.allowed()) {
