@@ -327,6 +327,15 @@ a:hover { color: #002D18; }
   #enquiry-title { font-size: 25px; }
   #enquiry .fields { grid-template-columns: minmax(0, 1fr); gap: 18px; }
 }
+
+.header-position { margin: 0 0 0 auto; color: #004225; text-align: right; font: 600 12px/1.4 "DM Sans", system-ui, sans-serif; letter-spacing: .045em; text-transform: uppercase; }
+.header-position span { display: block; }
+.header-position span + span { font-size: 11px; font-weight: 500; letter-spacing: .07em; }
+@media (max-width: 600px) {
+  .site-header .bar { gap: 12px; }
+  .header-position { font-size: 10.5px; letter-spacing: .025em; }
+  .header-position span + span { font-size: 10px; letter-spacing: .04em; }
+}
 </style>
 <style id="a11y-state-contrast">
 /* Keep focus and explicit invalid-state styling; strengthen resting field boundaries. */
@@ -340,7 +349,9 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="site-header">
-  <div class="wrap bar"><a class="logo" href="#top" aria-label="Represent Commercial, back to top"><b>Represent</b><span>Commercial</span></a></div>
+  <div class="wrap bar"><a class="logo" href="#top" aria-label="Represent Commercial, back to top"><b>Represent</b><span>Commercial</span></a>
+    <p class="header-position"><span>Commercial buyer's agent</span> <span>Brisbane &amp; SEQ</span></p>
+  </div>
 </header>
 
 <main id="main" tabindex="-1" style="outline: none;">
@@ -351,7 +362,6 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
     <div class="arc" aria-hidden="true" style="left: -60px; width: 320px; height: 320px; border: 1px solid rgba(255,255,255,0.03);"></div>
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="hero-geo">COMMERCIAL BUYER'S AGENT <span aria-hidden="true">|</span> BRISBANE &amp; SEQ</p>
         <h1 id="hero-title"><span>You built the business.</span> <em>Is it time to own the building?</em></h1>
         <p class="hero-lede">Explore whether buying your premises makes sense before you renew your lease.</p>
                 <div class="hero-cta-row">
