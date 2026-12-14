@@ -79,7 +79,7 @@ a:hover { color: #002D18; }
 .hero-copy { container-type: inline-size; min-width: 0; }
 .hero-geo { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-bottom: 16px; color: #C9A84C; font-size: 12.5px; font-weight: 700; letter-spacing: 0.12em; line-height: 1.4; text-transform: uppercase; }
 .dot { width: 4px; height: 4px; border-radius: 50%; background: #C9A84C; }
-.hero h1 { margin-bottom: 20px; font: 700 clamp(2.6rem, 15.5cqi, 5.35rem)/0.9 "Barlow Condensed", "Arial Narrow", sans-serif; letter-spacing: 0.01em; text-transform: uppercase; }
+.hero h1 { margin-bottom: 20px; font: 700 clamp(2.4rem, 11cqi, 4.5rem)/0.95 "Barlow Condensed", "Arial Narrow", sans-serif; letter-spacing: 0.01em; text-transform: uppercase; }
 .hero h1 span { display: block; }
 .hero h1 em { display: block; color: #C9A84C; font: italic 500 1.08em/0.88 "Cormorant Garamond", Georgia, serif; letter-spacing: -0.03em; text-transform: none; }
 .hero-lede { max-width: 480px; color: #E5EEE8; font-size: 17px; line-height: 1.6; text-wrap: pretty; }
@@ -223,6 +223,17 @@ a:hover { color: #002D18; }
 .site-footer .logo { color: #fff; }
 .site-footer .logo b { font-size: 24px; }
 .site-footer .logo span { font-size: 9px; }
+.hero-credibility { max-width: 480px; margin-top: 14px; color: #E5EEE8; font-size: 14px; line-height: 1.5; }
+.google-reviews { background: #EEF2EC; border-bottom: 1px solid #D6DED4; }
+.google-reviews .h2 { max-width: 720px; margin-bottom: 16px; }
+.review-intro { max-width: 720px; margin-bottom: 28px; }
+.review-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.review-card { display: flex; flex-direction: column; min-width: 0; padding: 24px; border: 1px solid #D6DED4; border-radius: 12px; background: #fff; }
+.review-card figcaption { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; margin-bottom: 16px; color: #004225; }
+.review-stars { color: #8C6E1A; letter-spacing: 0.06em; white-space: nowrap; }
+.review-card blockquote { flex: 1; margin: 0 0 18px; color: #48564C; font-size: 16px; line-height: 1.65; }
+.review-google-logo { width: 74px; height: 24px; align-self: flex-start; object-fit: contain; }
+@media (max-width: 959.98px) { .review-grid { grid-template-columns: minmax(0, 1fr); } }
 </style>
 <style id="a11y-state-contrast">
 /* Keep focus and explicit invalid-state styling; strengthen resting field boundaries. */
@@ -273,8 +284,9 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <p class="hero-geo"><span>Commercial buyer’s agent</span><span class="dot" aria-hidden="true"></span><span>Brisbane and South East Queensland</span></p>
-        <h1 id="hero-title"><span>Buy premises</span><span>that work for</span><em>your business.</em></h1>
-        <p class="hero-lede">Nick O’Toole finds, assesses and negotiates the purchase of premises for your business, including tenanted property where the lease and possession arrangements fit your future move. He acts for you as the buyer, never the vendor.</p>
+        <h1 id="hero-title"><span>Still paying rent</span> <span>on a building</span> <em>your business could own?</em></h1>
+        <p class="hero-lede">Explore whether buying makes sense for your business, what to look for and how to secure the right premises. I’ll review your requirements and work with your finance, accounting and legal advisers.</p>
+        <p class="hero-credibility">20+ years’ owner-side commercial property experience. Working for you as the buyer. Brisbane and South East Queensland.</p>
         <ol class="steps" aria-label="What Nick does for you">
           <li><b>01</b>Search</li>
           <li><b>02</b>Assess</li>
@@ -298,6 +310,31 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
       <li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8C6E1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>Industrial, office and retail premises</li>
     </ul>
   </div>
+
+  <section id="google-reviews" class="section google-reviews" aria-labelledby="google-reviews-title">
+    <div class="wrap">
+      <p class="eyebrow">Google reviews</p>
+      <h2 id="google-reviews-title" class="h2">What reviewers say.</h2>
+      <p class="muted review-intro">Feedback on commercial property advice and working with Nick. Selected Google review excerpts.</p>
+      <div class="review-grid">
+        <figure class="review-card">
+          <figcaption><strong>Brad Curry</strong><span class="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span></figcaption>
+          <blockquote><p>“Nick really knows his stuff when it comes to commercial property and property management. I’ve found his advice very helpful and would happily recommend him.”</p></blockquote>
+          <img class="review-google-logo" src="google-review-logo.svg" alt="Google" width="74" height="24" loading="lazy">
+        </figure>
+        <figure class="review-card">
+          <figcaption><strong>Greg Millsopp</strong><span class="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span></figcaption>
+          <blockquote><p>“I have worked with Nick for over 10 years and am always impressed with his level of detail and professionalism he brings with every engagement we&#x27;ve worked on.”</p></blockquote>
+          <img class="review-google-logo" src="google-review-logo.svg" alt="Google" width="74" height="24" loading="lazy">
+        </figure>
+        <figure class="review-card">
+          <figcaption><strong>Gen Ginns</strong><span class="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span></figcaption>
+          <blockquote><p>“Nick provided clear, practical advice on a commercial property matter and took the time to explain the options and commercial considerations.”</p></blockquote>
+          <img class="review-google-logo" src="google-review-logo.svg" alt="Google" width="74" height="24" loading="lazy">
+        </figure>
+      </div>
+    </div>
+  </section>
 
   <section id="brief" class="section" aria-labelledby="brief-title">
     <div class="wrap brief-row">
@@ -504,7 +541,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
         <details><summary>How long can a commercial purchase take?<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#004225" stroke-width="1.75" stroke-linecap="round"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></summary><p>It varies. The search depends on how specific the brief is and what comes to market. Once a contract is signed, the due diligence, finance and settlement periods are set by the contract, and fit-out can add further time. Your solicitor advises on the contract terms.</p></details>
         <details><summary>Does Nick work alongside our accountant, broker and solicitor?<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#004225" stroke-width="1.75" stroke-linecap="round"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></summary><p>Yes. We work alongside your existing advisers so the property search and transaction reflect the requirements they establish. Represent provides property acquisition services, rather than financial, tax, legal or credit advice.</p></details>
         <details><summary>What if we’re not sure buying is the right decision?<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#004225" stroke-width="1.75" stroke-linecap="round"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></summary><p>Start with the initial discussion. Nick can talk through how long the business expects to need the space, the cash a purchase would tie up and the flexibility you want to keep. Your accountant should advise on the financial and tax position.</p></details>
-        <details><summary>Can we buy through an SMSF?<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#004225" stroke-width="1.75" stroke-linecap="round"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></summary><p>Raise this with your qualified SMSF, finance and legal advisers early. Once they confirm the relevant requirements, Nick can factor them into the property brief and search.</p></details>
+        <details><summary>Can we buy through an SMSF?<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#004225" stroke-width="1.75" stroke-linecap="round"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></summary><p>Yes. I’ll work with your SMSF, finance and legal advisers to help you find and purchase suitable premises. They’ll confirm the requirements for your fund, and I’ll factor these into the property brief and search.</p></details>
       </div>
     </div>
   </section>
