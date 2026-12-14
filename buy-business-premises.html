@@ -234,6 +234,70 @@ a:hover { color: #002D18; }
 .review-card blockquote { flex: 1; margin: 0 0 18px; color: #48564C; font-size: 16px; line-height: 1.65; }
 .review-google-logo { width: 74px; height: 24px; align-self: flex-start; object-fit: contain; }
 @media (max-width: 959.98px) { .review-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* Mobile conversion staging: no delivery, form-field or measurement changes. */
+.hero-geo { font-size: 11.5px; gap: 4px 7px; }
+.hero h1 { font-size: clamp(2.6rem, 10.5cqi, 4.6rem); line-height: .98; }
+.hero h1 span { max-width: 12ch; }
+.hero h1 em { margin-top: 6px; line-height: .98; max-width: 15ch; }
+.hero-contact { margin-top: 10px; color: #E5EEE8; font-size: 14px; }
+.hero-credibility { margin-top: 12px; }
+.hero-cta-row { margin-top: 20px; }
+.steps { gap: 8px 22px; margin-top: 18px; }
+.steps li { border: 0; padding: 0; }
+.ownership { background: #fff; padding-block: 36px; border-bottom: 1px solid #D6DED4; }
+.ownership-row { display: grid; grid-template-columns: 1fr 1.2fr; gap: 40px; }
+.ownership .h2 { font-size: clamp(2rem, 3vw, 2.7rem); }
+.ownership-row p + p { margin-top: 12px; }
+.ownership-cta { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 14px; font-weight: 700; }
+#brief { padding-block: 44px; }
+.brief-intro .h2 { font-size: clamp(2rem, 3.5vw, 2.9rem); }
+.assessment-benefits { padding-left: 20px; color: #48564C; }
+.assessment-benefits li + li { margin-top: 9px; }
+.assessment-benefits li::marker { color: #8C6E1A; }
+.assessment-scope { margin-top: 20px; font-size: 14px; line-height: 1.5; color: #48564C; }
+.assessment-call { margin-top: 18px; }
+.assessment-call a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; white-space: nowrap; }
+.google-reviews { padding-block: 36px; }
+.google-reviews .h2 { font-size: clamp(2rem, 3vw, 2.8rem); }
+.review-intro { margin-bottom: 20px; }
+.review-card { padding: 20px; }
+.closing h2 { max-width: 820px; font-size: clamp(2rem, 3.7vw, 3rem); }
+.mobile-assessment { display: none; }
+@media (max-width: 767.98px) {
+  .ownership-row { grid-template-columns: 1fr; gap: 18px; }
+  .mobile-assessment { display: block; position: fixed; z-index: 6; inset: auto 0 0; padding: 8px 20px calc(8px + env(safe-area-inset-bottom, 0px)); background: #F8F9F6; border-top: 1px solid #D6DED4; box-shadow: 0 -4px 20px rgba(0,45,24,.08); }
+  .mobile-assessment .btn-gold { display: flex; width: 100%; min-height: 48px; }
+  body { padding-bottom: calc(70px + env(safe-area-inset-bottom, 0px)); }
+}
+@media (max-width: 600px) {
+  .hero-grid { padding-block: 24px 26px; gap: 0; }
+  .hero-fig { display: none; }
+  .hero h1 { font-size: clamp(2.55rem, 11.5cqi, 3.7rem); }
+  .hero h1 span { max-width: 12ch; }
+  .hero h1 em { max-width: 16ch; }
+  .hero-lede { font-size: 16px; line-height: 1.45; }
+  .hero-cta-row { margin-top: 18px; }
+  .hero-credibility { font-size: 13px; line-height: 1.45; margin-top: 10px; }
+  .steps { display: none; }
+  .proof ul { padding-block: 10px; gap: 0; }
+  .proof li { font-size: 13px; min-height: 30px; }
+  .ownership { padding-block: 28px; }
+  .ownership .h2 { font-size: 2rem; }
+  .ownership-row { gap: 14px; }
+  .ownership-row p { font-size: 15px; line-height: 1.5; }
+  .ownership-row p + p { margin-top: 10px; }
+  #brief { padding-block: 28px; }
+  .brief-row { gap: 22px; }
+  .brief-intro { padding-top: 0; }
+  .brief-intro .h2 { margin-bottom: 14px; font-size: 2rem; }
+  .assessment-benefits { font-size: 15px; line-height: 1.5; }
+  .assessment-benefits li + li { margin-top: 7px; }
+  .assessment-scope { margin-top: 14px; font-size: 13px; }
+  .assessment-call { margin-top: 12px; }
+  #enquiry { padding: 20px; }
+}
+@media (prefers-reduced-motion: reduce) { .faq-list summary svg { transition: none; } }
 </style>
 <style id="a11y-state-contrast">
 /* Keep focus and explicit invalid-state styling; strengthen resting field boundaries. */
@@ -257,7 +321,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
         <a href="#faq">Questions</a>
       </nav>
       <div class="head-actions">
-        <a class="head-cta" href="#brief" data-cta="page" data-enquiry-link>Ask Nick to Review My Brief</a>
+        <a class="head-cta" href="#brief" data-cta="header" data-enquiry-link>Get My Initial Assessment</a>
         <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="mobile-menu">
           <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"></path><path d="M4 12h16"></path><path d="M4 18h16"></path></svg>
           <span>Menu</span>
@@ -283,18 +347,20 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
     <div class="arc" aria-hidden="true" style="left: -60px; width: 320px; height: 320px; border: 1px solid rgba(255,255,255,0.03);"></div>
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="hero-geo"><span>Commercial buyer’s agent</span><span class="dot" aria-hidden="true"></span><span>Brisbane and South East Queensland</span></p>
-        <h1 id="hero-title"><span>Still paying rent</span> <span>on a building</span> <em>your business could own?</em></h1>
-        <p class="hero-lede">Explore whether buying makes sense for your business, what to look for and how to secure the right premises. I’ll review your requirements and work with your finance, accounting and legal advisers.</p>
-        <p class="hero-credibility">20+ years’ owner-side commercial property experience. Working for you as the buyer. Brisbane and South East Queensland.</p>
+        <p class="hero-geo">COMMERCIAL BUYER'S AGENT <span aria-hidden="true">|</span> BRISBANE &amp; SEQ</p>
+        <h1 id="hero-title"><span>You built the business.</span> <em>Is it time to own the building?</em></h1>
+        <p class="hero-lede">Before you renew your lease, find out whether buying your own premises makes commercial sense for your business.</p>
+                <div class="hero-cta-row">
+          <a class="btn-gold" href="#brief" data-cta="hero" data-enquiry-link>Get My Initial Assessment<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+        </div>
+        <p class="hero-contact">Speak directly with Nick O'Toole.</p>
+        <p class="hero-credibility">20+ years of commercial property and negotiation experience.</p>
         <ol class="steps" aria-label="What Nick does for you">
           <li><b>01</b>Search</li>
           <li><b>02</b>Assess</li>
           <li><b>03</b>Negotiate</li>
         </ol>
-        <div class="hero-cta-row">
-          <a class="btn-gold" href="#brief" data-cta="page" data-enquiry-link>Ask Nick to Review My Brief<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
-        </div>
+
       </div>
       <figure class="hero-fig">
         <img src="assets/buy-business-premises/business-premises-1140.webp" srcset="assets/buy-business-premises/business-premises-680.webp 680w, assets/buy-business-premises/business-premises-1140.webp 1140w" sizes="(max-width: 860px) calc(100vw - 40px), 600px" alt="Nick O’Toole outside a commercial warehouse with roller-door access and offices" width="1140" height="760" fetchpriority="high">
@@ -311,28 +377,10 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
     </ul>
   </div>
 
-  <section id="google-reviews" class="section google-reviews" aria-labelledby="google-reviews-title">
-    <div class="wrap">
-      <p class="eyebrow">Google reviews</p>
-      <h2 id="google-reviews-title" class="h2">What reviewers say.</h2>
-      <p class="muted review-intro">Feedback on commercial property advice and working with Nick. Selected Google review excerpts.</p>
-      <div class="review-grid">
-        <figure class="review-card">
-          <figcaption><strong>Brad Curry</strong><span class="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span></figcaption>
-          <blockquote><p>“Nick really knows his stuff when it comes to commercial property and property management. I’ve found his advice very helpful and would happily recommend him.”</p></blockquote>
-          <img class="review-google-logo" src="google-review-logo.svg" alt="Google" width="74" height="24" loading="lazy">
-        </figure>
-        <figure class="review-card">
-          <figcaption><strong>Greg Millsopp</strong><span class="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span></figcaption>
-          <blockquote><p>“I have worked with Nick for over 10 years and am always impressed with his level of detail and professionalism he brings with every engagement we&#x27;ve worked on.”</p></blockquote>
-          <img class="review-google-logo" src="google-review-logo.svg" alt="Google" width="74" height="24" loading="lazy">
-        </figure>
-        <figure class="review-card">
-          <figcaption><strong>Gen Ginns</strong><span class="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span></figcaption>
-          <blockquote><p>“Nick provided clear, practical advice on a commercial property matter and took the time to explain the options and commercial considerations.”</p></blockquote>
-          <img class="review-google-logo" src="google-review-logo.svg" alt="Google" width="74" height="24" loading="lazy">
-        </figure>
-      </div>
+  <section id="ownership" class="section ownership" aria-labelledby="ownership-title">
+    <div class="wrap ownership-row">
+      <h2 id="ownership-title" class="h2">What would owning your premises mean for your business?</h2>
+      <div><p>You've invested years building your business. As your lease approaches renewal, it's worth understanding whether that investment could extend to the property you operate from.</p><p>Owning your premises can provide greater control, long-term certainty and the opportunity to build equity. It also comes with capital commitments and responsibilities that need to be carefully considered.</p><p><strong>We help you assess the opportunity before you commit.</strong></p><a class="ownership-cta" href="#brief" data-cta="inline" data-enquiry-link>Get My Initial Assessment <span aria-hidden="true">↗</span></a></div>
     </div>
   </section>
 
@@ -340,23 +388,20 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
     <div class="wrap brief-row">
       <div class="brief-intro">
         <p class="eyebrow">INITIAL PREMISES ASSESSMENT</p>
-        <h2 id="brief-title" class="h2" tabindex="-1">Is it worth buying your business premises?</h2>
-        <p class="muted">Tell me what space your business needs. I’ll review your brief and get in touch to discuss whether buying now, buying ahead of your move or continuing to lease makes sense. The initial discussion is complimentary.</p>
-        <div class="brief-proof">
-          <img src="assets/buy-business-premises/nick-otoole.webp" alt="Nick O’Toole" width="536" height="680" loading="lazy">
-          <div><strong>Nick O’Toole</strong><p>20+ years’ owner-side commercial property experience</p></div>
-        </div>
+        <h2 id="brief-title" class="h2" tabindex="-1">What will your initial assessment cover?</h2>
+        <ul class="assessment-benefits">
+          <li>Whether buying or continuing to lease deserves further investigation.</li>
+          <li>The type of commercial property that could suit your business.</li>
+          <li>Relevant market conditions and potential acquisition opportunities.</li>
+          <li>The practical next steps before committing to a purchase.</li>
+        </ul>
+        <p class="assessment-scope">The initial discussion is complimentary. It is not a full feasibility study, valuation, financial advice or detailed acquisition strategy. Scope and fees are agreed before appointment.</p>
+        <p class="assessment-call">Prefer to call? <a href="tel:+61401825999">0401 825 999</a></p>
       </div>
 
       <div id="enquiry">
-        <h3 id="enquiry-title" tabindex="-1">GET AN INITIAL PREMISES ASSESSMENT.</h3>
-        <p class="notice" id="enquiry-notice" data-unavailable-message="Choose the asset class and approximate size you need. To enquire, please call or email Nick.">Share the asset class and approximate size your business needs. Nick will review your brief and contact you to discuss whether buying is worth exploring. Submitting the form does not book a call or commit you to using Represent Commercial.</p>
-        <ul class="assessment-credentials" aria-label="About Represent Commercial">
-          <li>More than 20 years’ owner-side commercial property experience</li>
-          <li>Direct advice from Nick O’Toole, Founder &amp; Director</li>
-          <li>Independent buyer-side representation</li>
-          <li>Brisbane and South East Queensland</li>
-        </ul>
+        <h3 id="enquiry-title" tabindex="-1">Your premises brief</h3>
+        <p class="notice" id="enquiry-notice" data-unavailable-message="Choose the asset class and approximate size you need. To enquire, please call or email Nick.">Share the asset class and approximate size your business needs. Nick will review your brief and contact you. Submitting does not book a call or appoint Represent Commercial.</p>
         <form id="enquiry-form" method="post" novalidate aria-labelledby="enquiry-title" aria-busy="false">
           <div class="fields">
             <div>
@@ -394,7 +439,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
             </div>
           </div>
           <div class="submit-row">
-            <button type="submit" class="submit form-submit" id="enquiry-submit" disabled>Ask Nick to Review My Brief</button>
+            <button type="submit" class="submit form-submit" id="enquiry-submit" disabled>Get My Initial Assessment</button>
             <p class="privacy">See our <a href="https://represent.au/privacy" style="white-space: nowrap;">Privacy Policy</a>.</p>
           </div>
         </form>
@@ -423,6 +468,31 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
       </div>
     </div>
   </section>
+  <section id="google-reviews" class="section google-reviews" aria-labelledby="google-reviews-title">
+    <div class="wrap">
+      <p class="eyebrow">Google reviews</p>
+      <h2 id="google-reviews-title" class="h2">What reviewers say.</h2>
+      <p class="muted review-intro">Feedback on commercial property advice and working with Nick. Selected Google review excerpts.</p>
+      <div class="review-grid">
+        <figure class="review-card">
+          <figcaption><strong>Brad Curry</strong><span class="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span></figcaption>
+          <blockquote><p>“Nick really knows his stuff when it comes to commercial property and property management. I’ve found his advice very helpful and would happily recommend him.”</p></blockquote>
+          <img class="review-google-logo" src="google-review-logo.svg" alt="Google" width="74" height="24" loading="lazy">
+        </figure>
+        <figure class="review-card">
+          <figcaption><strong>Greg Millsopp</strong><span class="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span></figcaption>
+          <blockquote><p>“I have worked with Nick for over 10 years and am always impressed with his level of detail and professionalism he brings with every engagement we&#x27;ve worked on.”</p></blockquote>
+          <img class="review-google-logo" src="google-review-logo.svg" alt="Google" width="74" height="24" loading="lazy">
+        </figure>
+        <figure class="review-card">
+          <figcaption><strong>Gen Ginns</strong><span class="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span></figcaption>
+          <blockquote><p>“Nick provided clear, practical advice on a commercial property matter and took the time to explain the options and commercial considerations.”</p></blockquote>
+          <img class="review-google-logo" src="google-review-logo.svg" alt="Google" width="74" height="24" loading="lazy">
+        </figure>
+      </div>
+    </div>
+  </section>
+
 
   <section id="why" class="section why" aria-labelledby="why-title">
     <div class="wrap">
@@ -501,7 +571,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
       <div class="split-head">
         <div>
           <p class="eyebrow">The buying process</p>
-          <h2 id="approach-title" class="h2">Test the purchase before you commit.</h2>
+          <h2 id="approach-title" class="h2">From your brief to settlement.</h2>
         </div>
         <p class="muted">Nick works for your business from the first brief through to settlement. The initial discussion is complimentary. Scope and fees are agreed in writing before appointment.</p>
       </div>
@@ -549,10 +619,10 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
   <section class="closing" aria-labelledby="closing-title">
     <div class="wrap">
       <div>
-        <h2 id="closing-title">Could owning work for your business?</h2>
-        <p>Tell Nick what the business needs, now or ahead of a future move.</p>
+        <h2 id="closing-title">You've built the business.<br>Let's explore whether you should own the building.</h2>
+        <p>Before committing to another lease, understand your options and what purchasing your own premises could involve.</p>
       </div>
-      <a class="btn-gold" href="#brief" data-cta="page" data-enquiry-link>Ask Nick to Review My Brief<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+      <a class="btn-gold" href="#brief" data-cta="closing" data-enquiry-link>Get My Initial Assessment<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
     </div>
   </section>
 </main>
@@ -564,6 +634,9 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
   </div>
 </footer>
 
+<aside id="mobile-assessment" class="mobile-assessment" aria-label="Premises assessment" hidden>
+  <a class="btn-gold" href="#brief" data-cta="sticky-mobile" data-enquiry-link>Get My Initial Assessment <span aria-hidden="true">↑</span></a>
+</aside>
 <script src="assets/buy-business-premises/enquiry-core.v2.js?v=asset-size"></script>
 <script src="assets/buy-business-premises/enquiry-delivery.v2.js"></script>
 <script src="assets/buy-business-premises/url-data.v1.js"></script>
@@ -584,5 +657,6 @@ window.RCEnquiryTransport = window.RCEnquiryDeliveryFactory.create({
 </script>
 <!-- BBP-TRANSPORT-CONFIG:END -->
 <script src="assets/buy-business-premises/page.v3.js?v=asset-size"></script>
+<script src="assets/buy-business-premises/mobile-conversion.v1.js"></script>
 </body>
 </html>
