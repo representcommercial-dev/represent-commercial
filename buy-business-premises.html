@@ -300,6 +300,10 @@ a:hover { color: #002D18; }
 @media (prefers-reduced-motion: reduce) { .faq-list summary svg { transition: none; } }
 .google-reviews .h2 { font-size: 1.6rem; margin-bottom: 20px; }
 .brief-intro .assessment-offer { line-height: 1.6; }
+.brief-proof { gap: 20px; margin-top: 24px; align-items: center; }
+.brief-proof img { flex: 0 0 128px; width: 128px; height: 162px; }
+.brief-proof strong { font-size: 19px; }
+@media (max-width: 400px) { .brief-proof { gap: 16px; } .brief-proof img { flex-basis: 112px; width: 112px; height: 142px; } .brief-proof p { font-size: 14px; } }
 </style>
 <style id="a11y-state-contrast">
 /* Keep focus and explicit invalid-state styling; strengthen resting field boundaries. */
@@ -354,7 +358,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
       <div class="brief-intro">
         <h2 id="brief-title" class="h2" tabindex="-1">Let’s assess your options.</h2>
         <p class="muted assessment-offer">I’ll review your brief and help you assess whether buying stacks up for your business, what to look for, and how to keep your options open to lease or sell as your needs change.</p>
-        <p class="assessment-scope">The initial discussion is complimentary. Scope and fees are agreed before appointment.</p>
+        
         <div class="brief-proof">
           <img src="assets/buy-business-premises/nick-otoole.webp" alt="Nick O’Toole" width="536" height="680" loading="lazy">
           <div><strong>Nick O’Toole</strong><p>Founder &amp; Director<br>20+ years’ owner-side commercial property experience</p></div>
