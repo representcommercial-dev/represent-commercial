@@ -304,6 +304,10 @@ a:hover { color: #002D18; }
 .brief-proof img { flex: 0 0 128px; width: 128px; height: 162px; }
 .brief-proof strong { font-size: 19px; }
 @media (max-width: 400px) { .brief-proof { gap: 16px; } .brief-proof img { flex-basis: 112px; width: 112px; height: 142px; } .brief-proof p { font-size: 14px; } }
+.assessment-booking { margin-top: 20px; }
+.assessment-booking > p:first-child { color: #48564C; font-size: 14px; }
+.booking-link { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding-block: 8px; font-weight: 700; font-size: 16px; }
+.booking-note { color: #48564C; font-size: 13px; line-height: 1.5; }
 </style>
 <style id="a11y-state-contrast">
 /* Keep focus and explicit invalid-state styling; strengthen resting field boundaries. */
@@ -363,12 +367,12 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
           <img src="assets/buy-business-premises/nick-otoole.webp" alt="Nick O’Toole" width="536" height="680" loading="lazy">
           <div><strong>Nick O’Toole</strong><p>Founder &amp; Director<br>20+ years’ owner-side commercial property experience</p></div>
         </div>
-        <p class="assessment-call">Prefer to call? <a href="tel:+61401825999">0401 825 999</a></p>
+        <div class="assessment-booking"><p>Prefer to talk it through?</p><a class="booking-link" href="https://api.leadconnectorhq.com/widget/bookings/investor-acquisition-strategy-session" target="_blank" rel="noopener noreferrer">Book a 20-minute premises call <span aria-hidden="true">↗</span></a><p class="booking-note">Choose a time with Nick. Opens the booking calendar in a new tab.</p></div>
       </div>
 
       <div id="enquiry">
         <h3 id="enquiry-title" tabindex="-1">Your premises brief</h3>
-        <p class="notice" id="enquiry-notice" data-unavailable-message="Choose the asset class and approximate size you need. To enquire, please call or email Nick.">Share the asset class and approximate size your business needs. Nick will review your brief and contact you. Submitting does not book a call or appoint Represent Commercial.</p>
+        <p class="notice" id="enquiry-notice" data-unavailable-message="The enquiry form is unavailable here. You can book a 20-minute call above or email enquiries@represent.au.">Share the asset class and approximate size your business needs. Nick will review your brief and contact you. Submitting does not book a call or appoint Represent Commercial.</p>
         <form id="enquiry-form" method="post" novalidate aria-labelledby="enquiry-title" aria-busy="false">
           <div class="fields">
             <div>
@@ -416,7 +420,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
         </div>
         <div id="outcome-accepted" class="outcome ok" role="status" hidden>
           <h4 id="accepted-title" tabindex="-1">Thank you. Your enquiry has been accepted.</h4>
-          <p>The submission service accepted the enquiry shown below. This does not confirm inbox delivery or book a call. To speak with Nick directly, call 0401 825 999.</p>
+          <p>The submission service accepted the enquiry shown below. This does not confirm inbox delivery or book a call. To arrange a discussion with Nick, use the booking option above.</p>
           <dl id="accepted-rows" data-clarity-mask="true"></dl>
           <p class="small">One enquiry per visit. Contact Nick directly if you need to update it.</p>
         </div>
@@ -424,14 +428,14 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
           <h4 id="uncertain-title" tabindex="-1">We could not confirm receipt.</h4>
           <p>Your details are retained while this page stays open.</p>
           <p class="msg">The submission service reported an error. We could not confirm whether your enquiry was received. Your details are retained. Please contact Nick before sending again.</p>
-          <p style="margin-top: 10px;">Contact Nick: <a href="tel:+61401825999" style="font-weight: 650;">0401 825 999</a> · <a href="mailto:enquiries@represent.au" style="font-weight: 650;">enquiries@represent.au</a></p>
+          <p style="margin-top: 10px;">Contact Nick: <a href="mailto:enquiries@represent.au" style="font-weight: 650;">enquiries@represent.au</a></p>
           <div class="resend-row">
             <button type="button" class="resend" id="resend">Send the same details again</button>
             <p>If the first attempt was received, Nick may receive your enquiry twice.</p>
           </div>
           <p class="small" style="margin-top: 8px;">Your details are locked so the same enquiry is resent unchanged. Reload the page to start over.</p>
         </div>
-        <noscript><p style="margin-top: 14px;">Enable JavaScript to use this form, or contact Nick directly on 0401 825 999 or enquiries@represent.au.</p></noscript>
+        <noscript><p style="margin-top: 14px;">Enable JavaScript to use this form, or email Nick at enquiries@represent.au.</p></noscript>
       </div>
     </div>
   </section>
