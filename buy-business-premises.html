@@ -234,6 +234,76 @@ a:hover { color: #002D18; }
 .review-card blockquote { flex: 1; margin: 0 0 18px; color: #48564C; font-size: 16px; line-height: 1.65; }
 .review-google-logo { width: 74px; height: 24px; align-self: flex-start; object-fit: contain; }
 @media (max-width: 959.98px) { .review-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* Mobile conversion staging: no delivery, form-field or measurement changes. */
+.hero-geo { font-size: 11.5px; gap: 4px 7px; }
+.hero h1 { font-size: clamp(2.35rem, 9cqi, 4rem); line-height: .98; }
+.hero h1 span { max-width: 12ch; }
+.hero h1 em { margin-top: 6px; line-height: .98; max-width: 15ch; }
+.hero-contact { margin-top: 10px; color: #E5EEE8; font-size: 14px; }
+.hero-credibility { margin-top: 12px; }
+.hero-cta-row { margin-top: 20px; }
+.steps { gap: 8px 22px; margin-top: 18px; }
+.steps li { border: 0; padding: 0; }
+.ownership { background: #fff; padding-block: 36px; border-bottom: 1px solid #D6DED4; }
+.ownership-row { display: grid; grid-template-columns: 1fr 1.2fr; gap: 40px; }
+.ownership .h2 { font-size: clamp(2rem, 3vw, 2.7rem); }
+.ownership-row p + p { margin-top: 12px; }
+.ownership-cta { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 14px; font-weight: 700; }
+#brief { padding-block: 44px; }
+.brief-intro .h2 { font-size: clamp(2rem, 3.5vw, 2.9rem); }
+.assessment-benefits { padding-left: 20px; color: #48564C; }
+.assessment-benefits li + li { margin-top: 9px; }
+.assessment-benefits li::marker { color: #8C6E1A; }
+.assessment-scope { margin-top: 20px; font-size: 14px; line-height: 1.5; color: #48564C; }
+.assessment-call { margin-top: 18px; }
+.assessment-call a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; white-space: nowrap; }
+.google-reviews { padding-block: 36px; }
+.google-reviews .h2 { font-size: clamp(2rem, 3vw, 2.8rem); }
+.review-intro { margin-bottom: 20px; }
+.review-card { padding: 20px; }
+.closing h2 { max-width: 820px; font-size: clamp(2rem, 3.7vw, 3rem); }
+.mobile-assessment { display: none; }
+@media (max-width: 767.98px) {
+  .ownership-row { grid-template-columns: 1fr; gap: 18px; }
+  .mobile-assessment { display: block; position: fixed; z-index: 6; inset: auto 0 0; padding: 8px 20px calc(8px + env(safe-area-inset-bottom, 0px)); background: #F8F9F6; border-top: 1px solid #D6DED4; box-shadow: 0 -4px 20px rgba(0,45,24,.08); }
+  .mobile-assessment .btn-gold { display: flex; width: 100%; min-height: 48px; }
+  body { padding-bottom: calc(70px + env(safe-area-inset-bottom, 0px)); }
+}
+@media (max-width: 600px) {
+  .hero-grid { padding-block: 24px 26px; gap: 0; }
+  .hero-fig { display: none; }
+  .hero h1 { font-size: clamp(2.25rem, 10cqi, 3.2rem); }
+  .hero h1 span { max-width: 12ch; }
+  .hero h1 em { max-width: 16ch; }
+  .hero-lede { font-size: 16px; line-height: 1.45; }
+  .hero-cta-row { margin-top: 18px; }
+  .hero-credibility { font-size: 13px; line-height: 1.45; margin-top: 10px; }
+  .steps { display: none; }
+  .proof ul { padding-block: 10px; gap: 0; }
+  .proof li { font-size: 13px; min-height: 30px; }
+  .ownership { padding-block: 28px; }
+  .ownership .h2 { font-size: 2rem; }
+  .ownership-row { gap: 14px; }
+  .ownership-row p { font-size: 15px; line-height: 1.5; }
+  .ownership-row p + p { margin-top: 10px; }
+  #brief { padding-block: 28px; }
+  .brief-row { gap: 22px; }
+  .brief-intro { padding-top: 0; }
+  .brief-intro .h2 { margin-bottom: 14px; font-size: 2rem; }
+  .assessment-benefits { font-size: 15px; line-height: 1.5; }
+  .assessment-benefits li + li { margin-top: 7px; }
+  .assessment-scope { margin-top: 14px; font-size: 13px; }
+  .assessment-call { margin-top: 12px; }
+  #enquiry { padding: 20px; }
+}
+@media (prefers-reduced-motion: reduce) { .faq-list summary svg { transition: none; } }
+.google-reviews .h2 { font-size: 1.6rem; margin-bottom: 20px; }
+.brief-intro .assessment-offer { line-height: 1.6; }
+.brief-proof { gap: 20px; margin-top: 24px; align-items: center; }
+.brief-proof img { flex: 0 0 128px; width: 128px; height: 162px; }
+.brief-proof strong { font-size: 19px; }
+@media (max-width: 400px) { .brief-proof { gap: 16px; } .brief-proof img { flex-basis: 112px; width: 112px; height: 142px; } .brief-proof p { font-size: 14px; } }
 </style>
 <style id="a11y-state-contrast">
 /* Keep focus and explicit invalid-state styling; strengthen resting field boundaries. */
@@ -247,32 +317,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="site-header">
-  <div class="wrap bar">
-    <a class="logo" href="#top" aria-label="Represent Commercial, back to top"><b>Represent</b><span>Commercial</span></a>
-    <div class="head-right">
-      <nav class="page-nav" aria-label="Page navigation">
-        <a href="#why">Why a buyer’s agent</a>
-        <a href="#tenanted">Buy with a tenant</a>
-        <a href="#about">Meet Nick</a>
-        <a href="#faq">Questions</a>
-      </nav>
-      <div class="head-actions">
-        <a class="head-cta" href="#brief" data-cta="page" data-enquiry-link>Ask Nick to Review My Brief</a>
-        <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="mobile-menu">
-          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"></path><path d="M4 12h16"></path><path d="M4 18h16"></path></svg>
-          <span>Menu</span>
-        </button>
-      </div>
-    </div>
-  </div>
-  <nav id="mobile-menu" class="mobile-menu" aria-label="Page navigation (menu)" hidden>
-    <ul class="wrap">
-      <li><a href="#why">Why a buyer’s agent</a></li>
-      <li><a href="#tenanted">Buy with a tenant</a></li>
-      <li><a href="#about">Meet Nick</a></li>
-      <li><a href="#faq">Questions</a></li>
-    </ul>
-  </nav>
+  <div class="wrap bar"><a class="logo" href="#top" aria-label="Represent Commercial, back to top"><b>Represent</b><span>Commercial</span></a></div>
 </header>
 
 <main id="main" tabindex="-1" style="outline: none;">
@@ -283,18 +328,13 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
     <div class="arc" aria-hidden="true" style="left: -60px; width: 320px; height: 320px; border: 1px solid rgba(255,255,255,0.03);"></div>
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="hero-geo"><span>Commercial buyer’s agent</span><span class="dot" aria-hidden="true"></span><span>Brisbane and South East Queensland</span></p>
-        <h1 id="hero-title"><span>Still paying rent</span> <span>on a building</span> <em>your business could own?</em></h1>
-        <p class="hero-lede">Explore whether buying makes sense for your business, what to look for and how to secure the right premises. I’ll review your requirements and work with your finance, accounting and legal advisers.</p>
-        <p class="hero-credibility">20+ years’ owner-side commercial property experience. Working for you as the buyer. Brisbane and South East Queensland.</p>
-        <ol class="steps" aria-label="What Nick does for you">
-          <li><b>01</b>Search</li>
-          <li><b>02</b>Assess</li>
-          <li><b>03</b>Negotiate</li>
-        </ol>
-        <div class="hero-cta-row">
-          <a class="btn-gold" href="#brief" data-cta="page" data-enquiry-link>Ask Nick to Review My Brief<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+        <p class="hero-geo">COMMERCIAL BUYER'S AGENT <span aria-hidden="true">|</span> BRISBANE &amp; SEQ</p>
+        <h1 id="hero-title"><span>You built the business.</span> <em>Is it time to own the building?</em></h1>
+        <p class="hero-lede">Explore whether buying your premises makes sense before you renew your lease.</p>
+                <div class="hero-cta-row">
+          <a class="btn-gold" href="#brief" data-cta="hero" data-enquiry-link>Get My Initial Assessment<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
         </div>
+
       </div>
       <figure class="hero-fig">
         <img src="assets/buy-business-premises/business-premises-1140.webp" srcset="assets/buy-business-premises/business-premises-680.webp 680w, assets/buy-business-premises/business-premises-1140.webp 1140w" sizes="(max-width: 860px) calc(100vw - 40px), 600px" alt="Nick O’Toole outside a commercial warehouse with roller-door access and offices" width="1140" height="760" fetchpriority="high">
@@ -311,52 +351,24 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
     </ul>
   </div>
 
-  <section id="google-reviews" class="section google-reviews" aria-labelledby="google-reviews-title">
-    <div class="wrap">
-      <p class="eyebrow">Google reviews</p>
-      <h2 id="google-reviews-title" class="h2">What reviewers say.</h2>
-      <p class="muted review-intro">Feedback on commercial property advice and working with Nick. Selected Google review excerpts.</p>
-      <div class="review-grid">
-        <figure class="review-card">
-          <figcaption><strong>Brad Curry</strong><span class="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span></figcaption>
-          <blockquote><p>“Nick really knows his stuff when it comes to commercial property and property management. I’ve found his advice very helpful and would happily recommend him.”</p></blockquote>
-          <img class="review-google-logo" src="google-review-logo.svg" alt="Google" width="74" height="24" loading="lazy">
-        </figure>
-        <figure class="review-card">
-          <figcaption><strong>Greg Millsopp</strong><span class="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span></figcaption>
-          <blockquote><p>“I have worked with Nick for over 10 years and am always impressed with his level of detail and professionalism he brings with every engagement we&#x27;ve worked on.”</p></blockquote>
-          <img class="review-google-logo" src="google-review-logo.svg" alt="Google" width="74" height="24" loading="lazy">
-        </figure>
-        <figure class="review-card">
-          <figcaption><strong>Gen Ginns</strong><span class="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span></figcaption>
-          <blockquote><p>“Nick provided clear, practical advice on a commercial property matter and took the time to explain the options and commercial considerations.”</p></blockquote>
-          <img class="review-google-logo" src="google-review-logo.svg" alt="Google" width="74" height="24" loading="lazy">
-        </figure>
-      </div>
-    </div>
-  </section>
+
 
   <section id="brief" class="section" aria-labelledby="brief-title">
     <div class="wrap brief-row">
       <div class="brief-intro">
-        <p class="eyebrow">INITIAL PREMISES ASSESSMENT</p>
-        <h2 id="brief-title" class="h2" tabindex="-1">Is it worth buying your business premises?</h2>
-        <p class="muted">Tell me what space your business needs. I’ll review your brief and get in touch to discuss whether buying now, buying ahead of your move or continuing to lease makes sense. The initial discussion is complimentary.</p>
+        <h2 id="brief-title" class="h2" tabindex="-1">Let’s assess your options.</h2>
+        <p class="muted assessment-offer">I’ll review your brief and help you assess whether buying stacks up for your business, what to look for, and how to keep your options open to lease or sell as your needs change.</p>
+        
         <div class="brief-proof">
           <img src="assets/buy-business-premises/nick-otoole.webp" alt="Nick O’Toole" width="536" height="680" loading="lazy">
-          <div><strong>Nick O’Toole</strong><p>20+ years’ owner-side commercial property experience</p></div>
+          <div><strong>Nick O’Toole</strong><p>Founder &amp; Director<br>20+ years’ owner-side commercial property experience</p></div>
         </div>
+        <p class="assessment-call">Prefer to call? <a href="tel:+61401825999">0401 825 999</a></p>
       </div>
 
       <div id="enquiry">
-        <h3 id="enquiry-title" tabindex="-1">GET AN INITIAL PREMISES ASSESSMENT.</h3>
-        <p class="notice" id="enquiry-notice" data-unavailable-message="Choose the asset class and approximate size you need. To enquire, please call or email Nick.">Share the asset class and approximate size your business needs. Nick will review your brief and contact you to discuss whether buying is worth exploring. Submitting the form does not book a call or commit you to using Represent Commercial.</p>
-        <ul class="assessment-credentials" aria-label="About Represent Commercial">
-          <li>More than 20 years’ owner-side commercial property experience</li>
-          <li>Direct advice from Nick O’Toole, Founder &amp; Director</li>
-          <li>Independent buyer-side representation</li>
-          <li>Brisbane and South East Queensland</li>
-        </ul>
+        <h3 id="enquiry-title" tabindex="-1">Your premises brief</h3>
+        <p class="notice" id="enquiry-notice" data-unavailable-message="Choose the asset class and approximate size you need. To enquire, please call or email Nick.">Share the asset class and approximate size your business needs. Nick will review your brief and contact you. Submitting does not book a call or appoint Represent Commercial.</p>
         <form id="enquiry-form" method="post" novalidate aria-labelledby="enquiry-title" aria-busy="false">
           <div class="fields">
             <div>
@@ -394,7 +406,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
             </div>
           </div>
           <div class="submit-row">
-            <button type="submit" class="submit form-submit" id="enquiry-submit" disabled>Ask Nick to Review My Brief</button>
+            <button type="submit" class="submit form-submit" id="enquiry-submit" disabled>Get My Initial Assessment</button>
             <p class="privacy">See our <a href="https://represent.au/privacy" style="white-space: nowrap;">Privacy Policy</a>.</p>
           </div>
         </form>
@@ -423,123 +435,48 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
       </div>
     </div>
   </section>
-
-  <section id="why" class="section why" aria-labelledby="why-title">
+  <section id="google-reviews" class="section google-reviews" aria-labelledby="google-reviews-title">
     <div class="wrap">
-      <p class="eyebrow">Before you buy</p>
-      <h2 id="why-title" class="h2">Why use a commercial buyer’s agent?</h2>
-      <ul class="grid-cards">
-        <li class="card">
-          <div class="icon-box" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#004225" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"></path><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"></path><path d="M7 21h10"></path><path d="M12 3v18"></path><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"></path></svg></div>
-          <h3 class="card-h3">The selling agent represents the seller</h3>
-          <p class="muted">The agent marketing a property is engaged by the vendor. Nick is engaged by your business and negotiates on your behalf.</p>
-        </li>
-        <li class="card">
-          <div class="icon-box" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#004225" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg></div>
-          <h3 class="card-h3">Finding a listing is only part of it</h3>
-          <p class="muted">Whether premises suit the business also depends on access, layout, services and how the operation will run day to day.</p>
-        </li>
-        <li class="card">
-          <div class="icon-box" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#004225" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2"></rect><line x1="8" x2="16" y1="6" y2="6"></line><line x1="16" x2="16" y1="14" y2="18"></line><path d="M16 10h.01"></path><path d="M12 10h.01"></path><path d="M8 10h.01"></path><path d="M12 14h.01"></path><path d="M8 14h.01"></path><path d="M12 18h.01"></path><path d="M8 18h.01"></path></svg></div>
-          <h3 class="card-h3">Price, running costs and works belong together</h3>
-          <p class="muted">The purchase price needs to be weighed with operating costs and any works the premises need before the business can use them.</p>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <section id="tenanted" class="section tenanted" aria-labelledby="tenanted-title">
-    <div class="wrap">
-      <div class="split-head">
-        <div>
-          <p class="eyebrow">Buying with a tenant in place</p>
-          <h2 id="tenanted-title" class="h2">Buy ahead of your move.</h2>
-        </div>
-        <p class="muted">If your business does not need to move immediately, a tenanted property may be an option. Rent may offset some holding costs while you plan for future occupation.</p>
-      </div>
-      <ol class="grid-cards">
-        <li class="card">
-          <div class="icon-box" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#004225" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"></path><path d="M16 2v4"></path><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M3 10h18"></path><path d="m9 16 2 2 4-4"></path></svg></div>
-          <h3 class="card-h3">Match the lease expiry to your move</h3>
-          <p class="muted">Look for a lease that ends close to when your business needs the space. Expiry alone does not confirm vacant possession, so allow time for make-good, fit-out and a fallback plan.</p>
-        </li>
-        <li class="card">
-          <div class="icon-box" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#004225" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="M10 9H8"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg></div>
-          <h3 class="card-h3">Read the lease before you price it</h3>
-          <p class="muted">A validly exercised option to renew usually binds both parties to a further term. Have your solicitor check options, termination rights, notice requirements and make-good terms before relying on any possession date.</p>
-        </li>
-        <li class="card">
-          <div class="icon-box" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#004225" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 21a6 6 0 0 0-12 0"></path><circle cx="12" cy="11" r="4"></circle><rect width="18" height="18" x="3" y="3" rx="2"></rect></svg></div>
-          <h3 class="card-h3">Plan finance and tax with your advisers</h3>
-          <p class="muted">A tenanted purchase can be treated differently from buying vacant premises. Your lender, accountant and solicitor advise on finance, GST and duty.</p>
-        </li>
-      </ol>
-
-      <article id="stafford" class="case" aria-labelledby="stafford-title">
-        <figure>
-          <img src="assets/stafford-property-web-940.webp" srcset="assets/stafford-property-web-500.webp 500w, assets/stafford-property-web-940.webp 940w" sizes="(max-width: 860px) calc(100vw - 40px), 600px" alt="The Stafford strata industrial unit, showing the office entry and two roller-door bays" width="940" height="627" loading="lazy" decoding="async">
+      
+      <h2 id="google-reviews-title" class="h2">Google review excerpts</h2>
+      <div class="review-grid">
+        <figure class="review-card">
+          <figcaption><strong>Brad Curry</strong><span class="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span></figcaption>
+          <blockquote><p>“Nick really knows his stuff when it comes to commercial property and property management. I’ve found his advice very helpful and would happily recommend him.”</p></blockquote>
+          <img class="review-google-logo" src="google-review-logo.svg" alt="Google" width="74" height="24" loading="lazy">
         </figure>
-        <div class="case-body">
-          <p class="case-kicker">Case study · Stafford · Strata industrial</p>
-          <p class="case-led">Owner-side project personally led by Nick O’Toole</p>
-          <h3 id="stafford-title">Bought for the lease expiry</h3>
-          <dl class="metrics">
-            <div><dt>Purchased 2022</dt><dd>$1.12M</dd></div>
-            <div><dt>Sold 2024</dt><dd class="gold">$2.15M</dd></div>
-            <div><dt>Hold period</dt><dd>2 yrs</dd></div>
-          </dl>
-          <p class="body">Bought with less than two years of lease remaining and the rent below market. The short lease deterred other buyers. It was held to expiry rather than locking in the low rent.</p>
-          <p class="body">Once vacant possession was available, owner-occupier demand set the price. For a business planning its own move, the lesson is to think about timing early. A tenanted property may suit if its lease terms, any options to renew and notice requirements fit when you need the space.</p>
-          <p class="fine">An investment purchase, not an owner-occupier purchase. Purchase and sale prices are before acquisition, holding and transaction costs and are not a profit figure.</p>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <section id="approach" class="section approach" aria-labelledby="approach-title">
-    <div class="wrap">
-      <div class="split-head">
-        <div>
-          <p class="eyebrow">The buying process</p>
-          <h2 id="approach-title" class="h2">Test the purchase before you commit.</h2>
-        </div>
-        <p class="muted">Nick works for your business from the first brief through to settlement. The initial discussion is complimentary. Scope and fees are agreed in writing before appointment.</p>
-      </div>
-      <ol class="process">
-        <li><p class="num" aria-hidden="true">01</p><h3>Define the brief</h3><p>Set the requirements around location, usable space, access, budget and when your business needs to move.</p></li>
-        <li><p class="num" aria-hidden="true">02</p><h3>Find and assess</h3><p>Compare suitable properties, vacant or tenanted. Check sales evidence, lease terms, likely works, ownership costs and when vacant possession may be available.</p></li>
-        <li><p class="num" aria-hidden="true">03</p><h3>Negotiate the purchase</h3><p>Negotiate price and commercial terms, and coordinate due diligence with your solicitor and specialist advisers.</p></li>
-      </ol>
-    </div>
-  </section>
-
-  <section id="about" class="section about" aria-labelledby="principal-title">
-    <div class="arc" aria-hidden="true" style="right: -220px; width: 640px; height: 640px; border: 1px solid rgba(255,255,255,0.04);"></div>
-    <div class="arc" aria-hidden="true" style="right: -120px; width: 440px; height: 440px; border: 1px solid rgba(255,255,255,0.03);"></div>
-    <div class="wrap about-row">
-      <img src="assets/buy-business-premises/nick-otoole.webp" alt="Nick O’Toole, Founder and Director of Represent Commercial" width="536" height="680" loading="lazy">
-      <div>
-        <p class="eyebrow on-dark">Your buyer’s agent</p>
-        <h2 id="principal-title" class="h2">Personally led by Nick O’Toole.</h2>
-        <p class="bio">Nick brings more than 20 years of owner-side commercial property experience, including 13 years as Asset and Development Manager at Nicolas Malouf Investments. You deal directly with him throughout the purchase.</p>
-        <div class="rule" aria-hidden="true"></div>
-        <p class="tagline">Exclusively on your side of the table.</p>
+        <figure class="review-card">
+          <figcaption><strong>Greg Millsopp</strong><span class="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span></figcaption>
+          <blockquote><p>“I have worked with Nick for over 10 years and am always impressed with his level of detail and professionalism he brings with every engagement we&#x27;ve worked on.”</p></blockquote>
+          <img class="review-google-logo" src="google-review-logo.svg" alt="Google" width="74" height="24" loading="lazy">
+        </figure>
+        <figure class="review-card">
+          <figcaption><strong>Gen Ginns</strong><span class="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span></figcaption>
+          <blockquote><p>“Nick provided clear, practical advice on a commercial property matter and took the time to explain the options and commercial considerations.”</p></blockquote>
+          <img class="review-google-logo" src="google-review-logo.svg" alt="Google" width="74" height="24" loading="lazy">
+        </figure>
       </div>
     </div>
   </section>
+
+
+
+
+
+
+
+
+
 
   <section id="faq" class="section" aria-labelledby="faq-title">
     <div class="wrap faq-row">
       <div>
         <p class="eyebrow">Common questions</p>
-        <h2 id="faq-title" class="h2">Before you appoint a buyer’s agent.</h2>
+        <h2 id="faq-title" class="h2">Before you enquire.</h2>
       </div>
       <div class="faq-list">
-        <details><summary>Can we buy a property with a tenant and move in later?<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#004225" stroke-width="1.75" stroke-linecap="round"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></summary><p>It may be possible, depending on the lease. Nick can look for tenanted property with a lease ending close to when your business needs to move, and review options to renew, termination rights, notice requirements and make-good terms that could affect possession. Lease expiry alone does not confirm vacant possession: your solicitor should confirm when it can be obtained. Your lender, accountant and solicitor should advise on finance, GST and duty for a tenanted purchase.</p></details>
-        <details><summary>Can Nick help if we’ve already found a property?<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#004225" stroke-width="1.75" stroke-linecap="round"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></summary><p>Yes. Nick can assess the property against your brief and sales evidence, flag issues for your advisers to investigate and negotiate the purchase under an agreed scope.</p></details>
         <details><summary>How are scope and fees agreed?<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#004225" stroke-width="1.75" stroke-linecap="round"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></summary><p>Fees depend on the acquisition brief and the scope of work. Before appointment, we agree the services, fee basis, payment stages and any minimum fee in writing. The initial discussion is complimentary and does not appoint Represent Commercial.</p></details>
-        <details><summary>How long can a commercial purchase take?<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#004225" stroke-width="1.75" stroke-linecap="round"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></summary><p>It varies. The search depends on how specific the brief is and what comes to market. Once a contract is signed, the due diligence, finance and settlement periods are set by the contract, and fit-out can add further time. Your solicitor advises on the contract terms.</p></details>
-        <details><summary>Does Nick work alongside our accountant, broker and solicitor?<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#004225" stroke-width="1.75" stroke-linecap="round"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></summary><p>Yes. We work alongside your existing advisers so the property search and transaction reflect the requirements they establish. Represent provides property acquisition services, rather than financial, tax, legal or credit advice.</p></details>
+        <details><summary>Can Nick help if we’ve already found a property?<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#004225" stroke-width="1.75" stroke-linecap="round"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></summary><p>Yes. Nick can assess the property against your brief and sales evidence, flag issues for your advisers to investigate and negotiate the purchase under an agreed scope.</p></details>
         <details><summary>What if we’re not sure buying is the right decision?<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#004225" stroke-width="1.75" stroke-linecap="round"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></summary><p>Start with the initial discussion. Nick can talk through how long the business expects to need the space, the cash a purchase would tie up and the flexibility you want to keep. Your accountant should advise on the financial and tax position.</p></details>
         <details><summary>Can we buy through an SMSF?<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#004225" stroke-width="1.75" stroke-linecap="round"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></summary><p>Yes. I’ll work with your SMSF, finance and legal advisers to help you find and purchase suitable premises. They’ll confirm the requirements for your fund, and I’ll factor these into the property brief and search.</p></details>
       </div>
@@ -550,9 +487,9 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
     <div class="wrap">
       <div>
         <h2 id="closing-title">Could owning work for your business?</h2>
-        <p>Tell Nick what the business needs, now or ahead of a future move.</p>
+        
       </div>
-      <a class="btn-gold" href="#brief" data-cta="page" data-enquiry-link>Ask Nick to Review My Brief<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+      <a class="btn-gold" href="#brief" data-cta="closing" data-enquiry-link>Get My Initial Assessment<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
     </div>
   </section>
 </main>
@@ -564,6 +501,9 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
   </div>
 </footer>
 
+<aside id="mobile-assessment" class="mobile-assessment" aria-label="Premises assessment" hidden>
+  <a class="btn-gold" href="#brief" data-cta="sticky-mobile" data-enquiry-link>Get My Initial Assessment <span aria-hidden="true">↑</span></a>
+</aside>
 <script src="assets/buy-business-premises/enquiry-core.v2.js?v=asset-size"></script>
 <script src="assets/buy-business-premises/enquiry-delivery.v2.js"></script>
 <script src="assets/buy-business-premises/url-data.v1.js"></script>
@@ -584,5 +524,6 @@ window.RCEnquiryTransport = window.RCEnquiryDeliveryFactory.create({
 </script>
 <!-- BBP-TRANSPORT-CONFIG:END -->
 <script src="assets/buy-business-premises/page.v3.js?v=asset-size"></script>
+<script src="assets/buy-business-premises/mobile-conversion.v1.js"></script>
 </body>
 </html>
