@@ -22,3 +22,11 @@
 
 # Clean URLs are served natively by Cloudflare Pages (/page.html redirects to /page).
 # Do not add /page -> /page.html 200 rewrites: they conflict with that behaviour.
+
+# Retired property listing pages — retained service destination
+/lease-11-13-loam-street-acacia-ridge    /commercial-property-leasing    301
+/lease-11-13-loam-street-acacia-ridge.html    /commercial-property-leasing    301
+/lease-11-13-loam-street-acacia-ridge/    /commercial-property-leasing    301
+/for-lease    /commercial-property-leasing    301
+/for-lease.html    /commercial-property-leasing    301
+/for-lease/    /commercial-property-leasing    301
