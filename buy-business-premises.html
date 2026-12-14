@@ -308,6 +308,25 @@ a:hover { color: #002D18; }
 .assessment-booking > p:first-child { color: #48564C; font-size: 14px; }
 .booking-link { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding-block: 8px; font-weight: 700; font-size: 16px; }
 .booking-note { color: #48564C; font-size: 13px; line-height: 1.5; }
+
+/* Form presentation only. Field identities and validation hooks are preserved. */
+#enquiry { padding: 28px; border-radius: 14px; }
+#enquiry-title { margin-bottom: 8px; font-size: 26px; }
+.form-intro { margin: 0 0 20px; color: #48564C; font-size: 15px; line-height: 1.5; }
+#enquiry-notice:empty { display: none; }
+#enquiry-notice.preview-note { margin: 0 0 20px; padding: 10px 12px; border: 1px solid #D6DED4; border-radius: 8px; background: #F7F5F0; color: #48564C; font-size: 13px; line-height: 1.5; }
+#enquiry .fields { gap: 20px 18px; }
+#enquiry label { margin-bottom: 7px; font: 600 14px/1.4 "DM Sans", system-ui, sans-serif; letter-spacing: 0; text-transform: none; }
+#enquiry label .opt { font-size: 13px; font-weight: 400; }
+#enquiry input, #enquiry select { min-height: 48px; padding: 11px 14px; font-size: 16px; line-height: 1.25; }
+#enquiry .submit-row { margin-top: 24px; }
+#enquiry .submit { min-height: 52px; }
+#enquiry .privacy { margin-top: 12px; color: #48564C; font-size: 12.5px; line-height: 1.5; }
+@media (max-width: 600px) {
+  #enquiry { padding: 22px 20px; }
+  #enquiry-title { font-size: 25px; }
+  #enquiry .fields { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+}
 </style>
 <style id="a11y-state-contrast">
 /* Keep focus and explicit invalid-state styling; strengthen resting field boundaries. */
@@ -372,7 +391,8 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
 
       <div id="enquiry">
         <h3 id="enquiry-title" tabindex="-1">Your premises brief</h3>
-        <p class="notice" id="enquiry-notice" data-unavailable-message="The enquiry form is unavailable here. You can book a 20-minute call above or email enquiries@represent.au.">Share the asset class and approximate size your business needs. Nick will review your brief and contact you. Submitting does not book a call or appoint Represent Commercial.</p>
+        <p class="form-intro">Tell Nick what space your business needs.</p>
+        <p class="notice preview-note" id="enquiry-notice" data-unavailable-message="Preview only: this form cannot send here. Use the booking option above or email enquiries@represent.au."></p>
         <form id="enquiry-form" method="post" novalidate aria-labelledby="enquiry-title" aria-busy="false">
           <div class="fields">
             <div>
@@ -381,14 +401,14 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
               <p id="first-name-error" class="err" hidden></p>
             </div>
             <div>
-              <label for="email">Email</label>
-              <input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="150" required aria-invalid="false">
-              <p id="email-error" class="err" hidden></p>
-            </div>
-            <div class="full">
               <label for="phone">Mobile <span class="opt">(optional)</span></label>
               <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="40" aria-invalid="false">
               <p id="phone-error" class="err" hidden></p>
+            </div>
+            <div class="full">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="150" required aria-invalid="false">
+              <p id="email-error" class="err" hidden></p>
             </div>
             <div>
               <label for="asset-class">Asset class</label>
@@ -401,7 +421,8 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
                 <option value="Other / not sure">Other / not sure</option>
               </select>
               <p id="asset-class-error" class="err" hidden></p>
-            </div>            <div>
+            </div>
+            <div>
               <label for="size">Size (m²)</label>
               <select id="size" name="size" required aria-invalid="false" disabled>
                 <option value="">Select an asset class first</option>
