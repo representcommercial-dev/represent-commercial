@@ -99,6 +99,10 @@ a:hover { color: #002D18; }
 .brief-row { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 28px clamp(32px, 6vw, 96px); }
 .brief-intro { flex: 1 1 300px; max-width: 440px; padding-top: 8px; }
 .brief-intro .h2 { margin-bottom: 18px; }
+.brief-proof { display: flex; align-items: center; gap: 16px; margin-top: 24px; }
+.brief-proof img { flex: 0 0 72px; width: 72px; height: 92px; object-fit: cover; border-radius: 8px; }
+.brief-proof strong { display: block; color: #004225; }
+.brief-proof p { margin-top: 4px; color: #48564C; font-size: 15px; line-height: 1.5; }
 /* Enquiry card: matched to the live buyer form (Codex v13 scoped styles). */
 #enquiry { flex: 1.5 1 440px; min-width: 0; padding: 24px; border: 1px solid #E6E1D6; border-radius: 12px; background: #fff; color: #0E1A14; }
 #enquiry-title { margin: 0 0 6px; color: #004225; font: 700 28px/1.05 "Barlow Condensed", "Arial Narrow", sans-serif; letter-spacing: 0.02em; text-transform: uppercase; }
@@ -242,7 +246,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
         <a href="#faq">Questions</a>
       </nav>
       <div class="head-actions">
-        <a class="head-cta" href="#brief" data-cta="page" data-enquiry-link>Get an initial premises assessment</a>
+        <a class="head-cta" href="#brief" data-cta="page" data-enquiry-link>Ask Nick to Review My Brief</a>
         <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="mobile-menu">
           <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"></path><path d="M4 12h16"></path><path d="M4 18h16"></path></svg>
           <span>Menu</span>
@@ -277,7 +281,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
           <li><b>03</b>Negotiate</li>
         </ol>
         <div class="hero-cta-row">
-          <a class="btn-gold" href="#brief" data-cta="page" data-enquiry-link>Get an initial premises assessment<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+          <a class="btn-gold" href="#brief" data-cta="page" data-enquiry-link>Ask Nick to Review My Brief<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
         </div>
       </div>
       <figure class="hero-fig">
@@ -299,8 +303,12 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
     <div class="wrap brief-row">
       <div class="brief-intro">
         <p class="eyebrow">INITIAL PREMISES ASSESSMENT</p>
-        <h2 id="brief-title" class="h2" tabindex="-1">IS BUYING THE RIGHT MOVE FOR YOUR BUSINESS?</h2>
-        <p class="muted">Tell Nick what your business needs and where you are in the decision. He will review the brief and contact you to discuss whether buying now, buying ahead of your move or continuing to lease appears worth exploring.</p>
+        <h2 id="brief-title" class="h2" tabindex="-1">Is it worth buying your business premises?</h2>
+        <p class="muted">Tell me what space your business needs. I’ll review your brief and get in touch to discuss whether buying now, buying ahead of your move or continuing to lease makes sense. The initial discussion is complimentary.</p>
+        <div class="brief-proof">
+          <img src="assets/buy-business-premises/nick-otoole.webp" alt="Nick O’Toole" width="536" height="680" loading="lazy">
+          <div><strong>Nick O’Toole</strong><p>20+ years’ owner-side commercial property experience</p></div>
+        </div>
       </div>
 
       <div id="enquiry">
@@ -349,7 +357,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
             </div>
           </div>
           <div class="submit-row">
-            <button type="submit" class="submit form-submit" id="enquiry-submit" disabled>Get My Initial Assessment</button>
+            <button type="submit" class="submit form-submit" id="enquiry-submit" disabled>Ask Nick to Review My Brief</button>
             <p class="privacy">See our <a href="https://represent.au/privacy" style="white-space: nowrap;">Privacy Policy</a>.</p>
           </div>
         </form>
@@ -507,7 +515,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
         <h2 id="closing-title">Could owning work for your business?</h2>
         <p>Tell Nick what the business needs, now or ahead of a future move.</p>
       </div>
-      <a class="btn-gold" href="#brief" data-cta="page" data-enquiry-link>Get an initial premises assessment<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+      <a class="btn-gold" href="#brief" data-cta="page" data-enquiry-link>Ask Nick to Review My Brief<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
     </div>
   </section>
 </main>
