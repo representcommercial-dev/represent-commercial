@@ -1022,7 +1022,12 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
   var loanOut = document.getElementById('loanamt');
 
   var fmt0 = new Intl.NumberFormat('en-AU', { maximumFractionDigits: 0 });
-  function num(x) { var v = parseFloat(String(x.value).replace(/[^0-9.]/g, '')); return isFinite(v) ? v : 0; }
+  function num(x, signed) {
+    var raw = String(x.value).trim();
+    var sign = signed && /^[-−]/.test(raw) ? -1 : 1;
+    var v = parseFloat(raw.replace(/[^0-9.]/g, ''));
+    return isFinite(v) ? sign * v : 0;
+  }
   function money(n) { return '$' + fmt0.format(Math.abs(Math.round(n))); }
   function signedMoney(n) { return (n < 0 ? '−' : '') + '$' + fmt0.format(Math.abs(Math.round(n))); }
   function paren(n) { return '(' + money(n) + ')'; }
@@ -1069,7 +1074,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
     return {
       price: price, deposit: deposit, loan: Math.max(0, price - deposit),
       rate: num(el.rate), term: Math.max(1, num(el.term)),
-      g: num(el.growth) / 100, disp: num(el.disp) / 100,
+      g: num(el.growth, true) / 100, disp: num(el.disp) / 100,
       oc: num(el.oc), ocg: num(el.ocg) / 100,
       duty: duty, acq: duty + acqOther, acqOther: acqOther,
       rent1: num(el.rent), ri: num(el.rentinc) / 100, leaseOg: num(el.leaseog), leaseCosts: num(el.leasecosts),
@@ -1458,8 +1463,8 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
 <script>
 /* Live thousand separators for decimal inputs (integer part only; decimals kept) */
 (function(){function rcCaret(el,f,keepCls){var p=el.selectionStart==null?el.value.length:el.selectionStart,b=el.value.slice(0,p).replace(keepCls,'').length,v=f(el.value);if(v===el.value)return;el.value=v;var i=0,c=0;while(i<v.length&&c<b){if(!keepCls.test(v[i]))c++;i++}try{el.setSelectionRange(i,i)}catch(e){}}
-function g(s){var c=s.replace(/[^0-9.]/g,''),k=c.indexOf('.');if(k>=0)c=c.slice(0,k+1)+c.slice(k+1).replace(/\./g,'');var parts=c.split('.'),n=parts[0].replace(/^0+(?=\d)/,'').replace(/\B(?=(\d{3})+(?!\d))/g,',');return parts.length>1?n+'.'+parts[1]:n}
-document.querySelectorAll('input[inputmode="decimal"]:not([readonly])').forEach(function(el){el.addEventListener('input',function(){rcCaret(el,g,/,/g)})});})();
+function g(s,signed){var sign=signed&&/^\s*[-−]/.test(s)?'-':'',c=s.replace(/[^0-9.]/g,''),k=c.indexOf('.');if(k>=0)c=c.slice(0,k+1)+c.slice(k+1).replace(/\./g,'');var parts=c.split('.'),n=parts[0].replace(/^0+(?=\d)/,'').replace(/\B(?=(\d{3})+(?!\d))/g,',');return sign+(parts.length>1?n+'.'+parts[1]:n)}
+document.querySelectorAll('input[inputmode="decimal"]:not([readonly])').forEach(function(el){el.addEventListener('input',function(){rcCaret(el,function(v){return g(v,el.id==='growth')},/,/g)})});})();
 </script>
 </body>
 </html>
