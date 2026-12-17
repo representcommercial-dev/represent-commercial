@@ -815,6 +815,13 @@ select:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid selec
 textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid textarea),
 .input-shell:not(:focus-within):not(.is-invalid){border-color:#718173 !important;}
 </style>
+
+<style id="rc-enquiry-privacy-notice">
+.rc-ai-notice{font-size:13px;line-height:1.6}
+.rc-ai-notice a{color:inherit;text-decoration:underline;text-underline-offset:3px;white-space:normal}
+.rc-ai-notice a:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:2px}
+.submit-row .privacy.rc-ai-notice{white-space:normal;flex:1 1 240px;max-width:40ch}
+</style>
 </head>
 <body>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1090298970505526&amp;ev=PageView&amp;noscript=1" alt="" /></noscript>
@@ -1074,7 +1081,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
           <button type="submit" class="form-submit" data-cta="tenant-rep-form-submit">Discuss My Lease</button>
           <div class="tq-status" id="tq-status" role="alert"></div>
           <p class="form-note">No obligation. Nick responds personally within one business day.</p>
-          <p class="tq-privacy">By submitting, you agree to Represent Commercial contacting you about this enquiry. This does not subscribe you to a newsletter. Your details are handled in line with our <a href="/privacy">Privacy Policy</a>.</p>
+          <p class="tq-privacy rc-ai-notice">By submitting, you agree to Represent Commercial contacting you about this enquiry. This does not subscribe you to a newsletter. We may use AI tools to help manage and respond to your enquiry. See our <a href="/privacy#website-enquiries" target="_blank" rel="noopener" aria-label="Privacy Policy (opens in a new tab)">Privacy Policy</a>.</p>
         </form>
         <div class="tq-done" id="tq-done" tabindex="-1" hidden>
           <h3>Received.</h3>

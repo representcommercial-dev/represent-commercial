@@ -78,7 +78,7 @@
       case 'contact':
         return `<div class="fields contact-fields">${contactFields.map(field).join('')}</div>
           <div class="submit-row"><button class="button gold" type="submit">Send to Nick</button></div>
-          <p class="quiz-note">See how Represent Commercial handles your details in its <a href="https://represent.au/privacy">Privacy Policy</a>.</p>`;
+          <p class="quiz-note rc-ai-notice">We may use AI tools to help manage and respond to your enquiry. See our <a href="/privacy#website-enquiries" target="_blank" rel="noopener" aria-label="Privacy Policy (opens in a new tab)">Privacy Policy</a>.</p>`;
     }
   }
 

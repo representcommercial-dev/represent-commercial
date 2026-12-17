@@ -239,6 +239,13 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
 .input-shell:not(:focus-within):not(.is-invalid){border-color:#718173 !important;}
 .input-shell:not(:focus-within):not(.is-invalid){border-color:#718173 !important;}
 </style>
+
+<style id="rc-enquiry-privacy-notice">
+.rc-ai-notice{font-size:13px;line-height:1.6}
+.rc-ai-notice a{color:inherit;text-decoration:underline;text-underline-offset:3px;white-space:normal}
+.rc-ai-notice a:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:2px}
+.submit-row .privacy.rc-ai-notice{white-space:normal;flex:1 1 240px;max-width:40ch}
+</style>
 </head>
 <body class="calc-page">
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1090298970505526&amp;ev=PageView&amp;noscript=1" alt="" /></noscript>
@@ -603,7 +610,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
         <button type="submit" class="form-submit">Discuss My SMSF Property Plans</button>
         <div class="sme-err" id="sme-err" role="alert"></div>
         
-        <p class="form-note">By submitting, you agree to Represent Commercial contacting you about this enquiry. Your details are handled in line with our <a href="/privacy">Privacy Policy</a>. Calculator figures are not included.</p>
+        <p class="form-note rc-ai-notice">By submitting, you agree to Represent Commercial contacting you about this enquiry. We may use AI tools to help manage and respond to your enquiry. See our <a href="/privacy#website-enquiries" target="_blank" rel="noopener" aria-label="Privacy Policy (opens in a new tab)">Privacy Policy</a>. Calculator figures are not included.</p>
       </form>
       <div class="form-success sme-done" id="sme-done" style="display:none;" tabindex="-1">
         <div class="form-success__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00A35E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg></div>

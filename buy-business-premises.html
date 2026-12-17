@@ -358,6 +358,13 @@ select:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid selec
 textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid textarea),
 .input-shell:not(:focus-within):not(.is-invalid){border-color:#718173 !important;}
 </style>
+
+<style id="rc-enquiry-privacy-notice">
+.rc-ai-notice{font-size:13px;line-height:1.6}
+.rc-ai-notice a{color:inherit;text-decoration:underline;text-underline-offset:3px;white-space:normal}
+.rc-ai-notice a:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:2px}
+.submit-row .privacy.rc-ai-notice{white-space:normal;flex:1 1 240px;max-width:40ch}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -456,7 +463,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
           </div>
           <div class="submit-row">
             <button type="submit" class="submit form-submit" id="enquiry-submit" disabled>Get My Initial Assessment</button>
-            <p class="privacy">See our <a href="https://represent.au/privacy" style="white-space: nowrap;">Privacy Policy</a>.</p>
+            <p class="privacy rc-ai-notice">We may use AI tools to help manage and respond to your enquiry. See our <a href="/privacy#website-enquiries" target="_blank" rel="noopener" aria-label="Privacy Policy (opens in a new tab)">Privacy Policy</a>.</p>
           </div>
         </form>
         <div id="outcome-pending" class="pending" role="status" tabindex="-1" hidden>

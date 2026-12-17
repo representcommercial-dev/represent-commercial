@@ -884,6 +884,13 @@ select:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid selec
 textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid textarea),
 .input-shell:not(:focus-within):not(.is-invalid){border-color:#718173 !important;}
 </style>
+
+<style id="rc-enquiry-privacy-notice">
+.rc-ai-notice{font-size:13px;line-height:1.6}
+.rc-ai-notice a{color:inherit;text-decoration:underline;text-underline-offset:3px;white-space:normal}
+.rc-ai-notice a:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:2px}
+.submit-row .privacy.rc-ai-notice{white-space:normal;flex:1 1 240px;max-width:40ch}
+</style>
 </head>
 <body>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1090298970505526&amp;ev=PageView&amp;noscript=1" alt="" /></noscript>
@@ -1139,7 +1146,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
         <button type="submit" class="btn btn--lg btn--gold isf-submit" data-cta="commercial-buyer-advisory-form-submit">Discuss My Purchase</button>
         <div class="isf-err" id="isf-err" role="alert"></div>
         <div class="isf-next"><h3>What happens next?</h3><p>Nick will review your enquiry and respond personally within one business day to arrange an initial discussion about your purchase and confirm the scope of representation.</p><p>The initial discussion is complimentary. Advice and representation begin under a separately agreed appointment, with scope and fees confirmed in writing. We act for the buyer, never the vendor.</p></div>
-        <p class="isf-note">By submitting, you agree to Represent Commercial contacting you about this enquiry. This does not subscribe you to a newsletter. Your details are handled in line with our <a href="/privacy">Privacy Policy</a>.</p>
+        <p class="isf-note rc-ai-notice">By submitting, you agree to Represent Commercial contacting you about this enquiry. This does not subscribe you to a newsletter. We may use AI tools to help manage and respond to your enquiry. See our <a href="/privacy#website-enquiries" target="_blank" rel="noopener" aria-label="Privacy Policy (opens in a new tab)">Privacy Policy</a>.</p>
       </form>
       <div class="isf-done" id="isf-done" tabindex="-1">
         <div class="form-success__icon" style="margin:0 0 20px;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00A35E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg></div>
