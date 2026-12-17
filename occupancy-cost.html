@@ -243,6 +243,13 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
 .input-shell:not(:focus-within):not(.is-invalid){border-color:#718173 !important;}
 .input-shell:not(:focus-within):not(.is-invalid){border-color:#718173 !important;}
 </style>
+
+<style id="rc-enquiry-privacy-notice">
+.rc-ai-notice{font-size:13px;line-height:1.6}
+.rc-ai-notice a{color:inherit;text-decoration:underline;text-underline-offset:3px;white-space:normal}
+.rc-ai-notice a:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:2px}
+.submit-row .privacy.rc-ai-notice{white-space:normal;flex:1 1 240px;max-width:40ch}
+</style>
 </head>
 <body class="calc-page">
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1090298970505526&amp;ev=PageView&amp;noscript=1" alt="" /></noscript>
@@ -495,7 +502,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
             <button type="submit" class="lead-btn" id="lead-btn">Discuss My Lease Options</button>
           </div>
           <div class="lead-msg err" id="lead-err" style="display:none;"></div>
-          <p class="lead-privacy">By submitting, you agree to Represent Commercial contacting you about this enquiry. This does not subscribe you to a newsletter. Your details are handled in line with our <a href="/privacy">Privacy Policy</a>.</p>
+          <p class="lead-privacy rc-ai-notice">By submitting, you agree to Represent Commercial contacting you about this enquiry. This does not subscribe you to a newsletter. We may use AI tools to help manage and respond to your enquiry. See our <a href="/privacy#website-enquiries" target="_blank" rel="noopener" aria-label="Privacy Policy (opens in a new tab)">Privacy Policy</a>.</p>
         </form>
       </div>
       <div id="lead-done" style="display:none;">
