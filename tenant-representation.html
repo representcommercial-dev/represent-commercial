@@ -131,10 +131,10 @@
     },
     {
       "@type": "Question",
-      "name": "Can you help if we have already found premises?",
+      "name": "Can you negotiate a commercial lease if I have already found premises?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. The appointment can start from where you are, covering the work needed from that point, such as assessing the premises, comparing the proposed occupancy costs and negotiating the commercial terms. Scope and fees are confirmed in writing."
+        "text": "Yes. You can engage Represent Commercial specifically to assess and negotiate the commercial terms of a proposed lease. This may include reviewing the landlord’s proposal, assessing market evidence, calculating effective rent and occupancy costs, preparing a counterproposal and negotiating directly with the landlord or leasing agent on your behalf. A premises search is not required. Scope and fees are agreed in writing before work begins."
       }
     },
     {
@@ -671,7 +671,10 @@ a{color:var(--gold-ink)}a:hover{color:var(--green)}
 .tq .field input:focus-visible{outline:2px solid var(--green);outline-offset:1px}
 .tq-set{border:0;margin:0 0 18px;padding:0;min-width:0}
 .tq-set legend{padding:0;margin-bottom:8px;float:left;width:100%;line-height:1.4}
-.tq-seg{clear:both;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tq-seg{clear:both;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tq-seg label:last-child{grid-column:1/-1}
+.tq [hidden]{display:none !important}
+@media(max-width:560px){.tq-seg{grid-template-columns:minmax(0,1fr)}}
 .tq-seg label{position:relative;display:block;margin:0}
 .tq-seg input{position:absolute;opacity:0;width:1px;height:1px}
 .tq-seg span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:8px 10px;border:1.5px solid var(--border-light);border-radius:8px;background:var(--bg-light);font-family:var(--f-body);font-size:14.5px;font-weight:600;color:var(--green);cursor:pointer;line-height:1.25}
@@ -822,8 +825,95 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
 .rc-ai-notice a:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:2px}
 .submit-row .privacy.rc-ai-notice{white-space:normal;flex:1 1 240px;max-width:40ch}
 </style>
+<style id="tenant-compact-r2">
+/* Tenant representation compact staging r2: page-scoped presentation only. */
+.tenant-compact .section{padding:64px 0}
+.tenant-compact .section>.container{width:min(1240px,calc(100% - 80px));margin-inline:auto}
+.tenant-compact .so-hero{padding-top:60px;padding-bottom:48px}
+.tenant-compact .so-hero .pr-offer{font-size:18px;line-height:1.65;max-width:54ch}
+.tenant-compact .so-proof-s{padding:0 40px}
+.tenant-compact .so-proof{padding-top:24px;padding-bottom:24px;gap:16px}
+.tenant-compact .so-proof__k{font-size:15px;line-height:1.5}
+.tenant-compact .so-h2{font-size:clamp(32px,3.4vw,44px);line-height:1.08;letter-spacing:.015em;max-width:25ch;margin-bottom:20px}
+.tr-section-intro{margin-bottom:28px}
+.tr-service-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.tr-service{display:flex;flex-direction:column;align-items:flex-start;background:#fff;border:1px solid #d7dfd8;border-top:3px solid var(--gold);border-radius:12px;padding:30px;scroll-margin-top:96px;min-width:0}
+.tr-service .tr-card-k{font-family:var(--f-body);font-size:14px;font-weight:700;line-height:1.5;color:#665018;margin:0 0 10px}
+.tr-service h2{font-family:var(--f-display);font-weight:700;text-transform:uppercase;letter-spacing:.015em;font-size:32px;line-height:1.12;color:var(--green);margin:0 0 16px;max-width:25ch}
+.tr-service p,.tr-service-notes p,.tr-adviser p,.tr-process p{font-family:var(--f-body);font-size:17px;line-height:1.65;margin:0 0 20px;color:#34473d}
+.tr-service .tr-card-links{font-size:15px;line-height:1.6;margin-bottom:20px}
+.tr-service a:not(.btn),.tr-adviser a{color:var(--green);text-decoration:underline;text-underline-offset:4px}
+.tr-service .btn{margin-top:auto;padding:14px 22px;min-height:48px;font-size:16px;line-height:1.4;white-space:normal;text-align:left;max-width:100%;box-sizing:border-box}
+.tr-service-notes{max-width:90ch;margin-top:28px}
+.tr-service-notes p{font-size:16px;margin-bottom:12px}
+.tr-service-notes p:first-child{font-weight:600}
+.tenant-compact #lease-enquiry .pr-main{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:start;max-width:none}
+.tenant-compact #lease-enquiry .pr-p{font-size:18px;line-height:1.65}
+.tenant-compact #lease-enquiry .pr-fine{font-size:16px;line-height:1.65}
+.tenant-compact .tq-card{width:100%;max-width:none;box-sizing:border-box;margin:0;padding:28px}
+.tenant-compact .tq .field label,.tenant-compact .tq-set legend{font-size:14px;line-height:1.5;letter-spacing:.025em;text-transform:none}
+.tenant-compact .tq-seg span{font-size:15px;line-height:1.45;padding:10px 12px}
+.tenant-compact .tq .field input,.tenant-compact .tq .field select{font-size:16px;line-height:1.5;min-height:48px}
+.tr-adviser-grid{display:grid;grid-template-columns:180px minmax(0,660px);gap:40px;align-items:center}
+.tr-adviser picture{max-width:180px;overflow:hidden;border-radius:12px}
+.tr-adviser img{display:block;width:100%;height:auto}
+.tr-adviser .so-k{font-size:13px;font-weight:700;color:#665018;margin-bottom:12px}
+.tr-adviser p:last-child{margin-bottom:0}
+.tr-process{background:var(--green);color:#fff}
+.tr-process .so-h2{color:#fff}
+.tr-process p,.tr-process h3{color:#fff}
+.tr-process .tr-process-intro{max-width:68ch;margin-bottom:28px}
+.tr-process-grid{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin:0;padding:0}
+.tr-process-grid li{padding-top:18px;border-top:1px solid #8ca797}
+.tr-process-grid span{font-family:var(--f-body);font-size:15px;font-weight:700;color:var(--gold)}
+.tr-process-grid h3{font-family:var(--f-body);font-size:20px;line-height:1.4;font-weight:600;letter-spacing:0;text-transform:none;margin:10px 0}
+.tr-process-grid p{font-size:16px;margin:0}
+.tenant-compact .so-acc summary h3{font-family:var(--f-body);font-size:18px;line-height:1.5;text-transform:none;letter-spacing:0;font-weight:600}
+.tenant-compact .so-acc summary{padding:20px 0;gap:20px;align-items:center}
+.tenant-compact .so-acc p{font-family:var(--f-body);font-size:17px;line-height:1.7;max-width:76ch}
+.tenant-compact .so-pm{flex-shrink:0}
+.tr-final{text-align:center;padding:0 24px 56px}
+.tr-final .btn{padding:16px 28px}
+.tenant-compact .tr-service a:focus-visible,.tenant-compact .tr-adviser a:focus-visible,.tenant-compact .tr-final a:focus-visible{outline:3px solid var(--green);outline-offset:4px}
+@media(max-width:800px){
+ .tenant-compact .section{padding:44px 0}
+ .tenant-compact .section>.container{width:calc(100% - 40px)}
+ .tenant-compact .so-hero{padding:48px 20px 36px}
+ .tenant-compact .so-proof-s{padding:0 20px}
+ .tenant-compact .so-proof{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:20px}
+ .tenant-compact .so-proof__k{font-size:14px;line-height:1.5}
+ .tr-service-grid{grid-template-columns:minmax(0,1fr);gap:16px}
+ .tr-service{padding:24px}
+ .tr-service h2{font-size:30px;line-height:1.12}
+ .tr-service p{font-size:16px;line-height:1.65}
+ .tr-service-notes p{font-size:16px}
+ .tenant-compact #lease-enquiry .pr-main{grid-template-columns:minmax(0,1fr);gap:28px}
+ .tenant-compact .tq-card{padding:24px 20px}
+ .tr-adviser-grid{grid-template-columns:112px minmax(0,1fr);gap:24px;align-items:start}
+ .tr-adviser-grid>div{min-width:0}
+ .tr-adviser-grid>div .so-h2{font-size:30px}
+ .tr-process-grid{grid-template-columns:minmax(0,1fr);gap:24px}
+ .tr-adviser p{font-size:16px}
+}
+@media(max-width:560px){.tr-adviser-grid{grid-template-columns:minmax(0,1fr)}.tr-adviser picture{max-width:112px}.tenant-compact .so-acc summary h3{font-size:17px}.tenant-compact .so-hero .pr-offer{font-size:17px}}
+</style>
+<style id="tenant-short-form">
+/* Compact enquiry: same data and submit flow, fewer visible controls. */
+.tenant-compact .tq-contact-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.tenant-compact .tq-contact-row .field{min-width:0}
+.tenant-compact .tq-type select{width:100%;max-width:100%;padding:12px 40px 12px 12px;box-sizing:border-box;color:var(--green);background-color:#fff}
+.tenant-compact .tq-more{margin-bottom:16px}
+.tenant-compact .tq .field{margin-bottom:14px}
+@media(max-width:560px){.tenant-compact .tq-contact-row{grid-template-columns:minmax(0,1fr);gap:0}.tenant-compact .tq-type select{font-size:16px}}
+</style>
+<style id="tenant-expansion-r3">
+/* Expansion is the fifth choice; keep comfortable two-column cards above it. */
+.tenant-compact .tr-service:last-child{grid-column:1/-1}
+.tenant-compact .tr-expansion p:not(.tr-card-k){max-width:78ch}
+@media(max-width:800px){.tenant-compact .tr-service:last-child{grid-column:auto}}
+</style>
 </head>
-<body>
+<body class="tenant-compact">
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1090298970505526&amp;ev=PageView&amp;noscript=1" alt="" /></noscript>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 
@@ -846,8 +936,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
 </header>
 
 <main id="main-content" tabindex="-1">
-
-  <section class="so-hero" data-screen-label="01 Hero">
+<section class="so-hero" data-screen-label="01 Hero">
     <div class="so-hero__img">
       <picture>
         <source media="(max-width:900px)" srcset="assets/nick-otoole-client-meeting-800.webp" type="image/webp" />
@@ -861,16 +950,15 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
         <p class="svc-h1">Tenant Representation · Brisbane</p>
         <h1 class="brandline h-1">Commercial tenant representation <span class="italic" style="color: var(--gold);">in Brisbane.</span></h1>
         <hr class="gold-rule" style="margin-bottom: 28px;" />
-        <p class="pr-offer">Before you renew or relocate, compare the full cost of both. Nick O’Toole helps established businesses in Brisbane and South East Queensland test the options and negotiate the commercial terms of the next lease.</p>
+        <p class="pr-offer">Renew your lease, find new premises or negotiate a deal you’ve already found. Nick O’Toole helps Brisbane and South East Queensland businesses assess the full cost and negotiate the commercial terms.</p>
         <div class="pr-acts">
-          <a href="#lease-enquiry" class="btn btn--lg btn--gold" data-cta="tenant-rep-hero" data-lease="unsure">Discuss My Lease</a>
+          <a href="#lease-enquiry" class="btn btn--lg btn--gold" data-cta="tenant-rep-hero" data-lease="">Discuss My Premises</a>
           <a href="/lease-vs-buy" class="btn btn--lg btn--outline" data-cta="tenant-lease-vs-buy">Compare leasing and buying</a>
         </div>
       </div>
     </div>
   </section>
-
-  <section class="so-proof-s" aria-label="About the service" data-screen-label="02 Proof">
+<section class="so-proof-s" aria-label="About the service" data-screen-label="02 Proof">
     <ul class="so-proof so-proof--4 container">
       <li><p class="so-proof__k">Personally led by Nick O'Toole</p></li>
       <li><p class="so-proof__k">Tenant-side only</p></li>
@@ -878,166 +966,15 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
       <li><p class="so-proof__k">More than 20 years owner-side experience</p></li>
     </ul>
   </section>
-
-  <section class="section" id="renew" style="scroll-margin-top: 84px;" data-screen-label="02a Renew your lease">
-    <div class="container">
-      <div class="svc-lead reveal" style="max-width: 820px;">
-        <span class="svc-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg></span>
-        <p class="so-k">Renew your lease</p>
-        <h2 class="so-h2">Commercial lease renewal negotiation</h2>
-        <p class="pr-p">Before you accept the renewal, test the alternatives. Assess the landlord’s proposal against current market evidence, total occupancy costs and credible alternatives. Consider rent, incentives, reviews, flexibility and make-good alongside the business’s future requirements.</p>
-        <ul style="list-style: none; margin: 20px 0 0; padding: 0; max-width: 760px;"><li style="display: grid; grid-template-columns: 20px minmax(0,1fr); gap: 12px; align-items: baseline; padding: 12px 0; border-top: 1px solid rgba(0,66,37,0.14); font-family: var(--f-body); font-size: 16px; line-height: 1.6; color: var(--text-dark);"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: var(--gold); transform: translateY(-2px);"></span><span>Option exercise windows, notice periods and review dates in the current lease</span></li><li style="display: grid; grid-template-columns: 20px minmax(0,1fr); gap: 12px; align-items: baseline; padding: 12px 0; border-top: 1px solid rgba(0,66,37,0.14); font-family: var(--f-body); font-size: 16px; line-height: 1.6; color: var(--text-dark);"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: var(--gold); transform: translateY(-2px);"></span><span>Rents, incentives and terms agreed for comparable premises</span></li><li style="display: grid; grid-template-columns: 20px minmax(0,1fr); gap: 12px; align-items: baseline; padding: 12px 0; border-top: 1px solid rgba(0,66,37,0.14); font-family: var(--f-body); font-size: 16px; line-height: 1.6; color: var(--text-dark);"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: var(--gold); transform: translateY(-2px);"></span><span>Premises that would genuinely suit the business if it moved</span></li></ul>
-        <div class="pr-acts" style="margin-top: 28px;"><a href="#lease-enquiry" class="btn btn--lg btn--green" data-cta="tenant-rep-renew" data-lease="renew">Discuss My Renewal</a></div>
-        <p class="pr-fine" style="margin-top: 16px;">Test a proposal with the <a class="so-link" href="/rent-review">rent review calculator</a> or the <a class="so-link" href="/effective-rent">effective rent calculator</a>, or read the <a class="so-link" href="/renew-or-relocate-commercial-premises-brisbane">renew or relocate guide</a>.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--light" id="relocate" style="scroll-margin-top: 84px;" data-screen-label="02b Relocate your business">
-    <div class="container">
-      <div class="svc-lead reveal" style="max-width: 820px;">
-        <span class="svc-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg></span>
-        <p class="so-k">Relocate your business</p>
-        <h2 class="so-h2">Commercial tenant relocation</h2>
-        <p class="pr-p">Compare the full cost of moving before choosing the premises. Define what the business needs, identify suitable premises and compare the full occupancy cost of each option, including incentives, fit-out, make-good, overlap rent and relocation. Then negotiate the commercial terms from the tenant’s side.</p>
-        <ul style="list-style: none; margin: 20px 0 0; padding: 0; max-width: 760px;"><li style="display: grid; grid-template-columns: 20px minmax(0,1fr); gap: 12px; align-items: baseline; padding: 12px 0; border-top: 1px solid rgba(0,66,37,0.14); font-family: var(--f-body); font-size: 16px; line-height: 1.6; color: var(--text-dark);"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: var(--gold); transform: translateY(-2px);"></span><span>A written requirement covering space, access, location and layout</span></li><li style="display: grid; grid-template-columns: 20px minmax(0,1fr); gap: 12px; align-items: baseline; padding: 12px 0; border-top: 1px solid rgba(0,66,37,0.14); font-family: var(--f-body); font-size: 16px; line-height: 1.6; color: var(--text-dark);"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: var(--gold); transform: translateY(-2px);"></span><span>The total occupancy cost of each option over the term</span></li><li style="display: grid; grid-template-columns: 20px minmax(0,1fr); gap: 12px; align-items: baseline; padding: 12px 0; border-top: 1px solid rgba(0,66,37,0.14); font-family: var(--f-body); font-size: 16px; line-height: 1.6; color: var(--text-dark);"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: var(--gold); transform: translateY(-2px);"></span><span>Timing against the current lease, fit-out and make-good</span></li></ul>
-        <div class="pr-acts" style="margin-top: 28px;"><a href="#lease-enquiry" class="btn btn--lg btn--green" data-cta="tenant-rep-relocate" data-lease="relocate">Discuss My Relocation</a></div>
-        <p class="pr-fine" style="margin-top: 16px;">Compare the options with the <a class="so-link" href="/renewal-vs-relocation">renewal vs relocation calculator</a> or the <a class="so-link" href="/occupancy-cost">occupancy cost comparison</a>, or read the <a class="so-link" href="/renew-or-relocate-commercial-premises-brisbane">renew or relocate guide</a>.</p>
-      </div>
-    </div>
-  </section>
-
-  
-
-  
-
-  <section class="section" id="make-good" style="scroll-margin-top: 84px;" data-screen-label="02c Make-good negotiation">
-    <div class="container">
-      <div class="svc-lead reveal" style="max-width: 820px;">
-        <span class="svc-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span>
-        <p class="so-k">Leaving the premises</p>
-        <h2 class="so-h2">Commercial lease make-good negotiation</h2>
-        <p class="pr-p">For businesses approaching the end of a lease, relocating, or facing a landlord’s make-good claim. Make-good is part of the cost of moving, so it belongs in the comparison before the business commits. Nick can help assess the commercial position, compare the practical options and negotiate the commercial terms from the tenant’s side, alongside your solicitor and any building consultant you engage.</p>
-        <ul style="list-style: none; margin: 20px 0 0; padding: 0; max-width: 760px;"><li style="display: grid; grid-template-columns: 20px minmax(0,1fr); gap: 12px; align-items: baseline; padding: 12px 0; border-top: 1px solid rgba(0,66,37,0.14); font-family: var(--f-body); font-size: 16px; line-height: 1.6; color: var(--text-dark);"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: var(--gold); transform: translateY(-2px);"></span><span>What the landlord is seeking, item by item, and what each item would cost</span></li><li style="display: grid; grid-template-columns: 20px minmax(0,1fr); gap: 12px; align-items: baseline; padding: 12px 0; border-top: 1px solid rgba(0,66,37,0.14); font-family: var(--f-body); font-size: 16px; line-height: 1.6; color: var(--text-dark);"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: var(--gold); transform: translateY(-2px);"></span><span>Practical options, such as agreed works or a payment instead of works, where the landlord will consider them</span></li><li style="display: grid; grid-template-columns: 20px minmax(0,1fr); gap: 12px; align-items: baseline; padding: 12px 0; border-top: 1px solid rgba(0,66,37,0.14); font-family: var(--f-body); font-size: 16px; line-height: 1.6; color: var(--text-dark);"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: var(--gold); transform: translateY(-2px);"></span><span>Timing, access and handover planned around the move</span></li></ul>
-        <p class="pr-p" style="margin-top: 20px;">Useful to bring: the lease and any variations, condition reports or photographs from the start of the lease, fit-out approvals and drawings, and any make-good schedule or correspondence from the landlord.</p>
-        <p class="pr-fine" style="margin-top: 8px;">What the lease legally requires is for your solicitor to advise. Represent Commercial does not provide legal, building or valuation advice. Scope and fees are agreed in writing before appointment.</p>
-        <div class="pr-acts" style="margin-top: 24px;"><a href="#lease-enquiry" class="btn btn--lg btn--green" data-cta="tenant-rep-make-good" data-lease="">Discuss My Make-Good</a></div>
-        <p class="pr-fine" style="margin-top: 16px;">Read the <a class="so-link" href="/commercial-lease-make-good-negotiation-brisbane">make-good negotiation guide</a>.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--light" data-screen-label="03 Tenant problems">
-    <div class="container">
-      <div class="svc-lead reveal" style="margin-bottom: 40px; max-width: 820px;">
-        <p class="so-k">Why occupiers engage us</p>
-        <h2 class="so-h2">Other situations that bring the decision forward</h2>
-        <p class="pr-p">Alongside a renewal or relocation, these situations often call for an earlier look at the lease and the alternatives.</p>
-      </div>
-      <div class="prob-grid prob-grid--3 reveal">
-        <article class="prob"><div class="prob__ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg></div><h3>You need new premises</h3><p>Growth, a new site or a first lease. The requirement needs to be defined before the search, or the search defines the requirement for you.</p></article>
-        <article class="prob"><div class="prob__ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg></div><h3>You want to renegotiate mid-term</h3><p>Rent above market, space no longer fitting the operation, or a review mechanism producing a result the business cannot carry.</p></article>
-        <article class="prob"><div class="prob__ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/></svg></div><h3>The expiry is close</h3><p>Option and notice dates may already be close. With less time, fewer alternatives remain available to compare, so the dates set the plan.</p></article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--deep so-dk" data-screen-label="04 Process">
-    <div class="circle" style="width: 900px; height: 900px; right: -300px;"></div>
-    <div class="container" style="position: relative; z-index: 1;">
-      <p class="so-k">The engagement</p>
-      <h2 class="so-h2">Brief · Search · Compare · Negotiate</h2>
-      <ol class="so-scope so-scope--4 reveal">
-        <li><span class="svc-ic svc-ic--dk" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg></span><p class="so-scope__n">01 · BRIEF</p><h3>Brief</h3><p>What the business does, where it needs to be, how much space, what it can carry and how it expects to change. Timeline set against option and notice dates.</p></li>
-        <li><span class="svc-ic svc-ic--dk" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span><p class="so-scope__n">02 · SEARCH</p><h3>Search + shortlist</h3><p>On-market and off-market canvass, including space not advertised. Shortlist and inspections arranged and attended, with the incumbent premises kept in the comparison.</p></li>
-        <li><span class="svc-ic svc-ic--dk" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg></span><p class="so-scope__n">03 · COMPARE</p><h3>Occupancy cost review</h3><p>Every option converted to net effective occupancy cost: rent, incentive, outgoings, fitout, make-good and relocation cost over the term, side by side.</p></li>
-        <li><span class="svc-ic svc-ic--dk" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m18 5-2.414-2.414A2 2 0 0 0 14.172 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2"/><path d="M21.378 12.626a1 1 0 0 0-3.004-3.004l-4.01 4.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"/><path d="M8 18h1"/></svg></span><p class="so-scope__n">04 · NEGOTIATE</p><h3>Negotiate + document</h3><p>Competing options held open as leverage. Rent, incentive, term, reviews and make-good negotiated tenant-side, then the lease documentation coordinated with your solicitor through to occupation.</p></li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="section section--light" id="what-we-negotiate" data-screen-label="05 What we negotiate">
-    <div class="container">
-      <div class="svc-lead reveal" style="margin-bottom: 36px; max-width: 820px;">
-        <p class="so-k">What Represent Commercial negotiates</p>
-        <h2 class="so-h2">Negotiate the deal. Not just the rent.</h2>
-        <p class="pr-p">Finding available space is only the beginning. Six questions test whether a deal is worth signing.</p>
-      </div>
-      <div class="ba-scope reveal">
-        <div><strong>Rent evidence</strong>What have comparable tenancies actually agreed? What is the net effective rent once incentives and outgoings are counted?</div>
-        <div><strong>Incentive</strong>How is it delivered: rent-free, abatement or fitout contribution? What is it actually worth over the term?</div>
-        <div><strong>Term + flexibility</strong>What happens if the business grows, contracts or relocates? What options, assignment and sublease rights apply?</div>
-        <div><strong>Occupancy cost</strong>What will outgoings, services, fitout and relocation cost across the term, and which of them sit with the tenant?</div>
-        <div><strong>Make-good</strong>What condition must the premises be returned in, what will that cost, and can the obligation be capped or scoped now?</div>
-        <div><strong>Competition</strong>What matters to the landlord besides face rent? Where is the tenant's walk-away point?</div>
-      </div>
-      <p class="pr-fine">When appointed on a tenancy, Represent Commercial acts for the tenant, assessing rent, incentives, terms and risk from the tenant's side of the transaction. Real Estate Agent Licence 4949809.</p>
-    </div>
-  </section>
-
-  
-
-  <section class="section pr-adv-s" data-screen-label="06 Adviser">
-    <div class="container">
-      <div class="pr-adv reveal">
-        <picture><source srcset="nick-otoole-headshot.webp" type="image/webp" /><img src="nick-otoole-headshot.jpg" alt="Nick O'Toole, Founder and Director, Represent Commercial" width="200" height="250" loading="lazy" /></picture>
-        <div>
-          <p class="pr-h">Principal-led</p>
-          <h2>Owner-side experience, applied for the tenant</h2>
-          <p class="pr-adv__role">Nick O’Toole, Founder &amp; Director, Represent Commercial</p>
-          <p class="pr-p">More than 20 years owner-side across commercial leasing, asset management and development brings insight into how landlords price incentives, structure terms and value a tenant covenant. Your tenancy is handled directly by Nick, from accommodation brief and options analysis through negotiation, with your solicitor responsible for the lease documents.</p>
-          <div class="pr-adv__links">
-            <a href="/case-studies">Owner-side project experience</a>
-            <a href="/insights">Business premises guides and tools</a>
-            <a href="/about">About Nick</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="choose-tenant-representative" aria-labelledby="choose-tr-h">
-    <div class="container"><div class="svc-lead">
-      <p class="so-k">Choosing your adviser</p>
-      <h2 class="so-h2" id="choose-tr-h">How to choose a commercial tenant representative</h2>
-      <p class="pr-p">Compare experience, independence, fees and scope using our <a class="so-link" href="/how-to-choose-commercial-tenant-representative">guide to choosing a commercial tenant representative</a> and its appointment checklist.</p>
-      <p class="pr-p">The right representative starts with the business requirement, not a particular building. Ask how they would test staying, moving or buying before you commit, and compare the proposed scope rather than looking for an unsupported “best” ranking.</p>
-      <ul class="pr-p">
-        <li><b>Who acts for whom?</b> Ask who appoints the representative, whether they also act for the landlord in the matter, and how conflicts and any landlord-paid fee are disclosed. The leasing agent acts for the landlord; your appointment should make your representative’s role clear.</li>
-        <li><b>Relevant experience:</b> ask for examples of comparable premises requirements, renewal negotiations and relocations, including what the adviser personally did. Nick leads the work, drawing on more than 20 years in commercial property across leasing, asset management and development.</li>
-        <li><b>Research and search:</b> ask how current leasing evidence is gathered, how advertised and off-market options are canvassed, and how the shortlist reflects access, loading, parking, power and future growth.</li>
-        <li><b>Financial comparison:</b> require rent, reviews, incentives, outgoings, fit-out, moving and make-good to be compared over the same term. The <a href="/occupancy-cost">commercial rent and occupancy-cost calculator</a> is a starting point, not a substitute for checking the lease.</li>
-        <li><b>Transparent scope and fees:</b> confirm who pays, when fees arise, what work is included and what is separate. Represent Commercial discloses the arrangement and agrees scope and fees in writing before work begins.</li>
-        <li><b>A decision, not only a search:</b> ask how your <a href="/renew-or-relocate-commercial-premises-brisbane">lease renewal negotiation</a> would be tested against relocation, and whether <a href="/buyers-agency-owner-occupiers">buying business premises</a> should be considered. Your solicitor handles legal advice and documentation.</li>
-      </ul><p class="so-p">Need to understand the numbers before negotiating? Read <a href="/how-to-calculate-commercial-rent">how to calculate commercial rent</a> and compare the costs beyond the headline rate.</p>
-    </div></div>
-  </section>
-
-  <section class="section section--light" data-screen-label="07 FAQ">
-    <div class="container">
-      <p class="so-k">Common questions</p>
-      <h2 class="so-h2">Tenant representation in Brisbane</h2>
-      <div class="so-faq">
-        <details class="so-acc"><summary><h3>How do I choose a commercial tenant representative?</h3><span class="so-pm" aria-hidden="true"></span></summary><p>Ask who the representative acts for, how any landlord-paid fee is disclosed, and what is included in the written scope. Compare relevant premises and negotiation experience, local market research, search capability and like-for-like occupancy-cost analysis. Ask how renewal, relocation and buying would be assessed for your business, who leads the work and when fees become payable. Your solicitor should advise on the lease and legal obligations.</p></details>
-        <details class="so-acc"><summary><h3>What is tenant representation?</h3><span class="so-pm" aria-hidden="true"></span></summary><p>A tenant representative acts only for the occupier: defining the requirement, searching on-market and off-market, shortlisting and inspecting, comparing options on total occupancy cost rather than headline rent, negotiating rent, incentive and term, and coordinating the lease documentation with the tenant’s solicitor through to occupation. The <a href="/occupancy-cost">Occupancy Cost Comparison Calculator</a> compares up to three premises on effective annual cost, net of incentives and fitout.</p></details>
-        <details class="so-acc"><summary><h3>How are fees agreed?</h3><span class="so-pm" aria-hidden="true"></span></summary><p>Fee structures vary by engagement and are agreed in writing before work begins. Some engagements are fee-for-service to the tenant; in others the fee is met by the landlord. Either way the arrangement is disclosed at the outset. The initial discussion is complimentary. Advice and representation begin under a separately agreed appointment, with scope and fees confirmed in writing.</p><p>Compare the scope and fee models in our <a href="/how-much-does-a-commercial-tenant-representative-cost-brisbane">guide to commercial tenant representation fees in Brisbane</a>.</p></details>
-        <details class="so-acc"><summary><h3>Can you help with a renewal alone?</h3><span class="so-pm" aria-hidden="true"></span></summary><p>Yes. You do not need to be planning a move. Represent Commercial can confirm your lease dates, test the landlord’s renewal proposal against market evidence and credible alternatives, and negotiate the renewal terms from the tenant’s side.</p></details>
-        <details class="so-acc"><summary><h3>Can you help if we have already found premises?</h3><span class="so-pm" aria-hidden="true"></span></summary><p>Yes. The appointment can start from where you are, covering the work needed from that point, such as assessing the premises, comparing the proposed occupancy costs and negotiating the commercial terms. Scope and fees are confirmed in writing.</p></details>
-        <details class="so-acc"><summary><h3>Who handles legal documentation?</h3><span class="so-pm" aria-hidden="true"></span></summary><p>Agreed terms are recorded in a heads of agreement, then documented in the lease. We advise on the property and commercial terms and coordinate with your solicitor. Your solicitor advises on the legal documents and obligations. For a retail shop lease in Queensland, the landlord must give you a disclosure statement and the proposed lease at least 7 days before you enter into it.</p></details>
-        <details class="so-acc"><summary><h3>How early should I start?</h3><span class="so-pm" aria-hidden="true"></span></summary><p>Earlier than most occupiers expect. Option dates and notice periods often fall well before expiry, and losing the option removes your main negotiating lever. Where a relocation or fitout is possible, the search, negotiation and works timeline needs to be planned around the expiry rather than compressed into its final months.</p></details>
-      </div>
-      <p class="pr-fine">Test the numbers with the <a href="/occupancy-cost">Occupancy Cost Comparison</a> or the <a href="/renewal-vs-relocation">Lease Renewal vs Relocation Calculator</a>. Weighing a purchase instead? Use the <a href="/lease-vs-buy">Lease vs Buy Calculator</a> or read the <a href="/guide-lease-vs-buy">Lease vs Buy guide</a>. Local lease and sale evidence sits in the <a href="/locations">precinct pages</a>, and more resources are in <a href="/insights">business premises guides and tools</a>. More questions on managing, leasing and buying commercial property are answered in our <a href="/commercial-property-faqs#leasing-premises-for-my-business">commercial property FAQs for businesses leasing premises</a>.</p>
-      <p class="pr-fine" style="margin-top: 24px;">More questions about renewing, relocating and buying premises are answered in the <a class="so-link" href="/commercial-property-faqs">business premises FAQs</a>.</p>
-    </div>
-  </section>
-
-  <section class="section section--light" id="lease-enquiry" aria-labelledby="tq-h" data-screen-label="07b Lease enquiry">
+<section class="section tr-services" aria-labelledby="tr-services-h" data-screen-label="02 Service choices"><div class="container">
+<div class="tr-section-intro"><p class="so-k">Start where you are</p><h2 class="so-h2" id="tr-services-h">What do you need help with?</h2></div><div class="tr-service-grid"><article class="tr-service" id="renew" aria-labelledby="renew-heading"><p class="tr-card-k">Renew your lease</p><h2 id="renew-heading">Commercial lease renewal negotiation</h2><p>Test the landlord’s renewal proposal against market evidence, total occupancy costs and credible alternatives. Negotiate rent, incentives, reviews and flexibility before committing to another term.</p><p class="tr-card-links"><a href="/renew-or-relocate-commercial-premises-brisbane">Commercial lease renewal guide</a></p><a href="#lease-enquiry" class="btn btn--green" data-cta="tenant-rep-renew" data-lease="renew">Discuss My Renewal</a></article><article class="tr-service" id="relocate" aria-labelledby="relocate-heading"><p class="tr-card-k">Find new premises</p><h2 id="relocate-heading">Commercial tenant relocation</h2><p>Define what your business needs, find suitable premises and compare the full cost of moving. Nick handles the search, assessment and commercial negotiation from the tenant’s side.</p><a href="#lease-enquiry" class="btn btn--green" data-cta="tenant-rep-relocate" data-lease="relocate">Discuss My Relocation</a></article><article class="tr-service" id="what-we-negotiate" aria-labelledby="lease-negotiation-heading"><p class="tr-card-k">Already found premises?</p><h2 id="lease-negotiation-heading">Commercial lease negotiation</h2><p>Engage Nick to assess a leasing proposal, heads of agreement or indicative terms and negotiate directly with the landlord or leasing agent. A premises search is not required.</p><p class="tr-card-links"><a href="/how-to-calculate-commercial-rent">How to calculate commercial rent</a></p><p class="tr-card-links"><a href="/effective-rent">Effective rent calculator</a> · <a href="/occupancy-cost">Occupancy cost calculator</a></p><a href="#lease-enquiry" class="btn btn--green" data-cta="tenant-rep-negotiate" data-lease="negotiate">Discuss My Lease Negotiation</a></article><article class="tr-service tr-expansion" id="expand" aria-labelledby="expand-heading"><p class="tr-card-k">Growing your business?</p><h2 id="expand-heading">Commercial premises expansion</h2><p>Need more production space, larger premises or an additional site? Nick can assess the space your business needs, compare the full occupancy costs and negotiate the commercial terms, with timing planned around your operations.</p><a href="#lease-enquiry" class="btn btn--green" data-cta="tenant-rep-expand" data-lease="relocate">Discuss My Expansion</a></article><article class="tr-service" id="make-good" aria-labelledby="make-good-heading"><p class="tr-card-k">Leaving your premises</p><h2 id="make-good-heading">Commercial lease make-good negotiation</h2><p>Assess the landlord’s proposed scope, compare the practical costs and negotiate the commercial position alongside your solicitor and any building consultant you engage.</p><p class="tr-card-links"><a href="/commercial-lease-make-good-negotiation-brisbane">Read the make-good guide</a></p><a href="#lease-enquiry" class="btn btn--green" data-cta="tenant-rep-make-good" data-lease="make-good">Discuss My Make-Good</a></article></div></div></section>
+<section class="section section--light" id="lease-enquiry" aria-labelledby="tq-h" data-screen-label="07b Lease enquiry">
     <div class="container pr-main">
       <div class="svc-lead">
-        <p class="so-k">Renew or relocate</p>
+        <p class="so-k">Tenant representation</p>
         <h2 class="so-h2" id="tq-h">Discuss your lease.</h2>
-        <p class="pr-p">Tell Nick where the lease is up to. He responds personally within one business day to discuss the dates, the options and whether tenant representation fits.</p>
-        <p class="pr-fine">The initial discussion is complimentary. Advice and representation begin under a separately agreed appointment, with scope and fees confirmed in writing. Prefer the general enquiry form? Use the <a href="/contact">contact page</a>.</p>
+        <p class="pr-p">Tell Nick what you need help with. He responds personally within one business day.</p>
+        <p class="pr-fine">The initial discussion is complimentary. Advice and representation begin under a separately agreed appointment, with scope and fees confirmed in writing.</p>
       </div>
       <div class="form-card pr-form tq-card" id="tq-card">
         <form id="tq-form" class="tq" method="POST" action="https://api.web3forms.com/submit" aria-labelledby="tq-h">
@@ -1046,6 +983,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
           <input type="hidden" name="subject" value="New website enquiry (Lease or Renew) | Represent Commercial" />
           <input type="hidden" name="from_name" value="Represent Commercial Website" />
           <input type="hidden" name="form_stream" value="tenant-representation" />
+          <input type="hidden" name="service_line" value="Commercial Tenant Representation" />
           <input type="hidden" name="landing_page" value="tenant-representation" />
           <input type="hidden" name="cta_clicked" value="" />
           <input type="hidden" name="referrer" value="" />
@@ -1058,27 +996,26 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
           <input type="hidden" name="utm_content" value="" />
           <input type="hidden" name="website_submission_id" value="" />
           <input type="checkbox" name="botcheck" style="display:none;" tabindex="-1" autocomplete="off" />
-          <fieldset class="tq-set">
-            <legend>Are you renewing or relocating?</legend>
-            <div class="tq-seg">
-              <label><input type="radio" name="enquiry_type" value="renew" required /><span>Renew</span></label>
-              <label><input type="radio" name="enquiry_type" value="relocate" /><span>Relocate</span></label>
-              <label><input type="radio" name="enquiry_type" value="unsure" checked /><span>Not sure yet</span></label>
-            </div>
-          </fieldset>
+          <div class="field tq-type"><label for="tq-type">What would you like help with?</label><select id="tq-type" name="enquiry_type" required><option value="">Select an option</option><option value="renew">Renew my lease</option><option value="relocate">Find new premises</option><option value="negotiate">Negotiate a lease only</option><option value="make-good">Negotiate make-good</option><option value="unsure">Not sure yet</option></select></div>
+          <div class="tq-contact-row">
           <div class="field"><label for="tq-first">First name</label><input id="tq-first" name="first_name" type="text" autocomplete="given-name" autocapitalize="words" required /></div>
           <div class="field"><label for="tq-email">Email</label><input id="tq-email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" required /></div>
-          <div class="field"><label for="tq-phone">Mobile <span class="tq-opt">(optional)</span></label><input id="tq-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" /></div>
+          </div>
           <details class="tq-more">
-            <summary><span>Add lease details <span class="tq-opt">(optional)</span></span><span class="so-pm" aria-hidden="true"></span></summary>
+            <summary><span>Add mobile or lease details <span class="tq-opt">(optional)</span></span><span class="so-pm" aria-hidden="true"></span></summary>
             <div class="tq-more__body">
+          <div class="field"><label for="tq-phone">Mobile <span class="tq-opt">(optional)</span></label><input id="tq-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" /></div>
+
               <div class="field"><label for="tq-business">Business name <span class="tq-opt">(optional)</span></label><input id="tq-business" name="business_name" type="text" autocomplete="organization" /></div>
               <div class="field"><label for="tq-location">Current premises or preferred location <span class="tq-opt">(optional)</span></label><input id="tq-location" name="tenant_location" type="text" placeholder="Currently Acacia Ridge, open to Brisbane south" /></div>
-              <div class="field"><label for="tq-expiry">Current lease expiry <span class="tq-opt">(optional)</span></label><input id="tq-expiry" name="tenant_expiry" type="text" placeholder="June 2027" /></div>
+              <div class="field" data-tq="renew relocate make-good unsure"><label for="tq-expiry">Current lease expiry <span class="tq-opt">(optional)</span></label><input id="tq-expiry" name="tenant_expiry" type="text" placeholder="June 2027" /></div>
               <div class="field" data-tq="renew"><label for="tq-option">Next option or notice date, if known <span class="tq-opt">(optional)</span></label><input id="tq-option" name="tenant_option_date" type="text" placeholder="Option notice due March 2027" /></div>
+              <div class="field" data-tq="negotiate" hidden><label for="tq-rent">Proposed annual rent ($), if known <span class="tq-opt">(optional)</span></label><input id="tq-rent" name="tenant_proposed_rent" type="number" min="0" step="0.01" inputmode="decimal" disabled /></div>
+              <div class="field" data-tq="negotiate" hidden><label for="tq-proposal">Leasing proposal or heads of agreement received? <span class="tq-opt">(optional)</span></label><select id="tq-proposal" name="tenant_proposal_received" disabled><option value="">Select if known</option><option value="proposal">Leasing proposal</option><option value="heads-of-agreement">Heads of agreement</option><option value="both">Both</option><option value="neither">Neither</option><option value="unsure">Not sure yet</option></select></div>
+              <div class="field" data-tq="negotiate" hidden><label for="tq-deadline">Deadline for responding <span class="tq-opt">(optional)</span></label><input id="tq-deadline" name="tenant_response_deadline" type="text" maxlength="200" placeholder="For example, 22 January 2027" disabled /></div>
             </div>
           </details>
-          <button type="submit" class="form-submit" data-cta="tenant-rep-form-submit">Discuss My Lease</button>
+          <button type="submit" class="form-submit" data-cta="tenant-rep-form-submit">Discuss My Premises</button>
           <div class="tq-status" id="tq-status" role="alert"></div>
           <p class="form-note">No obligation. Nick responds personally within one business day.</p>
           <p class="tq-privacy rc-ai-notice">By submitting, you agree to Represent Commercial contacting you about this enquiry. This does not subscribe you to a newsletter. We may use AI tools to help manage and respond to your enquiry. See our <a href="/privacy#website-enquiries" target="_blank" rel="noopener" aria-label="Privacy Policy (opens in a new tab)">Privacy Policy</a>.</p>
@@ -1091,19 +1028,20 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
       </div>
     </div>
   </section>
+<section class="section tr-adviser" data-screen-label="04 Adviser"><div class="container tr-adviser-grid"><picture><source srcset="nick-otoole-headshot.webp" type="image/webp"/><img src="nick-otoole-headshot.jpg" alt="Nick O'Toole, Founder and Director, Represent Commercial" width="200" height="250" loading="lazy"/></picture><div><p class="so-k">Personally led by Nick O’Toole</p><h2 class="so-h2">Owner-side experience. Tenant-side advice.</h2><p>More than 20 years in commercial leasing, asset management and development brings insight into how landlords price incentives and structure terms. You deal directly with Nick, with your solicitor advising on the lease documents.</p><p id="choose-tenant-representative"><a href="/how-to-choose-commercial-tenant-representative">Read our guide to choosing a commercial tenant representative</a>.</p></div></div></section>
 
-  <section class="section section--green" data-screen-label="08 Final CTA">
-    <div class="circle" style="width: 900px; height: 900px; right: -300px;"></div>
-    <div class="container svc-close pr-close" style="position: relative; z-index: 1;">
-      <div class="reveal">
-        <h2 class="h-4" style="color: #fff; margin: 0;">Start with the <span class="italic" style="color: var(--gold);">requirement.</span></h2>
-      </div>
-      <div class="reveal">
-        <p class="lede" style="margin: 0 0 28px; color: rgba(255,255,255,0.82);">Tell Nick what your business needs, when your lease expires and whether you are considering staying or moving.</p>
-        <div class="pr-acts">
-          <a href="#lease-enquiry" class="btn btn--lg btn--gold" data-cta="tenant-rep-final" data-lease="unsure">Discuss My Lease</a>
-        </div>
-        <p class="pr-close__by">Considering buying rather than leasing? See <a href="/buyers-agency-owner-occupiers" style="color: var(--gold);">Buy Business Premises</a> or <a href="/business-premises" style="color: var(--gold);">compare renewing, relocating and buying</a>.</p>
+<section class="section section--light" data-screen-label="06 FAQ">
+    <div class="container">
+      <p class="so-k">Common questions</p>
+      <h2 class="so-h2">Tenant representation in Brisbane</h2>
+      <div class="so-faq">
+        <details class="so-acc"><summary><h3>How do I choose a commercial tenant representative?</h3><span class="so-pm" aria-hidden="true"></span></summary><p>Ask who the representative acts for, how any landlord-paid fee is disclosed, and what is included in the written scope. Compare relevant premises and negotiation experience, local market research, search capability and like-for-like occupancy-cost analysis. Ask how renewal, relocation and buying would be assessed for your business, who leads the work and when fees become payable. Your solicitor should advise on the lease and legal obligations.</p></details>
+        <details class="so-acc"><summary><h3>What is tenant representation?</h3><span class="so-pm" aria-hidden="true"></span></summary><p>A tenant representative acts only for the occupier: defining the requirement, searching on-market and off-market, shortlisting and inspecting, comparing options on total occupancy cost rather than headline rent, negotiating rent, incentive and term, and coordinating the lease documentation with the tenant’s solicitor through to occupation. The <a href="/occupancy-cost">Occupancy Cost Comparison Calculator</a> compares up to three premises on effective annual cost, net of incentives and fitout.</p></details>
+        <details class="so-acc"><summary><h3>How are fees agreed?</h3><span class="so-pm" aria-hidden="true"></span></summary><p>Fee structures vary by engagement and are agreed in writing before work begins. Some engagements are fee-for-service to the tenant; in others the fee is met by the landlord. Either way the arrangement is disclosed at the outset. The initial discussion is complimentary. Advice and representation begin under a separately agreed appointment, with scope and fees confirmed in writing.</p><p>Compare the scope and fee models in our <a href="/how-much-does-a-commercial-tenant-representative-cost-brisbane">guide to commercial tenant representation fees in Brisbane</a>.</p></details>
+        <details class="so-acc"><summary><h3>Can you help with a renewal alone?</h3><span class="so-pm" aria-hidden="true"></span></summary><p>Yes. You do not need to be planning a move. Represent Commercial can confirm your lease dates, test the landlord’s renewal proposal against market evidence and credible alternatives, and negotiate the renewal terms from the tenant’s side.</p></details>
+        <details class="so-acc"><summary><h3>Can you negotiate a commercial lease if I have already found premises?</h3><span class="so-pm" aria-hidden="true"></span></summary><p>Yes. You can engage Represent Commercial specifically to assess and negotiate the commercial terms of a proposed lease. This may include reviewing the landlord’s proposal, assessing market evidence, calculating effective rent and occupancy costs, preparing a counterproposal and negotiating directly with the landlord or leasing agent on your behalf. A premises search is not required. Scope and fees are agreed in writing before work begins.</p></details>
+        <details class="so-acc"><summary><h3>Who handles legal documentation?</h3><span class="so-pm" aria-hidden="true"></span></summary><p>Agreed terms are recorded in a heads of agreement, then documented in the lease. We advise on the property and commercial terms and coordinate with your solicitor. Your solicitor advises on the legal documents and obligations. For a retail shop lease in Queensland, the landlord must give you a disclosure statement and the proposed lease at least 7 days before you enter into it.</p></details>
+        <details class="so-acc"><summary><h3>How early should I start?</h3><span class="so-pm" aria-hidden="true"></span></summary><p>Earlier than most occupiers expect. Option dates and notice periods often fall well before expiry, and losing the option removes your main negotiating lever. Where a relocation or fitout is possible, the search, negotiation and works timeline needs to be planned around the expiry rather than compressed into its final months.</p></details>
       </div>
     </div>
   </section>
@@ -1235,25 +1173,30 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
   var done = document.getElementById('tq-done');
   var status = document.getElementById('tq-status');
   if (!form || !done) return;
-  var radios = Array.prototype.slice.call(form.querySelectorAll('input[name="enquiry_type"]'));
+  var choice = form.querySelector('select[name="enquiry_type"]');
   var groups = Array.prototype.slice.call(form.querySelectorAll('[data-tq]'));
   var cta = form.querySelector('[name="cta_clicked"]');
-  var LABELS = { renew: 'Tenant representation (renewing the current lease)', relocate: 'Tenant representation (relocating to leased premises)', unsure: 'Business premises strategy (pathway not yet chosen)' };
+  var LABELS = { renew: 'Tenant representation (renewing the current lease)', relocate: 'Tenant representation (relocating to leased premises)', negotiate: 'Tenant representation (lease negotiation only)', 'make-good': 'Tenant representation (make-good negotiation)', unsure: 'Business premises strategy (pathway not yet chosen)' };
+  var TYPES = { renew: 'Renewal / Renegotiation', relocate: 'Relocation', negotiate: 'Due Diligence / Negotiation', 'make-good': 'Other', unsure: 'Other' };
 
-  function choose(v) { radios.forEach(function (r) { r.checked = (r.value === v); }); sync(); }
+  function choose(v) { choice.value = Object.prototype.hasOwnProperty.call(LABELS, v) ? v : ''; sync(); }
   function sync() {
-    var sel = radios.filter(function (r) { return r.checked; })[0];
+    var sel = choice.value ? choice : null;
     groups.forEach(function (g) {
       var on = !!sel && g.getAttribute('data-tq').split(' ').indexOf(sel.value) !== -1;
       g.hidden = !on;
-      Array.prototype.forEach.call(g.querySelectorAll('input'), function (f) { f.disabled = !on; });
+      Array.prototype.forEach.call(g.querySelectorAll('input, select, textarea'), function (f) { f.disabled = !on; });
     });
+    var loc = form.querySelector('label[for="tq-location"]');
+    if (loc) loc.innerHTML = (sel && sel.value === 'negotiate' ? 'Property address or suburb' : 'Current premises or preferred location') + ' <span class="tq-opt">(optional)</span>';
+    var place = form.querySelector('[name="tenant_location"]');
+    if (place) place.placeholder = sel && sel.value === 'negotiate' ? 'Property address or suburb' : 'Currently Acacia Ridge, open to Brisbane south';
   }
-  radios.forEach(function (r) { r.addEventListener('change', sync); });
-  Array.prototype.forEach.call(document.querySelectorAll('a[href="#lease-enquiry"][data-lease]'), function (a) {
+  choice.addEventListener('change', sync);
+  Array.prototype.forEach.call(document.querySelectorAll('a[href="#lease-enquiry"]'), function (a) {
     a.addEventListener('click', function () {
       if (form.hidden || form.style.display === 'none') return;
-      if (a.getAttribute('data-lease')) choose(a.getAttribute('data-lease'));
+      choose(a.getAttribute('data-lease') || '');
       if (cta) cta.value = a.getAttribute('data-cta') || '';
       setTimeout(function () { var f = document.getElementById('tq-first'); try { f.focus({ preventScroll: true }); } catch (e) { f.focus(); } }, 50);
     });
@@ -1276,6 +1219,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
     e.preventDefault();
     if (btn.disabled || sent) return;
     if (!form.reportValidity()) return;
+    if (location.hostname !== 'represent.au') { status.textContent = 'Preview only. Your entries have not been sent or saved.'; return; }
     status.textContent = '';
     btn.disabled = true; btn.textContent = 'Sending…';
     var sid = form.querySelector('[name="website_submission_id"]');
@@ -1288,6 +1232,16 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
     payload.set('name', String(payload.get('first_name') || '').trim());
     var code = payload.get('enquiry_type');
     if (LABELS[code]) payload.set('enquiry_service', LABELS[code]);
+    payload.set('opportunity_type', TYPES[code] || 'Other');
+    // Reuse the existing server's property/detail fields; no new HighLevel fields.
+    payload.set('property_address', String(payload.get('tenant_location') || '').trim());
+    payload.set('lease_expiry', String(payload.get('tenant_expiry') || '').trim());
+    var details = ['Enquiry type: ' + (LABELS[code] || code)];
+    [['Business name', 'business_name'], ['Property / location', 'tenant_location'], ['Lease expiry', 'tenant_expiry'], ['Next option / notice date', 'tenant_option_date'], ['Proposed annual rent ($)', 'tenant_proposed_rent'], ['Proposal / heads of agreement received', 'tenant_proposal_received'], ['Response deadline', 'tenant_response_deadline']].forEach(function (row) {
+      var value = String(payload.get(row[1]) || '').trim();
+      if (value) details.push(row[0] + ': ' + value);
+    });
+    payload.set('message', details.join('\n'));
     payload.set('replyto', String(payload.get('email') || ''));
     payload.delete('redirect');
     var controller = ('AbortController' in window) ? new AbortController() : null;
@@ -1309,6 +1263,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
       done.hidden = false;
       done.setAttribute('role', 'status');
       try { done.focus(); } catch (err) {}
+
     }).catch(function (err) {
       if (timer) clearTimeout(timer);
       if (sent) return;
