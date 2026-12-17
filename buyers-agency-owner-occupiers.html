@@ -853,8 +853,71 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
 .rc-ai-notice a:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:2px}
 .submit-row .privacy.rc-ai-notice{white-space:normal;flex:1 1 240px;max-width:40ch}
 </style>
+<style id="buyer-compact-draft">
+.buyer-cards,.buyer-checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:30px}
+.buyer-cards .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:15px 28px;line-height:1.4;max-width:100%;text-align:center;box-sizing:border-box}
+.buyer-cards article{padding:30px;border:1px solid #c9d4cb;border-radius:14px;background:#fff}
+.buyer-cards h3,.buyer-checks h3{font-family:var(--font-body,'DM Sans',sans-serif);font-size:23px;line-height:1.3;letter-spacing:0;text-transform:none;margin:0 0 14px;color:var(--green)}
+.buyer-cards p,.buyer-checks p,.buyer-smsf-copy p{font-size:18px;line-height:1.7;margin:0 0 22px;color:#43534a}
+.buyer-card-link{margin:14px 0 0!important}.buyer-scope{margin-top:28px;line-height:1.8}
+.buyer-checks{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}.buyer-checks h3{font-size:21px}
+.buyer-form-intro .so-h2{font-size:clamp(32px,3vw,46px);line-height:1.12}.buyer-form-intro .pr-p{font-size:18px;line-height:1.75}
+.buyer-smsf{padding-top:20px!important;padding-bottom:28px!important}.buyer-smsf-copy{padding:0 24px 12px}
+.so-faq .so-acc summary h3,.buyer-smsf .so-acc summary h3{font-family:var(--font-body,'DM Sans',sans-serif);font-size:19px;line-height:1.4;text-transform:none;letter-spacing:0}
+.so-faq .so-acc>p{font-size:17px;line-height:1.8}.pr-adv-s{padding-bottom:40px}.buyer-options{padding-bottom:56px}
+@media(max-width:767px){.buyer-cards,.buyer-checks{grid-template-columns:1fr;gap:22px}.buyer-cards article{padding:24px}.buyer-checks article{padding-bottom:12px;border-bottom:1px solid #d4ddd6}.buyer-form-intro{margin-bottom:20px}.buyer-smsf-copy{padding:0 4px 8px}.buyer-cards .btn{white-space:normal}.buyer-options{padding-bottom:36px}}
+</style>
+<style id="buyer-lease-style">/* Match the reviewed Lease or Renew staging design, scoped to this page. */
+.buyer-compact .section{padding:64px 0}
+.buyer-compact .section>.container{width:min(1240px,calc(100% - 80px));margin-inline:auto}
+.buyer-compact .so-hero{padding-top:60px;padding-bottom:48px}
+.buyer-compact .so-hero .pr-offer{font-size:18px;line-height:1.65;max-width:54ch}
+.buyer-compact .so-proof-s{padding:0 40px}
+.buyer-compact .so-proof{padding-top:24px;padding-bottom:24px;gap:16px}
+.buyer-compact .so-proof__k{font-size:15px;line-height:1.5}
+.buyer-compact .so-h2{font-size:clamp(32px,3.4vw,44px);line-height:1.08;letter-spacing:.015em;max-width:25ch;margin-bottom:20px}
+.buyer-cards{gap:24px;margin-top:28px}
+.buyer-cards article{display:flex;flex-direction:column;align-items:flex-start;background:#fff;border:1px solid #d7dfd8;border-top:3px solid var(--gold);border-radius:12px;padding:30px;min-width:0}
+.buyer-cards .buyer-card-k{font-family:var(--f-body);font-size:14px;font-weight:700;line-height:1.5;color:#665018;margin:0 0 10px}
+.buyer-cards h3{font-family:var(--f-display);font-weight:700;text-transform:uppercase;letter-spacing:.015em;font-size:32px;line-height:1.12;color:var(--green);margin:0 0 16px;max-width:25ch}
+.buyer-cards p{font-family:var(--f-body);font-size:17px;line-height:1.65;margin:0 0 20px;color:#34473d}
+.buyer-cards .buyer-card-link,.buyer-cards a:not(.btn){font-size:15px;line-height:1.6}
+.buyer-cards .btn{margin-top:auto;padding:14px 22px;min-height:48px;font-size:16px;line-height:1.4;white-space:normal;text-align:left;max-width:100%;box-sizing:border-box}
+.buyer-scope{font-size:16px;line-height:1.65;max-width:90ch;margin-top:28px}
+.buyer-compact #enquiry{background:var(--cream,#f7f7f3)}
+.buyer-compact #enquiry .pr-main{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:start;max-width:none}
+.buyer-compact #enquiry .pr-p{font-size:18px;line-height:1.65}
+.buyer-compact #enquiry .pr-fine{font-size:16px;line-height:1.65}
+.buyer-compact .isf-card{width:100%;max-width:none;box-sizing:border-box;margin:0;padding:28px;background:#fff}
+.buyer-compact #isf-form .field label{font-family:var(--f-body);font-size:14px;line-height:1.5;letter-spacing:.025em;text-transform:none}
+.buyer-compact #isf-form .field input,.buyer-compact #isf-form .field select{font-size:16px;line-height:1.5;min-height:48px}
+.buyer-compact .pr-adv{display:grid;grid-template-columns:180px minmax(0,660px);gap:40px;align-items:center}
+.buyer-compact .pr-adv picture{max-width:180px;overflow:hidden;border-radius:12px}
+.buyer-compact .pr-adv img{display:block;width:100%;height:auto}
+.buyer-compact .pr-adv p{font-size:17px;line-height:1.65;color:#34473d}
+.buyer-compact .pr-adv h2{font-size:clamp(32px,3.4vw,44px);line-height:1.08;max-width:25ch;margin-bottom:20px}
+.buyer-compact .so-acc summary h3{font-family:var(--f-body);font-size:18px;line-height:1.5;text-transform:none;letter-spacing:0;font-weight:600}
+.buyer-compact .so-acc summary{padding:20px 0;gap:20px;align-items:center}
+.buyer-compact .so-acc p{font-family:var(--f-body);font-size:17px;line-height:1.7;max-width:76ch}
+.buyer-cards a:focus-visible{outline:3px solid var(--green);outline-offset:4px}
+@media(max-width:800px){
+ .buyer-compact .section{padding:44px 0}
+ .buyer-compact .section>.container{width:calc(100% - 40px)}
+ .buyer-compact .so-hero{padding:48px 20px 36px}
+ .buyer-compact .so-proof-s{padding:0 20px}
+ .buyer-compact .so-proof{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:20px}
+ .buyer-compact .so-proof__k{font-size:14px;line-height:1.5}
+ .buyer-cards{grid-template-columns:minmax(0,1fr);gap:16px}
+ .buyer-cards article{padding:24px}.buyer-cards h3{font-size:30px;line-height:1.12}.buyer-cards p{font-size:16px;line-height:1.65}
+ .buyer-compact #enquiry .pr-main{grid-template-columns:minmax(0,1fr);gap:28px}
+ .buyer-compact .isf-card{padding:24px 20px}
+ .buyer-compact .pr-adv{grid-template-columns:112px minmax(0,1fr);gap:24px;align-items:start}
+ .buyer-compact .pr-adv>div{min-width:0}.buyer-compact .pr-adv h2{font-size:30px}.buyer-compact .pr-adv p{font-size:16px}
+}
+@media(max-width:560px){.buyer-compact .pr-adv{grid-template-columns:minmax(0,1fr)}.buyer-compact .pr-adv picture{max-width:112px}.buyer-compact .so-acc summary h3{font-size:17px}.buyer-compact .so-hero .pr-offer{font-size:17px}}
+</style>
 </head>
-<body>
+<body class="buyer-compact">
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1090298970505526&amp;ev=PageView&amp;noscript=1" alt="" /></noscript>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 
@@ -877,7 +940,6 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
 </header>
 
 <main id="main-content" tabindex="-1">
-
   <section class="so-hero" data-screen-label="01 Hero">
     <div class="so-hero__img">
       <picture>
@@ -892,7 +954,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
         <p class="svc-h1">Buyer Representation · Brisbane &amp; South East Queensland</p>
         <h1 class="brandline h-1">Commercial buyer’s agent for business premises <span class="italic" style="color: var(--gold);">in Brisbane.</span></h1>
         <hr class="gold-rule" style="margin-bottom: 28px;" />
-        <p class="pr-offer">Find premises that fit your business, and test the purchase before you commit. Nick O’Toole personally leads the search, assesses each property against the business requirement and negotiates the purchase for established businesses in Brisbane and South East Queensland, with scope and fees confirmed in writing.</p>
+        <p class="pr-offer">Find the right premises for your business. Nick O’Toole leads the search, assesses the property and negotiates the purchase on your behalf.</p>
         <div class="pr-acts">
           <a href="#enquiry" class="btn btn--lg btn--gold" data-cta="buyers-agency-owner-occupiers-hero">Discuss My Purchase</a>
           <a href="/lease-vs-buy" class="btn btn--lg btn--outline" data-cta="owner-occupier-lease-vs-buy">Compare leasing and buying</a>
@@ -910,114 +972,26 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
     </ul>
   </section>
 
-  <section class="section" id="service-options" style="scroll-margin-top: 84px;" data-screen-label="02a Buyer representation">
+  <section class="section buyer-options" id="service-options" data-screen-label="03 Buyer representation">
     <div class="container">
-      <div class="svc-lead reveal" style="max-width: 820px;">
-        <p class="so-k">Buyer representation</p>
-        <h2 class="so-h2">Nick represents your business through the purchase.</h2>
-<p class="pr-p">Understand the role, scope and fees in our <a href="/what-does-a-commercial-buyers-agent-do">guide to what a commercial buyer’s agent does</a>.</p>
-        <p class="pr-p">He compares the options, tests the costs and negotiates for your business. Under an agreed appointment, that covers the acquisition work the purchase needs: defining the requirements, finding suitable premises where needed, assessing the property, and negotiating and coordinating the purchase alongside your solicitor and other advisers. The selling agent acts for the vendor. Represent Commercial acts for the buyer, never the vendor.</p>
-        <p class="pr-p">The written appointment sets out the work included, such as sourcing, inspections, due diligence coordination and negotiation. Specialist legal, planning, building, valuation, tax and finance advice remains with the relevant advisers.</p>
-        <div class="pr-acts" style="margin-top: 28px;"><a href="#enquiry" class="btn btn--lg btn--green" data-support="full" data-cta="buyers-agency-owner-occupiers-svc-full">Discuss Buyer Representation</a></div>
-        <p class="pr-fine" style="margin-top: 16px;">Already found a property? Nick can represent the business from its current stage. <a class="so-link" href="#already-found">See how that works</a>.</p>
+      <p class="so-k">Buying for your business</p>
+      <h2 class="so-h2">A search to start. Or a property already found.</h2>
+      <div class="buyer-cards">
+        <article><p class="buyer-card-k">Start a property search</p><h3>Find the right premises</h3><p>Define your requirements, compare suitable properties and negotiate the purchase. Nick represents your business, never the vendor.</p><a href="#enquiry" class="btn btn--lg btn--green" data-support="full" data-cta="buyers-agency-owner-occupiers-svc-full">Discuss My Purchase</a></article>
+        <article><p class="buyer-card-k">Already found premises?</p><h3>Assess and negotiate the purchase</h3><p>Bring Nick in from your current stage to assess the property and negotiate the purchase. There is no need to start the search again.</p><a href="#enquiry" class="btn btn--lg btn--green" data-support="full" data-cta="buyers-agency-owner-occupiers-already-found">Discuss My Purchase</a></article>
       </div>
-    </div>
-  </section>
-
-  <section class="section section--light" data-screen-label="03 When businesses buy">
-    <div class="container">
-      <div class="svc-lead reveal" style="margin-bottom: 40px; max-width: 820px;">
-        <p class="so-k">Why businesses engage us</p>
-        <h2 class="so-h2">The purchase decision usually starts here</h2>
-        <p class="pr-p">The selling agent acts for the vendor. These are the points at which buyer-side advice is most useful.</p>
-      </div>
-      <div class="prob-grid prob-grid--3 reveal">
-        <article class="prob"><div class="prob__ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/><path d="M12 14v3l2 1"/></svg></div><h3>Your lease is approaching expiry</h3><p>An option or expiry date brings the question of ownership into focus. A purchase needs time for the search, due diligence, settlement and fit-out.</p></article>
-        <article class="prob"><div class="prob__ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 7 13.5 15.5 8.5 10.5 2 17"/><path d="M16 7h6v6"/></svg></div><h3>The business needs different premises</h3><p>More space, a better layout, room to grow or a permanent location. The brief needs to reflect where the business is heading, as well as how it operates now.</p></article>
-        <article class="prob"><div class="prob__ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></div><h3>You are considering a purchase or have found a property</h3><p>Whether you are weighing ownership against leasing or have a building in mind, the questions are what it will cost to make it work, what the evidence shows and what to check before committing.</p></article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--deep so-dk" data-screen-label="04 Process">
-    <div class="circle" style="width: 900px; height: 900px; right: -300px;"></div>
-    <div class="container" style="position: relative; z-index: 1;">
-      <p class="so-k">The engagement</p>
-      <h2 class="so-h2">Define · Search · Assess · Acquire</h2>
-      <ol class="so-scope so-scope--4 reveal" style="margin-top:0;">
-        <li><span class="svc-ic svc-ic--dk" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg></span><p class="so-scope__n">01 · DEFINE</p><h3>Set the premises brief</h3><p>Agree a written premises brief based on your operational requirements, preferred locations, budget and timing, including existing lease commitments and any planned relocation.</p></li>
-        <li><span class="svc-ic svc-ic--dk" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span><p class="so-scope__n">02 · SEARCH</p><h3>Find and compare suitable options</h3><p>Search and shortlist properties against the agreed brief, including on-market opportunities and appropriate direct approaches.</p></li>
-        <li><span class="svc-ic svc-ic--dk" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span><p class="so-scope__n">03 · ASSESS</p><h3>Test the property and the purchase</h3><p>Assess operational fit, market evidence, ownership costs and future flexibility. Coordinate specialist investigations with your solicitor and relevant consultants.</p></li>
-        <li><span class="svc-ic svc-ic--dk" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m18 5-2.414-2.414A2 2 0 0 0 14.172 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2"/><path d="M21.378 12.626a1 1 0 0 0-3.004-3.004l-4.01 4.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"/><path d="M8 18h1"/></svg></span><p class="so-scope__n">04 · ACQUIRE</p><h3>Negotiate and coordinate the purchase</h3><p>Negotiate price and commercial terms, coordinate acquisition milestones and work alongside your advisers through to settlement.</p></li>
-      </ol>
-      <p class="pr-fine" style="color: rgba(255,255,255,0.75);">Business relocation, fit-out and construction are not part of a standard buyer’s agency appointment.</p>
-    </div>
-  </section>
-
-  <section class="section section--light" id="what-nick-assesses" data-screen-label="05 What Nick assesses">
-    <div class="container">
-      <div class="svc-lead reveal" style="margin-bottom: 36px; max-width: 820px;">
-        <p class="so-k">Before you commit</p>
-        <h2 class="so-h2">Test the property and the purchase.</h2>
-        <p class="pr-p">A good price does not make the wrong building suitable. Six questions test whether a property is worth buying for the business.</p>
-      </div>
-      <div class="ba-scope reveal">
-        <div class="ba-ic-item"><span class="svc-ic svc-ic--sm" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M22 8.35V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.35A2 2 0 0 1 3.26 6.5l8-3.2a2 2 0 0 1 1.48 0l8 3.2A2 2 0 0 1 22 8.35Z"/><path d="M6 18h12"/><path d="M6 14h12"/><rect width="12" height="12" x="6" y="10"/></svg></span><strong>Operational fit</strong>Access, loading, power, parking and a usable layout for how the business operates, with room to grow.</div>
-        <div class="ba-ic-item"><span class="svc-ic svc-ic--sm" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg></span><strong>Permitted use and constraints</strong>Zoning, flood, strata and other property-specific constraints, for confirmation by your solicitor and town planner.</div>
-        <div class="ba-ic-item"><span class="svc-ic svc-ic--sm" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg></span><strong>Price and evidence</strong>Comparable sales and vendor price expectations, with allowance for the works the business needs before it can move in.</div>
-        <div class="ba-ic-item"><span class="svc-ic svc-ic--sm" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/></svg></span><strong>Ownership costs</strong>Outgoings, building condition and likely capital expenditure over the period the business expects to own the property.</div>
-        <div class="ba-ic-item"><span class="svc-ic svc-ic--sm" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg></span><strong>Timing and possession</strong>Vacant possession and settlement against your current lease, notice periods and fit-out.</div>
-        <div class="ba-ic-item"><span class="svc-ic svc-ic--sm" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></span><strong>Future flexibility</strong>Likely leasing demand and resale appeal if the business relocates, grows or changes direction.</div>
-      </div>
-      <p class="pr-fine">Legal, planning, building, valuation, tax and finance conclusions come from your solicitor and the relevant consultants and advisers. Read <a class="so-link" href="/how-to-avoid-buying-the-wrong-commercial-property">how to avoid buying the wrong premises</a>, or compare the options with the <a class="so-link" href="/lease-vs-buy">Lease vs Buy Calculator</a> and <a class="so-link" href="/guide-lease-vs-buy">Lease vs Buy guide</a>.</p>
-    </div>
-  </section>
-
-  <section class="section pr-adv-s" data-screen-label="06 Adviser">
-    <div class="container">
-      <div class="pr-adv reveal">
-        <picture><source srcset="nick-otoole-headshot.webp" type="image/webp" /><img src="nick-otoole-headshot.jpg" alt="Nick O'Toole, Founder and Director, Represent Commercial" width="200" height="250" loading="lazy" /></picture>
-        <div>
-          <p class="pr-h">Your buyer’s agent</p>
-          <h2>Personally led by Nick O’Toole</h2>
-          <p class="pr-adv__role">Founder &amp; Director, Represent Commercial</p>
-          <p class="pr-p">Nick brings more than 20 years of owner-side experience across acquisitions, leasing, asset management and development. He considers both how the premises will work for your business and how the property stands up as a commercial asset. You deal directly with Nick throughout the acquisition, with your accountant, broker, solicitor and other advisers involved where required.</p>
-          <div class="pr-adv__links">
-            <a href="/about">About Nick O’Toole</a>
-            <a href="tel:+61401825999" data-location="buyers-agency-owner-occupiers-adviser">Call Nick on 0401 825 999</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--green so-dk" id="smsf" data-screen-label="07 Buying through an SMSF">
-    <div class="circle" style="width: 900px; height: 900px; right: -300px;"></div>
-    <div class="container so-roles" style="position: relative; z-index: 1;">
-      <div>
-        <p class="so-k">Buying through an SMSF</p>
-        <h2 class="so-h2">The property expertise, on your side</h2>
-        <p class="so-p">Some business owners buy their premises through a self-managed super fund. Represent Commercial focuses on the premises and the acquisition, while your qualified advisers assess the SMSF strategy and structure.</p>
-      </div>
-      <aside class="so-adv" aria-labelledby="oo-adv-h">
-        <h3 id="oo-adv-h">Your advisers confirm the SMSF pathway</h3>
-        <p>Before committing, your SMSF adviser and accountant should confirm suitability, fund strategy and tax implications. Your broker or lender confirms borrowing capacity, and your solicitor advises on ownership and contract structure.</p>
-        <hr class="so-adv__rule" />
-        <p>Where eligible business real property is leased to a related business, the arrangement must satisfy the applicable SMSF rules, including arm’s length terms and market rent.</p>
-      </aside>
+      <p class="pr-fine buyer-scope">Scope and fees are agreed in writing before appointment. Specialist legal, planning, building, valuation, tax and finance advice stays with your advisers. <a href="/what-does-a-commercial-buyers-agent-do">What does a commercial buyer’s agent do?</a></p>
     </div>
   </section>
 
   <section class="section ba-form-s" id="enquiry" aria-labelledby="isf-heading" style="scroll-margin-top:88px;" data-screen-label="08 Initial discussion">
     <div class="container pr-main">
-      <div class="svc-lead reveal">
-        <p class="so-k">What the discussion covers</p>
-        <ol class="pr-steps">
-          <li><span>01</span><div><strong style="display:block; color: var(--green);">Premises direction</strong>Clarify the location, space, access and practical requirements that matter most to your business.</div></li>
-          <li><span>02</span><div><strong style="display:block; color: var(--green);">Purchase readiness</strong>Identify the funding, adviser input and timing dependencies to resolve before committing.</div></li>
-          <li><span>03</span><div><strong style="display:block; color: var(--green);">Practical next steps</strong>Starting a search, a property you have found, or first comparing buying with leasing.</div></li>
-        </ol>
-        <div class="isf-next ba-next"><h3>What happens next?</h3><p>Nick responds personally within one business day to arrange a complimentary initial discussion. We act for the buyer, never the vendor.</p><p>Advice and representation begin under a separately agreed appointment, with scope and fees confirmed in writing.</p><p>SMSF structure, tax position and borrowing should be confirmed with your accountant, licensed financial adviser and lender.</p></div>
+      <div class="svc-lead reveal buyer-form-intro">
+        <p class="so-k">Your next premises</p>
+        <h2 class="so-h2">Make your next move with a buyer’s agent on your side.</h2>
+        <p class="pr-p">Tell Nick what your business needs, or share a property you have found. He’ll review your enquiry and respond personally within one business day to arrange an initial discussion.</p>
+        <p class="pr-p">Compare the purchase, the practical requirements and your options if the business grows or moves.</p>
+        <p class="pr-fine">The initial discussion is complimentary. Advice and representation begin under a separate written appointment.</p>
       </div>
       <div class="ba-form-col">
     <div class="isf-card" id="isf-card">
@@ -1082,6 +1056,35 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
     </div>
   </section>
 
+  <section class="section section--light" id="what-nick-assesses" data-screen-label="05 Before you commit">
+    <div class="container"><p class="so-k">Before you commit</p><h2 class="so-h2">The right property. The right commercial terms.</h2>
+      <div class="buyer-checks">
+        <article><h3>Will it work for your business?</h3><p>Access, layout, services, permitted use and possession timing, with specialist confirmation where needed.</p></article>
+        <article><h3>Does the purchase stack up?</h3><p>Price evidence, ownership costs, building condition and the works needed before you move in.</p></article>
+        <article><h3>What is your exit strategy?</h3><p>Future leasing demand and resale appeal if your business expands, relocates or changes direction.</p></article>
+      </div>
+      <p class="pr-fine buyer-scope"><a href="/how-to-avoid-buying-the-wrong-commercial-property">Avoid buying the wrong premises</a> · <a href="/guide-lease-vs-buy">Lease vs Buy guide</a> · <a href="/lease-vs-buy">Compare the numbers</a></p>
+    </div>
+  </section>
+
+  <section class="section pr-adv-s" data-screen-label="06 Adviser">
+    <div class="container">
+      <div class="pr-adv reveal">
+        <picture><source srcset="nick-otoole-headshot.webp" type="image/webp" /><img src="nick-otoole-headshot.jpg" alt="Nick O'Toole, Founder and Director, Represent Commercial" width="200" height="250" loading="lazy" /></picture>
+        <div>
+          <p class="pr-h">Your buyer’s agent</p>
+          <h2>Personally led by Nick O’Toole</h2>
+          <p class="pr-adv__role">Founder &amp; Director, Represent Commercial</p>
+          <p class="pr-p">More than 20 years of owner-side experience across acquisitions, leasing, asset management and development. You deal directly with Nick, working alongside your accountant, broker, solicitor and other advisers.</p>
+          <div class="pr-adv__links">
+            <a href="/about">About Nick O’Toole</a>
+            <a href="tel:+61401825999" data-location="buyers-agency-owner-occupiers-adviser">Call Nick on 0401 825 999</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="section section--light" data-screen-label="09 FAQ">
     <div class="container">
       <p class="so-k">Common questions</p>
@@ -1097,23 +1100,6 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
       </div>
     </div>
   </section>
-
-  <section class="section section--green" data-screen-label="10 Final CTA">
-    <div class="circle" style="width: 900px; height: 900px; right: -300px;"></div>
-    <div class="container svc-close pr-close" style="position: relative; z-index: 1;">
-      <div class="reveal">
-        <h2 class="h-4" style="color: #fff; margin: 0;">Ready to explore owning your next <span class="italic" style="color: var(--gold);">premises?</span></h2>
-      </div>
-      <div class="reveal">
-        <p class="lede" style="margin: 0 0 28px; color: rgba(255,255,255,0.82);">Discuss what your business needs, what to consider before buying and the next steps towards a suitable purchase.</p>
-        <div class="pr-acts">
-          <a href="#enquiry" class="btn btn--lg btn--gold" data-cta="buyers-agency-owner-occupiers-final">Discuss My Premises Purchase</a>
-        </div>
-        <p class="pr-close__by">We act for the buyer, never the vendor.</p>
-      </div>
-    </div>
-  </section>
-
 </main>
 
 <footer class="site-footer">
