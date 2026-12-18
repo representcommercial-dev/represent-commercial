@@ -454,6 +454,20 @@
   outline-offset: 4px;
 }
 </style>
+<style>
+#example .lease-offers{display:table;width:100%;min-width:0;border-collapse:collapse;table-layout:fixed;font:400 16px/1.4 var(--f-body);color:#143b2d;font-variant-numeric:tabular-nums}
+#example .lease-offers :is(th,td){box-sizing:border-box;padding:15px 14px;border:1px solid #ccd9d1;vertical-align:middle;text-align:right;white-space:nowrap}
+#example .lease-offers th:first-child{width:44%;text-align:left;white-space:normal;font-weight:500}
+#example .lease-offers thead th{background:#004225;color:white;font-weight:700;border-color:#35664f}
+#example .lease-offers tbody tr:nth-child(even){background:#f4f7f5}
+#example .lease-offers tbody tr:nth-last-child(-n+2)>*{font-weight:700;background:#edf4ef;color:#004225}
+#example .lease-offers tbody tr:last-child>*{border-top:2px solid #b59856;background:#e0ece4}
+@media(max-width:550px){
+ #example .lease-offers{font-size:clamp(13px,3.7vw,16px)}
+ #example .lease-offers :is(th,td){padding:11px 5px}
+ #example .lease-offers th:first-child{width:40%}
+}
+</style>
 </head>
 <body>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1090298970505526&amp;ev=PageView&amp;noscript=1" alt="" /></noscript>
@@ -486,7 +500,7 @@
 <h3>You and your team</h3><p>You can negotiate directly. Decide who will communicate with the agent, what requires your approval and who can sign. If you appoint an adviser partway through, give them the full correspondence so the landlord receives one consistent position.</p></section><section class="ar-sec" id="stage"><h2>What should you do at your stage?</h2><h3>You’ve received a renewal offer</h3><p>Ask your solicitor to check option dates and notice requirements immediately. While those dates are being checked, compare the offer with the cost of <a href="/renew-or-relocate-commercial-premises-brisbane">renewing or relocating</a>. Include downtime, moving costs and the work needed to hand back your existing premises.</p>
 <h3>You’ve found a property yourself</h3><p>You can appoint a representative for negotiation alone. Send the proposal, floor plan, proposed use and your opening deadline. Ask for an assessment of the deal, a counteroffer and a clear limit beyond which you should walk away.</p>
 <h3>You’ve already told the agent you’re interested</h3><p>If there’s any uncertainty about what you’ve agreed, give your solicitor the emails, texts and any signed documents first. Once you know what remains open, your representative can focus on those points.</p></section><section class="ar-sec" id="example"><h2>Which offer would you take on a Brisbane warehouse?</h2><p>Imagine your business needs a 400 m² warehouse. The owner will consider a lower rent or a longer rent-free period. Both proposals start on the same date, run for five years and increase by 4% on each anniversary.</p>
-<div class="tr-table-wrap" tabindex="0" role="region" aria-label="Compare warehouse offers"><table><caption>Hypothetical base rent in Australian dollars, excluding GST and outgoings</caption><thead><tr><th scope="col">Term</th><th scope="col">Offer A</th><th scope="col">Offer B</th></tr></thead><tbody>
+<div class="tr-table-wrap" tabindex="0" role="region" aria-label="Compare warehouse offers"><table class="lease-offers"><caption>Hypothetical base rent in Australian dollars, excluding GST and outgoings</caption><thead><tr><th scope="col">Term</th><th scope="col">Offer A</th><th scope="col">Offer B</th></tr></thead><tbody>
 <tr><th scope="row">Starting annual rent per m²</th><td>$250</td><td>$240</td></tr>
 <tr><th scope="row">Annual face rent</th><td>$100,000</td><td>$96,000</td></tr>
 <tr><th scope="row">Rent-free period at start</th><td>3 months</td><td>1 month</td></tr>
