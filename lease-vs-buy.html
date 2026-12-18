@@ -445,6 +445,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
 .rc-ai-notice a:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:2px}
 .submit-row .privacy.rc-ai-notice{white-space:normal;flex:1 1 240px;max-width:40ch}
 </style>
+<link rel="stylesheet" href="/discovery-booking.v1.css" />
 </head>
 <body class="calc-page">
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1090298970505526&amp;ev=PageView&amp;noscript=1" alt="" /></noscript>
@@ -897,7 +898,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
       <div id="lead-intro">
         <div class="lead-h">Discuss the Result with Nick</div>
         <p class="lead-sub">Only your email is required.</p>
-        <form id="lead-form">
+        <p class="discovery-note">Prefer to talk through the result? <a href="/book-a-call" class="discovery-text-link" data-discovery-call="calculator">Book a Call</a> for a complimentary 20-minute telephone discussion. Or send the enquiry below.</p><form id="lead-form">
           <div class="lead-row">
             <div class="lead-field"><label for="lease-vs-buy-first">First name <span class="lead-opt">(optional)</span></label><input id="lease-vs-buy-first" name="first_name" autocomplete="given-name" autocapitalize="words" /></div>
             <div class="lead-field"><label for="lease-vs-buy-email">Email</label><input id="lease-vs-buy-email" name="email" type="email" autocomplete="email" required /></div>
@@ -1473,5 +1474,6 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
 function g(s,signed){var sign=signed&&/^\s*[-−]/.test(s)?'-':'',c=s.replace(/[^0-9.]/g,''),k=c.indexOf('.');if(k>=0)c=c.slice(0,k+1)+c.slice(k+1).replace(/\./g,'');var parts=c.split('.'),n=parts[0].replace(/^0+(?=\d)/,'').replace(/\B(?=(\d{3})+(?!\d))/g,',');return sign+(parts.length>1?n+'.'+parts[1]:n)}
 document.querySelectorAll('input[inputmode="decimal"]:not([readonly])').forEach(function(el){el.addEventListener('input',function(){rcCaret(el,function(v){return g(v,el.id==='growth')},/,/g)})});})();
 </script>
+<script src="/discovery-booking.v1.js" defer></script>
 </body>
 </html>

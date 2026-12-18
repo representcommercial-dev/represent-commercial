@@ -282,6 +282,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
 .rc-ai-notice a:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:2px}
 .submit-row .privacy.rc-ai-notice{white-space:normal;flex:1 1 240px;max-width:40ch}
 </style>
+<link rel="stylesheet" href="/discovery-booking.v1.css" />
 </head>
 <body>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1090298970505526&amp;ev=PageView&amp;noscript=1" alt="" /></noscript>
@@ -336,7 +337,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
       </div>
 
       <div class="reveal">
-        <div class="form-card" id="form-card">
+        <section class="discovery-contact" aria-labelledby="contact-booking"><h2 id="contact-booking">Prefer to book a call?</h2><p>Choose a time for a complimentary 20-minute telephone discussion. Nick will call you. No written enquiry is required first.</p><a href="/book-a-call" class="btn btn--green" data-discovery-call="contact">Book a Call</a></section><h2 class="h-3" style="color:var(--green);margin-bottom:20px">Send a written enquiry</h2><div class="form-card" id="form-card">
           <form id="appraisal-form" method="POST" action="https://api.web3forms.com/submit">
             <input type="hidden" name="access_key" value="35499d27-a409-4125-9171-b5df6f1dfa97" />
             <input type="hidden" name="redirect" value="https://represent.au/enquiry-received" />
@@ -690,5 +691,6 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
 function g(s){return s.replace(/\d[\d,]*/g,function(m){var d=m.replace(/,/g,'');return d.length>3?d.replace(/\B(?=(\d{3})+(?!\d))/g,','):m})}
 ["budget","cmp_budget"].forEach(function(id){var el=document.getElementById(id);if(el)el.addEventListener('input',function(){rcCaret(el,g,/,/g)})});})();
 </script>
+<script src="/discovery-booking.v1.js" defer></script>
 </body>
 </html>
