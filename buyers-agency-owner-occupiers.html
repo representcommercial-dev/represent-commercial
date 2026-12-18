@@ -916,6 +916,26 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
 }
 @media(max-width:560px){.buyer-compact .pr-adv{grid-template-columns:minmax(0,1fr)}.buyer-compact .pr-adv picture{max-width:112px}.buyer-compact .so-acc summary h3{font-size:17px}.buyer-compact .so-hero .pr-offer{font-size:17px}}
 </style>
+<style id="rc-trust-negotiation">
+/* Compact content only; shared design tokens and existing form behaviours retained. */
+.rc-adv-intro{max-width:72ch;margin:0 0 28px;font-size:18px;line-height:1.65;color:#3E4A44}
+.rc-adv-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 40px;margin:0 0 28px;padding:0;list-style:none}
+.rc-adv-grid li{min-width:0;border-top:2px solid var(--gold,#C9A84C);padding-top:16px}
+.rc-adv-grid h3{font-family:var(--f-body);font-size:19px;font-weight:600;line-height:1.4;text-transform:none;letter-spacing:0;color:var(--green,#004225);margin:0 0 8px}
+.rc-adv-grid p,.rc-adv-close{font-size:17px;line-height:1.65;color:#3E4A44;margin:0;max-width:76ch}
+.rc-adv-close{margin-bottom:24px}
+.rc-adv-actions{display:flex;flex-wrap:wrap;align-items:center;gap:20px 28px;margin-top:24px}
+.rc-adv-actions a:focus-visible,.rc-review a:focus-visible{outline:3px solid #004225;outline-offset:4px}
+.rc-review-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:28px}
+.rc-review{display:flex;flex-direction:column;min-width:0;margin:0;background:#fff;border:1px solid #D6DED4;border-top:3px solid var(--gold,#C9A84C);border-radius:12px;padding:28px}
+.rc-review blockquote{margin:0 0 24px;font-family:var(--f-body);font-size:17px;line-height:1.7;color:#3E4A44}
+.rc-review blockquote p{margin:0}
+.rc-review figcaption{margin-top:auto;font-size:16px;line-height:1.6;color:#004225}
+.rc-review-context{display:block;font-size:14px;color:#48564C;margin:2px 0 14px}
+.rc-review a{font-size:15px;color:#004225;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:900px){.rc-review-grid{grid-template-columns:minmax(0,1fr);gap:16px}}
+@media(max-width:600px){.rc-adv-grid{grid-template-columns:minmax(0,1fr);gap:22px}.rc-adv-intro{font-size:17px}.rc-adv-grid p,.rc-adv-close{font-size:16px}.rc-review{padding:24px}.rc-adv-actions .btn{white-space:normal;text-align:center;max-width:100%}}
+</style>
 </head>
 <body class="buyer-compact">
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1090298970505526&amp;ev=PageView&amp;noscript=1" alt="" /></noscript>
@@ -1056,13 +1076,22 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
     </div>
   </section>
 
-  <section class="section section--light" id="what-nick-assesses" data-screen-label="05 Before you commit">
-    <div class="container"><p class="so-k">Before you commit</p><h2 class="so-h2">The right property. The right commercial terms.</h2>
-      <div class="buyer-checks">
-        <article><h3>Will it work for your business?</h3><p>Access, layout, services, permitted use and possession timing, with specialist confirmation where needed.</p></article>
-        <article><h3>Does the purchase stack up?</h3><p>Price evidence, ownership costs, building condition and the works needed before you move in.</p></article>
-        <article><h3>What is your exit strategy?</h3><p>Future leasing demand and resale appeal if your business expands, relocates or changes direction.</p></article>
-      </div>
+
+
+  <section class="section section--light" id="what-nick-assesses" aria-labelledby="buyer-negotiation-title" data-screen-label="05 Before you commit">
+    <div class="container">
+      <p class="so-k">Before you commit</p>
+      <h2 class="so-h2" id="buyer-negotiation-title">Understand the property. Understand the vendor.</h2>
+      <p class="rc-adv-intro">Assess the price and terms against the property, the market and what your business needs.</p>
+      <ul class="rc-adv-grid">
+        <li><h3>Vendor motivation</h3><p>Understand the seller’s circumstances where evidence is available.</p></li>
+        <li><h3>Comparable sales</h3><p>Assess the asking price against relevant transaction evidence.</p></li>
+        <li><h3>Timing and competition</h3><p>Consider possession timing, lease expiry, competing interest and your ability to transact.</p></li>
+        <li><h3>Long-term fundamentals</h3><p>Assess operational fit, ownership costs and your options to lease or sell if the business grows or moves. Confirm property condition with your specialists.</p></li>
+      </ul>
+      <p class="rc-adv-close">Nick applies his owner-side acquisition and asset management experience to assess the opportunity and represent you through negotiation.</p>
+      <p class="pr-fine buyer-scope">The <a href="/case-studies#stafford">Stafford case study</a> is Nick’s previous owner-side project, not a Represent buyer-client outcome.</p>
+      <div class="rc-adv-actions"><a href="#enquiry" class="btn btn--lg btn--green" data-support="full" data-cta="buyers-agency-owner-occupiers-negotiation">Discuss My Premises Purchase</a></div>
       <p class="pr-fine buyer-scope"><a href="/how-to-avoid-buying-the-wrong-commercial-property">Avoid buying the wrong premises</a> · <a href="/guide-lease-vs-buy">Lease vs Buy guide</a> · <a href="/lease-vs-buy">Compare the numbers</a></p>
     </div>
   </section>
