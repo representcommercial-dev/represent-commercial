@@ -455,9 +455,10 @@
 }
 </style>
 <style>
+#example .lease-offers :is(th,td):not(:first-child){width:28%!important}
 #example .lease-offers{display:table;width:100%;min-width:0;border-collapse:collapse;table-layout:fixed;font:400 16px/1.4 var(--f-body);color:#143b2d;font-variant-numeric:tabular-nums}
 #example .lease-offers :is(th,td){box-sizing:border-box;padding:15px 14px;border:1px solid #ccd9d1;vertical-align:middle;text-align:right;white-space:nowrap}
-#example .lease-offers th:first-child{width:44%;text-align:left;white-space:normal;font-weight:500}
+#example .lease-offers th:first-child{width:44%!important;text-align:left;white-space:normal;font-weight:500}
 #example .lease-offers thead th{background:#004225;color:white;font-weight:700;border-color:#35664f}
 #example .lease-offers tbody tr:nth-child(even){background:#f4f7f5}
 #example .lease-offers tbody tr:nth-last-child(-n+2)>*{font-weight:700;background:#edf4ef;color:#004225}
@@ -465,7 +466,9 @@
 @media(max-width:550px){
  #example .lease-offers{font-size:clamp(13px,3.7vw,16px)}
  #example .lease-offers :is(th,td){padding:11px 5px}
- #example .lease-offers th:first-child{width:40%}
+ #example .lease-offers th:first-child{width:37%!important}
+ #example .lease-offers :is(th,td):not(:first-child){width:31.5%!important}
+ #example .lease-offers :is(th,td){font-size:clamp(13px,3.7vw,16px)!important}
 }
 </style>
 </head>
