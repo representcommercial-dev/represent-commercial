@@ -26,13 +26,21 @@
  button.addEventListener('click',function(e){
   if(!e.isTrusted||slot.querySelector('iframe'))return;
   measure('discovery_call_start','calendar-load');
-  var frame=d.createElement('iframe');frame.src=permanent;
-  frame.title='Book a Premises Discovery Call';frame.id='VKQj045GbpNxvyfeCvTr_1797601050016';
-  frame.style.cssText='width:100%;border:none;';frame.referrerPolicy='no-referrer';
-  // Keep native scrolling available if the vendor resizer cannot run.
-  slot.appendChild(frame);button.hidden=true;status.textContent='Choose a time in the calendar below. Nick will call the number you provide.';
-  status.focus();
-  if(!d.getElementById('discovery-embed-script')){var script=d.createElement('script');script.id='discovery-embed-script';script.src='https://link.msgsndr.com/js/form_embed.js';script.defer=true;script.onerror=function(){status.textContent='If the calendar does not display correctly, use the direct booking link below.';};d.body.appendChild(script);}
+  button.disabled=true;status.textContent='Loading available times…';
+  function mount(){
+   if(slot.querySelector('iframe'))return;
+   var frame=d.createElement('iframe');frame.src=permanent;
+   frame.title='Book a Premises Discovery Call';frame.id='VKQj045GbpNxvyfeCvTr_1797601050016';
+   frame.style.cssText='width:100%;border:none;';frame.referrerPolicy='no-referrer';
+   // Register the vendor message/resizer handlers BEFORE the calendar can load from cache.
+   slot.appendChild(frame);button.hidden=true;status.textContent='Choose a time in the calendar below. Nick will call the number you provide.';status.focus();
+  }
+  var existing=d.getElementById('discovery-embed-script');
+  if(existing){if(existing.dataset.ready==='true')mount();return;}
+  var script=d.createElement('script');script.id='discovery-embed-script';script.src='https://link.msgsndr.com/js/form_embed.js';script.defer=true;
+  script.onload=function(){script.dataset.ready='true';mount();};
+  script.onerror=function(){button.disabled=false;status.textContent='The calendar could not load here. Please use the direct booking link below.';script.remove();status.focus();};
+  d.body.appendChild(script);
  });
  // No postMessage handler: iframe loads, resize messages and clicks cannot confirm a booking.
  // discovery_call_booked is intentionally NOT emitted until an authenticated server-side
