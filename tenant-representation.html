@@ -908,9 +908,29 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
 </style>
 <style id="tenant-expansion-r3">
 /* Expansion is the fifth choice; keep comfortable two-column cards above it. */
-.tenant-compact .tr-service:last-child{grid-column:1/-1}
+.tenant-compact .tr-service:last-child{grid-column:auto}
 .tenant-compact .tr-expansion p:not(.tr-card-k){max-width:78ch}
 @media(max-width:800px){.tenant-compact .tr-service:last-child{grid-column:auto}}
+</style>
+<style id="rc-trust-negotiation">
+/* Compact content only; shared design tokens and existing form behaviours retained. */
+.rc-adv-intro{max-width:72ch;margin:0 0 28px;font-size:18px;line-height:1.65;color:#3E4A44}
+.rc-adv-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 40px;margin:0 0 28px;padding:0;list-style:none}
+.rc-adv-grid li{min-width:0;border-top:2px solid var(--gold,#C9A84C);padding-top:16px}
+.rc-adv-grid h3{font-family:var(--f-body);font-size:19px;font-weight:600;line-height:1.4;text-transform:none;letter-spacing:0;color:var(--green,#004225);margin:0 0 8px}
+.rc-adv-grid p,.rc-adv-close{font-size:17px;line-height:1.65;color:#3E4A44;margin:0;max-width:76ch}
+.rc-adv-close{margin-bottom:24px}
+.rc-adv-actions{display:flex;flex-wrap:wrap;align-items:center;gap:20px 28px;margin-top:24px}
+.rc-adv-actions a:focus-visible,.rc-review a:focus-visible{outline:3px solid #004225;outline-offset:4px}
+.rc-review-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:28px}
+.rc-review{display:flex;flex-direction:column;min-width:0;margin:0;background:#fff;border:1px solid #D6DED4;border-top:3px solid var(--gold,#C9A84C);border-radius:12px;padding:28px}
+.rc-review blockquote{margin:0 0 24px;font-family:var(--f-body);font-size:17px;line-height:1.7;color:#3E4A44}
+.rc-review blockquote p{margin:0}
+.rc-review figcaption{margin-top:auto;font-size:16px;line-height:1.6;color:#004225}
+.rc-review-context{display:block;font-size:14px;color:#48564C;margin:2px 0 14px}
+.rc-review a{font-size:15px;color:#004225;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:900px){.rc-review-grid{grid-template-columns:minmax(0,1fr);gap:16px}}
+@media(max-width:600px){.rc-adv-grid{grid-template-columns:minmax(0,1fr);gap:22px}.rc-adv-intro{font-size:17px}.rc-adv-grid p,.rc-adv-close{font-size:16px}.rc-review{padding:24px}.rc-adv-actions .btn{white-space:normal;text-align:center;max-width:100%}}
 </style>
 </head>
 <body class="tenant-compact">
@@ -967,9 +987,24 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
     </ul>
   </section>
 <section class="section tr-services" aria-labelledby="tr-services-h" data-screen-label="02 Service choices"><div class="container">
-<div class="tr-section-intro"><p class="so-k">Start where you are</p><h2 class="so-h2" id="tr-services-h">What do you need help with?</h2></div><div class="tr-service-grid"><article class="tr-service" id="renew" aria-labelledby="renew-heading"><p class="tr-card-k">Renew your lease</p><h2 id="renew-heading">Commercial lease renewal negotiation</h2><p>Test the landlord’s renewal proposal against market evidence, total occupancy costs and credible alternatives. Negotiate rent, incentives, reviews and flexibility before committing to another term.</p><p class="tr-card-links"><a href="/renew-or-relocate-commercial-premises-brisbane">Commercial lease renewal guide</a></p><a href="#lease-enquiry" class="btn btn--green" data-cta="tenant-rep-renew" data-lease="renew">Discuss My Renewal</a></article><article class="tr-service" id="relocate" aria-labelledby="relocate-heading"><p class="tr-card-k">Find new premises</p><h2 id="relocate-heading">Commercial tenant relocation</h2><p>Define what your business needs, find suitable premises and compare the full cost of moving. Nick handles the search, assessment and commercial negotiation from the tenant’s side.</p><a href="#lease-enquiry" class="btn btn--green" data-cta="tenant-rep-relocate" data-lease="relocate">Discuss My Relocation</a></article><article class="tr-service" id="what-we-negotiate" aria-labelledby="lease-negotiation-heading"><p class="tr-card-k">Already found premises?</p><h2 id="lease-negotiation-heading">Commercial lease negotiation</h2><p>Engage Nick to assess a leasing proposal, heads of agreement or indicative terms and negotiate directly with the landlord or leasing agent. A premises search is not required.</p><p class="tr-card-links"><a href="/how-to-calculate-commercial-rent">How to calculate commercial rent</a></p><p class="tr-card-links"><a href="/effective-rent">Effective rent calculator</a> · <a href="/occupancy-cost">Occupancy cost calculator</a></p><a href="#lease-enquiry" class="btn btn--green" data-cta="tenant-rep-negotiate" data-lease="negotiate">Discuss My Lease Negotiation</a></article><article class="tr-service tr-expansion" id="expand" aria-labelledby="expand-heading"><p class="tr-card-k">Growing your business?</p><h2 id="expand-heading">Commercial premises expansion</h2><p>Need more production space, larger premises or an additional site? Nick can assess the space your business needs, compare the full occupancy costs and negotiate the commercial terms, with timing planned around your operations.</p><a href="#lease-enquiry" class="btn btn--green" data-cta="tenant-rep-expand" data-lease="relocate">Discuss My Expansion</a></article><article class="tr-service" id="make-good" aria-labelledby="make-good-heading"><p class="tr-card-k">Leaving your premises</p><h2 id="make-good-heading">Commercial lease make-good negotiation</h2><p>Assess the landlord’s proposed scope, compare the practical costs and negotiate the commercial position alongside your solicitor and any building consultant you engage.</p><p class="tr-card-links"><a href="/commercial-lease-make-good-negotiation-brisbane">Read the make-good guide</a></p><a href="#lease-enquiry" class="btn btn--green" data-cta="tenant-rep-make-good" data-lease="make-good">Discuss My Make-Good</a></article></div></div></section>
+<div class="tr-section-intro"><p class="so-k">Start where you are</p><h2 class="so-h2" id="tr-services-h">What do you need help with?</h2></div><div class="tr-service-grid"><article class="tr-service" id="renew" aria-labelledby="renew-heading"><p class="tr-card-k">Renew your lease</p><h2 id="renew-heading">Commercial lease renewal negotiation</h2><p>Test the landlord’s renewal proposal against market evidence, total occupancy costs and credible alternatives. Negotiate rent, incentives, reviews and flexibility before committing to another term.</p><p class="tr-card-links"><a href="/renew-or-relocate-commercial-premises-brisbane">Commercial lease renewal guide</a></p><a href="#lease-enquiry" class="btn btn--green" data-cta="tenant-rep-renew" data-lease="renew">Discuss My Renewal</a></article><article class="tr-service" id="relocate" aria-labelledby="relocate-heading"><p class="tr-card-k">Find new premises</p><h2 id="relocate-heading">Commercial tenant relocation</h2><p>Define what your business needs, find suitable premises and compare the full cost of moving. Nick handles the search, assessment and commercial negotiation from the tenant’s side.</p><a href="#lease-enquiry" class="btn btn--green" data-cta="tenant-rep-relocate" data-lease="relocate">Discuss My Relocation</a></article><article class="tr-service" id="what-we-negotiate" aria-labelledby="lease-negotiation-heading"><p class="tr-card-k">Already found premises?</p><h2 id="lease-negotiation-heading">Commercial lease negotiation</h2><p>Engage Nick to assess a leasing proposal, heads of agreement or indicative terms and negotiate directly with the landlord or leasing agent. A premises search is not required.</p><p class="tr-card-links"><a href="/how-to-calculate-commercial-rent">How to calculate commercial rent</a></p><p class="tr-card-links"><a href="/effective-rent">Effective rent calculator</a> · <a href="/occupancy-cost">Occupancy cost calculator</a></p><a href="#lease-enquiry" class="btn btn--green" data-cta="tenant-rep-negotiate" data-lease="negotiate">Discuss My Lease Negotiation</a></article><article class="tr-service tr-expansion" id="expand" aria-labelledby="expand-heading"><p class="tr-card-k">Growing your business?</p><h2 id="expand-heading">Commercial premises expansion</h2><p>Need more production space, larger premises or an additional site? Nick can assess the space your business needs, compare the full occupancy costs and negotiate the commercial terms, with timing planned around your operations.</p><a href="#lease-enquiry" class="btn btn--green" data-cta="tenant-rep-expand" data-lease="relocate">Discuss My Expansion</a></article></div></div></section>
+<section class="section section--light" id="negotiation-advantage" aria-labelledby="negotiation-advantage-title">
+  <div class="container">
+    <p class="so-k">Your negotiating position</p>
+    <h2 class="so-h2" id="negotiation-advantage-title">Understand what motivates the landlord.</h2>
+    <p class="rc-adv-intro">Commercial lease negotiations are about more than the headline rent. Understanding the landlord’s position helps identify where negotiating leverage exists.</p>
+    <ul class="rc-adv-grid">
+      <li><h3>Vacancy risk</h3><p>The cost and uncertainty of replacing a tenant.</p></li>
+      <li><h3>Market evidence</h3><p>Comparable rents, incentives and current leasing conditions.</p></li>
+      <li><h3>Credible alternatives</h3><p>The genuine alternatives available to your business.</p></li>
+      <li><h3>Lease economics</h3><p>How incentives, reviews, lease duration and flexibility affect the landlord’s return.</p></li>
+    </ul>
+    <p class="rc-adv-close">Nick brings more than 20 years of owner-side commercial property experience to the negotiation, focusing on your total occupancy costs and commercial terms while recognising the importance of the ongoing landlord-tenant relationship.</p>
+    <a href="#lease-enquiry" class="btn btn--lg btn--green" data-cta="tenant-rep-negotiation-advantage" data-lease="negotiate">Discuss My Lease Negotiation</a>
+  </div>
+</section>
 <section class="section section--light" id="lease-enquiry" aria-labelledby="tq-h" data-screen-label="07b Lease enquiry">
-    <div class="container pr-main">
+    <div class="container pr-main" id="make-good" style="scroll-margin-top:96px;">
       <div class="svc-lead">
         <p class="so-k">Tenant representation</p>
         <h2 class="so-h2" id="tq-h">Discuss your lease.</h2>
