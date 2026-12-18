@@ -72,7 +72,7 @@
     var timer = controller ? setTimeout(function () { controller.abort(); }, 20000) : null;
     fetch('https://api.web3forms.com/submit', {
       method: 'POST', headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
+      body: JSON.stringify(window.rcEnquiryContext ? window.rcEnquiryContext.prepare(payload, form) : payload),
       signal: controller ? controller.signal : undefined
     }).then(function (r) {
       var type = r.headers.get('content-type') || '';
@@ -115,7 +115,7 @@
     }).catch(function (err) {
       if (timer) clearTimeout(timer);
       if (confirmed) { console.error('Post-submit step failed:', err); return; }
-      fail(err && err.name === 'AbortError' ? UNCERTAIN : FAIL);
+      fail(UNCERTAIN);
     });
   });
 })();

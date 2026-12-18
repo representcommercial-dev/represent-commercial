@@ -275,6 +275,8 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
 </style>
 </head>
 <body>
+<script src="/rc-enquiry-context.v1.js"></script>
+
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1090298970505526&amp;ev=PageView&amp;noscript=1" alt="" /></noscript>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 
@@ -310,7 +312,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
 <section class="section section--green" data-screen-label="Article enquiry"><div class="container ar-enq ar-close" id="enquiry">
 <div class="ar-enq__intro"><div class="eyebrow eyebrow--gold">Commercial property management</div><h2>Considering changing property managers?</h2><p>Tell Nick about your property, your current arrangements and what you would like improved.</p><div class="ar-enq__call"><span>Prefer to call?</span><a href="tel:+61401825999" data-location="article-enquiry">0401 825 999</a></div><p class="tagline">Exclusively on your side of the table.</p></div>
 <div class="ar-form" id="mgmt-card">
-<form id="mgmt-form" method="POST" action="https://api.web3forms.com/submit" novalidate>
+<form id="mgmt-form" method="POST" action="https://api.web3forms.com/submit" novalidate data-clarity-mask="true">
 <input type="hidden" name="access_key" value="35499d27-a409-4125-9171-b5df6f1dfa97" />
 <input type="hidden" name="subject" value="Property management enquiry (changing managers article), Represent Commercial" />
 <input type="hidden" name="from_name" value="Represent Commercial Website" />
@@ -474,7 +476,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
   })();
 </script>
 <noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
-<script src="rc-attribution.v1.js"></script>
+<script src="rc-attribution.v1.js?enquiry-audit=20261218"></script>
 <script src="rc-events.v3.js"></script>
 <script>
 // Management-switch article enquiry (2026-11-09). Web3Forms (enquiries@represent.au) first; /api/website-lead
@@ -539,7 +541,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
     var timer = controller ? setTimeout(function () { controller.abort(); }, 20000) : null;
     fetch('https://api.web3forms.com/submit', {
       method: 'POST', headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
+      body: JSON.stringify(window.rcEnquiryContext ? window.rcEnquiryContext.prepare(payload, form) : payload),
       signal: controller ? controller.signal : undefined
     }).then(function (r) {
       var type = r.headers.get('content-type') || '';

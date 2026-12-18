@@ -508,6 +508,8 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
 </style>
 </head>
 <body>
+<script src="/rc-enquiry-context.v1.js"></script>
+
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1090298970505526&amp;ev=PageView&amp;noscript=1" alt="" /></noscript>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <div class="tr-draft" id="tr-draft" hidden>Draft for review. The enquiry form is in preview mode and does not send.</div>
@@ -543,7 +545,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
         <div class="ba-intro" style="align-items:center;"><picture><source srcset="nick-otoole-headshot.webp" type="image/webp" /><img src="nick-otoole-headshot.jpg" alt="Nick O’Toole, Founder and Director, Represent Commercial" width="96" height="120" fetchpriority="high" decoding="async" /></picture><p class="ba-intro__p" style="font-size:15.5px;"><strong style="color:#fff;">Nick O’Toole</strong> · Founder &amp; Director<br />20+ years’ commercial property experience.</p></div>
       </div>
       <div class="ba-hero__form"><div class="form-card ba-form" id="enquiry">
-        <form id="tr-form" method="POST" action="https://api.web3forms.com/submit">
+        <form id="tr-form" method="POST" action="https://api.web3forms.com/submit" data-clarity-mask="true">
           <input type="hidden" name="access_key" value="35499d27-a409-4125-9171-b5df6f1dfa97" />
           <input type="hidden" name="subject" value="Tenant representation enquiry (Brisbane campaign), Represent Commercial" />
           <input type="hidden" name="from_name" value="Represent Commercial Website" />
@@ -740,7 +742,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
   </div>
 </footer>
 
-<script src="rc-attribution.v1.js"></script>
+<script src="rc-attribution.v1.js?enquiry-audit=20261218"></script>
 <script src="rc-events.v3.js"></script>
 <script>
 // PRODUCTION: sends only when the hostname is exactly represent.au. Every other host (including Cloudflare deployment URLs and staging) stays in preview mode.
@@ -826,7 +828,7 @@ window.rcTrack = function (name, params) {
     var timer = controller ? setTimeout(function () { controller.abort(); }, 20000) : null;
     fetch('https://api.web3forms.com/submit', {
       method: 'POST', headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
+      body: JSON.stringify(window.rcEnquiryContext ? window.rcEnquiryContext.prepare(payload, form) : payload),
       signal: controller ? controller.signal : undefined
     }).then(function (r) {
       var type = r.headers.get('content-type') || '';

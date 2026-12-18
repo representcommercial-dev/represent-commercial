@@ -252,6 +252,8 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
 </style>
 </head>
 <body class="calc-page">
+<script src="/rc-enquiry-context.v1.js"></script>
+
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1090298970505526&amp;ev=PageView&amp;noscript=1" alt="" /></noscript>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 
@@ -287,7 +289,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
   </div>
 </section>
 
-<section class="calc-body">
+<section class="calc-body" data-clarity-mask="true">
   <div class="calc-wrap">
     <div class="card" id="shared-assumptions">
       <div class="card-head">
@@ -489,7 +491,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
         <div class="lead-h">Discuss your lease options with Nick.</div>
         <p class="lead-sub">Find out which terms deserve a closer look before you commit. The initial discussion is complimentary. Advice and representation begin under a separately agreed scope and fee.</p>
         <p class="lead-required">First name and email are required.</p>
-        <form id="lead-form">
+        <form id="lead-form" data-clarity-mask="true">
           <div class="lead-row lead-row--names">
             <div class="lead-field"><label for="occupancy-cost-first">First name</label><input id="occupancy-cost-first" name="first_name" autocomplete="given-name" autocapitalize="words" required pattern=".*\S.*" title="Enter your first name." /></div>
             <div class="lead-field"><label for="occupancy-cost-last">Last name <span class="lead-opt">(optional)</span></label><input id="occupancy-cost-last" name="last_name" autocomplete="family-name" autocapitalize="words" /></div>
@@ -806,7 +808,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
     var timer = controller ? setTimeout(function () { controller.abort(); }, 20000) : null;
     fetch('https://api.web3forms.com/submit', {
       method: 'POST', headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload), signal: controller ? controller.signal : undefined
+      body: JSON.stringify(window.rcEnquiryContext ? window.rcEnquiryContext.prepare(payload, form) : payload), signal: controller ? controller.signal : undefined
     }).then(function (r) {
       var type = r.headers.get('content-type') || '';
       if (!r.ok || type.indexOf('application/json') === -1) throw new Error('unexpected response');
@@ -814,7 +816,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
     }).then(function (res) {
       if (timer) clearTimeout(timer);
       if (res && res.success === true) {
-          if (window.rcEvents) window.rcEvents.enquirySuccess(payload);
+          try { if (window.rcEvents) window.rcEvents.enquirySuccess(payload); } catch (measurementError) { /* Delivery takes priority. */ }
         document.getElementById('lead-intro').style.display = 'none';
         document.getElementById('lead-done').style.display = 'block';
       } else { fail(FAIL); }
@@ -825,7 +827,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
   });
 })();
 </script>
-<script src="rc-attribution.v1.js"></script>
+<script src="rc-attribution.v1.js?enquiry-audit=20261218"></script>
 <script src="rc-events.v3.js"></script>
 <script src="nav.v25.js" defer></script>
 <script>

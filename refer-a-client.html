@@ -148,6 +148,8 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
 </style>
 </head>
 <body>
+<script src="/rc-enquiry-context.v1.js"></script>
+
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1090298970505526&amp;ev=PageView&amp;noscript=1" alt="" /></noscript>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 
@@ -194,7 +196,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
 
       <div class="reveal">
         <div class="form-card" id="form-card">
-          <form id="intro-form" method="POST" action="https://api.web3forms.com/submit">
+          <form id="intro-form" method="POST" action="https://api.web3forms.com/submit" data-clarity-mask="true">
             <input type="hidden" name="access_key" value="d4d35cc8-e70b-4d77-bd5d-0e788dfac3a8" />
             <input type="hidden" name="redirect" value="https://represent.au/enquiry-received" />
             <input type="hidden" name="form_stream" value="referrals" />
@@ -444,7 +446,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
 </script>
 <noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
 
-  <script src="rc-attribution.v1.js"></script>
+  <script src="rc-attribution.v1.js?enquiry-audit=20261218"></script>
 <script src="rc-events.v3.js"></script>
 <script src="nav.v25.js" defer></script>
 </body>

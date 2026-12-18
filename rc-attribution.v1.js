@@ -10,8 +10,10 @@
   var MAP = { utm_source: 'utm_source', utm_medium: 'utm_medium', utm_campaign: 'utm_campaign', utm_adgroup: 'utm_adgroup', adgroup: 'utm_adgroup', utm_term: 'utm_term', keyword: 'utm_term', utm_content: 'utm_content', gclid: 'gclid' };
   var KEYS = ['gclid', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_adgroup', 'utm_term', 'utm_content'];
 
-  function read(store, key) { try { return JSON.parse(store.getItem(key) || 'null'); } catch (e) { return null; } }
-  function write(store, key, v) { try { store.setItem(key, JSON.stringify(v)); } catch (e) {} }
+  var memory = {};
+  function storage(name) { try { return window[name]; } catch (_) { return {getItem:function(k){return memory[name+k] || null;},setItem:function(k,v){memory[name+k]=v;}}; } }
+  function read(store, key) { try { return JSON.parse(store.getItem(key) || 'null') || memory[key] || null; } catch (e) { return memory[key] || null; } }
+  function write(store, key, v) { memory[key]=v; try { store.setItem(key, JSON.stringify(v)); } catch (e) {} }
 
   var params = {};
   try {
@@ -28,24 +30,24 @@
   var path = (location.pathname.replace(/\.html$/, '') || '/').slice(0, 500);
 
   // Last touch (session): same semantics as the legacy inline capture.
-  var lt = read(window.sessionStorage, LT) || {};
+  var lt = read(storage('sessionStorage'), LT) || {};
   Object.keys(params).forEach(function (k) { lt[k] = params[k]; });
   if (!lt.referrer && document.referrer && document.referrer.indexOf(location.host) === -1) lt.referrer = document.referrer;
-  write(window.sessionStorage, LT, lt);
+  write(storage('sessionStorage'), LT, lt);
 
   // First touch (90 days).
-  var ft = read(window.localStorage, FT);
+  var ft = read(storage('localStorage'), FT);
   if (ft && (!ft.ts || now - ft.ts > TTL || now < ft.ts - 864e5)) ft = null;
   var hasSignal = Object.keys(params).length > 0 || !!extRef;
   if (!ft || (ft.direct && hasSignal)) {
     ft = { ts: now, landing_page: path, referrer: extRef, direct: !hasSignal };
     KEYS.forEach(function (k) { if (params[k]) ft[k] = params[k]; });
-    write(window.localStorage, FT, ft);
+    write(storage('localStorage'), FT, ft);
   }
 
   window.rcAttribution = {
-    firstTouch: function () { return read(window.localStorage, FT); },
-    lastTouch: function () { return read(window.sessionStorage, LT) || {}; },
+    firstTouch: function () { return read(storage('localStorage'), FT); },
+    lastTouch: function () { return read(storage('sessionStorage'), LT) || {}; },
     // Canonical values for a form: first touch; GCLID falls back to this session's click ID.
     fields: function () {
       var f = this.firstTouch() || {}, l = this.lastTouch(), out = {};

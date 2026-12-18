@@ -938,6 +938,8 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
 </style>
 </head>
 <body class="buyer-compact">
+<script src="/rc-enquiry-context.v1.js"></script>
+
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1090298970505526&amp;ev=PageView&amp;noscript=1" alt="" /></noscript>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 
@@ -998,7 +1000,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
       <h2 class="so-h2">A search to start. Or a property already found.</h2>
       <div class="buyer-cards">
         <article><p class="buyer-card-k">Start a property search</p><h3>Find the right premises</h3><p>Define your requirements, compare suitable properties and negotiate the purchase. Nick represents your business, never the vendor.</p><a href="#enquiry" class="btn btn--lg btn--green" data-support="full" data-cta="buyers-agency-owner-occupiers-svc-full">Discuss My Purchase</a></article>
-        <article><p class="buyer-card-k">Already found premises?</p><h3>Assess and negotiate the purchase</h3><p>Bring Nick in from your current stage to assess the property and negotiate the purchase. There is no need to start the search again.</p><a href="#enquiry" class="btn btn--lg btn--green" data-support="full" data-cta="buyers-agency-owner-occupiers-already-found">Discuss My Purchase</a></article>
+        <article><p class="buyer-card-k">Already found premises?</p><h3>Assess and negotiate the purchase</h3><p>Bring Nick in from your current stage to assess the property and negotiate the purchase. There is no need to start the search again.</p><a href="#enquiry" class="btn btn--lg btn--green" data-support="identified" data-cta="buyers-agency-owner-occupiers-already-found">Discuss My Purchase</a></article>
       </div>
       <p class="pr-fine buyer-scope">Scope and fees are agreed in writing before appointment. Specialist legal, planning, building, valuation, tax and finance advice stays with your advisers. <a href="/what-does-a-commercial-buyers-agent-do">What does a commercial buyer’s agent do?</a></p>
     </div>
@@ -1015,7 +1017,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
       </div>
       <div class="ba-form-col">
     <div class="isf-card" id="isf-card">
-      <form id="isf-form" class="isf-form" method="POST" action="https://api.web3forms.com/submit">
+      <form id="isf-form" class="isf-form" method="POST" action="https://api.web3forms.com/submit" data-clarity-mask="true">
         <input type="hidden" name="access_key" value="35499d27-a409-4125-9171-b5df6f1dfa97" />
         <input type="hidden" name="subject" value="Buyer's agency enquiry (Owner-occupiers), Represent Commercial" />
         <input type="hidden" name="from_name" value="Represent Commercial Website" />
@@ -1045,7 +1047,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
         <div class="field"><label for="isf-email">Email</label><input id="isf-email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" required /></div>
         </div>
         <div class="field"><label for="isf-phone">Mobile <span class="isf-opt">(optional)</span></label><input id="isf-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" pattern="[0-9+\(\)\s.\-]{8,}" title="Enter a phone number, for example 0401 825 999" /></div>
-        <input type="hidden" id="isf-support" name="support_considered" value="Full acquisition representation" />
+        <input type="hidden" id="isf-support" name="support_considered" value="Unsure / discussion required" />
         <details class="so-acc ba-more">
           <summary><span style="font-family: var(--f-sans); font-size: 15px; font-weight: 700; color: #004225;">Add purchase details <span class="isf-opt">(optional)</span></span><span class="so-pm" aria-hidden="true"></span></summary>
           <div class="isf-grid" style="padding: 4px 0 4px;">
@@ -1239,7 +1241,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
 </script>
 <noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
 
-<script src="rc-attribution.v1.js"></script>
+<script src="rc-attribution.v1.js?enquiry-audit=20261218"></script>
 <script src="rc-events.v3.js"></script>
 <script>
 (function FORMJS() {
@@ -1314,7 +1316,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
     var timer = controller ? setTimeout(function () { controller.abort(); }, 20000) : null;
     fetch('https://api.web3forms.com/submit', {
       method: 'POST', headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
+      body: JSON.stringify(window.rcEnquiryContext ? window.rcEnquiryContext.prepare(payload, form) : payload),
       signal: controller ? controller.signal : undefined
     }).then(function (r) {
       var type = r.headers.get('content-type') || '';
@@ -1384,7 +1386,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
 (function () {
   var sel = document.getElementById('isf-support');
   if (!sel) return;
-  var map = { full: 'Full acquisition representation', advisory: 'Full acquisition representation', assessment: 'Full acquisition representation', unsure: 'Full acquisition representation' };
+  var map = { full: 'Full acquisition representation', identified: 'Property already identified', advisory: 'Initial acquisition advice', assessment: 'Acquisition assessment', negotiate: 'Negotiation only', unsure: 'Unsure / discussion required' };
   function set(k) { if (map[k]) sel.value = map[k]; }
   try { set(new URLSearchParams(location.search).get('support')); } catch (e) {}
   Array.prototype.forEach.call(document.querySelectorAll('a[data-support]'), function (a) {

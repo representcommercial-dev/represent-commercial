@@ -367,6 +367,8 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
 </style>
 </head>
 <body>
+<script src="/rc-enquiry-context.v1.js"></script>
+
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="site-header">
@@ -424,7 +426,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
         <h3 id="enquiry-title" tabindex="-1">Your premises brief</h3>
         <p class="form-intro">Tell Nick what space your business needs.</p>
         <p class="notice preview-note" id="enquiry-notice" data-unavailable-message=""></p>
-        <form id="enquiry-form" method="post" novalidate aria-labelledby="enquiry-title" aria-busy="false">
+        <form id="enquiry-form" method="post" novalidate aria-labelledby="enquiry-title" aria-busy="false" data-clarity-mask="true">
           <div class="fields">
             <div>
               <label for="first-name">First name</label>

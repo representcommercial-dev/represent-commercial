@@ -141,11 +141,20 @@ export async function onRequestGet({ env }) {
 
 export async function onRequestPost({ request, env }) {
   try {
+    // Staging has no authority to write to the live CRM, even if preview secrets exist.
+    if (new URL(request.url).hostname !== 'represent.au') return json({ ok: false, error: 'Preview CRM writes disabled.' }, 403);
+    const origin = request.headers.get('Origin');
+    if (origin && origin !== 'https://represent.au') return json({ ok: false, error: 'Unsupported origin.' }, 403);
+    if (Number(request.headers.get('Content-Length') || 0) > 65536) return json({ ok: false, error: 'Enquiry too large.' }, 413);
+
     if (!env || !env.GHL_PRIVATE_INTEGRATION_TOKEN || !env.GHL_LOCATION_ID) {
       return json({ ok: false, error: 'CRM handoff is not configured.' }, 503);
     }
 
-    const data = await request.json();
+    const rawBody = await request.text();
+    if (new TextEncoder().encode(rawBody).length > 65536) return json({ok:false,error:'Enquiry too large.'},413);
+    const data = JSON.parse(rawBody);
+    if (!data || typeof data !== 'object' || Array.isArray(data)) return json({ok:false,error:'Invalid enquiry.'},422);
     if (clean(data.botcheck, 200)) return json({ ok: true, ignored: true }, 200);
 
     const firstName = clean(data.first_name, 100);
@@ -157,6 +166,8 @@ export async function onRequestPost({ request, env }) {
     if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return json({ ok: false, error: 'Invalid email address.' }, 422);
     }
+
+    if (isQA(data)) return json({ ok: true, ignored: true, reason: 'qa_excluded', opportunity_created: false }, 200);
 
     const reviewStream = REVIEW_STREAMS[clean(data.form_stream, 200)];
     const route = reviewStream ? (clean(data.form_stream, 200) === 'before-you-buy-pilot' ? ROUTES.buyer : ROUTES.pm) : routeFor(data.service_line, data.enquiry_service);
@@ -331,7 +342,7 @@ export async function onRequestPost({ request, env }) {
       ...contextResult
     }, 201);
   } catch (err) {
-    return json({ ok: false, error: 'CRM handoff error.', detail: String(err && err.message ? err.message : err) }, 500);
+    return json({ ok: false, error: 'CRM handoff requires reconciliation.', outcome: 'unknown' }, 500);
   }
 }
 
@@ -560,13 +571,12 @@ async function findExistingOpportunity(env, opts) {
     locationId: env.GHL_LOCATION_ID,
     pipelineId: opts.route.pipelineId,
     contactId: opts.contactId,
-    ...(REVIEW_STREAMS[opts.formStream] ? {} : { status: 'open' }),
+    // Search every status: a settled opportunity still owns its submission ID.
     limit: '100'
   });
   const res = await ghl('/opportunities/search?' + qs.toString(), env, { method: 'GET', version: GHL_OPPORTUNITIES_VERSION });
   if (!res.ok || !res.data || !Array.isArray(res.data.opportunities)) {
-    if (REVIEW_STREAMS[opts.formStream]) throw new Error('Could not verify existing review opportunities; creation deferred.');
-    return null;
+    throw new Error('Could not verify existing opportunities; creation deferred.');
   }
 
   for (const opp of res.data.opportunities) {
@@ -576,8 +586,9 @@ async function findExistingOpportunity(env, opts) {
     const sameProperty = opts.propertyAddress &&
       normal(values[CF.websitePropertyAddress]) === normal(opts.propertyAddress);
     const sameService = normal(values[CF.enquiryService]) === normal(opts.enquiryService);
-    if (sameProperty && sameService && (!REVIEW_STREAMS[opts.formStream] || opp.status === 'open')) return opp;
+    if (sameProperty && sameService && opp.status === 'open') return opp;
   }
+  if (res.data.opportunities.length >= 100 || res.data.meta?.nextPageUrl || res.data.meta?.nextPage || res.data.nextCursor) throw new Error('Opportunity search incomplete; creation deferred.');
   return null;
 }
 
@@ -617,6 +628,9 @@ function deriveOriginalLeadSource(d) {
   if (src.includes('youtube')) return 'YouTube';
   if (src.includes('chatgpt') || src.includes('openai')) return 'ChatGPT';
   if (src.includes('realcommercial')) return 'RealCommercial';
+  const host = (() => { try { return new URL(d.referrer).hostname.toLowerCase(); } catch (_) { return ''; } })();
+  const ai = { ChatGPT: ['chatgpt.com','chat.openai.com'], Claude: ['claude.ai'], Perplexity: ['perplexity.ai'], Gemini: ['gemini.google.com'], Copilot: ['copilot.microsoft.com'] };
+  for (const [name, hosts] of Object.entries(ai)) if (hosts.some(h => host === h || host.endsWith('.'+h))) return name;
   return 'Direct / Organic';
 }
 
@@ -648,6 +662,12 @@ function buildEnquiryDetail(d) {
     if (v) rows.push(label + ': ' + v);
   };
   put('Concern / requirement', d.owner_concern || d.message || d.requirement);
+  put('Submission page', d.submission_page);
+  put('Source form', d.source_form);
+  put('Submitted at', d.submission_timestamp);
+  put('Support requested', d.support_considered);
+  put('Enquiry type', d.enquiry_type);
+  put('Calculator', d.tool);
   put('Owner situation', d.owner_situation);
   put('Property status', d.property_status);
   put('Current agent', d.current_agent);
@@ -694,4 +714,12 @@ function json(obj, status) {
     status,
     headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }
   });
+}
+
+// Mirrors the existing browser QA aliases; no personal values logged or measured.
+function isQA(d) {
+  const email=clean(d.email,320).toLowerCase(), names=[d.name,d.first_name,[d.first_name,d.last_name].filter(Boolean).join(' ')].map(x=>clean(x,300).toLowerCase().replace(/[ _-]+/g,' '));
+  const phone=clean(d.phone || d.referrer_phone,80).replace(/\D/g,'');
+  const mailbox=email.split('@')[0];
+  return String(d.rc_test)==='1' || /^(?:nick|test)(?:\+[^@]+)?@represent\.au$/.test(email) || /^nick\.otoole(?:\+[^@]+)?@gmail\.com$/.test(email) || /@example\.(?:com|net|org)$|@[^@]+\.invalid$/.test(email) || /(?:^|[._+\-])(?:qa|test|testing|websiteqa|websitetest|measurementtest|trackingtest|formtest|qatest|testenquiry|testsubmission)\d*(?:$|[._+\-])/.test(mailbox) || names.some(n=>n==='rc tracking check' || /\b(?:website qa|live test|test enquiry)\b/.test(n)) || ['0401825999','61401825999','401825999'].includes(phone);
 }

@@ -284,6 +284,8 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
 </style>
 </head>
 <body>
+<script src="/rc-enquiry-context.v1.js"></script>
+
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1090298970505526&amp;ev=PageView&amp;noscript=1" alt="" /></noscript>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 
@@ -337,7 +339,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
 
       <div class="reveal">
         <div class="form-card" id="form-card">
-          <form id="appraisal-form" method="POST" action="https://api.web3forms.com/submit">
+          <form id="appraisal-form" method="POST" action="https://api.web3forms.com/submit" data-clarity-mask="true">
             <input type="hidden" name="access_key" value="35499d27-a409-4125-9171-b5df6f1dfa97" />
             <input type="hidden" name="redirect" value="https://represent.au/enquiry-received" />
             <input type="hidden" name="form_stream" value="enquiries" />
@@ -652,7 +654,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
       }).then(function (data) {
         if (timer) clearTimeout(timer);
         if (data && data.success === true) {
-          if (window.rcEvents) window.rcEvents.enquirySuccess(payload);
+          try { if (window.rcEvents) window.rcEvents.enquirySuccess(payload); } catch (measurementError) { /* Delivery takes priority. */ }
           form.style.display = 'none';
           success.style.display = 'block';
           success.setAttribute('role', 'status');
@@ -681,7 +683,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
 </script>
 <noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
 
-  <script src="rc-attribution.v1.js"></script>
+  <script src="rc-attribution.v1.js?enquiry-audit=20261218"></script>
 <script src="rc-events.v3.js"></script>
 <script src="nav.v25.js" defer></script>
 <script>
