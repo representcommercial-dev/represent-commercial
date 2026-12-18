@@ -315,6 +315,23 @@
 @media(max-width:900px){.rc-review-grid{grid-template-columns:minmax(0,1fr);gap:16px}}
 @media(max-width:600px){.rc-adv-grid{grid-template-columns:minmax(0,1fr);gap:22px}.rc-adv-intro{font-size:17px}.rc-adv-grid p,.rc-adv-close{font-size:16px}.rc-review{padding:24px}.rc-adv-actions .btn{white-space:normal;text-align:center;max-width:100%}}
 </style>
+
+<style id="rc-home-premises-cards">
+/* Homepage pathways only. Four shared rows align labels, headings, copy and CTAs. */
+.home-pathcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:24px;row-gap:0;align-items:stretch}
+.home-pathcards>.path{display:grid;grid-row:span 4;grid-template-rows:subgrid;min-width:0;padding:30px 28px 28px;border:1px solid #D6DFD8;border-top:4px solid var(--gold);border-radius:18px;background:#fff;transform:none}
+.home-pathcards .path__label{font-family:var(--f-body);font-size:14px;font-weight:700;line-height:1.5;color:var(--gold-ink);margin:0 0 18px}
+.home-pathcards h3{font-family:var(--f-display);font-size:clamp(32px,3vw,42px);font-weight:700;line-height:1.08;letter-spacing:.01em;text-transform:uppercase;color:var(--green);margin:0 0 20px;text-wrap:balance}
+.home-pathcards .path__description{font-family:var(--f-body);font-size:16px;line-height:1.75;color:#3E4A44;margin:0 0 32px}
+.home-pathcards .path__svc{align-self:end;display:block;margin:0;padding-top:8px}
+.home-pathcards .path__svc a{display:flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:60px;width:100%;padding:16px 20px!important;border:0;border-radius:10px;background:var(--green);color:#fff;font-family:var(--f-body);font-size:16px;font-weight:700;line-height:1.45;text-align:center;text-decoration:none;white-space:normal;text-wrap:balance}
+.home-pathcards .path__svc a::before,.home-pathcards .path__svc a::after{content:none}
+.home-pathcards .path__svc a:hover{background:#002F1C;color:#fff}
+.home-pathcards .path__svc a:focus-visible{outline:3px solid #80621B;outline-offset:4px}
+@supports not (grid-template-rows:subgrid){.home-pathcards>.path{display:flex;flex-direction:column}.home-pathcards .path__svc{margin-top:auto}.home-pathcards .path__svc a{min-height:80px}}
+@media(max-width:900px){.home-pathcards{grid-template-columns:1fr;gap:20px}.home-pathcards>.path{grid-row:auto;grid-template-rows:auto auto auto auto;padding:28px}.home-pathcards h3{font-size:36px}.home-pathcards .path__description{margin-bottom:28px}.home-pathcards .path__svc a{min-height:60px}}
+@media(max-width:420px){.home-pathcards>.path{padding:24px 22px}.home-pathcards .path__label{margin-bottom:14px}.home-pathcards h3{font-size:34px}.home-pathcards .path__description{font-size:16px;line-height:1.7}}
+</style>
 </head>
 <body>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1090298970505526&amp;ev=PageView&amp;noscript=1" alt="" /></noscript>
@@ -378,24 +395,27 @@
           THREE OPTIONS. ONE REPRESENTATIVE ON YOUR <span class="italic" style="color: var(--gold);">side.</span>
         </h2>
       </div>
-      <div class="path-grid reveal">
+      <div class="path-grid home-pathcards reveal">
         <article class="path">
+          <p class="path__label">Stay in your current premises</p>
           <h3>Renew</h3>
-          <p>Stay, but negotiate from evidence. Test the landlord’s proposal against current market terms, incentives, occupancy costs and credible alternatives before committing to another lease.</p>
+          <p class="path__description">Stay, but negotiate from evidence. Test the landlord’s proposal against current market terms, incentives, occupancy costs and credible alternatives before committing to another lease.</p>
           <div class="path__svc">
             <a href="/tenant-representation#renew" data-cta="homepage-renew">Review My Renewal</a>
           </div>
         </article>
         <article class="path">
+          <p class="path__label">Find your next premises</p>
           <h3>Relocate</h3>
-          <p>Find premises that work for the business. Define the requirement, search and compare suitable options, then negotiate rent, incentives, flexibility and make-good from the tenant’s side.</p>
+          <p class="path__description">Find premises that work for the business. Define the requirement, search and compare suitable options, then negotiate rent, incentives, flexibility and make-good from the tenant’s side.</p>
           <div class="path__svc">
             <a href="/tenant-representation#relocate" data-cta="homepage-relocate">Plan My Relocation</a>
           </div>
         </article>
         <article class="path">
+          <p class="path__label">Own your business premises</p>
           <h3>Buy</h3>
-          <p>Acquire premises that work operationally and commercially. Compare ownership with continued leasing, establish the premises brief and receive buyer-side representation through search, assessment and negotiation.</p>
+          <p class="path__description">Acquire premises that work operationally and commercially. Compare ownership with continued leasing, establish the premises brief and receive buyer-side representation through search, assessment and negotiation.</p>
           <div class="path__svc">
             <a href="/buyers-agency-owner-occupiers" data-cta="homepage-buy">Explore Buying Premises</a>
           </div>
@@ -626,3 +646,4 @@
 <script src="nav.v25.js" defer></script>
 </body>
 </html>
+
