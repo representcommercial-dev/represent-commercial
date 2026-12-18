@@ -26,3 +26,6 @@
 @media(max-width:800px){.booking-layout{grid-template-columns:minmax(0,1fr);gap:24px}.booking-intro{padding-top:120px!important}.booking-card{padding:24px 18px}.booking-frame-wrap iframe{height:1150px}.booking-intro p{font-size:17px}}
 @media(max-width:480px){.discovery-actions{align-items:stretch;flex-direction:column}.discovery-actions .btn{width:100%;white-space:normal;text-align:center;justify-content:center}.booking-layout{padding:28px 16px 48px}.booking-card{padding:24px 14px}.booking-frame-wrap{margin-inline:-8px}}
 @media(prefers-reduced-motion:reduce){.discovery-page{scroll-behavior:auto}.discovery-page *{transition:none!important;animation:none!important}}
+
+/* Larger Book a Call CTAs; written enquiry buttons and inline guide links keep their existing styles. */
+a.btn[data-discovery-call]{display:inline-flex;align-items:center;justify-content:center;min-height:58px;min-width:196px;max-width:100%;padding:17px 32px;font-size:17px;line-height:1.3;white-space:normal;text-align:center}
