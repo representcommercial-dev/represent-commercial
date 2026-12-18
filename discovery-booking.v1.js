@@ -33,7 +33,9 @@
    frame.title='Book a Premises Discovery Call';frame.id='VKQj045GbpNxvyfeCvTr_1797601050016';
    frame.style.cssText='width:100%;border:none;';frame.referrerPolicy='no-referrer';
    // Register the vendor message/resizer handlers BEFORE the calendar can load from cache.
-   slot.appendChild(frame);button.hidden=true;status.textContent='Choose a time in the calendar below. Nick will call the number you provide.';status.focus();
+   slot.appendChild(frame);
+   try{if(typeof w.iFrameResize==='function')w.iFrameResize({checkOrigin:true,scrolling:true,autoResize:true,heightCalculationMethod:'offset'},frame);}catch(err){/* Native iframe scrolling and fallback remain available. */}
+   button.hidden=true;status.textContent='Choose a time in the calendar below. Nick will call the number you provide.';status.focus();
   }
   var existing=d.getElementById('discovery-embed-script');
   if(existing){if(existing.dataset.ready==='true')mount();return;}
