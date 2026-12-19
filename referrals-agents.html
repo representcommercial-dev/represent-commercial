@@ -171,8 +171,11 @@ select:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid selec
 textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid textarea),
 .input-shell:not(:focus-within):not(.is-invalid){border-color:#718173 !important;}
 </style>
+<script src="/rc-enquiry-delivery.v1.js?v=20261219" defer></script>
 </head>
 <body class="ref-page">
+<script src="/rc-enquiry-context.v1.js"></script>
+
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1090298970505526&amp;ev=PageView&amp;noscript=1" alt="" /></noscript>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 
@@ -221,7 +224,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
   <div class="ref-narrow">
 
     <!-- Live form + deal card -->
-    <div id="referral-live">
+    <div id="referral-live" data-clarity-mask="true">
       <div class="deal-card">
         <p class="deal-card__eyebrow">The deal, plainly</p>
         <div class="deal-steps">
@@ -514,6 +517,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
   }
 
   btn.addEventListener('click', function () {
+    if (location.hostname !== 'represent.au') { errEl.textContent = 'Preview only. Nothing was sent.'; errEl.classList.add('is-shown'); return; }
     if (busy) return;
     clearInvalid();
     var name = val('f-name');
@@ -572,7 +576,8 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
     payload.accepted_at_utc = lastSubmission.acceptedAt;
     payload.accepted_at_brisbane = lastSubmission.acceptedLocal;
     payload.submission_id = lastSubmission.id;
-    payload.page = location.href.split('#')[0];
+    payload.page = location.origin + location.pathname;
+    payload.website_submission_id = lastSubmission.id;
     payload.landing_page = 'referrals-agents';
     ['gclid', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_adgroup', 'utm_term', 'utm_content', 'referrer'].forEach(function (k) {
       payload[k] = attr[k] || '';
@@ -593,10 +598,10 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
     var timer = controller ? setTimeout(function () { controller.abort(); }, 20000) : null;
     var confirmed = false;
 
-    fetch('https://api.web3forms.com/submit', {
+    (window.rcEnquiryDelivery ? window.rcEnquiryDelivery.send : fetch)('https://api.web3forms.com/submit', {
       method: 'POST',
       headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
+      body: JSON.stringify(window.rcEnquiryContext ? window.rcEnquiryContext.prepare(payload, document.getElementById('referral-live')) : payload),
       signal: controller ? controller.signal : undefined
     }).then(function (res) {
       var type = res.headers.get('content-type') || '';
@@ -618,18 +623,19 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
       var reduceMotion = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
       try { ok.focus({ preventScroll: true }); } catch (e) {}
+      if (window.rcMeasurement) window.rcMeasurement.enquiry(payload);
       track('agent_referral_submit', { form_stream: 'referrals' });
     }).catch(function (err) {
       if (timer) clearTimeout(timer);
       if (confirmed) { console.error('Post-submit step failed:', err); return; }
-      fail(err && err.name === 'AbortError' ? UNCERTAIN : FAIL);
+      fail(UNCERTAIN);
     });
   });
 })();
 </script>
 
-  <script src="rc-attribution.v1.js"></script>
-<script src="rc-events.v3.js"></script>
+  <script src="rc-attribution.v1.js?enquiry-audit=20261218"></script>
+<script src="rc-events.v3.js?enquiry=20261219"></script>
 <script src="nav.v25.js" defer></script>
 <script>
 /* Live thousand separators for amounts typed into free-text fields */

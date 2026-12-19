@@ -477,8 +477,11 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
 .rc-ai-notice a:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:2px}
 .submit-row .privacy.rc-ai-notice{white-space:normal;flex:1 1 240px;max-width:40ch}
 </style>
+<script src="/rc-enquiry-delivery.v1.js?v=20261219" defer></script>
 </head>
 <body>
+<script src="/rc-enquiry-context.v1.js"></script>
+
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1090298970505526&amp;ev=PageView&amp;noscript=1" alt="" /></noscript>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 
@@ -510,7 +513,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
 
       <div class="ba-hero__form" id="ba-slot-hero">
       <div class="form-card ba-form" id="form-card">
-        <form id="pr-form" method="POST" action="https://api.web3forms.com/submit" novalidate>
+        <form id="pr-form" method="POST" action="https://api.web3forms.com/submit" novalidate data-clarity-mask="true">
           <input type="hidden" name="access_key" value="35499d27-a409-4125-9171-b5df6f1dfa97" />
           <input type="hidden" name="subject" value="Property Performance Review request, Represent Commercial" />
           <input type="hidden" name="from_name" value="Represent Commercial Website" />
@@ -758,8 +761,8 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
   </div>
 </footer>
 
-<script src="rc-attribution.v1.js"></script>
-<script src="rc-events.v3.js"></script>
+<script src="rc-attribution.v1.js?enquiry-audit=20261218"></script>
+<script src="rc-events.v3.js?enquiry=20261219"></script>
 <script>
 window.rcTrack = function (name, params) {
   if (!window.rcMeasurement || !window.rcMeasurement.allowed()) return;
@@ -838,9 +841,9 @@ window.rcTrack = function (name, params) {
     payload.replyto = payload.email;
     var controller = ('AbortController' in window) ? new AbortController() : null;
     var timer = controller ? setTimeout(function () { controller.abort(); }, 20000) : null;
-    fetch('https://api.web3forms.com/submit', {
+    (window.rcEnquiryDelivery ? window.rcEnquiryDelivery.send : fetch)('https://api.web3forms.com/submit', {
       method: 'POST', headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
+      body: JSON.stringify(window.rcEnquiryContext ? window.rcEnquiryContext.prepare(payload, form) : payload),
       signal: controller ? controller.signal : undefined
     }).then(function (r) {
       var type = r.headers.get('content-type') || '';
@@ -849,7 +852,7 @@ window.rcTrack = function (name, params) {
     }).then(function (res) {
       if (timer) clearTimeout(timer);
       if (res && res.success === true) {
-          if (window.rcEvents) window.rcEvents.enquirySuccess(payload);
+          try { if (window.rcEvents) window.rcEvents.enquirySuccess(payload); } catch (measurementError) { /* Delivery takes priority. */ }
         confirmed = true;
         // ChatGPT Ads: one lead_created per confirmed enquiry, deduplicated by website_submission_id.
         // No contact details or free-text fields are sent. Measurement failures never block the CRM handoff.
@@ -888,7 +891,7 @@ window.rcTrack = function (name, params) {
         Object.keys(payload).forEach(function (k) {
           if (['access_key', 'subject', 'from_name', 'replyto', 'botcheck'].indexOf(k) === -1) crmPayload[k] = payload[k];
         });
-        fetch('/api/website-lead', {
+        (window.rcEnquiryDelivery ? window.rcEnquiryDelivery.send : fetch)('/api/website-lead', {
           method: 'POST',
           headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
           body: JSON.stringify(crmPayload),
@@ -898,7 +901,7 @@ window.rcTrack = function (name, params) {
           return r.json();
         }).then(function (crm) {
           if (!crm || crm.ok !== true) throw new Error('CRM handoff unconfirmed');
-          rcTrack('crm_handoff_success', { form_stream: payload.form_stream, opportunity_created: crm.opportunity_created === true });
+          rcTrack('crm_handoff_queued', { form_stream: payload.form_stream, opportunity_created: crm.opportunity_created === true });
         }).catch(function (crmErr) {
           console.error('Represent CRM handoff:', crmErr);
           rcTrack('crm_handoff_failed', { form_stream: payload.form_stream });
@@ -907,7 +910,7 @@ window.rcTrack = function (name, params) {
     }).catch(function (err) {
       if (timer) clearTimeout(timer);
       if (confirmed) { console.error('Post-submit step failed:', err); return; }
-      fail(err && err.name === 'AbortError' ? UNCERTAIN : FAIL);
+      fail(UNCERTAIN);
     });
   });
 })();
