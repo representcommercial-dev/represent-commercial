@@ -18,3 +18,7 @@ CREATE TABLE IF NOT EXISTS identity_locks (
 CREATE TABLE IF NOT EXISTS rate_buckets (key TEXT PRIMARY KEY, count INTEGER NOT NULL, expires INTEGER NOT NULL);
 CREATE INDEX IF NOT EXISTS action_due ON actions(state,next_at);
 CREATE INDEX IF NOT EXISTS receipt_source ON receipts(source,received_at);
+CREATE TABLE IF NOT EXISTS matter_links (
+ matter TEXT PRIMARY KEY, contact_id TEXT NOT NULL, service TEXT NOT NULL,
+ external_id TEXT NOT NULL, first_receipt TEXT NOT NULL REFERENCES receipts(id)
+);

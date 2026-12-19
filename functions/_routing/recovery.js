@@ -65,8 +65,16 @@ export async function processAction({db,id,destination,adapter,now=Date.now(),pe
    result=exact[0]||await adapter.createNote({contactId:contact.external_id,marker,source:p.source,fields:p.fields,submissionId:p.id});
   }else if(destination==='opportunity'){
    const contact=await ledger.stmt("SELECT external_id FROM actions WHERE receipt=? AND destination='contact' AND state='successful'",id).first();ensure(contact?.external_id,'CONTACT_NOT_COMPLETE');
-   const existing=await matchOpportunity(adapter,p,contact.external_id,permit.qualification,permit.pipelineIds||[]);
-   result=existing||await adapter.createOpportunity({contactId:contact.external_id,submissionId:p.id,service:p.route,qualification:permit.qualification});
+   ensure(await ledger.lock([await sha('contact:'+contact.external_id)],owner,now),'CONTACT_IDENTITY_BUSY');
+   const matter=await sha(contact.external_id+':'+p.route+':'+permit.qualification.reference);
+   const linked=await ledger.stmt('SELECT external_id FROM matter_links WHERE matter=?',matter).first();
+   if(linked)result={id:linked.external_id};
+   else {
+    const existing=await matchOpportunity(adapter,p,contact.external_id,permit.qualification,permit.pipelineIds||[]);
+    result=existing||await adapter.createOpportunity({contactId:contact.external_id,submissionId:p.id,service:p.route,qualification:permit.qualification});
+    ensure(typeof result?.id==='string','WRITE_UNCONFIRMED');
+    await ledger.stmt('INSERT INTO matter_links VALUES(?,?,?,?,?) ON CONFLICT(matter) DO NOTHING',matter,contact.external_id,p.route,result.id,p.id).run();
+   }
   }else result=await adapter.notify(p);
   ensure(typeof result?.id==='string','WRITE_UNCONFIRMED');
   const saved=await ledger.finish(claim,{state:'successful',externalId:result.id},now+1);ensure(saved,'LEASE_LOST');return {state:'successful'};

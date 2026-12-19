@@ -28,7 +28,7 @@ export function normalize(input){
  ensure(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(p.email||''),'EMAIL_REQUIRED');
  const cleaned={};for(const [k,v] of Object.entries(p))if(!['access_key','subject','from_name','redirect','replyto','botcheck','service_line','opportunity_type'].includes(k))cleaned[k]=v.trim();
  cleaned.email=cleaned.email.toLowerCase();
- for(const c of rule.controls){if(c.maxlength&&p[c.name])ensure(p[c.name].length<=Number(c.maxlength),'FIELD_TOO_LONG');}
+ for(const c of rule.controls){if((c.required===null||c.required===true||c.required==='')&&c.type!=='hidden'&&c.type!=='checkbox')ensure(typeof p[c.name]==='string'&&p[c.name].trim(),'REQUIRED_FIELD');if(c.maxlength&&p[c.name])ensure(p[c.name].length<=Number(c.maxlength),'FIELD_TOO_LONG');}
  if(p.phone)ensure(/^\+?[\d ()-]{8,30}$/.test(p.phone),'INVALID_PHONE');
  const firstTouch={};ensure(!input.firstTouch||typeof input.firstTouch==='object'&&!Array.isArray(input.firstTouch),'INVALID_ATTRIBUTION');
  for(const [k,v] of Object.entries(input.firstTouch||{})){
