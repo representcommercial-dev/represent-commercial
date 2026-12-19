@@ -213,6 +213,8 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
 .rc-ai-notice a:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:2px}
 .submit-row .privacy.rc-ai-notice{white-space:normal;flex:1 1 240px;max-width:40ch}
 </style>
+<link rel="stylesheet" href="/discovery-booking.v2.css" />
+<link rel="stylesheet" href="/calculator-booking.v1.css" />
 </head>
 <body class="calc-page">
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1090298970505526&amp;ev=PageView&amp;noscript=1" alt="" /></noscript>
@@ -321,7 +323,8 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
             <div class="stat"><div class="stat__h">Effective</div><div class="stat__v" id="s-effpa">$0</div><div class="stat__k" id="lab-effpa">Net rent p.a.</div></div>
             <div class="stat"><div class="stat__h">Discounted</div><div class="stat__v" id="s-pv">$0</div><div class="stat__k">Effective per m&sup2; p.a.</div></div>
           </div>
-        </div>
+        <div class="calculator-booking"><div class="calculator-booking__copy"><p class="calculator-booking__intro">Discuss your lease options with Nick.</p><p class="calculator-booking__note">Complimentary 20-minute telephone discussion. Nick will call you.</p></div><a href="/book-a-call" class="btn btn--gold" data-discovery-call="calculator">Book a Call</a></div>
+</div>
 
         <div class="mini-grid">
           <div class="card">
@@ -790,5 +793,6 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
 function g(s){var c=s.replace(/[^0-9.]/g,''),k=c.indexOf('.');if(k>=0)c=c.slice(0,k+1)+c.slice(k+1).replace(/\./g,'');var parts=c.split('.'),n=parts[0].replace(/^0+(?=\d)/,'').replace(/\B(?=(\d{3})+(?!\d))/g,',');return parts.length>1?n+'.'+parts[1]:n}
 document.querySelectorAll('input[inputmode="decimal"]:not([readonly])').forEach(function(el){el.addEventListener('input',function(){rcCaret(el,g,/,/g)})});})();
 </script>
+<script src="/discovery-booking.v1.js" defer></script>
 </body>
 </html>
