@@ -24,7 +24,7 @@
   try {
     if (document.referrer) {
       var r = new URL(document.referrer);
-      if (r.host !== location.host) extRef = (r.origin + r.pathname).slice(0, 1000);
+      if (r.host !== location.host) extRef = r.origin;
     }
   } catch (e) {}
   var path = (location.pathname.replace(/\.html$/, '') || '/').slice(0, 500);
@@ -32,7 +32,7 @@
   // Last touch (session): same semantics as the legacy inline capture.
   var lt = read(storage('sessionStorage'), LT) || {};
   Object.keys(params).forEach(function (k) { lt[k] = params[k]; });
-  if (!lt.referrer && document.referrer && document.referrer.indexOf(location.host) === -1) lt.referrer = document.referrer;
+  if (!lt.referrer && document.referrer && document.referrer.indexOf(location.host) === -1) lt.referrer = extRef;
   write(storage('sessionStorage'), LT, lt);
 
   // First touch (90 days).

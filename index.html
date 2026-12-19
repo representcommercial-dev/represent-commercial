@@ -315,6 +315,24 @@
 @media(max-width:900px){.rc-review-grid{grid-template-columns:minmax(0,1fr);gap:16px}}
 @media(max-width:600px){.rc-adv-grid{grid-template-columns:minmax(0,1fr);gap:22px}.rc-adv-intro{font-size:17px}.rc-adv-grid p,.rc-adv-close{font-size:16px}.rc-review{padding:24px}.rc-adv-actions .btn{white-space:normal;text-align:center;max-width:100%}}
 </style>
+
+<style id="rc-home-premises-cards">
+/* Homepage pathways only. Four shared rows align labels, headings, copy and CTAs. */
+.home-pathcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:24px;row-gap:0;align-items:stretch}
+.home-pathcards>.path{display:grid;grid-row:span 4;grid-template-rows:subgrid;min-width:0;padding:30px 28px 28px;border:1px solid #D6DFD8;border-top:4px solid var(--gold);border-radius:18px;background:#fff;transform:none}
+.home-pathcards .path__label{font-family:var(--f-body);font-size:14px;font-weight:700;line-height:1.5;color:var(--gold-ink);margin:0 0 18px}
+.home-pathcards h3{font-family:var(--f-display);font-size:clamp(32px,3vw,42px);font-weight:700;line-height:1.08;letter-spacing:.01em;text-transform:uppercase;color:var(--green);margin:0 0 20px;text-wrap:balance}
+.home-pathcards .path__description{font-family:var(--f-body);font-size:16px;line-height:1.75;color:#3E4A44;margin:0 0 32px}
+.home-pathcards .path__svc{align-self:end;display:block;margin:0;padding-top:8px}
+.home-pathcards .path__svc a{display:flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:60px;width:100%;padding:16px 20px!important;border:0;border-radius:10px;background:var(--green);color:#fff;font-family:var(--f-body);font-size:16px;font-weight:700;line-height:1.45;text-align:center;text-decoration:none;white-space:normal;text-wrap:balance}
+.home-pathcards .path__svc a::before,.home-pathcards .path__svc a::after{content:none}
+.home-pathcards .path__svc a:hover{background:#002F1C;color:#fff}
+.home-pathcards .path__svc a:focus-visible{outline:3px solid #80621B;outline-offset:4px}
+@supports not (grid-template-rows:subgrid){.home-pathcards>.path{display:flex;flex-direction:column}.home-pathcards .path__svc{margin-top:auto}.home-pathcards .path__svc a{min-height:80px}}
+@media(max-width:900px){.home-pathcards{grid-template-columns:1fr;gap:20px}.home-pathcards>.path{grid-row:auto;grid-template-rows:auto auto auto auto;padding:28px}.home-pathcards h3{font-size:36px}.home-pathcards .path__description{margin-bottom:28px}.home-pathcards .path__svc a{min-height:60px}}
+@media(max-width:420px){.home-pathcards>.path{padding:24px 22px}.home-pathcards .path__label{margin-bottom:14px}.home-pathcards h3{font-size:34px}.home-pathcards .path__description{font-size:16px;line-height:1.7}}
+</style>
+<link rel="stylesheet" href="/discovery-booking.v1.css" />
 </head>
 <body>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1090298970505526&amp;ev=PageView&amp;noscript=1" alt="" /></noscript>
@@ -334,7 +352,7 @@
       <a href="/property-owners-investors" class="site-nav__link">Property Owners</a>
       <a href="/insights" class="site-nav__link">Insights</a>
       <a href="/about" class="site-nav__link">About</a>
-      <a href="/contact" class="btn btn--sm btn--gold site-nav__cta">Discuss Your Premises</a>
+      <a href="/book-a-call" class="btn btn--sm btn--gold site-nav__cta">Book a Call</a>
     </nav>
   </div>
 </header>
@@ -361,10 +379,9 @@
       <div class="gold-rule" style="margin: 28px 0;"></div>
       <p class="lede" style="font-size: 18px; color: rgba(255,255,255,0.88); margin: 0 0 32px; max-width: 620px;">Your next premises decision starts with what the business needs. Advice and representation for established businesses in Brisbane and South East Queensland renewing a commercial lease, relocating or buying their own premises.</p>
       <div class="home-hero__acts">
-        <a href="/contact" class="btn btn--lg btn--gold" data-cta="homepage-premises-discussion">Discuss Your Premises</a>
-        <a href="/lease-vs-buy" class="btn btn--lg btn--outline" data-cta="homepage-lease-vs-buy">Compare leasing and buying</a>
-      </div>
-        <p class="home-hero__sub" style="font-family: var(--f-body); font-size: 15px; line-height: 1.6; color: rgba(255,255,255,0.85); max-width: 520px; margin: 14px 0 0;">Start with a complimentary discussion with Nick about your current premises, timing and what the business needs next.</p>
+          <a href="/book-a-call" class="btn btn--lg btn--gold" data-discovery-call="home-hero">Book a Call</a>
+        </div>
+        <p class="home-hero__sub" style="font-family: var(--f-body); font-size: 15px; line-height: 1.6; color: rgba(255,255,255,0.85); max-width: 520px; margin: 14px 0 0;">Complimentary 20-minute telephone discussion. Nick will call you.</p>
       <p class="home-hero__line">Exclusively on your side of the table.</p>
     </div>
   </section>
@@ -378,24 +395,27 @@
           THREE OPTIONS. ONE REPRESENTATIVE ON YOUR <span class="italic" style="color: var(--gold);">side.</span>
         </h2>
       </div>
-      <div class="path-grid reveal">
+      <div class="path-grid home-pathcards reveal">
         <article class="path">
+          <p class="path__label">Stay in your current premises</p>
           <h3>Renew</h3>
-          <p>Stay, but negotiate from evidence. Test the landlord’s proposal against current market terms, incentives, occupancy costs and credible alternatives before committing to another lease.</p>
+          <p class="path__description">Stay, but negotiate from evidence. Test the landlord’s proposal against current market terms, incentives, occupancy costs and credible alternatives before committing to another lease.</p>
           <div class="path__svc">
             <a href="/tenant-representation#renew" data-cta="homepage-renew">Review My Renewal</a>
           </div>
         </article>
         <article class="path">
+          <p class="path__label">Find your next premises</p>
           <h3>Relocate</h3>
-          <p>Find premises that work for the business. Define the requirement, search and compare suitable options, then negotiate rent, incentives, flexibility and make-good from the tenant’s side.</p>
+          <p class="path__description">Find premises that work for the business. Define the requirement, search and compare suitable options, then negotiate rent, incentives, flexibility and make-good from the tenant’s side.</p>
           <div class="path__svc">
             <a href="/tenant-representation#relocate" data-cta="homepage-relocate">Plan My Relocation</a>
           </div>
         </article>
         <article class="path">
+          <p class="path__label">Own your business premises</p>
           <h3>Buy</h3>
-          <p>Acquire premises that work operationally and commercially. Compare ownership with continued leasing, establish the premises brief and receive buyer-side representation through search, assessment and negotiation.</p>
+          <p class="path__description">Acquire premises that work operationally and commercially. Compare ownership with continued leasing, establish the premises brief and receive buyer-side representation through search, assessment and negotiation.</p>
           <div class="path__svc">
             <a href="/buyers-agency-owner-occupiers" data-cta="homepage-buy">Explore Buying Premises</a>
           </div>
@@ -411,7 +431,7 @@
       <div class="reveal">
         <div class="eyebrow eyebrow--gold">BEFORE YOU COMMIT</div>
         <h2 class="h-3" style="color: #fff; margin: 0 0 16px; max-width: 900px;">SHOULD THE BUSINESS LEASE <span class="italic" style="color: var(--gold);">or buy?</span></h2>
-        <p class="lede" style="color: rgba(255,255,255,0.85); max-width: 680px; margin: 0;">Buying can provide control, security of occupation and long-term property exposure. Leasing can preserve capital and flexibility. The right answer depends on the business requirement, available properties, funding position, occupancy costs and intended holding period.</p>
+        <p class="lede" style="color: rgba(255,255,255,0.85); max-width: 680px; margin: 0;">Buying can provide control, security of occupation and opportunities for long-term wealth creation. Leasing can preserve capital and flexibility. The right approach balances your business needs with wealth creation and preservation, taking into account available properties, funding, occupancy costs and how long you intend to hold the property.</p>
       </div>
       <div class="lvb-band__acts reveal">
         <a href="/lease-vs-buy" class="btn btn--lg btn--gold" data-cta="homepage-lease-vs-buy-section">Compare leasing and buying</a>
@@ -497,7 +517,7 @@
         <p class="body" style="color: rgba(255,255,255,0.85); margin: 0; max-width: 600px;">Discuss your current lease, changing space requirements or potential purchase directly with Nick. The initial discussion is complimentary. Advice and representation begin under a separately agreed appointment, with scope and fees confirmed in writing.</p>
         <p class="body" style="color: rgba(255,255,255,0.72); margin: 14px 0 0; max-width: 560px; font-size: 14px;">Property owner or investor? See <a href="/buyers-agency-investors" style="color: #fff;">buyer’s agency for investors</a> or <a href="/commercial-property-management" style="color: #fff;">commercial property management</a>.</p>
       </div>
-      <a href="/contact" class="btn btn--lg btn--gold" data-cta="homepage-premises-discussion-close">Discuss Your Premises</a>
+      <div class="discovery-actions"><a href="/contact" class="btn btn--lg btn--gold" data-cta="homepage-premises-discussion-close">Discuss Your Premises</a><a href="/book-a-call" class="btn btn--lg btn--outline" data-discovery-call="home-close">Book a Call</a></div>
     </div>
   </section>
 
@@ -622,7 +642,9 @@
 </noscript>
 
   <script src="rc-attribution.v1.js?enquiry-audit=20261218"></script>
-<script src="rc-events.v3.js"></script>
+<script src="rc-events.v3.js?enquiry=20261219"></script>
 <script src="nav.v25.js" defer></script>
+<script src="/discovery-booking.v1.js" defer></script>
 </body>
 </html>
+

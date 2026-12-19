@@ -936,6 +936,8 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
 @media(max-width:900px){.rc-review-grid{grid-template-columns:minmax(0,1fr);gap:16px}}
 @media(max-width:600px){.rc-adv-grid{grid-template-columns:minmax(0,1fr);gap:22px}.rc-adv-intro{font-size:17px}.rc-adv-grid p,.rc-adv-close{font-size:16px}.rc-review{padding:24px}.rc-adv-actions .btn{white-space:normal;text-align:center;max-width:100%}}
 </style>
+<link rel="stylesheet" href="/discovery-booking.v1.css" />
+<script src="/rc-enquiry-delivery.v1.js?v=20261219" defer></script>
 </head>
 <body class="buyer-compact">
 <script src="/rc-enquiry-context.v1.js"></script>
@@ -956,7 +958,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
       <a href="/property-owners-investors" class="site-nav__link">Property Owners</a>
       <a href="/insights" class="site-nav__link">Insights</a>
       <a href="/about" class="site-nav__link">About</a>
-      <a href="/contact" class="btn btn--sm btn--gold site-nav__cta">Discuss Your Premises</a>
+      <a href="/book-a-call" class="btn btn--sm btn--gold site-nav__cta">Book a Call</a>
     </nav>
   </div>
 </header>
@@ -978,9 +980,9 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
         <hr class="gold-rule" style="margin-bottom: 28px;" />
         <p class="pr-offer">Find the right premises for your business. Nick O’Toole leads the search, assesses the property and negotiates the purchase on your behalf.</p>
         <div class="pr-acts">
-          <a href="#enquiry" class="btn btn--lg btn--gold" data-cta="buyers-agency-owner-occupiers-hero">Discuss My Purchase</a>
-          <a href="/lease-vs-buy" class="btn btn--lg btn--outline" data-cta="owner-occupier-lease-vs-buy">Compare leasing and buying</a>
+          <a href="/book-a-call" class="btn btn--lg btn--gold" data-discovery-call="buy-hero">Book a Call</a>
         </div>
+        <p class="hero-booking-note" style="font-family:var(--f-body);font-size:15px;line-height:1.6;color:rgba(255,255,255,0.85);margin:14px 0 0;max-width:520px;">Complimentary 20-minute telephone discussion. Nick will call you.</p>
       </div>
     </div>
   </section>
@@ -1091,8 +1093,6 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
         <li><h3>Timing and competition</h3><p>Consider possession timing, lease expiry, competing interest and your ability to transact.</p></li>
         <li><h3>Long-term fundamentals</h3><p>Assess operational fit, ownership costs and your options to lease or sell if the business grows or moves. Confirm property condition with your specialists.</p></li>
       </ul>
-      <p class="rc-adv-close">Nick applies his owner-side acquisition and asset management experience to assess the opportunity and represent you through negotiation.</p>
-      <p class="pr-fine buyer-scope">The <a href="/case-studies#stafford">Stafford case study</a> is Nick’s previous owner-side project, not a Represent buyer-client outcome.</p>
       <div class="rc-adv-actions"><a href="#enquiry" class="btn btn--lg btn--green" data-support="full" data-cta="buyers-agency-owner-occupiers-negotiation">Discuss My Premises Purchase</a></div>
       <p class="pr-fine buyer-scope"><a href="/how-to-avoid-buying-the-wrong-commercial-property">Avoid buying the wrong premises</a> · <a href="/guide-lease-vs-buy">Lease vs Buy guide</a> · <a href="/lease-vs-buy">Compare the numbers</a></p>
     </div>
@@ -1242,7 +1242,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
 <noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
 
 <script src="rc-attribution.v1.js?enquiry-audit=20261218"></script>
-<script src="rc-events.v3.js"></script>
+<script src="rc-events.v3.js?enquiry=20261219"></script>
 <script>
 (function FORMJS() {
   window.rcTrack = window.rcTrack || function (name, params) {
@@ -1314,7 +1314,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
     }
     var controller = ('AbortController' in window) ? new AbortController() : null;
     var timer = controller ? setTimeout(function () { controller.abort(); }, 20000) : null;
-    fetch('https://api.web3forms.com/submit', {
+    (window.rcEnquiryDelivery ? window.rcEnquiryDelivery.send : fetch)('https://api.web3forms.com/submit', {
       method: 'POST', headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
       body: JSON.stringify(window.rcEnquiryContext ? window.rcEnquiryContext.prepare(payload, form) : payload),
       signal: controller ? controller.signal : undefined
@@ -1357,7 +1357,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
       ].filter(function (r) { return r[1]; }).map(function (r) { return r[0] + ': ' + r[1]; }).join('\n');
       crmPayload.opportunity_type = 'Owner-Occupier Acquisition';
       try {
-        fetch('/api/website-lead', {
+        (window.rcEnquiryDelivery ? window.rcEnquiryDelivery.send : fetch)('/api/website-lead', {
           method: 'POST',
           headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
           body: JSON.stringify(crmPayload),
@@ -1367,16 +1367,16 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
           return r.json();
         }).then(function (crm) {
           if (!crm || crm.ok !== true) throw new Error('CRM handoff unconfirmed');
-          try { rcTrack('crm_handoff_success', { form_stream: payload.form_stream, opportunity_created: crm.opportunity_created === true }); } catch (e) {}
+          /* CRM diagnostics disabled pending measurement/import review. */
         }).catch(function (crmErr) {
           console.error('Represent CRM handoff:', crmErr);
-          try { rcTrack('crm_handoff_failed', { form_stream: payload.form_stream }); } catch (e) {}
+          /* CRM diagnostics disabled pending measurement/import review. */
         });
       } catch (crmErr) { console.error('Represent CRM handoff:', crmErr); }
     }).catch(function (err) {
       if (timer) clearTimeout(timer);
       if (confirmed) { console.error('Post-submit step failed:', err); return; }
-      fail(err && err.name === 'AbortError' ? UNCERTAIN : FAIL);
+      fail(UNCERTAIN);
     });
   });
 })();
@@ -1402,5 +1402,6 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
 })();
 </script>
 <script src="nav.v25.js" defer></script>
+<script src="/discovery-booking.v1.js" defer></script>
 </body>
 </html>

@@ -50,7 +50,7 @@
     payload.replyto = payload.email;
     var controller = ('AbortController' in window) ? new AbortController() : null;
     var timer = controller ? setTimeout(function () { controller.abort(); }, 20000) : null;
-    fetch('https://api.web3forms.com/submit', {
+    (window.rcEnquiryDelivery ? window.rcEnquiryDelivery.send : fetch)('https://api.web3forms.com/submit', {
       method: 'POST', headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
       signal: controller ? controller.signal : undefined
@@ -74,7 +74,7 @@
       });
       crmPayload.opportunity_type = form.getAttribute('data-opportunity-type');
       try {
-        fetch('/api/website-lead', {
+        (window.rcEnquiryDelivery ? window.rcEnquiryDelivery.send : fetch)('/api/website-lead', {
           method: 'POST',
           headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
           body: JSON.stringify(crmPayload),

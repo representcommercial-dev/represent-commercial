@@ -1,0 +1,8 @@
+/* Booking alternative beside existing guide forms; no form control overrides. */
+.guide-enquiry .ge-intro .guide-booking-option{margin-top:32px;padding-top:28px;border-top:1px solid rgba(255,255,255,.3)}
+.guide-enquiry .ge-intro .guide-booking-option__intro{margin:0 0 16px;font-weight:600}
+.guide-enquiry .ge-intro .guide-booking-option a.btn{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:58px;min-width:196px;max-width:100%;padding:17px 32px;color:#004225;background:#c9a84c;font-size:17px;line-height:1.3;white-space:normal;text-align:center;text-decoration:none}
+.guide-enquiry .ge-intro .guide-booking-option a.btn:hover{background:#d7bb6c}
+.guide-enquiry .ge-intro .guide-booking-option a.btn:focus-visible{outline:3px solid #fff;outline-offset:5px}
+.guide-enquiry .ge-intro .guide-booking-option__note{margin:16px 0 0;font-size:15px;line-height:1.65;max-width:34ch}
+@media(max-width:480px){.guide-enquiry .ge-intro .guide-booking-option a.btn{width:100%;min-width:0}}

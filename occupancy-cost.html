@@ -250,6 +250,9 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
 .rc-ai-notice a:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:2px}
 .submit-row .privacy.rc-ai-notice{white-space:normal;flex:1 1 240px;max-width:40ch}
 </style>
+<link rel="stylesheet" href="/discovery-booking.v2.css" />
+<link rel="stylesheet" href="/calculator-booking.v1.css" />
+<script src="/rc-enquiry-delivery.v1.js?v=20261219" defer></script>
 </head>
 <body class="calc-page">
 <script src="/rc-enquiry-context.v1.js"></script>
@@ -270,7 +273,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
       <a href="/property-owners-investors" class="site-nav__link">Property Owners</a>
       <a href="/insights" class="site-nav__link is-active">Insights</a>
       <a href="/about" class="site-nav__link">About</a>
-      <a href="/contact" class="btn btn--sm btn--gold site-nav__cta">Discuss Your Premises</a>
+      <a href="/book-a-call" class="btn btn--sm btn--gold site-nav__cta">Book a Call</a>
     </nav>
   </div>
 </header>
@@ -359,7 +362,8 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
         <div class="stat"><div class="stat__h">Effective rate</div><div class="stat__v" id="s-rate">$0</div><div class="stat__k">Per m&sup2; p.a.</div></div>
         <div class="stat"><div class="stat__h">Per person</div><div class="stat__v" id="s-person">$0</div><div class="stat__k">Per annum</div></div>
       </div>
-    </div>
+    <div class="calculator-booking"><div class="calculator-booking__copy"><p class="calculator-booking__intro">Discuss your lease options with Nick.</p><p class="calculator-booking__note">Complimentary 20-minute telephone discussion. Nick will call you.</p></div><a href="/book-a-call" class="btn btn--gold" data-discovery-call="calculator">Book a Call</a></div>
+</div>
 
     <div class="card table-card">
       <p class="card-label">Option by option</p>
@@ -806,7 +810,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
     }
     var controller = ('AbortController' in window) ? new AbortController() : null;
     var timer = controller ? setTimeout(function () { controller.abort(); }, 20000) : null;
-    fetch('https://api.web3forms.com/submit', {
+    (window.rcEnquiryDelivery ? window.rcEnquiryDelivery.send : fetch)('https://api.web3forms.com/submit', {
       method: 'POST', headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
       body: JSON.stringify(window.rcEnquiryContext ? window.rcEnquiryContext.prepare(payload, form) : payload), signal: controller ? controller.signal : undefined
     }).then(function (r) {
@@ -822,13 +826,13 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
       } else { fail(FAIL); }
     }).catch(function (err) {
       if (timer) clearTimeout(timer);
-      fail(err && err.name === 'AbortError' ? UNCERTAIN : FAIL);
+      fail(UNCERTAIN);
     });
   });
 })();
 </script>
 <script src="rc-attribution.v1.js?enquiry-audit=20261218"></script>
-<script src="rc-events.v3.js"></script>
+<script src="rc-events.v3.js?enquiry=20261219"></script>
 <script src="nav.v25.js" defer></script>
 <script>
 /* Live thousand separators for decimal inputs (integer part only; decimals kept) */
@@ -836,5 +840,6 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
 function g(s){var c=s.replace(/[^0-9.]/g,''),k=c.indexOf('.');if(k>=0)c=c.slice(0,k+1)+c.slice(k+1).replace(/\./g,'');var parts=c.split('.'),n=parts[0].replace(/^0+(?=\d)/,'').replace(/\B(?=(\d{3})+(?!\d))/g,',');return parts.length>1?n+'.'+parts[1]:n}
 document.querySelectorAll('input[inputmode="decimal"]:not([readonly])').forEach(function(el){el.addEventListener('input',function(){rcCaret(el,g,/,/g)})});})();
 </script>
+<script src="/discovery-booking.v1.js" defer></script>
 </body>
 </html>

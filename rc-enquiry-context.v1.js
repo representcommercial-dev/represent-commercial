@@ -2,7 +2,7 @@
 (function (w, d) {
   'use strict';
   if (w.rcEnquiryContext) return;
-  var states = new WeakMap();
+  var states = new WeakMap(), byId = {};
   function get(p,k) { return String((p && typeof p.get === 'function' ? p.get(k) : p && p[k]) || '').trim(); }
   function set(p,k,v) { if (!v) return; if (typeof p.set === 'function') p.set(k,v); else p[k]=v; }
   function origin(v) { try { var u=new URL(v); return /^https?:$/.test(u.protocol) ? u.origin : ''; } catch (_) { return ''; } }
@@ -14,8 +14,8 @@
   }
   function prepare(p,form) {
     if (!p || typeof p!=='object') return p;
-    var state=form && states.get(form), id=get(p,'website_submission_id');
-    if(!state) { state={id:id || (w.crypto && w.crypto.randomUUID ? w.crypto.randomUUID() : 'web-'+Date.now()+'-'+Math.random().toString(36).slice(2)),at:new Date().toISOString()}; if(form)states.set(form,state); }
+    var id=get(p,'website_submission_id'), state=(form && states.get(form)) || (id && byId[id]);
+    if(!state) { state={id:id || (w.crypto && w.crypto.randomUUID ? w.crypto.randomUUID() : 'web-'+Date.now()+'-'+Math.random().toString(36).slice(2)),at:new Date().toISOString()}; if(form)states.set(form,state); byId[state.id]=state; }
     set(p,'website_submission_id',id || state.id);
     set(p,'submission_timestamp',get(p,'submission_timestamp') || state.at);
     var path=w.location.pathname.replace(/\.html$/,'') || '/';
@@ -30,6 +30,7 @@
     return p;
   }
   w.rcEnquiryContext=Object.freeze({prepare:prepare,aiSource:source});
+  d.addEventListener('reset',function(e){if(e.target)states.delete(e.target);},true);
   // FormData(form), including the formdata event, receives the same fields while JS is running.
   d.addEventListener('formdata',function(e){if(e.target && e.target.tagName==='FORM')prepare(e.formData,e.target);},true);
   // JS-enabled preview defence. Without JS, the native Web3Forms fallback still exists.

@@ -932,6 +932,8 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
 @media(max-width:900px){.rc-review-grid{grid-template-columns:minmax(0,1fr);gap:16px}}
 @media(max-width:600px){.rc-adv-grid{grid-template-columns:minmax(0,1fr);gap:22px}.rc-adv-intro{font-size:17px}.rc-adv-grid p,.rc-adv-close{font-size:16px}.rc-review{padding:24px}.rc-adv-actions .btn{white-space:normal;text-align:center;max-width:100%}}
 </style>
+<link rel="stylesheet" href="/discovery-booking.v1.css" />
+<script src="/rc-enquiry-delivery.v1.js?v=20261219" defer></script>
 </head>
 <body class="tenant-compact">
 <script src="/rc-enquiry-context.v1.js"></script>
@@ -952,7 +954,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
       <a href="/property-owners-investors" class="site-nav__link">Property Owners</a>
       <a href="/insights" class="site-nav__link">Insights</a>
       <a href="/about" class="site-nav__link">About</a>
-      <a href="/contact" class="btn btn--sm btn--gold site-nav__cta">Discuss Your Premises</a>
+      <a href="/book-a-call" class="btn btn--sm btn--gold site-nav__cta">Book a Call</a>
     </nav>
   </div>
 </header>
@@ -974,9 +976,9 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
         <hr class="gold-rule" style="margin-bottom: 28px;" />
         <p class="pr-offer">Renew your lease, find new premises or negotiate a deal you’ve already found. Nick O’Toole helps Brisbane and South East Queensland businesses assess the full cost and negotiate the commercial terms.</p>
         <div class="pr-acts">
-          <a href="#lease-enquiry" class="btn btn--lg btn--gold" data-cta="tenant-rep-hero" data-lease="">Discuss My Premises</a>
-          <a href="/lease-vs-buy" class="btn btn--lg btn--outline" data-cta="tenant-lease-vs-buy">Compare leasing and buying</a>
+          <a href="/book-a-call" class="btn btn--lg btn--gold" data-discovery-call="lease-hero">Book a Call</a>
         </div>
+        <p class="hero-booking-note" style="font-family:var(--f-body);font-size:15px;line-height:1.6;color:rgba(255,255,255,0.85);margin:14px 0 0;max-width:520px;">Complimentary 20-minute telephone discussion. Nick will call you.</p>
       </div>
     </div>
   </section>
@@ -989,7 +991,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
     </ul>
   </section>
 <section class="section tr-services" aria-labelledby="tr-services-h" data-screen-label="02 Service choices"><div class="container">
-<div class="tr-section-intro"><p class="so-k">Start where you are</p><h2 class="so-h2" id="tr-services-h">What do you need help with?</h2></div><div class="tr-service-grid"><article class="tr-service" id="renew" aria-labelledby="renew-heading"><p class="tr-card-k">Renew your lease</p><h2 id="renew-heading">Commercial lease renewal negotiation</h2><p>Test the landlord’s renewal proposal against market evidence, total occupancy costs and credible alternatives. Negotiate rent, incentives, reviews and flexibility before committing to another term.</p><p class="tr-card-links"><a href="/renew-or-relocate-commercial-premises-brisbane">Commercial lease renewal guide</a></p><a href="#lease-enquiry" class="btn btn--green" data-cta="tenant-rep-renew" data-lease="renew">Discuss My Renewal</a></article><article class="tr-service" id="relocate" aria-labelledby="relocate-heading"><p class="tr-card-k">Find new premises</p><h2 id="relocate-heading">Commercial tenant relocation</h2><p>Define what your business needs, find suitable premises and compare the full cost of moving. Nick handles the search, assessment and commercial negotiation from the tenant’s side.</p><a href="#lease-enquiry" class="btn btn--green" data-cta="tenant-rep-relocate" data-lease="relocate">Discuss My Relocation</a></article><article class="tr-service" id="what-we-negotiate" aria-labelledby="lease-negotiation-heading"><p class="tr-card-k">Already found premises?</p><h2 id="lease-negotiation-heading">Commercial lease negotiation</h2><p>Engage Nick to assess a leasing proposal, heads of agreement or indicative terms and negotiate directly with the landlord or leasing agent. A premises search is not required.</p><p class="tr-card-links"><a href="/how-to-calculate-commercial-rent">How to calculate commercial rent</a></p><p class="tr-card-links"><a href="/effective-rent">Effective rent calculator</a> · <a href="/occupancy-cost">Occupancy cost calculator</a></p><a href="#lease-enquiry" class="btn btn--green" data-cta="tenant-rep-negotiate" data-lease="negotiate">Discuss My Lease Negotiation</a></article><article class="tr-service tr-expansion" id="expand" aria-labelledby="expand-heading"><p class="tr-card-k">Growing your business?</p><h2 id="expand-heading">Commercial premises expansion</h2><p>Need more production space, larger premises or an additional site? Nick can assess the space your business needs, compare the full occupancy costs and negotiate the commercial terms, with timing planned around your operations.</p><a href="#lease-enquiry" class="btn btn--green" data-cta="tenant-rep-expand" data-lease="expand">Discuss My Expansion</a></article></div></div></section>
+<div class="tr-section-intro"><p class="so-k">Start where you are</p><h2 class="so-h2" id="tr-services-h">What do you need help with?</h2></div><div class="tr-service-grid"><article class="tr-service" id="renew" aria-labelledby="renew-heading"><p class="tr-card-k">Renew your lease</p><h2 id="renew-heading">Commercial lease renewal negotiation</h2><p>Test the landlord’s renewal proposal against market evidence, total occupancy costs and credible alternatives. Negotiate rent, incentives, reviews and flexibility before committing to another term.</p><p class="tr-card-links"><a href="/renew-or-relocate-commercial-premises-brisbane">Commercial lease renewal guide</a></p><a href="#lease-enquiry" class="btn btn--green" data-cta="tenant-rep-renew" data-lease="renew">Discuss My Renewal</a></article><article class="tr-service" id="relocate" aria-labelledby="relocate-heading"><p class="tr-card-k">Find new premises</p><h2 id="relocate-heading">Commercial tenant relocation</h2><p>Define what your business needs, find suitable premises and compare the full cost of moving. Nick handles the search, assessment and commercial negotiation from the tenant’s side.</p><a href="#lease-enquiry" class="btn btn--green" data-cta="tenant-rep-relocate" data-lease="relocate">Discuss My Relocation</a><p style="margin-top:16px"><a href="/how-do-i-find-commercial-premises-for-my-business-in-brisbane">How to find commercial premises in Brisbane</a></p></article><article class="tr-service" id="what-we-negotiate" aria-labelledby="lease-negotiation-heading"><p class="tr-card-k">Already found premises?</p><h2 id="lease-negotiation-heading">Commercial lease negotiation</h2><p>Engage Nick to assess a leasing proposal, heads of agreement or indicative terms and negotiate directly with the landlord or leasing agent. A premises search is not required.</p><p class="tr-card-links"><a href="/how-to-calculate-commercial-rent">How to calculate commercial rent</a></p><p class="tr-card-links"><a href="/effective-rent">Effective rent calculator</a> · <a href="/occupancy-cost">Occupancy cost calculator</a></p><a href="#lease-enquiry" class="btn btn--green" data-cta="tenant-rep-negotiate" data-lease="negotiate">Discuss My Lease Negotiation</a></article><article class="tr-service tr-expansion" id="expand" aria-labelledby="expand-heading"><p class="tr-card-k">Growing your business?</p><h2 id="expand-heading">Commercial premises expansion</h2><p>Need more production space, larger premises or an additional site? Nick can assess the space your business needs, compare the full occupancy costs and negotiate the commercial terms, with timing planned around your operations.</p><a href="#lease-enquiry" class="btn btn--green" data-cta="tenant-rep-expand" data-lease="expand">Discuss My Expansion</a></article></div></div></section>
 <section class="section section--light" id="negotiation-advantage" aria-labelledby="negotiation-advantage-title">
   <div class="container">
     <p class="so-k">Your negotiating position</p>
@@ -1076,7 +1078,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
         <details class="so-acc"><summary><h3>What is tenant representation?</h3><span class="so-pm" aria-hidden="true"></span></summary><p>A tenant representative acts only for the occupier: defining the requirement, searching on-market and off-market, shortlisting and inspecting, comparing options on total occupancy cost rather than headline rent, negotiating rent, incentive and term, and coordinating the lease documentation with the tenant’s solicitor through to occupation. The <a href="/occupancy-cost">Occupancy Cost Comparison Calculator</a> compares up to three premises on effective annual cost, net of incentives and fitout.</p></details>
         <details class="so-acc"><summary><h3>How are fees agreed?</h3><span class="so-pm" aria-hidden="true"></span></summary><p>Fee structures vary by engagement and are agreed in writing before work begins. Some engagements are fee-for-service to the tenant; in others the fee is met by the landlord. Either way the arrangement is disclosed at the outset. The initial discussion is complimentary. Advice and representation begin under a separately agreed appointment, with scope and fees confirmed in writing.</p><p>Compare the scope and fee models in our <a href="/how-much-does-a-commercial-tenant-representative-cost-brisbane">guide to commercial tenant representation fees in Brisbane</a>.</p></details>
         <details class="so-acc"><summary><h3>Can you help with a renewal alone?</h3><span class="so-pm" aria-hidden="true"></span></summary><p>Yes. You do not need to be planning a move. Represent Commercial can confirm your lease dates, test the landlord’s renewal proposal against market evidence and credible alternatives, and negotiate the renewal terms from the tenant’s side.</p></details>
-        <details class="so-acc"><summary><h3>Can you negotiate a commercial lease if I have already found premises?</h3><span class="so-pm" aria-hidden="true"></span></summary><p>Yes. You can engage Represent Commercial specifically to assess and negotiate the commercial terms of a proposed lease. This may include reviewing the landlord’s proposal, assessing market evidence, calculating effective rent and occupancy costs, preparing a counterproposal and negotiating directly with the landlord or leasing agent on your behalf. A premises search is not required. Scope and fees are agreed in writing before work begins.</p></details>
+        <details class="so-acc"><summary><h3>Can you negotiate a commercial lease if I have already found premises?</h3><span class="so-pm" aria-hidden="true"></span></summary><p>Yes. You can engage Represent Commercial specifically to assess and negotiate the commercial terms of a proposed lease. This may include reviewing the landlord’s proposal, assessing market evidence, calculating effective rent and occupancy costs, preparing a counterproposal and negotiating directly with the landlord or leasing agent on your behalf. A premises search is not required. Scope and fees are agreed in writing before work begins. <a href="/who-can-negotiate-a-commercial-lease-on-my-behalf">Who can negotiate a commercial lease on my behalf?</a></p></details>
         <details class="so-acc"><summary><h3>Who handles legal documentation?</h3><span class="so-pm" aria-hidden="true"></span></summary><p>Agreed terms are recorded in a heads of agreement, then documented in the lease. We advise on the property and commercial terms and coordinate with your solicitor. Your solicitor advises on the legal documents and obligations. For a retail shop lease in Queensland, the landlord must give you a disclosure statement and the proposed lease at least 7 days before you enter into it.</p></details>
         <details class="so-acc"><summary><h3>How early should I start?</h3><span class="so-pm" aria-hidden="true"></span></summary><p>Earlier than most occupiers expect. Option dates and notice periods often fall well before expiry, and losing the option removes your main negotiating lever. Where a relocation or fitout is possible, the search, negotiation and works timeline needs to be planned around the expiry rather than compressed into its final months.</p></details>
       </div>
@@ -1283,7 +1285,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
     payload.delete('redirect');
     var controller = ('AbortController' in window) ? new AbortController() : null;
     var timer = controller ? setTimeout(function () { controller.abort(); }, 20000) : null;
-    fetch('https://api.web3forms.com/submit', {
+    (window.rcEnquiryDelivery ? window.rcEnquiryDelivery.send : fetch)('https://api.web3forms.com/submit', {
       method: 'POST', headers: { 'Accept': 'application/json' }, body: payload,
       signal: controller ? controller.signal : undefined
     }).then(function (r) {
@@ -1304,13 +1306,14 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
     }).catch(function (err) {
       if (timer) clearTimeout(timer);
       if (sent) return;
-      fail(err && err.name === 'AbortError' ? UNCERTAIN : FAIL);
+      fail(UNCERTAIN);
     });
   });
 })();
 </script>
 
-<script src="rc-events.v3.js"></script>
+<script src="rc-events.v3.js?enquiry=20261219"></script>
 <script src="nav.v25.js" defer></script>
+<script src="/discovery-booking.v1.js" defer></script>
 </body>
 </html>

@@ -171,6 +171,7 @@ select:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid selec
 textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid textarea),
 .input-shell:not(:focus-within):not(.is-invalid){border-color:#718173 !important;}
 </style>
+<script src="/rc-enquiry-delivery.v1.js?v=20261219" defer></script>
 </head>
 <body class="ref-page">
 <script src="/rc-enquiry-context.v1.js"></script>
@@ -192,7 +193,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
       <a href="/property-owners-investors" class="site-nav__link">Property Owners</a>
       <a href="/insights" class="site-nav__link">Insights</a>
       <a href="/about" class="site-nav__link is-active">About</a>
-      <a href="/contact" class="btn btn--sm btn--gold site-nav__cta">Discuss Your Premises</a>
+      <a href="/book-a-call" class="btn btn--sm btn--gold site-nav__cta">Book a Call</a>
     </nav>
   </div>
 </header>
@@ -597,7 +598,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
     var timer = controller ? setTimeout(function () { controller.abort(); }, 20000) : null;
     var confirmed = false;
 
-    fetch('https://api.web3forms.com/submit', {
+    (window.rcEnquiryDelivery ? window.rcEnquiryDelivery.send : fetch)('https://api.web3forms.com/submit', {
       method: 'POST',
       headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
       body: JSON.stringify(window.rcEnquiryContext ? window.rcEnquiryContext.prepare(payload, document.getElementById('referral-live')) : payload),
@@ -627,14 +628,14 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
     }).catch(function (err) {
       if (timer) clearTimeout(timer);
       if (confirmed) { console.error('Post-submit step failed:', err); return; }
-      fail(err && err.name === 'AbortError' ? UNCERTAIN : FAIL);
+      fail(UNCERTAIN);
     });
   });
 })();
 </script>
 
   <script src="rc-attribution.v1.js?enquiry-audit=20261218"></script>
-<script src="rc-events.v3.js"></script>
+<script src="rc-events.v3.js?enquiry=20261219"></script>
 <script src="nav.v25.js" defer></script>
 <script>
 /* Live thousand separators for amounts typed into free-text fields */
