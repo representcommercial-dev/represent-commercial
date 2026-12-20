@@ -1,3 +1,5 @@
+import {runLegacyGateway} from '../_routing/contact-note/legacy-gateway.js';
+import {HOLD_POLICY,legacyCutoverResponse} from '../_routing/contact-note/cutover.js';
 // Cloudflare Pages Function — POST /api/website-lead
 // Secure server-side handoff from confirmed website enquiries into HighLevel.
 // The browser still uses Web3Forms for enquiry email delivery. After Web3Forms
@@ -139,7 +141,18 @@ export async function onRequestGet({ env }) {
   }, 200);
 }
 
-export async function onRequestPost({ request, env }) {
+export async function onRequestPost(context) {
+  const control = context.env?.RC_ROUTING_CONTROL;
+  const mode = context.env?.RC_ROUTING_MODE || 'legacy';
+  if (mode === 'legacy' && !control) return handleLegacy(context);
+  if (mode !== 'controlled' || !control) return legacyCutoverResponse({phase:'paused',attributionEnabled:false});
+  return runLegacyGateway({control,providerFetch:globalThis.fetch,
+    run:guardedFetch=>handleLegacy({...context,env:{...context.env,RC_INTERNAL_PROVIDER_FETCH:guardedFetch}})});
+}
+
+async function handleLegacy({ request, env }) {
+  const cutoverResponse = legacyCutoverResponse(HOLD_POLICY);
+  if (cutoverResponse) return cutoverResponse;
   try {
     if (!env || !env.GHL_PRIVATE_INTEGRATION_TOKEN || !env.GHL_LOCATION_ID) {
       return json({ ok: false, error: 'CRM handoff is not configured.' }, 503);
@@ -595,7 +608,7 @@ async function ghl(path, env, options) {
     init.body = JSON.stringify(options.body);
   }
 
-  const res = await fetch(GHL_BASE + path, init);
+  const res = await (env.RC_INTERNAL_PROVIDER_FETCH || globalThis.fetch)(GHL_BASE + path, init);
   let data = null;
   try { data = await res.json(); } catch (e) {}
   return { ok: res.ok, status: res.status, data };
