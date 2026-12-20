@@ -33,7 +33,7 @@ export async function matchOpportunity(adapter,p,contactId,evidence,pipelineIds)
 // Entry point for a separately approved authenticated scheduler. No schedule is provisioned.
 // Adapter is injected in local tests; there is deliberately no live provider implementation.
 export async function processAction({db,id,destination,adapter,now=Date.now(),permit=null}){
- const ledger=new Ledger(db),row=await ledger.stmt('SELECT payload,qa FROM receipts WHERE id=?',id).first();ensure(row,'RECEIPT_REQUIRED');
+ const ledger=new Ledger(db),row=await ledger.stmt('SELECT payload,qa,received_at FROM receipts WHERE id=?',id).first();ensure(row,'RECEIPT_REQUIRED');
  if(row.qa)return {state:'ignored'};
  const p=JSON.parse(row.payload);ensure(adapter?.verified===true,'PROVIDER_NOT_VERIFIED');
  ensure(['contact','note','notification','opportunity'].includes(destination),'ACTION_DISABLED');
@@ -71,7 +71,7 @@ export async function processAction({db,id,destination,adapter,now=Date.now(),pe
    if(linked)result={id:linked.external_id};
    else {
     const existing=await matchOpportunity(adapter,p,contact.external_id,permit.qualification,permit.pipelineIds||[]);
-    result=existing||await adapter.createOpportunity({contactId:contact.external_id,submissionId:p.id,service:p.route,qualification:permit.qualification,firstTouch:p.firstTouch});
+    result=existing||await adapter.createOpportunity({contactId:contact.external_id,submissionId:p.id,service:p.route,qualification:permit.qualification,firstTouch:p.firstTouch,fields:p.fields,receivedAt:row.received_at});
     ensure(typeof result?.id==='string','WRITE_UNCONFIRMED');
     await ledger.stmt('INSERT INTO matter_links VALUES(?,?,?,?,?) ON CONFLICT(matter) DO NOTHING',matter,contact.external_id,p.route,result.id,p.id).run();
    }

@@ -263,6 +263,20 @@ export const verifiedFields={
     "fieldKey": "opportunity.gclid",
     "model": "opportunity",
     "dataType": "TEXT"
+  },
+  "opportunity.referrer": {
+    "id": "Q5QdNAnojA2KUjGy84da",
+    "name": "Referrer",
+    "fieldKey": "opportunity.referrer",
+    "model": "opportunity",
+    "dataType": "TEXT"
+  },
+  "opportunity.campaign__source_detail": {
+    "id": "VerhhwmV5X2zqdBSe5KE",
+    "name": "Campaign / Source Detail",
+    "fieldKey": "opportunity.campaign__source_detail",
+    "model": "opportunity",
+    "dataType": "TEXT"
   }
 };
 export function fieldValue(f){return f?.fieldValue??f?.fieldValueString??f?.value??null;}

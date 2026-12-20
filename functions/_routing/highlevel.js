@@ -58,9 +58,14 @@ export class HighLevelAdapter {
  async createOpportunity(p){
   const target=targets[p.service];ensure(target,'REVIEW_ROUTE_NO_OPPORTUNITY');
   ensure(qualified(p.qualification),'QUALIFICATION_REQUIRED');
-  const pairs={gclid:'gclid',utm_source:'utm_source',utm_medium:'utm_medium',utm_campaign:'utm_campaign',utm_adgroup:'utm_ad_group',utm_term:'utm_term',utm_content:'utm_content',landing_page:'landing_page',referrer:'original_referrer'};
+  const pairs={gclid:'gclid',utm_source:'utm_source',utm_medium:'utm_medium',utm_campaign:'utm_campaign',utm_adgroup:'utm_ad_group',utm_term:'utm_term',utm_content:'utm_content',landing_page:'landing_page',referrer:'referrer'};
   const customFields=[{id:'ZEOPYBowxYLCAhwkV6qN',field_value:p.submissionId}];
   for(const [key,suffix] of Object.entries(pairs)){const value=p.firstTouch?.[key],mapping=verifiedFields['opportunity.'+suffix];if(value&&mapping?.dataType==='TEXT')customFields.push({id:mapping.id,field_value:value});}
+  const context={form_stream:p.fields?.form_stream,enquiry_service:p.fields?.enquiry_service,cta_clicked:p.fields?.cta_clicked,enquiry_received_timestamp:Number.isSafeInteger(p.receivedAt)?new Date(p.receivedAt).toISOString():null,campaign__source_detail:p.firstTouch?.utm_campaign};
+  const sources={google:'Google',facebook:'Meta',instagram:'Meta',fb:'Meta',ig:'Meta',linkedin:'LinkedIn',youtube:'YouTube',chatgpt:'ChatGPT',realcommercial:'RealCommercial',commercialrealestate:'CommercialRealEstate.com.au'};
+  const original=sources[String(p.firstTouch?.utm_source||'').toLowerCase()],sourceField=verifiedFields['opportunity.original_lead_source'];
+  if(original&&sourceField?.picklistOptions?.includes(original))customFields.push({id:sourceField.id,field_value:original});
+  for(const [key,value] of Object.entries(context)){const mapping=verifiedFields['opportunity.'+key];if(typeof value==='string'&&value&&mapping?.dataType==='TEXT')customFields.push({id:mapping.id,field_value:value});}
   // Conversion touch remains private; no extra opportunity is created for attribution.
   // No owner, fees, value, tasks, tags, follow-up or stage changes to existing opportunities.
   const data=await this.request('/opportunities/',{method:'POST',body:{locationId:this.location,contactId:p.contactId,pipelineId:target.pipelineId,pipelineStageId:target.stageId,name:p.qualification.client+' | '+p.qualification.brief.slice(0,120),status:'open',customFields}});
