@@ -1,5 +1,6 @@
 // Disabled-by-default candidate. No provider credentials or writes in browser code.
 import {registry} from './registry.js';
+import {isDiagnostic} from './attribution.js';
 export class IntakeError extends Error { constructor(code,status=422){super(code);this.status=status;} }
 export const ensure=(v,c,s)=>{if(!v)throw new IntakeError(c,s);};
 export const canonical=v=>JSON.stringify(v&&typeof v==='object'?Array.isArray(v)?v.map(x=>JSON.parse(canonical(x))):Object.fromEntries(Object.keys(v).sort().map(k=>[k,JSON.parse(canonical(v[k]))])):v);
@@ -7,6 +8,7 @@ export const sha=async s=>Array.from(new Uint8Array(await crypto.subtle.digest('
 const attr=new Set(['gclid','utm_source','utm_medium','utm_campaign','utm_adgroup','utm_ad_group','utm_term','utm_content','landing_page','referrer']);
 const meta=['name','replyto','access_key','subject','from_name','redirect','botcheck','website_submission_id','submission_id','submission_timestamp','submission_page','source_form','form_stream','cta_clicked','rc_test','original_referrer_host','original_source_classification','service_line','enquiry_service','opportunity_type'];
 export function qa(p,query=''){
+ if(isDiagnostic({query,fields:p}))return true;
  const q=new URLSearchParams(query),normal=v=>String(v||'').trim().toLowerCase().replace(/[ _-]+/g,' ');
  const email=String(p.email||'').toLowerCase(),local=email.split('@')[0],phone=String(p.phone||p.referrer_phone||'').replace(/\D/g,'');
  return p.rc_test==='1'||q.getAll('rc_test').includes('1')||[...q.getAll('utm_source'),p.utm_source].some(v=>normal(v)==='qa')||[...q.getAll('utm_medium'),p.utm_medium].some(v=>normal(v)==='tracking test')||/^nick(?:\+[^@]+)?@represent\.au$|^nick\.otoole(?:\+[^@]+)?@gmail\.com$|@example\.(com|net|org)$|@[^@]+\.invalid$/.test(email)||/(?:^|[._+\-])(?:qa|test|testing|websiteqa|website[ _-]*test|measurementtest|trackingtest|formtest|qatest|testenquiry|testsubmission)\d*(?:$|[._+\-])/.test(local)||normal(p.name||[p.first_name,p.last_name].filter(Boolean).join(' '))==='rc tracking check'||/\b(?:website[ _-]*qa|live[ _-]*test|test[ _-]*enquiry)\b/i.test(p.name||p.first_name||'')||['0401825999','61401825999','401825999'].includes(phone);
@@ -41,6 +43,7 @@ export function normalize(input){
  const choices={renew:'tenant',relocate:'tenant',negotiate:'tenant','make-good':'tenant',expand:'tenant',strategy:'review',buy:'buyer',acquisition:'buyer',management:'owner',compare:'review',unsure:'review',other:'review'};
  let route=rule.route;
  if(['contact','calculator'].includes(rule.family)||rule.form==='tq-form')route=choices[choice]||'review';
+ if(rule.form==='tq-form'&&choice==='strategy')route='tenant';
  if(['referral','agreement'].includes(rule.family))route='review';
  const subtypes={renew:'Renewal / Renegotiation',relocate:'Relocation',negotiate:'Lease negotiation','make-good':'Make-good',expand:'Expansion / Contraction',strategy:'Initial premises strategy',buy:'Owner-Occupier Acquisition',acquisition:'Investor Acquisition',management:'Property Management / Leasing assessment'};
  return {id:input.id,source:input.source,fields:cleaned,firstTouch,route,subtype:subtypes[choice]||rule.family,qa:qa(p,input.query),family:rule.family,emailEvidence:input.emailEvidence==='client_reported'?'client_reported':'unverified'};

@@ -71,7 +71,7 @@ export async function processAction({db,id,destination,adapter,now=Date.now(),pe
    if(linked)result={id:linked.external_id};
    else {
     const existing=await matchOpportunity(adapter,p,contact.external_id,permit.qualification,permit.pipelineIds||[]);
-    result=existing||await adapter.createOpportunity({contactId:contact.external_id,submissionId:p.id,service:p.route,qualification:permit.qualification});
+    result=existing||await adapter.createOpportunity({contactId:contact.external_id,submissionId:p.id,service:p.route,qualification:permit.qualification,firstTouch:p.firstTouch});
     ensure(typeof result?.id==='string','WRITE_UNCONFIRMED');
     await ledger.stmt('INSERT INTO matter_links VALUES(?,?,?,?,?) ON CONFLICT(matter) DO NOTHING',matter,contact.external_id,p.route,result.id,p.id).run();
    }

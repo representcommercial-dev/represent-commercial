@@ -1,6 +1,8 @@
 // Network adapter candidate. NOT wired to a public endpoint or scheduler.
 // Tests inject fetch. Activation requires independent workflow, API completeness and privacy sign-off.
 import {ensure,sha} from './intake.js';
+import {verifiedFields,fieldValue} from './verified-field-map.js';
+import {qualified} from './recovery.js';
 const BASE='https://services.leadconnectorhq.com';
 export const targets=Object.freeze({
  buyer:{pipelineId:'v8z9NrC8f37OZypoEpHj',stageId:'80b9f2d7-ab8a-4892-9be5-d6878b9dbb86'},
@@ -30,7 +32,7 @@ export class HighLevelAdapter {
    if(q.cursor)params.set('startAfterId',q.cursor);
    // No status filter: exact submissions in closed opportunities must also match.
    data=await this.request('/opportunities/search?'+params);items=data.opportunities;meta=data.meta;
-   if(Array.isArray(items))items=items.map(o=>({...o,contactId:o.contactId||o.contact?.id,submissionId:(o.customFields||[]).find(f=>f.id==='ZEOPYBowxYLCAhwkV6qN')?.fieldValue,briefRef:(o.customFields||[]).find(f=>f.id===this.fields['opportunity.defined_brief_reference'])?.fieldValue,service:({[targets.buyer.pipelineId]:'buyer',[targets.tenant.pipelineId]:'tenant',[targets.owner.pipelineId]:'owner'})[o.pipelineId]}));
+   if(Array.isArray(items))items=items.map(o=>({...o,contactId:o.contactId||o.contact?.id,submissionId:fieldValue((o.customFields||[]).find(f=>f.id==='ZEOPYBowxYLCAhwkV6qN')),briefRef:fieldValue((o.customFields||[]).find(f=>f.id===this.fields['opportunity.defined_brief_reference'])),service:({[targets.buyer.pipelineId]:'buyer',[targets.tenant.pipelineId]:'tenant',[targets.owner.pipelineId]:'owner'})[o.pipelineId]}));
   }else if(kind==='note'){
    data=await this.request('/contacts/'+encodeURIComponent(q.contactId)+'/notes');items=data.notes;meta=data.meta;
    if(Array.isArray(items))items=items.map(n=>({...n,marker:/\[website-enquiry:[A-Za-z0-9._-]+\]/.exec(n.body||'')?.[0]}));
@@ -55,8 +57,13 @@ export class HighLevelAdapter {
  }
  async createOpportunity(p){
   const target=targets[p.service];ensure(target,'REVIEW_ROUTE_NO_OPPORTUNITY');
+  ensure(qualified(p.qualification),'QUALIFICATION_REQUIRED');
+  const pairs={gclid:'gclid',utm_source:'utm_source',utm_medium:'utm_medium',utm_campaign:'utm_campaign',utm_adgroup:'utm_ad_group',utm_term:'utm_term',utm_content:'utm_content',landing_page:'landing_page',referrer:'original_referrer'};
+  const customFields=[{id:'ZEOPYBowxYLCAhwkV6qN',field_value:p.submissionId}];
+  for(const [key,suffix] of Object.entries(pairs)){const value=p.firstTouch?.[key],mapping=verifiedFields['opportunity.'+suffix];if(value&&mapping?.dataType==='TEXT')customFields.push({id:mapping.id,field_value:value});}
+  // Conversion touch remains private; no extra opportunity is created for attribution.
   // No owner, fees, value, tasks, tags, follow-up or stage changes to existing opportunities.
-  const data=await this.request('/opportunities/',{method:'POST',body:{locationId:this.location,contactId:p.contactId,pipelineId:target.pipelineId,pipelineStageId:target.stageId,name:p.qualification.client+' | '+p.qualification.brief.slice(0,120),status:'open',customFields:[{id:'ZEOPYBowxYLCAhwkV6qN',field_value:p.submissionId}]}});
+  const data=await this.request('/opportunities/',{method:'POST',body:{locationId:this.location,contactId:p.contactId,pipelineId:target.pipelineId,pipelineStageId:target.stageId,name:p.qualification.client+' | '+p.qualification.brief.slice(0,120),status:'open',customFields}});
   ensure(typeof data.opportunity?.id==='string','OPPORTUNITY_WRITE_UNCONFIRMED');return {id:data.opportunity.id};
  }
  async reconcile(kind,p,action){
