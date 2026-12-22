@@ -408,7 +408,13 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
 #enquiry .submit{background:#004225;color:#fff;border-color:#004225;opacity:1}
 #enquiry .submit:hover{background:#002D18;color:#fff;border-color:#002D18;opacity:1}
 #enquiry .submit:focus-visible{outline:3px solid #8C6E1A;outline-offset:4px}
-#enquiry .submit:disabled{background:#E9EFE8;color:#48564C;border-color:#718173;opacity:1;cursor:default}
+#enquiry .submit:disabled{background:#315642;color:#fff;border-color:#8CA394;border-style:dashed;opacity:1;cursor:not-allowed}
+#enquiry input::placeholder{color:#48564C;opacity:1}
+#enquiry input:not(:focus):not([aria-invalid="true"]),#enquiry select:not(:disabled):not(:focus):not([aria-invalid="true"]){border-color:#597566!important}
+#enquiry select:disabled{background:#EEF2ED;color:#405347;-webkit-text-fill-color:#405347;opacity:1}
+#enquiry .hint{color:#3E4A44}
+.hero-fig figcaption{max-width:calc(100% - 24px);background:#004225;color:#fff;line-height:1.45}
+.hero-fig figcaption strong{max-width:34ch;font-weight:600}
 .assessment-checks{margin:24px 0 0;padding-left:20px;color:#48564C;font-size:16px;line-height:1.65}
 .assessment-checks li+li{margin-top:12px}
 .assessment-checks li::marker{color:#8C6E1A}
@@ -416,7 +422,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
 .approved-proof-band{background:#E9EFE8;color:#004225;padding:20px 0;border-block:1px solid #D6DED4;font-size:15px}
 .review-card figcaption{flex-wrap:wrap}
 .review-metadata{flex:0 0 100%;font-size:13px;font-weight:400;color:#48564C;line-height:1.5}
-#approved-photo-caption{max-width:28ch;margin-top:6px;font-size:12px}
+#approved-photo-caption{display:block;max-width:34ch;margin:0;font-size:13px;line-height:1.45}
 @media(max-width:600px){
  .hero-fig{display:block;aspect-ratio:1.65;min-height:0;height:210px;margin-top:24px}
  .hero-fig img{object-position:56% 40%}
@@ -452,7 +458,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
       </div>
       <figure class="hero-fig">
         <img src="assets/nick-otoole-client-meeting.webp" alt="Nick O’Toole seated at a table in an office" width="1537" height="1023" fetchpriority="high">
-        <figcaption><strong>Nick O’Toole</strong><span>Founder &amp; Director</span><span id="approved-photo-caption" hidden></span></figcaption>
+        <figcaption><strong id="approved-photo-caption">20+ years in Brisbane &amp; SEQ commercial property</strong></figcaption>
       </figure>
     </div>
   </section>
