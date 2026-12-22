@@ -1,0 +1,7 @@
+/* Mobile tap areas: retain copy, destinations, desktop layout and native focus styles. */
+@media(max-width:768px){
+ .footer-col li a,.footer-meta__legals a,.footer-contact .footer-linkedin{display:inline-flex;align-items:center;min-height:44px;padding-block:8px}
+ .footer-col li+li{margin-top:2px}
+ .home-pathcards .path__link,.home-pathcards .path__svc a,.home-locations a,.loc-link{min-height:44px}
+ .site-footer__inner .footer-contact a[href^="tel:"],.site-footer__inner .footer-contact a[href^="mailto:"]{display:inline-flex;align-items:center;min-height:44px}
+}
