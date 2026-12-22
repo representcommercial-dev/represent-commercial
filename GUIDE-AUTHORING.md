@@ -38,3 +38,15 @@ Do not require an in-article booking block on every guide. Pricing, adviser sele
 Keep existing gold buttons, dark-green text and scoped spacing, including the 28-pixel gap above contextual booking buttons. Say Book a Discovery Call, link to plain /book-a-call, and explain a complimentary 20-minute phone call with Nick. Reuse the existing engagement attributes and scripts; clicks/calendar opens never confirm bookings. PR #64 and confirmed-booking tracking stay independently held. Preserve written forms, routing, privacy copy, anchors, pricing, examples, metadata, schema and attribution. Do not duplicate nearby prompts.
 
 When changing a shared stylesheet served under a cached URL, publish a new versioned filename and update all guide references so returning visitors receive the new styling. Preserve old asset versions.
+
+## Consistent editorial design for every guide
+
+Nick's direction: all guides must keep the same approved look and feel. Use the current premises-search guide (`/how-do-i-find-commercial-premises-for-my-business-in-brisbane`) and commercial lease renewal guide (`/renew-or-relocate-commercial-premises-brisbane`) as visual references, checked against current production before building. Reuse their current components rather than an older template or a new landing-page design.
+
+- Keep the shared header/footer, green article hero, breadcrumb, category eyebrow, established condensed headline and gold italic emphasis. Use the standard headline sizing, line height and 1040px maximum width; do not add a page-specific headline scale or narrow measure.
+- Use one concise introduction in the existing `.ar-stand` treatment, then the existing Nick byline and credential wording. Do not add a second oversized or gold promotional introduction. Put further explanation in the article or direct-answer section.
+- Preserve the direct-answer panel, article/sidebar widths, body typography, section spacing, rules, link treatment and native FAQ expanders. Keep the established financial tables and gold Discovery Call components, including current padding, focus and spacing.
+- A new timeline, example or visual must fit the editorial layout. Prefer the established white/pale-grey surfaces, green headings and restrained gold rules. Do not introduce large decorative panels, a separate font system, oversized marketing copy or another visual theme without flagging the departure to Nick before implementation.
+- Compare each new or substantially revised guide beside an existing approved guide at desktop and mobile sizes before handing it back. Check headline scale and wrapping, introduction/byline, section rhythm, table legibility, FAQ and both applicable enquiry/booking placements. Report the comparison once with the normal bounded review; do not start a separate review loop.
+
+This is the default for future guides and revisions. Topic-specific content may vary; the editorial design should remain recognisably consistent. Preserve form, privacy, accessibility, routing and measurement safeguards.
