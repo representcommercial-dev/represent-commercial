@@ -802,6 +802,19 @@ a{color:var(--gold-ink)}a:hover{color:var(--green)}
 </style>
 <style>@media (min-width:961px){.bsl--2{grid-template-columns:repeat(2,minmax(0,1fr))}}</style>
 <link rel="stylesheet" href="/accessibility.v1.css" />
+<style>
+/* Buyer hub resources: scoped to the editorial links added in this draft. */
+.ba-guides-s{background:var(--off-white,#f7f8f4)}
+.ba-guides__intro{max-width:720px;margin-bottom:32px}
+.ba-guides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.ba-guide{display:flex;flex-direction:column;gap:16px;padding:30px;background:#fff;border:1px solid #d4ddd5;border-top:4px solid var(--gold);border-radius:16px;color:var(--green);text-decoration:none}
+.ba-guide h3{font-family:var(--f-display);font-size:28px;line-height:1.2;text-transform:uppercase;margin:0;color:var(--green)}
+.ba-guide p{font-family:var(--f-body);font-size:17px;line-height:1.65;color:#45564c;margin:0}
+.ba-guide__go{display:flex;align-items:center;gap:12px;min-height:44px;padding-top:12px;margin-top:auto;font-family:var(--f-body);font-size:16px;font-weight:700;line-height:1.5;text-decoration:underline;text-underline-offset:4px}
+.ba-guide:hover{border-color:var(--green)}
+.ba-guide:focus-visible{outline:3px solid var(--green);outline-offset:5px}
+@media(max-width:640px){.ba-guides{grid-template-columns:1fr;gap:20px}.ba-guide{padding:24px}.ba-guide h3{font-size:26px}}
+</style>
 </head>
 <body>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1090298970505526&amp;ev=PageView&amp;noscript=1" alt="" /></noscript>
@@ -913,12 +926,42 @@ a{color:var(--gold-ink)}a:hover{color:var(--green)}
           <h2>Experience across acquisition and ownership</h2>
           <p class="pr-adv__role">Nick O’Toole, Founder &amp; Director, Represent Commercial</p>
           <p class="pr-p">Nick O’Toole brings more than 20 years of commercial property experience, predominantly working for property owners across acquisitions, asset management, leasing and development. That experience informs both the purchase decision and what follows: identifying achievable improvements, understanding the work involved and planning how to deliver them.</p>
+          <p class="pr-p">Explore Nick’s earlier acquisition and ownership experience through the <a class="so-link" href="/case-studies#stafford">Stafford strata industrial project</a>. This was a previous owner-side investment project, not a Represent Commercial buyer-client outcome.</p>
           <div class="pr-adv__links">
-            <a href="/case-studies">Owner-side project experience</a>
-            <a href="/insights">Business premises guides and tools</a>
+            <a href="#buyer-guides">Buyer’s agency guides</a>
             <a href="/about">About Nick</a>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ba-guides-s" id="buyer-guides" aria-labelledby="buyer-guides-heading" data-screen-label="Buyer guides">
+    <div class="container">
+      <p class="so-k">Before you buy</p>
+      <h2 class="so-h2" id="buyer-guides-heading">Make a more informed purchase decision</h2>
+      <p class="pr-p ba-guides__intro">Explore the buying process, fees and options for your business premises.</p>
+      <div class="ba-guides">
+        <a class="ba-guide" href="/what-does-a-commercial-buyers-agent-do">
+          <h3>What does a commercial buyer’s agent do?</h3>
+          <p>Understand the role, scope of work and how buyer representation differs from dealing with a selling agent.</p>
+          <span class="ba-guide__go">Read the buyer’s agent guide <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="ba-guide" href="/how-much-does-a-commercial-buyers-agent-cost-brisbane">
+          <h3>How much does a commercial buyer’s agent cost?</h3>
+          <p>Compare fee structures, worked examples and what to clarify before appointing an agent.</p>
+          <span class="ba-guide__go">Read the fees guide <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="ba-guide" href="/can-i-buy-the-building-my-business-rents">
+          <h3>Buying the building your business rents</h3>
+          <p>Explore how Nick can assist with assessing and negotiating the purchase of premises you already occupy.</p>
+          <span class="ba-guide__go">Explore buying your current premises <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="ba-guide" href="/guide-lease-vs-buy">
+          <h3>Should your business lease or buy?</h3>
+          <p>Consider capital, flexibility and the commercial trade-offs before choosing a path.</p>
+          <span class="ba-guide__go">Read the lease vs buy guide <span aria-hidden="true">→</span></span>
+        </a>
       </div>
     </div>
   </section>
