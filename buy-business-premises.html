@@ -409,7 +409,6 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
 #enquiry .submit:hover{background:#002D18;color:#fff;border-color:#002D18;opacity:1}
 #enquiry .submit:focus-visible{outline:3px solid #8C6E1A;outline-offset:4px}
 #enquiry .submit:disabled{background:#E9EFE8;color:#48564C;border-color:#718173;opacity:1;cursor:default}
-.scope-reassurance{margin:-6px 0 20px;color:#48564C;font-size:13px;line-height:1.6;max-width:52ch}
 .assessment-checks{margin:24px 0 0;padding-left:20px;color:#48564C;font-size:16px;line-height:1.65}
 .assessment-checks li+li{margin-top:12px}
 .assessment-checks li::marker{color:#8C6E1A}
@@ -486,7 +485,6 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
       <div id="premises-brief" class="premises-brief-target"><div id="enquiry">
         <h3 id="enquiry-title" tabindex="-1">Your premises brief</h3>
         <p class="form-intro">Prefer to send your requirements? Nick will review your brief and get in touch.</p>
-        <p class="scope-reassurance">Scope and fees agreed before appointment. No obligation to proceed.</p>
         <p class="notice preview-note" id="enquiry-notice" data-unavailable-message=""></p>
         <form id="enquiry-form" method="post" novalidate aria-labelledby="enquiry-title" aria-busy="false">
           <div class="fields">
@@ -528,7 +526,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
           </div>
           <div class="submit-row">
             <button type="submit" class="submit form-submit" id="enquiry-submit" disabled>Ask Nick to Review My Brief</button>
-            <p class="privacy rc-ai-notice">See our <a href="/privacy#website-enquiries" target="_blank" rel="noopener" aria-label="Privacy Policy (opens in a new tab)">Privacy Policy</a>.</p>
+            <p class="privacy rc-ai-notice">Scope and fees agreed before appointment. No obligation to proceed. See our <a href="/privacy#website-enquiries" target="_blank" rel="noopener" aria-label="Privacy Policy (opens in a new tab)">Privacy Policy</a>.</p>
           </div>
         </form>
         <div id="outcome-pending" class="pending" role="status" tabindex="-1" hidden>
