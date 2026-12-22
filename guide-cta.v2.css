@@ -1,0 +1,23 @@
+/* Guide CTA presentation only. Reuse site buttons; never override form controls. */
+.guide-enquiry[data-guide-cta] .ge-intro .guide-booking-option{margin:24px 0;padding:0;border:0}
+.guide-enquiry[data-guide-cta] .ge-intro .guide-booking-option__intro{font-weight:400;margin:0 0 20px}
+.guide-enquiry[data-guide-cta] .ge-intro .guide-booking-option__note{margin:16px 0 28px}
+.guide-written-heading{font:600 20px/1.4 var(--f-body);letter-spacing:0;text-transform:none;margin:0 0 22px;color:#004225}
+.guide-discovery-invite h3{margin:0 0 14px}
+.guide-enquiry-invite.guide-discovery-invite p+p{margin-top:28px}
+.guide-discovery-invite a.btn{padding:16px 28px;min-height:54px;max-width:100%;box-sizing:border-box;text-align:center;white-space:normal;color:#004225;background:var(--gold,#C9AB48);text-decoration:none}
+.guide-enquiry[data-guide-cta="owner"] .ge-intro .guide-booking-option{margin-top:32px;padding-top:24px;border-top:1px solid rgba(255,255,255,.3)}
+.guide-enquiry[data-guide-cta="owner"] .ge-intro .guide-booking-option a.btn{background:var(--gold,#C9AB48);color:#004225;border:1px solid var(--gold,#C9AB48);font-size:16px;min-height:52px}
+.guide-enquiry[data-guide-cta="owner"] .ge-intro .guide-booking-option a.btn:hover{background:#d9bd65}
+.guide-enquiry[data-guide-cta="owner"] .ge-intro>p>a.btn{box-sizing:border-box;max-width:100%;white-space:normal;line-height:1.4;text-align:center;padding:17px 28px}
+.guide-enquiry form{scroll-margin-top:110px}
+.ba-form-s[data-guide-cta] .guide-booking-option{margin:24px 0 30px}
+.ba-form-s[data-guide-cta] .guide-booking-option__intro,.ba-form-s[data-guide-cta] .guide-booking-option__note{font:400 17px/1.7 var(--f-body);color:#354c3d;margin:0 0 20px;max-width:48ch}
+.ba-form-s[data-guide-cta] .guide-booking-option__note{margin:16px 0 0}
+.ba-form-s[data-guide-cta] .guide-booking-option a.btn{max-width:100%;box-sizing:border-box;padding:17px 28px;white-space:normal;line-height:1.4;text-align:center;min-height:54px}
+@media(max-width:480px){.guide-discovery-invite a.btn,.ba-form-s[data-guide-cta] .guide-booking-option a.btn{width:100%}}
+
+/* A visible gap and gold booking action in every guide; no form controls affected. */
+.guide-discovery-invite p+a.btn{margin-top:28px}
+.guide-enquiry-invite.guide-discovery-invite a.btn:hover{background:#d9bd65;color:#004225}
+.guide-discovery-invite a.btn:focus-visible{outline:3px solid #004225;outline-offset:4px}
