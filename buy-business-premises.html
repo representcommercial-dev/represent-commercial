@@ -366,6 +366,42 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
 .rc-ai-notice a:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:2px}
 .submit-row .privacy.rc-ai-notice{white-space:normal;flex:1 1 240px;max-width:40ch}
 </style>
+<style id="bbp-conversion-presentation">
+/* Paid-page conversion presentation: existing design tokens and native controls. */
+.contact-choices{max-width:520px;min-width:0}
+.contact-choices .call-explainer{margin-top:14px;color:#E5EEE8;font-size:14px;line-height:1.55;max-width:40ch}
+.written-choice{margin-top:18px!important;font-size:14px;line-height:1.65;color:#E5EEE8}
+.written-choice a{color:#E5EEE8;font-weight:400;text-decoration:underline}
+.written-choice a:hover{color:#E1C56F}
+.closing .contact-choices{flex:0 1 440px}
+.brief-intro .h2{font-size:clamp(2rem,3.4vw,2.7rem);line-height:1.05}
+.brief-intro .assessment-offer{font-size:16px;line-height:1.6}
+.brief-proof{margin-top:18px;gap:16px}
+.brief-proof img{flex:0 0 80px;width:80px;height:102px}
+.brief-proof strong{font-size:17px}
+.brief-proof p{font-size:13px}
+.assessment-booking{margin-top:20px}
+.assessment-booking .call-explainer{margin-top:12px;color:#48564C;font-size:13px;line-height:1.55}
+.review-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.hero-cta-row{align-items:flex-start}
+#enquiry .submit{background:transparent;color:#004225;border-color:#597566;font-weight:600}
+#enquiry .submit:hover{background:#E9EFE8;opacity:1}
+.mobile-assessment .quiet-enquiry{display:flex;align-items:center;justify-content:center;min-height:44px;padding:8px 12px;color:#004225;font-size:14px;font-weight:400;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:600px){
+ .contact-choices{width:100%;max-width:none}
+ .contact-choices .btn-gold{width:100%;padding-inline:18px}
+ .contact-choices .call-explainer{font-size:13px;margin-top:12px}
+ .written-choice{margin-top:14px!important;font-size:13px}
+ .written-choice a{display:inline-block;padding-block:5px}
+ .brief-row{gap:22px}
+ .brief-proof{margin-top:16px}
+ .brief-proof img{flex-basis:72px;width:72px;height:92px}
+ .brief-proof p{font-size:13px}
+ .assessment-booking{display:none}
+ .review-grid{grid-template-columns:1fr}
+ .closing .contact-choices{flex-basis:100%}
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -384,10 +420,10 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
     <div class="arc" aria-hidden="true" style="left: -60px; width: 320px; height: 320px; border: 1px solid rgba(255,255,255,0.03);"></div>
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <h1 id="hero-title"><span>You built the business.</span> <em>Is it time to own the building?</em></h1>
-        <p class="hero-lede">Explore whether buying your premises makes sense before you renew your lease.</p>
+        <h1 id="hero-title"><span>Thinking of buying premises</span> <em>for your Brisbane business?</em></h1>
+        <p class="hero-lede">On a complimentary 20-minute call, talk with Nick about what your business needs, whether buying is worth exploring and what to check next.</p>
                 <div class="hero-cta-row">
-          <a class="btn-gold" href="#brief" data-cta="hero" data-enquiry-link>Get My Initial Assessment<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+          <div class="contact-choices"><a class="btn-gold" href="/book-a-call">Book a Discovery Call<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a><p class="call-explainer">Nick will call you at your selected time.</p><p class="written-choice"><a href="#enquiry" data-cta="hero" data-enquiry-link>Prefer to send your requirements?</a></p></div>
         </div>
 
       </div>
@@ -411,19 +447,19 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
   <section id="brief" class="section" aria-labelledby="brief-title">
     <div class="wrap brief-row">
       <div class="brief-intro">
-        <h2 id="brief-title" class="h2" tabindex="-1">Let’s assess your options.</h2>
-        <p class="muted assessment-offer">I’ll review your brief and help you assess whether buying stacks up for your business, what to look for, and how to keep your options open to lease or sell as your needs change.</p>
+        <h2 id="brief-title" class="h2" tabindex="-1">Is buying right for your business?</h2>
+        <p class="muted assessment-offer">Tell Nick what space you need. He’ll review your requirements and get in touch to discuss whether buying makes commercial sense for your business. If you decide to buy, Nick can help you find suitable premises, assess a property you’ve found and negotiate on your behalf.</p>
         
         <div class="brief-proof">
           <img src="assets/buy-business-premises/nick-otoole.webp" alt="Nick O’Toole" width="536" height="680" loading="lazy">
           <div><strong>Nick O’Toole</strong><p>Founder &amp; Director<br>20+ years’ owner-side commercial property experience</p></div>
         </div>
-        <div class="assessment-booking"><p>Prefer to talk it through?</p><a class="booking-link" href="https://api.leadconnectorhq.com/widget/bookings/investor-acquisition-strategy-session" target="_blank" rel="noopener noreferrer">Book a 20-minute premises call <span aria-hidden="true">↗</span></a><p class="booking-note">Choose a time with Nick. Opens the booking calendar in a new tab.</p></div>
+        
       </div>
 
       <div id="enquiry">
         <h3 id="enquiry-title" tabindex="-1">Your premises brief</h3>
-        <p class="form-intro">Tell Nick what space your business needs.</p>
+        <p class="form-intro">Prefer to send your requirements? Nick will review your brief and get in touch.</p>
         <p class="notice preview-note" id="enquiry-notice" data-unavailable-message=""></p>
         <form id="enquiry-form" method="post" novalidate aria-labelledby="enquiry-title" aria-busy="false">
           <div class="fields">
@@ -443,7 +479,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
               <p id="email-error" class="err" hidden></p>
             </div>
             <div>
-              <label for="asset-class">Asset class</label>
+              <label for="asset-class">Property type</label>
               <select id="asset-class" name="property_type" required aria-invalid="false">
                 <option value="">Select asset class</option>
                 <option value="Industrial or warehouse">Industrial or warehouse</option>
@@ -455,16 +491,17 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
               <p id="asset-class-error" class="err" hidden></p>
             </div>
             <div>
-              <label for="size">Size (m²)</label>
-              <select id="size" name="size" required aria-invalid="false" disabled>
+              <label for="size">Size (m²) <span class="opt">(optional)</span></label>
+              <select id="size" name="size" aria-invalid="false" aria-describedby="size-hint" disabled>
                 <option value="">Select an asset class first</option>
               </select>
+              <p id="size-hint" class="hint">Not sure? You can leave this blank.</p>
               <p id="size-error" class="err" hidden></p>
             </div>
           </div>
           <div class="submit-row">
-            <button type="submit" class="submit form-submit" id="enquiry-submit" disabled>Get My Initial Assessment</button>
-            <p class="privacy rc-ai-notice">We may use AI tools to help manage and respond to your enquiry. See our <a href="/privacy#website-enquiries" target="_blank" rel="noopener" aria-label="Privacy Policy (opens in a new tab)">Privacy Policy</a>.</p>
+            <button type="submit" class="submit form-submit" id="enquiry-submit" disabled>Ask Nick to Review My Brief</button>
+            <p class="privacy rc-ai-notice">See our <a href="/privacy#website-enquiries" target="_blank" rel="noopener" aria-label="Privacy Policy (opens in a new tab)">Privacy Policy</a>.</p>
           </div>
         </form>
         <div id="outcome-pending" class="pending" role="status" tabindex="-1" hidden>
@@ -507,11 +544,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
           <blockquote><p>“I have worked with Nick for over 10 years and am always impressed with his level of detail and professionalism he brings with every engagement we&#x27;ve worked on.”</p></blockquote>
           <img class="review-google-logo" src="google-review-logo.svg" alt="Google" width="74" height="24" loading="lazy">
         </figure>
-        <figure class="review-card">
-          <figcaption><strong>Gen Ginns</strong><span class="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span></figcaption>
-          <blockquote><p>“Nick provided clear, practical advice on a commercial property matter and took the time to explain the options and commercial considerations.”</p></blockquote>
-          <img class="review-google-logo" src="google-review-logo.svg" alt="Google" width="74" height="24" loading="lazy">
-        </figure>
+        
       </div>
     </div>
   </section>
@@ -546,7 +579,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
         <h2 id="closing-title">Could owning work for your business?</h2>
         
       </div>
-      <a class="btn-gold" href="#brief" data-cta="closing" data-enquiry-link>Get My Initial Assessment<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+      <div class="contact-choices"><a class="btn-gold" href="/book-a-call">Book a Discovery Call<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a><p class="call-explainer">Complimentary 20-minute phone call. Nick will call you at your selected time.</p><p class="written-choice"><a href="#enquiry" data-cta="closing" data-enquiry-link>Prefer to send your requirements?</a></p></div>
     </div>
   </section>
 </main>
@@ -559,7 +592,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
 </footer>
 
 <aside id="mobile-assessment" class="mobile-assessment" aria-label="Premises assessment" hidden>
-  <a class="btn-gold" href="#brief" data-cta="sticky-mobile" data-enquiry-link>Get My Initial Assessment <span aria-hidden="true">↑</span></a>
+  <a class="quiet-enquiry" href="#enquiry" data-cta="sticky-mobile" data-enquiry-link>Prefer to send your requirements? <span aria-hidden="true">↑</span></a>
 </aside>
 <script src="assets/buy-business-premises/enquiry-core.v2.js?v=asset-size"></script>
 <script src="assets/buy-business-premises/enquiry-delivery.v2.js"></script>
@@ -580,7 +613,170 @@ window.RCEnquiryTransport = window.RCEnquiryDeliveryFactory.create({
 });
 </script>
 <!-- BBP-TRANSPORT-CONFIG:END -->
-<script src="assets/buy-business-premises/page.v3.js?v=asset-size"></script>
+<script id="bbp-page-controller">
+/* Buy Your Premises (/buy-business-premises): page behaviour only.
+   Content is in the HTML. Measurement reuses the existing production tags and shared gates.
+   Delivery goes only through window.RCEnquiryTransport (created by the inline config);
+   when it is missing or not ready the form stays disabled. */
+(function () {
+  'use strict';
+  var doc = document;
+  var $ = function (id) { return doc.getElementById(id); };
+  var MSG_PHONE = 'Enter a phone number with 8 to 15 digits. Spaces, brackets, dots, hyphens and a leading + are fine.';
+
+  /* Mobile menu */
+  var menuBtn = $('menu-btn'), menu = $('mobile-menu');
+  function setMenu(open, focusBtn) {
+    if (!menuBtn || !menu) return;
+    menu.hidden = !open;
+    menuBtn.setAttribute('aria-expanded', String(open));
+    if (focusBtn) menuBtn.focus();
+  }
+  if (menuBtn) menuBtn.addEventListener('click', function () { setMenu(menu.hidden, false); });
+  if (menu) menu.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false, false); });
+  doc.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu && !menu.hidden) setMenu(false, true); });
+  var wide = window.matchMedia('(min-width: 960px)');
+  var onWide = function () { if (wide.matches) setMenu(false, false); };
+  if (wide.addEventListener) wide.addEventListener('change', onWide); else if (wide.addListener) wide.addListener(onWide);
+
+  /* Start at the assessment introduction before the form fields. */
+  var brief = $('enquiry'), briefTitle = $('enquiry-title');
+  Array.prototype.forEach.call(doc.querySelectorAll('[data-enquiry-link]'), function (a) {
+    a.addEventListener('click', function (e) {
+      if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      setMenu(false, false);
+      try { if (location.hash !== '#enquiry') history.pushState(null, '', '#enquiry'); } catch (_) {}
+      briefTitle.focus({ preventScroll: true });
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      brief.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
+    });
+  });
+
+  /* Enquiry form */
+  var core = window.RCEnquiryCore;
+  var form = $('enquiry-form'), submit = $('enquiry-submit'), notice = $('enquiry-notice');
+  var submitLabel = submit.textContent;
+  var fields = { first: $('first-name'), email: $('email'), phone: $('phone'), asset: $('asset-class'), size: $('size') };
+  var errIds = { first: 'first-name-error', email: 'email-error', phone: 'phone-error', asset: 'asset-class-error', size: 'size-error' };
+  var baseDesc = { first: '', email: '', phone: '', asset: '', size: 'size-hint' };
+  var pending = $('outcome-pending'), accepted = $('outcome-accepted'), uncertain = $('outcome-uncertain');
+  var state = 'idle', snapshot = null;
+
+  function transport() { return window.RCEnquiryTransport; }
+  function ready() { var t = transport(); return !!(core && t && t.ready === true && typeof t.send === 'function'); }
+
+  function setError(k, msg) {
+    var el = $(errIds[k]), input = fields[k];
+    el.textContent = msg || '';
+    el.hidden = !msg;
+    input.setAttribute('aria-invalid', String(!!msg));
+    var d = (baseDesc[k] + (msg ? ' ' + errIds[k] : '')).trim();
+    if (d) input.setAttribute('aria-describedby', d); else input.removeAttribute('aria-describedby');
+  }
+  function updateSizeOptions(selectedSize) {
+    var options = core ? core.sizeOptions(fields.asset.value) : [];
+    var placeholder = fields.size.options[0];
+    placeholder.textContent = options.length ? 'Not sure yet / leave blank' : 'Select an asset class first';
+    fields.size.replaceChildren(placeholder);
+    options.forEach(function (size) {
+      var option = doc.createElement('option');
+      option.value = option.textContent = size;
+      fields.size.appendChild(option);
+    });
+    fields.size.value = options.indexOf(selectedSize) >= 0 ? selectedSize : '';
+    fields.size.disabled = options.length === 0;
+  }
+  function phoneError(raw) {
+    var v = String(raw || '').trim();
+    if (!v) return '';
+    if (/[A-Za-z]/.test(v) || !/^\+?[0-9\s().\-]+$/.test(v)) return MSG_PHONE;
+    var digits = v.replace(/\D/g, '').length;
+    return digits < 8 || digits > 15 ? MSG_PHONE : '';
+  }
+  function validate(c) {
+    var e = {};
+    if (!c.first.trim()) e.first = 'Enter your first name.';
+    if (!c.email.trim()) e.email = 'Enter your email.';
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.email.trim())) e.email = 'Enter a valid email address, such as name@business.com.au.';
+    var pe = phoneError(c.phone); if (pe) e.phone = pe;
+    if (core.ASSET_CLASSES.indexOf(c.asset)<0) e.asset='Select an asset class.';
+    else if (core.sizeOptions(c.asset).indexOf(c.size) < 0) e.size='Select an approximate size.';
+    return e;
+  }
+  function values() { return { first: fields.first.value, email: fields.email.value, phone: fields.phone.value, asset: fields.asset.value, size: fields.size.value || 'Not sure yet' }; }
+  function lock(on) { Object.keys(fields).forEach(function (k) { if(fields[k].tagName==='SELECT') fields[k].disabled=on; else fields[k].readOnly=on; }); }
+  function render() {
+    var connected = ready();
+    submit.disabled = !connected || state !== 'idle';
+    submit.textContent = state === 'pending' ? 'Sending…' : submitLabel;
+    form.setAttribute('aria-busy', String(state === 'pending'));
+    pending.hidden = state !== 'pending';
+    uncertain.hidden = state !== 'uncertain';
+    accepted.hidden = state !== 'accepted';
+    form.hidden = state === 'accepted';
+  }
+  function focusEl(el) { if (el) el.focus(); }
+
+  function showAccepted() {
+    var p = snapshot.payload, dl = $('accepted-rows');
+    while (dl.firstChild) dl.removeChild(dl.firstChild);
+    [['First name', p.first_name], ['Email', p.email], ['Mobile', p.phone || '(not provided)'], ['Asset class', p.property_type], ['Size', snapshot.size]].forEach(function (r) {
+      var row = doc.createElement('div'), dt = doc.createElement('dt'), dd = doc.createElement('dd');
+      dt.textContent = r[0]; dd.textContent = r[1];
+      row.appendChild(dt); row.appendChild(dd); dl.appendChild(row);
+    });
+  }
+  function attempt(snap) {
+    core.deliver(transport(), snap).then(function (res) {
+      if (snapshot !== snap) return;
+      if (res && res.category === 'accepted') {
+        state = 'accepted'; showAccepted(); render(); focusEl($('accepted-title'));
+        try { if (window.RCBusinessPremisesMeasurement) window.RCBusinessPremisesMeasurement.accepted(snap); } catch (_) {}
+      } else {
+        state = 'uncertain'; render(); focusEl($('uncertain-title'));
+      }
+    }, function () {
+      if (snapshot !== snap) return;
+      state = 'uncertain'; render(); focusEl($('uncertain-title'));
+    });
+  }
+
+  Object.keys(fields).forEach(function (k) {
+    fields[k].addEventListener(fields[k].tagName==='SELECT'?'change':'input', function () {
+      if (state !== 'idle') return;
+      if (!$(errIds[k]).hidden) setError(k, '');
+    });
+  });
+  fields.asset.addEventListener('change', function () {
+    if (state !== 'idle') return;
+    updateSizeOptions('');
+    setError('size', '');
+  });
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (state !== 'idle' || !ready()) return;
+    var c = values(), errors = validate(c);
+    var order = ['first', 'email', 'phone', 'asset', 'size'], firstBad = null;
+    order.forEach(function (k) { setError(k, errors[k]); if (errors[k] && !firstBad) firstBad = k; });
+    if (firstBad) { fields[firstBad].focus(); return; }
+    var snap = core.buildSnapshot(c);
+    if (!snap) { setError('asset','Check your asset class and size.'); fields.asset.focus(); return; }
+    if (window.RCBusinessPremisesMeasurement) snap = window.RCBusinessPremisesMeasurement.snapshot(snap);
+    snapshot = snap; state = 'pending'; lock(true); render(); focusEl(pending);
+    attempt(snap);
+  });
+  $('resend').addEventListener('click', function () {
+    if (state !== 'uncertain' || !snapshot) return;
+    state = 'pending'; render(); focusEl(pending);
+    attempt(snapshot);
+  });
+
+  updateSizeOptions(fields.size.value);
+  if (!ready()) notice.textContent = notice.getAttribute('data-unavailable-message');
+  render();
+})();
+</script>
 <script src="assets/buy-business-premises/mobile-conversion.v1.js"></script>
 </body>
 </html>
