@@ -16,7 +16,7 @@ Where a written form follows a booking choice, introduce it with **Prefer to sen
 
 ## Reuse and attribution
 
-- Reuse existing `.btn` variants, `.guide-enquiry-invite`, `.guide-booking-option` and scoped `guide-cta.v1.css`. Keep mobile wrapping/padding and visible keyboard focus. Avoid additional competing buttons or hero clutter.
+- Reuse existing `.btn` variants, `.guide-enquiry-invite`, `.guide-booking-option` and scoped `guide-cta.v2.css`. Keep mobile wrapping/padding and visible keyboard focus. Avoid additional competing buttons or hero clutter.
 - Use a plain internal `href="/book-a-call"` and `data-discovery-call="guide"`; reuse `discovery-booking.v1.js`. Do not add internal UTMs, campaign/click identifiers, personal information, new storage or a new tracking system.
 - Preserve `rc-attribution.v1.js`, `rc-measurement.v1.js`, enquiry attribution fields and first-touch/session behaviour. A booking click is engagement, and a calendar open is a diagnostic; neither is a confirmed booking. Do not emit `discovery_call_booked`, Lead or another conversion on click, iframe load or untrusted messages. PR #64 owns verified confirmation logic and stays independently held.
 - Do not change HighLevel calendars, workflows, production analytics, privacy wording or provider configuration as part of guide CTA editing.
@@ -34,3 +34,5 @@ Where a written form follows a booking choice, introduce it with **Prefer to sen
 ## Current shared presentation rule
 
 Every guide includes one contextual in-article Discovery Call section, including educational and owner guides. Reuse the existing booking callout where present; otherwise place it after a relevant decision section, keeping examples and calculators prominent. Use the gold Book a Discovery Call button and a visible 28-pixel gap above it. Use the same gold booking style at the close, while keeping owner-service actions first and retaining the written form. This extends the earlier educational-guide placement rule. Supporting copy must suit the topic and describe a complimentary 20-minute phone call with Nick. Do not duplicate nearby booking sections.
+
+When changing a shared stylesheet served under a cached URL, publish a new versioned filename and update all guide references so returning visitors receive the new styling. Preserve old asset versions.
