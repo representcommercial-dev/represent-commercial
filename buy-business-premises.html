@@ -454,10 +454,12 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
 .booking-fallback a{display:inline-block;padding-block:8px;text-underline-offset:4px}
 .booking-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media(max-width:600px){
+ /* Keep the vendor calendar above its narrow-layout minimum without shrinking text. */
+ #discovery-call > .wrap{width:calc(100% - 16px);padding-inline:0}
  .inline-booking-card{padding:22px 16px}
  .booking-load{width:100%}
- .booking-frame-wrap{margin-inline:-8px}
- .booking-frame-wrap iframe{height:1150px}
+ .booking-frame-wrap{margin-inline:-16px}
+ .booking-frame-wrap iframe{height:1150px;max-width:100%}
 }
 </style>
 </head>
