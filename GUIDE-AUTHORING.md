@@ -30,3 +30,7 @@ Where a written form follows a booking choice, introduce it with **Prefer to sen
 4. Check each affected guide at desktop and mobile widths: readable wrapping, no page overflow, accessible CTA names and focus. Include verification-only pages in the inventory.
 5. Follow one changed booking link in controlled preview/QA. Verify `/book-a-call` and Show available times load the existing calendar. Do not submit an enquiry or appointment without separate authority. Use local/mocked attribution checks; never infer end-to-end conversion success from a click or loaded iframe.
 6. Hand back one page-by-page summary, preview, checks and limits. Leave merge/publication for approval. After authorised release, use one live check and one documentation update; avoid repetitive review loops. Specialist reviews and unrelated implementation holds remain open unless explicitly resolved.
+
+## Current shared presentation rule
+
+Every guide includes one contextual in-article Discovery Call section, including educational and owner guides. Reuse the existing booking callout where present; otherwise place it after a relevant decision section, keeping examples and calculators prominent. Use the gold Book a Discovery Call button and a visible 28-pixel gap above it. Use the same gold booking style at the close, while keeping owner-service actions first and retaining the written form. This extends the earlier educational-guide placement rule. Supporting copy must suit the topic and describe a complimentary 20-minute phone call with Nick. Do not duplicate nearby booking sections.
