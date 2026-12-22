@@ -892,6 +892,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
 .rc-ai-notice a:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:2px}
 .submit-row .privacy.rc-ai-notice{white-space:normal;flex:1 1 240px;max-width:40ch}
 </style>
+<link rel="stylesheet" href="/guide-cta.v1.css" />
 </head>
 <body>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1090298970505526&amp;ev=PageView&amp;noscript=1" alt="" /></noscript>
@@ -1083,11 +1084,11 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
     </div>
   </section>
 
-  <section class="section ba-form-s" id="enquiry" aria-labelledby="isf-heading" style="scroll-margin-top:88px;" data-screen-label="10 Enquiry">
+  <section class="section ba-form-s" id="enquiry" data-guide-cta="booking" aria-labelledby="isf-heading" style="scroll-margin-top:88px;" data-screen-label="10 Enquiry">
     <div class="container pr-main">
       <div class="svc-lead reveal">
         <p class="so-k">Start with a conversation</p>
-        <h2 class="so-h2">Discuss buyer representation.</h2>
+        <h2 class="so-h2">Discuss buyer representation.</h2><div class="guide-booking-option"><p class="guide-booking-option__intro">Already have a property in mind? Discuss the proposed purchase, the example assessment and the buyer-side support you need.</p><a href="/book-a-call" class="btn btn--gold" data-discovery-call="guide">Book a Discovery Call</a><p class="guide-booking-option__note">Complimentary 20-minute phone call with Nick. Nick will call you.</p></div>
         <p class="pr-p">Tell Nick what you are looking for and where your search is up to.</p>
         <ol class="pr-steps">
           <li><span>01</span><div><strong style="color: var(--green);">Your purchase:</strong> purpose, budget, timing and target locations.</div></li>
@@ -1097,7 +1098,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
         <p class="pr-fine" style="margin-top: 24px;">The initial discussion is complimentary. Advice and representation begin under a separately agreed appointment, with scope and fees confirmed in writing.</p>
       </div>
       <div class="ba-form-col">
-    <div class="isf-card" id="isf-card">
+    <div class="isf-card" id="isf-card"><h3 class="guide-written-heading">Prefer to send your details?</h3>
       <form id="isf-form" class="isf-form" method="POST" action="https://api.web3forms.com/submit">
         <input type="hidden" name="access_key" value="35499d27-a409-4125-9171-b5df6f1dfa97" />
         <input type="hidden" name="subject" value="Commercial buyer advisory enquiry, Represent Commercial" />
@@ -1479,5 +1480,6 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
 })();
 </script>
 <script src="nav.v25.js" defer></script>
+<script src="/discovery-booking.v1.js" defer></script>
 </body>
 </html>
