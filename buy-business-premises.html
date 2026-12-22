@@ -480,6 +480,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
         <h2 id="brief-title" class="h2" tabindex="-1">Is buying right for your business?</h2>
         <p class="muted assessment-offer">Tell Nick what space you need. He’ll review your requirements and get in touch to discuss whether buying makes commercial sense for your business. If you decide to buy, Nick can help you find suitable premises, assess a property you’ve found and negotiate on your behalf.</p>
         
+        <p class="muted" style="margin-top:20px">If you decide to pursue a purchase, Nick can help you assess:</p>
         <ul class="assessment-checks" aria-label="What Nick considers">
           <li>Zoning, overlays and matters for your advisers to check.</li>
           <li>Purchase costs and ongoing property holding costs.</li>
@@ -513,7 +514,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
             <div>
               <label for="asset-class">Property type</label>
               <select id="asset-class" name="property_type" required aria-invalid="false">
-                <option value="">Select asset class</option>
+                <option value="">Select property type</option>
                 <option value="Industrial or warehouse">Industrial or warehouse</option>
                 <option value="Office">Office</option>
                 <option value="Retail">Retail</option>
@@ -525,7 +526,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
             <div>
               <label for="size">Size (m²) <span class="opt">(optional)</span></label>
               <select id="size" name="size" aria-invalid="false" aria-describedby="size-hint" disabled>
-                <option value="">Select an asset class first</option>
+                <option value="">Select a property type first</option>
               </select>
               <p id="size-hint" class="hint">Not sure? You can leave this blank.</p>
               <p id="size-error" class="err" hidden></p>
@@ -710,7 +711,7 @@ window.RCEnquiryTransport = window.RCEnquiryDeliveryFactory.create({
   function updateSizeOptions(selectedSize) {
     var options = core ? core.sizeOptions(fields.asset.value) : [];
     var placeholder = fields.size.options[0];
-    placeholder.textContent = options.length ? 'Not sure yet / leave blank' : 'Select an asset class first';
+    placeholder.textContent = options.length ? 'Not sure yet / leave blank' : 'Select a property type first';
     fields.size.replaceChildren(placeholder);
     options.forEach(function (size) {
       var option = doc.createElement('option');
