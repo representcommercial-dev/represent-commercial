@@ -434,6 +434,32 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
 
 @media(max-width:360px){#enquiry select:disabled{font-size:14px}}
 </style>
+<style id="bbp-inline-booking">
+#discovery-call{scroll-margin-top:84px;background:#fff;border-bottom:1px solid #D6DED4}
+.inline-booking-card{max-width:960px;margin-inline:auto;padding:28px;border:1px solid #D6DED4;border-top:3px solid #C9A84C;border-radius:14px;background:#fff;min-width:0}
+.inline-booking-card .h2{margin-bottom:20px;font-size:clamp(2rem,4vw,3rem)}
+.inline-booking-summary{margin:0 0 18px;color:#004225;font-weight:600}
+.inline-booking-card .muted{max-width:60ch}
+.booking-load{display:inline-flex;align-items:center;justify-content:center;min-height:52px;max-width:100%;margin-top:24px;padding:14px 26px;border:1px solid #004225;border-radius:8px;background:#004225;color:#fff;font:700 16px/1.4 "DM Sans",system-ui,sans-serif;cursor:pointer}
+.booking-load:hover{background:#002D18}
+.booking-load:focus-visible{outline:3px solid #8C6E1A;outline-offset:4px}
+.booking-load:disabled{background:#315642;cursor:wait;opacity:1}
+.booking-privacy{max-width:70ch;margin-top:18px;font-size:13px;line-height:1.6;color:#48564C}
+.booking-frame-wrap{min-width:0;margin-top:24px}
+.booking-frame-wrap:empty{display:none}
+.booking-frame-wrap iframe{display:block;width:100%;height:1000px;min-height:760px;border:0;background:#fff}
+#discovery-status{margin-top:20px;color:#004225;font-size:14px;line-height:1.6}
+#discovery-status:empty{display:none}
+.booking-fallback{margin-top:24px;font-size:14px;line-height:1.6}
+.booking-fallback a{display:inline-block;padding-block:8px;text-underline-offset:4px}
+.booking-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:600px){
+ .inline-booking-card{padding:22px 16px}
+ .booking-load{width:100%}
+ .booking-frame-wrap{margin-inline:-8px}
+ .booking-frame-wrap iframe{height:1150px}
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -455,7 +481,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
         <h1 id="hero-title"><span>Thinking of buying premises</span> <em>for your Brisbane business?</em></h1>
         <p class="hero-lede">On a complimentary 20-minute call, talk with Nick about what your business needs, whether buying is worth exploring and what to check next.</p>
                 <div class="hero-cta-row">
-          <div class="contact-choices"><a class="btn-gold" href="/book-a-call">Book a Discovery Call<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a><p class="call-explainer">Nick will call you at your selected time.</p><p class="written-choice"><a href="#premises-brief" data-cta="hero" data-enquiry-link>Prefer to send your requirements?</a></p></div>
+          <div class="contact-choices"><a class="btn-gold" href="#discovery-call" data-booking-link>Book a Discovery Call<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a><p class="call-explainer">Nick will call you at your selected time.</p><p class="written-choice"><a href="#premises-brief" data-cta="hero" data-enquiry-link>Prefer to send your requirements?</a></p></div>
         </div>
 
       </div>
@@ -475,6 +501,22 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
   </div>
 
 
+
+  <section id="discovery-call" class="section inline-discovery" aria-labelledby="discovery-title">
+    <div class="wrap">
+      <div class="inline-booking-card">
+        <h2 id="discovery-title" class="h2" tabindex="-1">Book your Discovery Call</h2>
+        <p class="inline-booking-summary">20 minutes · Telephone · Complimentary</p>
+        <p class="muted">Choose a time to discuss your business premises and next steps. Nick will call you at your selected time.</p>
+        <button type="button" class="booking-load" id="discovery-load" aria-controls="discovery-calendar">Show available times</button>
+        <p class="booking-privacy">The calendar is provided by HighLevel and loads when you choose “Show available times”. Your booking details are handled as described in our <a href="/privacy#website-enquiries">Privacy Policy</a>.</p>
+        <p id="discovery-status" role="status" tabindex="-1"></p>
+        <div id="discovery-calendar" class="booking-frame-wrap"></div>
+        <p class="booking-fallback"><a href="/book-a-call" data-discovery-call="calendar-fallback" target="_blank" rel="noopener noreferrer">Open the booking page instead<span class="booking-sr-only"> (opens in a new tab)</span></a></p>
+        <noscript><p>Use the booking-page link above to choose your time.</p></noscript>
+      </div>
+    </div>
+  </section>
 
   <section id="brief" class="section" aria-labelledby="brief-title">
     <div class="wrap brief-row">
@@ -615,7 +657,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
         <h2 id="closing-title">Could owning work for your business?</h2>
         
       </div>
-      <div class="contact-choices"><a class="btn-gold" href="/book-a-call">Book a Discovery Call<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a><p class="call-explainer">Complimentary 20-minute phone call. Nick will call you at your selected time.</p><p class="written-choice"><a href="#premises-brief" data-cta="closing" data-enquiry-link>Prefer to send your requirements?</a></p></div>
+      <div class="contact-choices"><a class="btn-gold" href="#discovery-call" data-booking-link>Book a Discovery Call<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a><p class="call-explainer">Complimentary 20-minute phone call. Nick will call you at your selected time.</p><p class="written-choice"><a href="#premises-brief" data-cta="closing" data-enquiry-link>Prefer to send your requirements?</a></p></div>
     </div>
   </section>
 </main>
@@ -833,5 +875,23 @@ window.RCEnquiryTransport = window.RCEnquiryDeliveryFactory.create({
  });
 })(document);
 </script>
+<script id="bbp-booking-navigation">
+// In-page booking navigation only. No submission, attribution forwarding or conversion inference.
+(function(w,d){
+ 'use strict';
+ var section=d.getElementById('discovery-call'),title=d.getElementById('discovery-title');
+ if(!section||!title)return;
+ Array.prototype.forEach.call(d.querySelectorAll('[data-booking-link]'),function(a){
+  a.addEventListener('click',function(e){
+   if(e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+   e.preventDefault();
+   try{if(w.location.hash!=='#discovery-call')w.history.pushState(null,'','#discovery-call');}catch(err){}
+   title.focus({preventScroll:true});
+   section.scrollIntoView({block:'start',behavior:w.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  });
+ });
+})(window,document);
+</script>
+<script src="/discovery-booking.v1.js" defer></script>
 </body>
 </html>
