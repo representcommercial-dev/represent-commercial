@@ -166,9 +166,10 @@
 }
 </script>
 
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&amp;family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&amp;display=swap" rel="stylesheet" />
+<link rel="preload" href="/assets/fonts/barlow-condensed-normal-700.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/dm-sans-normal-400-700.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/cormorant-garamond-italic-400-600.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/assets/fonts/rc-local-fonts.v1.css" />
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png" />
 <link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png" />
 <link rel="apple-touch-icon" href="apple-touch-icon.png" />
@@ -942,6 +943,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
 @media(max-width:600px){.rc-adv-grid{grid-template-columns:minmax(0,1fr);gap:22px}.rc-adv-intro{font-size:17px}.rc-adv-grid p,.rc-adv-close{font-size:16px}.rc-review{padding:24px}.rc-adv-actions .btn{white-space:normal;text-align:center;max-width:100%}}
 </style>
 <link rel="stylesheet" href="/discovery-booking.v1.css" />
+<link rel="stylesheet" href="/assets/performance/mobile-targets.v1.css" />
 </head>
 <body class="tenant-compact">
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1090298970505526&amp;ev=PageView&amp;noscript=1" alt="" /></noscript>
@@ -971,7 +973,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
       <picture>
         <source media="(max-width:900px)" srcset="assets/nick-otoole-client-meeting-800.webp" type="image/webp" />
         <source srcset="assets/nick-otoole-client-meeting.webp" type="image/webp" />
-        <img src="assets/nick-otoole-client-meeting.jpg" alt="Nick O'Toole listening during a client meeting" width="1537" height="1023" fetchpriority="high" decoding="async" />
+        <img src="/assets/performance/nick-meeting-800.webp" srcset="/assets/performance/nick-meeting-480.webp 480w, /assets/performance/nick-meeting-800.webp 800w, /assets/performance/nick-meeting-1200.webp 1200w, assets/nick-otoole-client-meeting.webp 1537w" sizes="(max-width:600px) calc(100vw - 40px), (max-width:960px) 600px, 620px" alt="Nick O'Toole listening during a client meeting" width="1537" height="1023" fetchpriority="high" decoding="async" />
       </picture>
     </div>
     <div class="so-hero__fade" aria-hidden="true"></div>
@@ -1083,7 +1085,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
       </div>
     </div>
   </section>
-<section class="section tr-adviser" data-screen-label="04 Adviser"><div class="container tr-adviser-grid"><picture><source srcset="nick-otoole-headshot.webp" type="image/webp"/><img src="nick-otoole-headshot.jpg" alt="Nick O'Toole, Founder and Director, Represent Commercial" width="200" height="250" loading="lazy"/></picture><div><p class="so-k">Personally led by Nick O’Toole</p><h2 class="so-h2">Owner-side experience. Tenant-side advice.</h2><p>More than 20 years in commercial leasing, asset management and development brings insight into how landlords price incentives and structure terms. You deal directly with Nick, with your solicitor advising on the lease documents.</p><p id="choose-tenant-representative"><a href="/how-to-choose-commercial-tenant-representative">Read our guide to choosing a commercial tenant representative</a>.</p></div></div></section>
+<section class="section tr-adviser" data-screen-label="04 Adviser"><div class="container tr-adviser-grid"><picture><source srcset="/assets/performance/nick-headshot-160.webp 160w, /assets/performance/nick-headshot-320.webp 320w, /assets/performance/nick-headshot-480.webp 480w" sizes="(max-width:600px) 160px, 220px" type="image/webp"/><img src="nick-otoole-headshot.jpg" alt="Nick O'Toole, Founder and Director, Represent Commercial" width="200" height="250" loading="lazy"/></picture><div><p class="so-k">Personally led by Nick O’Toole</p><h2 class="so-h2">Owner-side experience. Tenant-side advice.</h2><p>More than 20 years in commercial leasing, asset management and development brings insight into how landlords price incentives and structure terms. You deal directly with Nick, with your solicitor advising on the lease documents.</p><p id="choose-tenant-representative"><a href="/how-to-choose-commercial-tenant-representative">Read our guide to choosing a commercial tenant representative</a>.</p></div></div></section>
 
 <section class="section section--light" data-screen-label="06 FAQ">
     <div class="container">
