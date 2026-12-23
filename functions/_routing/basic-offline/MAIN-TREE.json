@@ -1,0 +1,1331 @@
+{
+  "sha": "71a42b942e5a26502746c07bfc5038598afdc609",
+  "tree": [
+    {
+      "path": "2027-cgt-changes-commercial-property.html",
+      "type": "blob",
+      "sha": "95da82f1ffb9a872a63775f0d9d361421564fdd5",
+      "mode": "100644"
+    },
+    {
+      "path": "404.html",
+      "type": "blob",
+      "sha": "45bedb39e26c50f9b4147035cd273cec378a540b",
+      "mode": "100644"
+    },
+    {
+      "path": "Acacia Ridge.html",
+      "type": "blob",
+      "sha": "f76d19fb61a7c7659b0130238009b26711d4c3e0",
+      "mode": "100644"
+    },
+    {
+      "path": "Brendale.html",
+      "type": "blob",
+      "sha": "c5796d5f5886ae8c7522307363ff5c9120ae27e6",
+      "mode": "100644"
+    },
+    {
+      "path": "GUIDE-AUTHORING.md",
+      "type": "blob",
+      "sha": "786f7ed27b4c05bc20c09c3c6d5a01333f6a6441",
+      "mode": "100644"
+    },
+    {
+      "path": "Hemmant.html",
+      "type": "blob",
+      "sha": "426933493b40325867ad13fc18bbe563fc7db22c",
+      "mode": "100644"
+    },
+    {
+      "path": "README.md",
+      "type": "blob",
+      "sha": "b94fa93f0919c39b8629ceed151ac862ff5eef11",
+      "mode": "100644"
+    },
+    {
+      "path": "Yatala.html",
+      "type": "blob",
+      "sha": "f74d1cfdf3364765c6215bc52b687bf5b32e520c",
+      "mode": "100644"
+    },
+    {
+      "path": "_headers",
+      "type": "blob",
+      "sha": "c43686b1860568c57ecef69b0963d7fa01578807",
+      "mode": "100644"
+    },
+    {
+      "path": "_redirects",
+      "type": "blob",
+      "sha": "4a7930e2d364b04977cbbac8a001af72a2f0c799",
+      "mode": "100644"
+    },
+    {
+      "path": "about.html",
+      "type": "blob",
+      "sha": "b5cbf791deb8123a105b8989c0d455b51d5c68e1",
+      "mode": "100644"
+    },
+    {
+      "path": "accessibility.v1.css",
+      "type": "blob",
+      "sha": "07bc6234c38f820f3ce048d351e77b79db8b3068",
+      "mode": "100644"
+    },
+    {
+      "path": "acquisition-yield.html",
+      "type": "blob",
+      "sha": "18507d2b7e4001c291db90d851a81a875d2af51e",
+      "mode": "100644"
+    },
+    {
+      "path": "apple-touch-icon.png",
+      "type": "blob",
+      "sha": "92468be6788a2495a17fa0e71f73be16ca8a103d",
+      "mode": "100644"
+    },
+    {
+      "path": "assets/acacia-ridge-hero-1200.webp",
+      "type": "blob",
+      "sha": "b0a0b452820106bc970276da932f15c7e56ac3c5",
+      "mode": "100644"
+    },
+    {
+      "path": "assets/acacia-ridge-hero-800.webp",
+      "type": "blob",
+      "sha": "83224f14a4a95250dee865e57f8f8bb5cf16bb96",
+      "mode": "100644"
+    },
+    {
+      "path": "assets/acacia-ridge-hero.jpg",
+      "type": "blob",
+      "sha": "aa279456cb04f6697713b8cd7c75a509431090ef",
+      "mode": "100644"
+    },
+    {
+      "path": "assets/berserker-aerial-1260.webp",
+      "type": "blob",
+      "sha": "0da35cd145f63bfce87a129e39b3708ef293a47e",
+      "mode": "100644"
+    },
+    {
+      "path": "assets/berserker-aerial-700.webp",
+      "type": "blob",
+      "sha": "1ab89979f87dca139d4e1fb28302052b23df9d70",
+      "mode": "100644"
+    },
+    {
+      "path": "assets/berserker-aerial.webp",
+      "type": "blob",
+      "sha": "bbdfccb149c8b1c0ce933acc52b266b8a50c4e8a",
+      "mode": "100644"
+    },
+    {
+      "path": "assets/berserker-property-web-500.webp",
+      "type": "blob",
+      "sha": "97babb5acd44e04839ac1c13f4762ef6e9885984",
+      "mode": "100644"
+    },
+    {
+      "path": "assets/berserker-property-web-940.webp",
+      "type": "blob",
+      "sha": "94c0790f60f6fed25dc8dcfdf058b6e8dd429764",
+      "mode": "100644"
+    },
+    {
+      "path": "assets/berserker-property-web.webp",
+      "type": "blob",
+      "sha": "2f7b2ee8a0ac0f78b006481f6a7de7614fdf77ec",
+      "mode": "100644"
+    },
+    {
+      "path": "assets/brendale-hero-1200.webp",
+      "type": "blob",
+      "sha": "030f70a856e75ea3c5bc4fb1de15397928a647cf",
+      "mode": "100644"
+    },
+    {
+      "path": "assets/brendale-hero-800.webp",
+      "type": "blob",
+      "sha": "61134458b585da9814620bc37e054f1c6e63ec65",
+      "mode": "100644"
+    },
+    {
+      "path": "assets/brendale-hero.jpg",
+      "type": "blob",
+      "sha": "f44448a163c58b2dc874488c515ac86a7257900e",
+      "mode": "100644"
+    },
+    {
+      "path": "assets/buy-business-premises/attribution.safe.v1.js",
+      "type": "blob",
+      "sha": "031bfc68bd8106bb88c8864e9fc0b414e9431fb0",
+      "mode": "100644"
+    },
+    {
+      "path": "assets/buy-business-premises/barlow-condensed.woff2",
+      "type": "blob",
+      "sha": "3726e9dccc00171c2b54534fc148d5dc5dcfddf7",
+      "mode": "100644"
+    },
+    {
+      "path": "assets/buy-business-premises/business-premises-1140.webp",
+      "type": "blob",
+      "sha": "e20364dd7bb7ebea1c22990a49fdee5ffb7d1725",
+      "mode": "100644"
+    },
+    {
+      "path": "assets/buy-business-premises/business-premises-680.webp",
+      "type": "blob",
+      "sha": "1651e66d47ef281957c241c2be319bc3966b2341",
+      "mode": "100644"
+    },
+    {
+      "path": "assets/buy-business-premises/cormorant-garamond.woff2",
+      "type": "blob",
+      "sha": "1a4e58fa35242be73c054757c263ac935fe82b1f",
+      "mode": "100644"
+    },
+    {
+      "path": "assets/buy-business-premises/dm-sans.woff2",
+      "type": "blob",
+      "sha": "01383d7e5c4340847b8fe4570ad0458e6582989d",
+      "mode": "100644"
+    },
+    {
+      "path": "assets/buy-business-premises/enquiry-core.v2.js",
+      "type": "blob",
+      "sha": "7c2a7f6483e1c217566b02fd08a5e702be834750",
+      "mode": "100644"
+    },
+    {
+      "path": "assets/buy-business-premises/enquiry-delivery.v2.js",
+      "type": "blob",
+      "sha": "085ef7f1b76cc86cdede7f23964959a1f220518b",
+      "mode": "100644"
+    },
+    {
+      "path": "assets/buy-business-premises/google-visitor-frame.v1.html",
+      "type": "blob",
+      "sha": "29565b1467e1cd8a7618a21227dea19066040295",
+      "mode": "100644"
+    },
+    {
+      "path": "assets/buy-business-premises/google-visitor-frame.v2.html",
+      "type": "blob",
+      "sha": "57175fb3bfd9a75a6ab7c18e310e3cf3f4085a41",
+      "mode": "100644"
+    },
+    {
+      "path": "assets/buy-business-premises/measurement.live.v1.js",
+      "type": "blob",
+      "sha": "fc2e5ae268c2ed6e637a93dbe688998a952ee59f",
+      "mode": "100644"
+    },
+    {
+      "path": "assets/buy-business-premises/measurement.live.v2.js",
+      "type": "blob",
+      "sha": "2e4c2ba547036aa54543ca6dd8b298416c251aee",
+      "mode": "100644"
+    },
+    {
+      "path": "assets/buy-business-premises/measurement.live.v3.js",
+      "type": "blob",
+      "sha": "2ae551831fe1cfa1dbef102b7633b15f96da1534",
+      "mode": "100644"
+    },
+    {
+      "path": "assets/buy-business-premises/measurement.live.v4.js",
+      "type": "blob",
+      "sha": "5b55f96333821426f6926d89fddaf5d22f847b9d",
+      "mode": "100644"
+    },
+    {
+      "path": "assets/buy-business-premises/measurement.live.v5.js",
+      "type": "blob",
+      "sha": "c48d48c5ff0fb489028af3c9f20c76b2b0007a49",
+      "mode": "100644"
+    },
+    {
+      "path": "assets/buy-business-premises/measurement.live.v6.js",
+      "type": "blob",
+      "sha": "0ed98405dc91a588c53809da245e8b95c5941b2a",
+      "mode": "100644"
+    },
+    {
+      "path": "assets/buy-business-premises/mobile-conversion.v1.js",
+      "type": "blob",
+      "sha": "c24f5374bf9ecbcc1745c34f3af87e3164e95628",
+      "mode": "100644"
+    },
+    {
+      "path": "assets/buy-business-premises/nick-otoole.webp",
+      "type": "blob",
+      "sha": "4dc01af55f97b60b40314e8b9f4c8c93a3e2ee29",
+      "mode": "100644"
+    },
+    {
+      "path": "assets/buy-business-premises/page.v3.js",
+      "type": "blob",
+      "sha": "058287582f869ce711d0ade075782fa7c76a9172",
+      "mode": "100644"
+    },
+    {
+      "path": "assets/buy-business-premises/url-data.v1.js",
+      "type": "blob",
+      "sha": "52d4a62a3fb3d84c67c8cf15e7498ef1cab005a9",
+      "mode": "100644"
+    },
+    {
+      "path": "assets/buy-premises-ads/enquiry-delivery.v1.js",
+      "type": "blob",
+      "sha": "b19070c8eaa391c147a1a8ab963dc62add18e198",
+      "mode": "100644"
+    },
+    {
+      "path": "assets/buy-premises-ads/google-visitor-frame.v1.html",
+      "type": "blob",
+      "sha": "7168ffb05fe0f3f2d4f9b020c8d99b2599172962",
+      "mode": "100644"
+    },
+    {
+      "path": "assets/buy-premises-ads/measurement.v1.js",
+      "type": "blob",
+      "sha": "1f17484b89f17f3ebaff4c4c37f2e81956c6ef0f",
+      "mode": "100644"
+    },
+    {
+      "path": "assets/buy-premises-ads/page.v1.css",
+      "type": "blob",
+      "sha": "0f668491713b899c97621ab69ab427ffc964470d",
+      "mode": "100644"
+    },
+    {
+      "path": "assets/buy-premises-ads/page.v1.js",
+      "type": "blob",
+      "sha": "b00b09b39141ef691bafec68ac02810c8ed818ef",
+      "mode": "100644"
+    },
+    {
+      "path": "assets/commercial-buyers-agent-investor-nick-otoole-800.webp",
+      "type": "blob",
+      "sha": "a22e2ce40dae5503ef89e2b7327a5b72a0ca0dc7",
+      "mode": "100644"
+    },
+    {
+      "path": "assets/commercial-buyers-agent-investor-nick-otoole.jpg",
+      "type": "blob",
+      "sha": "45737629d1b1ebc27c122556a461a358210d2a6c",
+      "mode": "100644"
+    },
+    {
+      "path": "assets/commercial-buyers-agent-investor-nick-otoole.webp",
+      "type": "blob",
+      "sha": "a203a4969a6cdc9244c1f9b11634f0902cbb3b86",
+      "mode": "100644"
+    },
+    {
+      "path": "assets/commercial-buyers-agent-owner-occupier-nick-otoole-800.webp",
+      "type": "blob",
+      "sha": "dbe7b5bc6ce335ef8f69db03bdb2a0d0ce4c8d46",
+      "mode": "100644"
+    },
+    {
+      "path": "assets/commercial-buyers-agent-owner-occupier-nick-otoole.jpg",
+      "type": "blob",
+      "sha": "d2e8ec74856c35834795c3bfada0d9b48fa83c9d",
+      "mode": "100644"
+    },
+    {
+      "path": "assets/commercial-buyers-agent-owner-occupier-nick-otoole.webp",
+      "type": "blob",
+      "sha": "430af1f430447dd8a4d796ec46dac432bcc66096",
+      "mode": "100644"
+    },
+    {
+      "path": "assets/fonts/barlow-condensed-normal-600.woff2",
+      "type": "blob",
+      "sha": "0db16a609c9f67898a344b8e2160ff209f4e8fac",
+      "mode": "100644"
+    },
+    {
+      "path": "assets/fonts/barlow-condensed-normal-700.woff2",
+      "type": "blob",
+      "sha": "9e8c14cc45a76dea84a9b51d7f61342534cde5e3",
+      "mode": "100644"
+    },
+    {
+      "path": "assets/fonts/barlowcondensed-OFL.txt",
+      "type": "blob",
+      "sha": "2f22ba6ca4dbc12145ae40b14c3368f387cba0e2",
+      "mode": "100644"
+    },
+    {
+      "path": "assets/fonts/cormorant-garamond-italic-400-600.woff2",
+      "type": "blob",
+      "sha": "0dbab0b25bbb7e19c85295d0a25df5de7a7822a3",
+      "mode": "100644"
+    },
+    {
+      "path": "assets/fonts/cormorant-garamond-normal-400-600.woff2",
+      "type": "blob",
+      "sha": "8c0c6df016579e0202e90dc52f96d7d2ddba01fa",
+      "mode": "100644"
+    },
+    {
+      "path": "assets/fonts/cormorantgaramond-OFL.txt",
+      "type": "blob",
+      "sha": "507d70f4565352dbfcf2dfc9b42eb092b57c0be8",
+      "mode": "100644"
+    },
+    {
+      "path": "assets/fonts/dm-sans-normal-400-700.woff2",
+      "type": "blob",
+      "sha": "9313206b1ff91d44a7f48bd0e631aacb563a84ca",
+      "mode": "100644"
+    },
+    {
+      "path": "assets/fonts/dmsans-OFL.txt",
+      "type": "blob",
+      "sha": "4430b85ac62998e2edb914360f9ebdfe43f4deaa",
+      "mode": "100644"
+    },
+    {
+      "path": "assets/fonts/rc-local-fonts.v1.css",
+      "type": "blob",
+      "sha": "023af0821f87f3a5916c0be22ab41de0c9dbb806",
+      "mode": "100644"
+    },
+    {
+      "path": "assets/hemmant-hero-1200.webp",
+      "type": "blob",
+      "sha": "9608ec3f9e73b05c8873cd53e266d31854408dd9",
+      "mode": "100644"
+    },
+    {
+      "path": "assets/hemmant-hero-800.webp",
+      "type": "blob",
+      "sha": "84adaa15bda89efb4703253f2ad05621e1d0ce6a",
+      "mode": "100644"
+    },
+    {
+      "path": "assets/hemmant-hero.jpg",
+      "type": "blob",
+      "sha": "0e08a4d1600defb1384d339b78da7d7bfe64fd47",
+      "mode": "100644"
+    },
+    {
+      "path": "assets/nick-otoole-client-meeting-800.webp",
+      "type": "blob",
+      "sha": "a338a615cd35421fe7271f903c95ac7467636d1e",
+      "mode": "100644"
+    },
+    {
+      "path": "assets/nick-otoole-client-meeting.jpg",
+      "type": "blob",
+      "sha": "406f00c24e9291597b246251334e6e836671c346",
+      "mode": "100644"
+    },
+    {
+      "path": "assets/nick-otoole-client-meeting.webp",
+      "type": "blob",
+      "sha": "031b3eb63349b7277c567ed61d5683e76e206eaf",
+      "mode": "100644"
+    },
+    {
+      "path": "assets/performance/mobile-targets.v1.css",
+      "type": "blob",
+      "sha": "c94a1d68c1ad2fe1329141ace6202a6e79c2c241",
+      "mode": "100644"
+    },
+    {
+      "path": "assets/performance/nick-headshot-160.webp",
+      "type": "blob",
+      "sha": "f2eb449d3e163a769540fa2c5a54c22b99a8128f",
+      "mode": "100644"
+    },
+    {
+      "path": "assets/performance/nick-headshot-320.webp",
+      "type": "blob",
+      "sha": "9069b3bf9e9598da4cb366e3a8ae3709a194b589",
+      "mode": "100644"
+    },
+    {
+      "path": "assets/performance/nick-headshot-480.webp",
+      "type": "blob",
+      "sha": "eb3447ed590953f9f4e61c593a6aa3f5eb41b17c",
+      "mode": "100644"
+    },
+    {
+      "path": "assets/performance/nick-meeting-1200.webp",
+      "type": "blob",
+      "sha": "98c813b59bb7d1afcf4a00878438194eff79f3e4",
+      "mode": "100644"
+    },
+    {
+      "path": "assets/performance/nick-meeting-480.webp",
+      "type": "blob",
+      "sha": "15d9b7a9cc8baf905750c05672701bead3f348a2",
+      "mode": "100644"
+    },
+    {
+      "path": "assets/performance/nick-meeting-800.webp",
+      "type": "blob",
+      "sha": "cec12c751bd54caadc9af9a8714af187a70aa3d6",
+      "mode": "100644"
+    },
+    {
+      "path": "assets/routing/boot.js",
+      "type": "blob",
+      "sha": "9e37fb0323c3fc7f621a315a4be30140945a6aec",
+      "mode": "100644"
+    },
+    {
+      "path": "assets/routing/client.mjs",
+      "type": "blob",
+      "sha": "79e0bd771d9596c86cc39bdcb198285311a0537f",
+      "mode": "100644"
+    },
+    {
+      "path": "assets/routing/preparation.mjs",
+      "type": "blob",
+      "sha": "9aabf64262f5ce0b14ff7f0bc7e082c64dcba4f7",
+      "mode": "100644"
+    },
+    {
+      "path": "assets/routing/sources.mjs",
+      "type": "blob",
+      "sha": "5b1bf2241575370a49e3b32e09ade6530b0af214",
+      "mode": "100644"
+    },
+    {
+      "path": "assets/spring-hill-aerial-1260.webp",
+      "type": "blob",
+      "sha": "98360f64bf00be1135de75790cf2b4c85dc1e957",
+      "mode": "100644"
+    },
+    {
+      "path": "assets/spring-hill-aerial-700.webp",
+      "type": "blob",
+      "sha": "28f53af9508971208add2b3b7ec067ad9919ecfe",
+      "mode": "100644"
+    },
+    {
+      "path": "assets/spring-hill-aerial.webp",
+      "type": "blob",
+      "sha": "7878c4caf34ea90baf61998a43176c5ffca3fc4b",
+      "mode": "100644"
+    },
+    {
+      "path": "assets/spring-hill-property-500.webp",
+      "type": "blob",
+      "sha": "648152a9ee7a54317b9dba0185fb5d76fcb4ae8d",
+      "mode": "100644"
+    },
+    {
+      "path": "assets/spring-hill-property.webp",
+      "type": "blob",
+      "sha": "8d14abe4492cd6201b7c3a04dbca91976d085568",
+      "mode": "100644"
+    },
+    {
+      "path": "assets/stafford-aerial-1260.webp",
+      "type": "blob",
+      "sha": "7748fbc7625c50a951aa89b3c47d01582e89212b",
+      "mode": "100644"
+    },
+    {
+      "path": "assets/stafford-aerial-700.webp",
+      "type": "blob",
+      "sha": "e62e24ff86960780e8b400151c54b706b358dffc",
+      "mode": "100644"
+    },
+    {
+      "path": "assets/stafford-aerial.webp",
+      "type": "blob",
+      "sha": "65df3bc8fb05e47955144937bdd7caf59d0e2960",
+      "mode": "100644"
+    },
+    {
+      "path": "assets/stafford-property-web-500.webp",
+      "type": "blob",
+      "sha": "17880bb4213eac237dd01bdf6d17513c01ae9560",
+      "mode": "100644"
+    },
+    {
+      "path": "assets/stafford-property-web-940.webp",
+      "type": "blob",
+      "sha": "6addd0cc55e09eb7772b4edcdc213e7e193dc119",
+      "mode": "100644"
+    },
+    {
+      "path": "assets/stafford-property-web.webp",
+      "type": "blob",
+      "sha": "d1ee3ed58d5a5015eeca13b5951f697e2342036d",
+      "mode": "100644"
+    },
+    {
+      "path": "assets/west-end-aerial-1260.webp",
+      "type": "blob",
+      "sha": "74ec00269a854cf43d52933be508298593478868",
+      "mode": "100644"
+    },
+    {
+      "path": "assets/west-end-aerial-700.webp",
+      "type": "blob",
+      "sha": "49cf4622f57af1b838b073ac83cca2b752cc926e",
+      "mode": "100644"
+    },
+    {
+      "path": "assets/west-end-aerial.webp",
+      "type": "blob",
+      "sha": "e5a98975e80ff992a0219370f861de1a6f4a5fa6",
+      "mode": "100644"
+    },
+    {
+      "path": "assets/west-end-property-500.webp",
+      "type": "blob",
+      "sha": "1f7d733ae9f8ee6809b7311839572ff43ef455ca",
+      "mode": "100644"
+    },
+    {
+      "path": "assets/west-end-property.webp",
+      "type": "blob",
+      "sha": "2ea1525b979fc6054bff04de78c1b927558ca4bd",
+      "mode": "100644"
+    },
+    {
+      "path": "assets/yatala-hero-1200.webp",
+      "type": "blob",
+      "sha": "3dd462fb6b837ab9d06850d956278d14e2d7823b",
+      "mode": "100644"
+    },
+    {
+      "path": "assets/yatala-hero-800.webp",
+      "type": "blob",
+      "sha": "ec6d729c34c9490a29eafa999f12353ab7c636c9",
+      "mode": "100644"
+    },
+    {
+      "path": "assets/yatala-hero.jpg",
+      "type": "blob",
+      "sha": "982eb78eb60c5e17ec102f4cba88fb9ca16c76f2",
+      "mode": "100644"
+    },
+    {
+      "path": "book-a-call.html",
+      "type": "blob",
+      "sha": "2d0ac0806d8928fdb7bb4fa71fdb3bb5ed81cf10",
+      "mode": "100644"
+    },
+    {
+      "path": "brisbane-tenant-representation.html",
+      "type": "blob",
+      "sha": "da0d6fe31cb2b350d7fddaf507a4c60dab2fa5c7",
+      "mode": "100644"
+    },
+    {
+      "path": "business-premises.html",
+      "type": "blob",
+      "sha": "82b43dcac69972100a0c4b92415aeac428c8226e",
+      "mode": "100644"
+    },
+    {
+      "path": "buy-business-premises-brisbane.html",
+      "type": "blob",
+      "sha": "02d3b80bd3d8417a519e1b4cb8b5cb1428796c5e",
+      "mode": "100644"
+    },
+    {
+      "path": "buy-business-premises.html",
+      "type": "blob",
+      "sha": "276538b5fb80e04eddeb9a9ca5c4db80bfbfb9ec",
+      "mode": "100644"
+    },
+    {
+      "path": "buyers-agency-investors.html",
+      "type": "blob",
+      "sha": "1ed11b581f8e78379e33e88e6a81f0a87ce61c6b",
+      "mode": "100644"
+    },
+    {
+      "path": "buyers-agency-owner-occupiers.html",
+      "type": "blob",
+      "sha": "4d53fdc7105e031f61038980e0f5f30a7df3e445",
+      "mode": "100644"
+    },
+    {
+      "path": "buyers-agency.html",
+      "type": "blob",
+      "sha": "71686293ec4f93f528b4b24873cac7d5585f68b3",
+      "mode": "100644"
+    },
+    {
+      "path": "calc.css",
+      "type": "blob",
+      "sha": "883776f2a304712ae71d982f2c582eceabefda72",
+      "mode": "100644"
+    },
+    {
+      "path": "calc.v2.css",
+      "type": "blob",
+      "sha": "491c8aad11815e796a18e3a7b4ac0745e6428c6e",
+      "mode": "100644"
+    },
+    {
+      "path": "calc.v3.css",
+      "type": "blob",
+      "sha": "ab69a6a91fec3e60158efd1c088086608bdb9038",
+      "mode": "100644"
+    },
+    {
+      "path": "calculator-booking.v1.css",
+      "type": "blob",
+      "sha": "90e3b1ff037a2f49ebc849ce2743d77f42abee98",
+      "mode": "100644"
+    },
+    {
+      "path": "calculator.html",
+      "type": "blob",
+      "sha": "ca0a26200d7eda992f890880de87c61832f7c8a4",
+      "mode": "100644"
+    },
+    {
+      "path": "can-i-buy-the-building-my-business-rents.html",
+      "type": "blob",
+      "sha": "673031798b2ceb285d43f3be0305573e2cb14b05",
+      "mode": "100644"
+    },
+    {
+      "path": "case-studies.html",
+      "type": "blob",
+      "sha": "f2b43ad673324df4e02f85887843d2c1cdb3eb0c",
+      "mode": "100644"
+    },
+    {
+      "path": "cgt-calculator.html",
+      "type": "blob",
+      "sha": "207a222b0bd63da29f1a043d2c9eadad667d5a34",
+      "mode": "100644"
+    },
+    {
+      "path": "changing-commercial-property-managers-brisbane.html",
+      "type": "blob",
+      "sha": "7f1f67812089026d47261b5bf83e451fbb193573",
+      "mode": "100644"
+    },
+    {
+      "path": "commercial-asset-management.html",
+      "type": "blob",
+      "sha": "5a3f35693694fdb9186f7d79ea4cf33cd166dee8",
+      "mode": "100644"
+    },
+    {
+      "path": "commercial-buyer-advisory.html",
+      "type": "blob",
+      "sha": "3710f8927ccf7b732b057619f2c5fdde844b37db",
+      "mode": "100644"
+    },
+    {
+      "path": "commercial-lease-make-good-negotiation-brisbane.html",
+      "type": "blob",
+      "sha": "4c35dd4eed70819ae9a0d64551feb6b9a4c31e7b",
+      "mode": "100644"
+    },
+    {
+      "path": "commercial-property-buyers-agent.html",
+      "type": "blob",
+      "sha": "622bc799d8d91b493d3d8baa8add0ed72c51ace6",
+      "mode": "100644"
+    },
+    {
+      "path": "commercial-property-faqs.html",
+      "type": "blob",
+      "sha": "9714c5e38b57d8ebeb192b35a1a8293a39e8c6d5",
+      "mode": "100644"
+    },
+    {
+      "path": "commercial-property-investor-school.html",
+      "type": "blob",
+      "sha": "184b782a4a44834476280e4a28785072ddd71877",
+      "mode": "100644"
+    },
+    {
+      "path": "commercial-property-leasing-vacancy.html",
+      "type": "blob",
+      "sha": "d434a6d38a5abc47e1f8a98fa3e72d27027b5401",
+      "mode": "100644"
+    },
+    {
+      "path": "commercial-property-leasing.html",
+      "type": "blob",
+      "sha": "f03eb31ec325c5550056f9d1684a6e0818bd94e4",
+      "mode": "100644"
+    },
+    {
+      "path": "commercial-property-management-fees-reddit.html",
+      "type": "blob",
+      "sha": "d5a7b971523f73ae4fd55a8b757868c260712da7",
+      "mode": "100644"
+    },
+    {
+      "path": "commercial-property-management.html",
+      "type": "blob",
+      "sha": "54937f11da34e90da77726cdae779cec32d6cdb0",
+      "mode": "100644"
+    },
+    {
+      "path": "commercial-property-performance-review.html",
+      "type": "blob",
+      "sha": "791ab4ac700f7bfde8772d308bd24ceb0f3a443e",
+      "mode": "100644"
+    },
+    {
+      "path": "contact.html",
+      "type": "blob",
+      "sha": "38f0eaabd70b989d66390556db2b43762f4b1020",
+      "mode": "100644"
+    },
+    {
+      "path": "cost-to-lease-commercial-property-brisbane.html",
+      "type": "blob",
+      "sha": "59cb32a2266804d5f43b91747025222068b5fe0a",
+      "mode": "100644"
+    },
+    {
+      "path": "discovery-booking.v1.css",
+      "type": "blob",
+      "sha": "4dd3f1bb48baadc18f616bc221581b56c851a044",
+      "mode": "100644"
+    },
+    {
+      "path": "discovery-booking.v1.js",
+      "type": "blob",
+      "sha": "f213b123e2ad95785baadcaa13aca1b7f486b47b",
+      "mode": "100644"
+    },
+    {
+      "path": "discovery-booking.v2.css",
+      "type": "blob",
+      "sha": "aba92d7181a54634b5a602d167d259c61ac92324",
+      "mode": "100644"
+    },
+    {
+      "path": "effective-rent.html",
+      "type": "blob",
+      "sha": "e08cdfec98af732946af4025b3afdfa06dae8f68",
+      "mode": "100644"
+    },
+    {
+      "path": "enquiry-received.html",
+      "type": "blob",
+      "sha": "9a4443b0e6adca8da431778e82cd81a839aed3f8",
+      "mode": "100644"
+    },
+    {
+      "path": "favicon-16.png",
+      "type": "blob",
+      "sha": "1d68cecd5b2ce369d8f777bc8ab01c641a51363a",
+      "mode": "100644"
+    },
+    {
+      "path": "favicon-32.png",
+      "type": "blob",
+      "sha": "98ba8ca117d95151e043797473d7b39c08218ae1",
+      "mode": "100644"
+    },
+    {
+      "path": "favicon-48.png",
+      "type": "blob",
+      "sha": "b1a55d042a00b46a50b96c32182e92de37a1f2c8",
+      "mode": "100644"
+    },
+    {
+      "path": "favicon.png",
+      "type": "blob",
+      "sha": "782a52276bf65feae822d6ce10bedeadbb4d6b9f",
+      "mode": "100644"
+    },
+    {
+      "path": "fractional-asset-management.html",
+      "type": "blob",
+      "sha": "705f66b9695beca7224431ffcdf34b8c19b190f6",
+      "mode": "100644"
+    },
+    {
+      "path": "functions/_middleware.js",
+      "type": "blob",
+      "sha": "8c937c98157dc68e29f977f45db19196e5ecd11b",
+      "mode": "100644"
+    },
+    {
+      "path": "functions/_routing/contact-note/cutover.js",
+      "type": "blob",
+      "sha": "4ecdaf8a18021b4f63ea038e73ccb79a8df24f11",
+      "mode": "100644"
+    },
+    {
+      "path": "functions/_routing/contact-note/legacy-gateway.js",
+      "type": "blob",
+      "sha": "e41a42d8b49a743804b388310fe1b2bc51624a3b",
+      "mode": "100644"
+    },
+    {
+      "path": "functions/api/enquiry-context.js",
+      "type": "blob",
+      "sha": "dd268c0c024bd7973bbb859db29e4e3b4331d8f8",
+      "mode": "100644"
+    },
+    {
+      "path": "functions/api/website-lead.js",
+      "type": "blob",
+      "sha": "0cd45eedf7723783dc940cc7c0cbf7dae433c94a",
+      "mode": "100644"
+    },
+    {
+      "path": "functions/go/[[path]].js",
+      "type": "blob",
+      "sha": "78a106b1e1d76a1f7d80c773f25bdd2476f2c3d2",
+      "mode": "100644"
+    },
+    {
+      "path": "google-review-logo.svg",
+      "type": "blob",
+      "sha": "a2a0c4f6580947100a73e2bef4886008e3c6738c",
+      "mode": "100644"
+    },
+    {
+      "path": "guide-booking-option.v1.css",
+      "type": "blob",
+      "sha": "f7a3c1d0cb3d030f8ec68136d2e3d353d75397b8",
+      "mode": "100644"
+    },
+    {
+      "path": "guide-cta.v1.css",
+      "type": "blob",
+      "sha": "5fa0405caf3fe65e449aab56e4542eef1949fc8c",
+      "mode": "100644"
+    },
+    {
+      "path": "guide-cta.v2.css",
+      "type": "blob",
+      "sha": "71e23a1aafb0aee85f542935d60440a3b394497f",
+      "mode": "100644"
+    },
+    {
+      "path": "guide-cta.v3.css",
+      "type": "blob",
+      "sha": "82497044c9e0a17075c1f5b0de7f8d5d549a3d43",
+      "mode": "100644"
+    },
+    {
+      "path": "guide-enquiry.v1.css",
+      "type": "blob",
+      "sha": "1e5fa1a7f259ad505718256705ef7f9a480036ec",
+      "mode": "100644"
+    },
+    {
+      "path": "guide-enquiry.v1.js",
+      "type": "blob",
+      "sha": "aa62c9a0e2d095f94fed3d5998c94c45a32b24fd",
+      "mode": "100644"
+    },
+    {
+      "path": "guide-enquiry.v2.js",
+      "type": "blob",
+      "sha": "dfa8dc808c8bfe3f830353d95a55e97f8913d010",
+      "mode": "100644"
+    },
+    {
+      "path": "guide-lease-vs-buy.html",
+      "type": "blob",
+      "sha": "40bec9bd6d0e8cb5f7eb19e8ab57c441a7526030",
+      "mode": "100644"
+    },
+    {
+      "path": "guide-presentation.v1.css",
+      "type": "blob",
+      "sha": "75f6b796baae09ded50e3569b349e55161713e94",
+      "mode": "100644"
+    },
+    {
+      "path": "how-do-i-find-commercial-premises-for-my-business-in-brisbane.html",
+      "type": "blob",
+      "sha": "bf09c9d65b1b599f9a396d885a7399cad203f633",
+      "mode": "100644"
+    },
+    {
+      "path": "how-far-before-my-commercial-lease-expires-should-i-start-looking.html",
+      "type": "blob",
+      "sha": "5a62ccf7e74214398ae722766538af27ac82dcee",
+      "mode": "100644"
+    },
+    {
+      "path": "how-much-does-a-commercial-buyers-agent-cost-brisbane.html",
+      "type": "blob",
+      "sha": "879335d287e152de54b72996fd7d57c4645306d3",
+      "mode": "100644"
+    },
+    {
+      "path": "how-much-does-a-commercial-tenant-representative-cost-brisbane.html",
+      "type": "blob",
+      "sha": "6e39a9d34d142e99186a1a93d21aef4376a0d1c0",
+      "mode": "100644"
+    },
+    {
+      "path": "how-to-avoid-buying-the-wrong-commercial-property.html",
+      "type": "blob",
+      "sha": "202005fd0e094e37a4403598efebdb7c8297d5b3",
+      "mode": "100644"
+    },
+    {
+      "path": "how-to-calculate-commercial-rent.html",
+      "type": "blob",
+      "sha": "30d888f7c96df3b8e566d5e315eb809d53a0c4e5",
+      "mode": "100644"
+    },
+    {
+      "path": "how-to-choose-commercial-tenant-representative.html",
+      "type": "blob",
+      "sha": "c53081a309f6985a54e10118e8ae6a79f4fd354a",
+      "mode": "100644"
+    },
+    {
+      "path": "index.html",
+      "type": "blob",
+      "sha": "bf451403eb4c57cc8245f920796a2831926c133f",
+      "mode": "100644"
+    },
+    {
+      "path": "industrial-shed-buyers-agent.html",
+      "type": "blob",
+      "sha": "b623264586f3b37ff866c0bc89bba8c694460d11",
+      "mode": "100644"
+    },
+    {
+      "path": "insights.html",
+      "type": "blob",
+      "sha": "7c88f9ac8f8ae4b794e2053453e7744eadc73dcb",
+      "mode": "100644"
+    },
+    {
+      "path": "lead.v1.css",
+      "type": "blob",
+      "sha": "c7d7d0de6061614af9e16292fb432ea2637d5b2c",
+      "mode": "100644"
+    },
+    {
+      "path": "lease-vs-buy.html",
+      "type": "blob",
+      "sha": "651a8ff755334cd6b1164e20ff19b9922c98b421",
+      "mode": "100644"
+    },
+    {
+      "path": "llms.txt",
+      "type": "blob",
+      "sha": "6f7f1c452de46d62ba8606e7ff7017c084f4f8e9",
+      "mode": "100644"
+    },
+    {
+      "path": "locations.html",
+      "type": "blob",
+      "sha": "e76efdf6e9e9381dd5063df73f2b20a5ef791895",
+      "mode": "100644"
+    },
+    {
+      "path": "management-estimator.html",
+      "type": "blob",
+      "sha": "68afef22ed7011c4a47df451edaa4beff1a5a66d",
+      "mode": "100644"
+    },
+    {
+      "path": "nav.js",
+      "type": "blob",
+      "sha": "f4eca251766cb98e9d8cbe8235e86cecf17c286b",
+      "mode": "100644"
+    },
+    {
+      "path": "nav.v14.js",
+      "type": "blob",
+      "sha": "9559c10291665ee9681ed8f7b8c7821cade03866",
+      "mode": "100644"
+    },
+    {
+      "path": "nav.v15.js",
+      "type": "blob",
+      "sha": "cfb78ed20235e48928d9d55eb0d618b8b5024fc0",
+      "mode": "100644"
+    },
+    {
+      "path": "nav.v17.js",
+      "type": "blob",
+      "sha": "08e5a58a6befc1035c0146065bfef49357b9ac92",
+      "mode": "100644"
+    },
+    {
+      "path": "nav.v18.js",
+      "type": "blob",
+      "sha": "b8e0aece2abd4aa85acb484d37222a7497bb444a",
+      "mode": "100644"
+    },
+    {
+      "path": "nav.v19.js",
+      "type": "blob",
+      "sha": "8244107b5c69b4108eade2553880f74628b19d54",
+      "mode": "100644"
+    },
+    {
+      "path": "nav.v20.js",
+      "type": "blob",
+      "sha": "d8f64530f706856a16fcd96de93b333a160f80ed",
+      "mode": "100644"
+    },
+    {
+      "path": "nav.v21.js",
+      "type": "blob",
+      "sha": "4f3ae4b15ad4e566486afaa5b602c022b20ba0c2",
+      "mode": "100644"
+    },
+    {
+      "path": "nav.v22.js",
+      "type": "blob",
+      "sha": "520f6b4c257173ebe9d15766f3c81fee9a655619",
+      "mode": "100644"
+    },
+    {
+      "path": "nav.v23.js",
+      "type": "blob",
+      "sha": "ba0ddefca32de2bc09cd808f61b490df2f000425",
+      "mode": "100644"
+    },
+    {
+      "path": "nav.v24.js",
+      "type": "blob",
+      "sha": "51a8375524a1996ce637210a6a0cf22d89b01af5",
+      "mode": "100644"
+    },
+    {
+      "path": "nav.v25.js",
+      "type": "blob",
+      "sha": "9047681a2536b038b919c4baa08699fc192fdaa1",
+      "mode": "100644"
+    },
+    {
+      "path": "nick-otoole-headshot.jpg",
+      "type": "blob",
+      "sha": "ff1b710e782e4524aca375fbb2c672afaf03626c",
+      "mode": "100644"
+    },
+    {
+      "path": "nick-otoole-headshot.webp",
+      "type": "blob",
+      "sha": "eb63764becefc044aa20bbe552d8b0f4e9f93715",
+      "mode": "100644"
+    },
+    {
+      "path": "occupancy-cost.html",
+      "type": "blob",
+      "sha": "2b8ae36be9cf4c47673942455e76c0ce31526189",
+      "mode": "100644"
+    },
+    {
+      "path": "og-default.jpg",
+      "type": "blob",
+      "sha": "e8b7ce9e6dab196649107765e5255b7f6dac4d3a",
+      "mode": "100644"
+    },
+    {
+      "path": "privacy.html",
+      "type": "blob",
+      "sha": "2e5f9d3433010ea0a7159351e1ed8f9f428ca3af",
+      "mode": "100644"
+    },
+    {
+      "path": "property-owners-investors.html",
+      "type": "blob",
+      "sha": "703a541a911a67ec0e47b70af18c24fb38962329",
+      "mode": "100644"
+    },
+    {
+      "path": "rc-attribution.v1.js",
+      "type": "blob",
+      "sha": "af388cfba88eecc73b52009c0df4d75cca740bc8",
+      "mode": "100644"
+    },
+    {
+      "path": "rc-events.v1.js",
+      "type": "blob",
+      "sha": "7ab4e3fe7f42d80f4a882b1900b22474fbf2dae7",
+      "mode": "100644"
+    },
+    {
+      "path": "rc-events.v2.js",
+      "type": "blob",
+      "sha": "ad0583f944196fc05a4886ea1f576794c69d42b4",
+      "mode": "100644"
+    },
+    {
+      "path": "rc-events.v3.js",
+      "type": "blob",
+      "sha": "0e99efce42ab7ada5da5e94f8ac12ee68c93b11c",
+      "mode": "100644"
+    },
+    {
+      "path": "rc-measurement.v1.js",
+      "type": "blob",
+      "sha": "c01a52cdd999be884a1c8ebc36d34e5883aa94bb",
+      "mode": "100644"
+    },
+    {
+      "path": "refer-a-client.html",
+      "type": "blob",
+      "sha": "bf255729976c9d797c4e18979c8717c0869e8ac7",
+      "mode": "100644"
+    },
+    {
+      "path": "referrals-agents.html",
+      "type": "blob",
+      "sha": "c936f3272e03fc951c67232d21f3b6f0df458bdf",
+      "mode": "100644"
+    },
+    {
+      "path": "referrals.html",
+      "type": "blob",
+      "sha": "4a27294ea4f8084a6b613815afb34628871a953f",
+      "mode": "100644"
+    },
+    {
+      "path": "renew-or-relocate-commercial-premises-brisbane.html",
+      "type": "blob",
+      "sha": "91c507a83f3f7aee12016e427ce31213600a7763",
+      "mode": "100644"
+    },
+    {
+      "path": "renewal-vs-relocation.html",
+      "type": "blob",
+      "sha": "95802053aa4af1fef8baff6255058811c5a499f9",
+      "mode": "100644"
+    },
+    {
+      "path": "rent-review.html",
+      "type": "blob",
+      "sha": "7bbf2be578cdfdcf0cb0231e77b100aa96a9e55d",
+      "mode": "100644"
+    },
+    {
+      "path": "rental-reversion.html",
+      "type": "blob",
+      "sha": "0c7f2355d99c29e01e5a2530363242e5a6d2dfaa",
+      "mode": "100644"
+    },
+    {
+      "path": "robots.txt",
+      "type": "blob",
+      "sha": "edab12cf455469d5ab4278172cf20b8b6df01c5c",
+      "mode": "100644"
+    },
+    {
+      "path": "sitemap.xml",
+      "type": "blob",
+      "sha": "1bccaa63ff4505bbc46dac219ea088f55b0a3c84",
+      "mode": "100644"
+    },
+    {
+      "path": "smsf-commercial-property-calculator.html",
+      "type": "blob",
+      "sha": "bd3f96b592f0581407d9e915074d71c05e46d0d9",
+      "mode": "100644"
+    },
+    {
+      "path": "smsf-owner-occupier-buyers-agent.html",
+      "type": "blob",
+      "sha": "b4ac84ea8ec654b5d20c55bd6daf88699760ca70",
+      "mode": "100644"
+    },
+    {
+      "path": "south-brisbane-1600.jpg",
+      "type": "blob",
+      "sha": "b1221f6e173d639461bc94bbf91b7900bb1fe62f",
+      "mode": "100644"
+    },
+    {
+      "path": "south-brisbane-mobile.jpg",
+      "type": "blob",
+      "sha": "8bc3d7a1b0ef3a02f93e0c292f23fcaab60490db",
+      "mode": "100644"
+    },
+    {
+      "path": "south-brisbane-mobile.webp",
+      "type": "blob",
+      "sha": "49a7b91b84ed1ac6a60895d06b6abdd397c35557",
+      "mode": "100644"
+    },
+    {
+      "path": "south-brisbane.webp",
+      "type": "blob",
+      "sha": "9d40146342bd3b5d4c59d72357b2ae8b15c894e0",
+      "mode": "100644"
+    },
+    {
+      "path": "styles.css",
+      "type": "blob",
+      "sha": "7c671e834de02216b29ac19d005e5e03e1c82b9c",
+      "mode": "100644"
+    },
+    {
+      "path": "styles.v3.css",
+      "type": "blob",
+      "sha": "eb7b2f095fcdc14b2cbfb2097bf056765ab447c4",
+      "mode": "100644"
+    },
+    {
+      "path": "tenant-representation.html",
+      "type": "blob",
+      "sha": "7e2893b3d76b8896ecd54f16cac49ce7c6b21d5a",
+      "mode": "100644"
+    },
+    {
+      "path": "tools.html",
+      "type": "blob",
+      "sha": "e7a025601373b215779b19772a68d807f4232803",
+      "mode": "100644"
+    },
+    {
+      "path": "vacancy-vs-rent-reduction.html",
+      "type": "blob",
+      "sha": "11052e7672bcfef764d10ef9cfaf68d45fcf9834",
+      "mode": "100644"
+    },
+    {
+      "path": "wale-calculator.html",
+      "type": "blob",
+      "sha": "35143e2776ef738b7d561035206f517efb52c241",
+      "mode": "100644"
+    },
+    {
+      "path": "what-does-a-commercial-buyers-agent-do.html",
+      "type": "blob",
+      "sha": "2c8903eb710a97672a8881a4ad46720f604d74cd",
+      "mode": "100644"
+    },
+    {
+      "path": "who-can-negotiate-a-commercial-lease-on-my-behalf.html",
+      "type": "blob",
+      "sha": "44fd882309bf90265827d6ed2428e069e77b1e7d",
+      "mode": "100644"
+    },
+    {
+      "path": "why-commercial-property-not-leasing.html",
+      "type": "blob",
+      "sha": "9e52394d501c2c4422b74008583b58733cc9825b",
+      "mode": "100644"
+    },
+    {
+      "path": "yield-value.html",
+      "type": "blob",
+      "sha": "4bc352ba8520a7533bef54694dbd132f320ee1ef",
+      "mode": "100644"
+    }
+  ]
+}

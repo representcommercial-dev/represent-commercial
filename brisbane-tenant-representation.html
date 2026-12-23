@@ -104,9 +104,10 @@
 }
 </script>
 
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&amp;family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&amp;display=swap" rel="stylesheet" />
+<link rel="preload" href="/assets/fonts/barlow-condensed-normal-700.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/dm-sans-normal-400-700.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/cormorant-garamond-italic-400-600.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/assets/fonts/rc-local-fonts.v1.css" />
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png" />
 <link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png" />
 <link rel="apple-touch-icon" href="apple-touch-icon.png" />
@@ -507,11 +508,9 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
 .rc-ai-notice a:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:2px}
 .submit-row .privacy.rc-ai-notice{white-space:normal;flex:1 1 240px;max-width:40ch}
 </style>
-<script src="/rc-enquiry-delivery.v1.js?v=20261219" defer></script>
+<link rel="stylesheet" href="/assets/performance/mobile-targets.v1.css" />
 </head>
 <body>
-<script src="/rc-enquiry-context.v1.js"></script>
-
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1090298970505526&amp;ev=PageView&amp;noscript=1" alt="" /></noscript>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <div class="tr-draft" id="tr-draft" hidden>Draft for review. The enquiry form is in preview mode and does not send.</div>
@@ -544,10 +543,10 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
           <a href="#enquiry" class="btn btn--lg btn--gold" data-cta="hero">Discuss your next lease</a>
           <span style="font-family:var(--f-body);font-size:15px;color:rgba(255,255,255,.85);">or call <a href="tel:+61401825999" class="tr-acts__tel" data-location="hero">0401 825 999</a></span>
         </div>
-        <div class="ba-intro" style="align-items:center;"><picture><source srcset="nick-otoole-headshot.webp" type="image/webp" /><img src="nick-otoole-headshot.jpg" alt="Nick O’Toole, Founder and Director, Represent Commercial" width="96" height="120" fetchpriority="high" decoding="async" /></picture><p class="ba-intro__p" style="font-size:15.5px;"><strong style="color:#fff;">Nick O’Toole</strong> · Founder &amp; Director<br />20+ years’ commercial property experience.</p></div>
+        <div class="ba-intro" style="align-items:center;"><picture><source srcset="/assets/performance/nick-headshot-160.webp 160w, /assets/performance/nick-headshot-320.webp 320w, /assets/performance/nick-headshot-480.webp 480w" sizes="(max-width:600px) 160px, 220px" type="image/webp" /><img src="nick-otoole-headshot.jpg" alt="Nick O’Toole, Founder and Director, Represent Commercial" width="96" height="120" fetchpriority="high" decoding="async" /></picture><p class="ba-intro__p" style="font-size:15.5px;"><strong style="color:#fff;">Nick O’Toole</strong> · Founder &amp; Director<br />20+ years’ commercial property experience.</p></div>
       </div>
       <div class="ba-hero__form"><div class="form-card ba-form" id="enquiry">
-        <form id="tr-form" method="POST" action="https://api.web3forms.com/submit" data-clarity-mask="true">
+        <form id="tr-form" method="POST" action="https://api.web3forms.com/submit">
           <input type="hidden" name="access_key" value="35499d27-a409-4125-9171-b5df6f1dfa97" />
           <input type="hidden" name="subject" value="Tenant representation enquiry (Brisbane campaign), Represent Commercial" />
           <input type="hidden" name="from_name" value="Represent Commercial Website" />
@@ -570,7 +569,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
           <input type="hidden" name="website_submission_id" value="" />
           <input type="checkbox" name="botcheck" style="display:none;" tabindex="-1" autocomplete="off" />
           <div class="ba-fhd">
-            <picture><source srcset="nick-otoole-headshot.webp" type="image/webp" /><img src="nick-otoole-headshot.jpg" alt="" width="64" height="64" loading="lazy" decoding="async" /></picture>
+            <picture><source srcset="/assets/performance/nick-headshot-160.webp 160w, /assets/performance/nick-headshot-320.webp 320w, /assets/performance/nick-headshot-480.webp 480w" sizes="(max-width:600px) 160px, 220px" type="image/webp" /><img src="nick-otoole-headshot.jpg" alt="" width="64" height="64" loading="lazy" decoding="async" /></picture>
             <div>
               <h2>Discuss your next lease</h2>
               <p class="ba-fhd__by">Your enquiry goes directly to Nick.</p>
@@ -659,7 +658,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
     <div class="circle" style="width: 900px; height: 900px; right: -300px;"></div>
     <div class="container" style="position: relative; z-index: 1;">
       <div class="ba-adv">
-        <picture><source srcset="nick-otoole-headshot.webp" type="image/webp" /><img src="nick-otoole-headshot.jpg" alt="Nick O’Toole, Founder and Director, Represent Commercial" width="220" height="275" loading="lazy" decoding="async" /></picture>
+        <picture><source srcset="/assets/performance/nick-headshot-160.webp 160w, /assets/performance/nick-headshot-320.webp 320w, /assets/performance/nick-headshot-480.webp 480w" sizes="(max-width:600px) 160px, 220px" type="image/webp" /><img src="nick-otoole-headshot.jpg" alt="Nick O’Toole, Founder and Director, Represent Commercial" width="220" height="275" loading="lazy" decoding="async" /></picture>
         <div>
           <p class="ba-k">Your adviser</p>
           <h2 class="ba-h2">Owner-side experience. On the tenant’s side.</h2>
@@ -744,8 +743,8 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
   </div>
 </footer>
 
-<script src="rc-attribution.v1.js?enquiry-audit=20261218"></script>
-<script src="rc-events.v3.js?enquiry=20261219"></script>
+<script src="rc-attribution.v1.js"></script>
+<script src="rc-events.v3.js"></script>
 <script>
 // PRODUCTION: sends only when the hostname is exactly represent.au. Every other host (including Cloudflare deployment URLs and staging) stays in preview mode.
 var PREVIEW_ONLY = location.hostname !== 'represent.au';
@@ -823,14 +822,15 @@ window.rcTrack = function (name, params) {
     }
     var payload = {};
     new FormData(form).forEach(function (v, k) { payload[k] = v; });
+    var submissionPage = location.origin + location.pathname;
     payload.name = [payload.first_name, payload.last_name].map(function (s) { return String(s || '').trim(); }).filter(Boolean).join(' ');
     delete payload.redirect;
     payload.replyto = payload.email;
     var controller = ('AbortController' in window) ? new AbortController() : null;
     var timer = controller ? setTimeout(function () { controller.abort(); }, 20000) : null;
-    (window.rcEnquiryDelivery ? window.rcEnquiryDelivery.send : fetch)('https://api.web3forms.com/submit', {
+    fetch('https://api.web3forms.com/submit', {
       method: 'POST', headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
-      body: JSON.stringify(window.rcEnquiryContext ? window.rcEnquiryContext.prepare(payload, form) : payload),
+      body: JSON.stringify(payload),
       signal: controller ? controller.signal : undefined
     }).then(function (r) {
       var type = r.headers.get('content-type') || '';
@@ -865,13 +865,14 @@ window.rcTrack = function (name, params) {
       Object.keys(payload).forEach(function (k) {
         if (['access_key', 'subject', 'from_name', 'replyto', 'botcheck'].indexOf(k) === -1) crmPayload[k] = payload[k];
       });
+      crmPayload.submission_page = submissionPage;
       crmPayload.requirement = [
         ['Business', payload.business_name], ['Stage', payload.process_stage], ['Preferred location', payload.preferred_location],
         ['Approximate size (m²)', payload.premises_size], ['Annual base rent budget (excl. GST and outgoings)', payload.rent_budget], ['Further context', payload.requirement_context]
       ].filter(function (r) { return r[1]; }).map(function (r) { return r[0] + ': ' + r[1]; }).join('\n');
       crmPayload.opportunity_type = OPP[payload.process_stage] || 'New Lease Search';
       try {
-        (window.rcEnquiryDelivery ? window.rcEnquiryDelivery.send : fetch)('/api/website-lead', {
+        fetch('/api/website-lead', {
           method: 'POST',
           headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
           body: JSON.stringify(crmPayload),
@@ -881,16 +882,16 @@ window.rcTrack = function (name, params) {
           return r.json();
         }).then(function (crm) {
           if (!crm || crm.ok !== true) throw new Error('CRM handoff unconfirmed');
-          /* CRM diagnostics disabled pending measurement/import review. */
+          try { rcTrack('crm_handoff_success', { form_stream: payload.form_stream, opportunity_created: crm.opportunity_created === true }); } catch (e) {}
         }).catch(function (crmErr) {
           console.error('Represent CRM handoff:', crmErr);
-          /* CRM diagnostics disabled pending measurement/import review. */
+          try { rcTrack('crm_handoff_failed', { form_stream: payload.form_stream }); } catch (e) {}
         });
       } catch (crmErr) { console.error('Represent CRM handoff:', crmErr); }
     }).catch(function (err) {
       if (timer) clearTimeout(timer);
       if (confirmed) { console.error('Post-submit step failed:', err); return; }
-      fail(UNCERTAIN);
+      fail(err && err.name === 'AbortError' ? UNCERTAIN : FAIL);
     });
   });
 })();

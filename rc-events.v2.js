@@ -10,7 +10,7 @@
 (function () {
   'use strict';
   if (window.rcEvents) return;
-  var acceptedIds = {}, enquirySent = false, calculatorSent = false, formStartSent = false, editedAt = 0, leadSent = false;
+  var enquirySent = false, calculatorSent = false, formStartSent = false, editedAt = 0, leadSent = false;
   var SAFE_LABEL = /^[A-Za-z][A-Za-z0-9 &'\u2019()\/,.:_-]{0,79}$/;
 
   function emit(name) {
@@ -39,11 +39,10 @@
       if (leadSent || !p || typeof window.fbq !== 'function') return;
       if (field(p, 'form_stream') === 'referrals') return;
       var id = field(p, 'website_submission_id');
-      if (!/^[A-Za-z0-9._-]{8,128}$/.test(id)) return;
-      if (acceptedIds[id]) return;
+      if (!/^[A-Za-z0-9._-]{8,128}$/.test(id)) id = newId();
       var key = 'rc_meta_lead_' + id;
       try { if (window.sessionStorage.getItem(key)) { leadSent = true; return; } } catch (err) { /* storage unavailable */ }
-      acceptedIds[id] = true;
+      leadSent = true;
       var params = { content_name: 'Website enquiry' };
       var service = field(p, 'service_line') || field(p, 'enquiry_service');
       if (service && SAFE_LABEL.test(service)) params.service_line = service;
@@ -55,8 +54,7 @@
   window.rcEvents = {
     // Call only inside the form's confirmed-success response branch.
     enquirySuccess: function (payload) {
-      var acceptedId = field(payload, 'website_submission_id');
-        if (acceptedId && window.rcMeasurement.once('clarity_accepted', acceptedId)) emit('enquiry_submitted');
+      if (!enquirySent) enquirySent = emit('enquiry_submitted');
       metaLead(payload);
     },
     // Call after rendering a valid calculation. Initial example calculations,

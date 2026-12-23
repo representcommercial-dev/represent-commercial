@@ -100,6 +100,14 @@
   "mainEntity": [
     {
       "@type": "Question",
+      "name": "How do you manage conflicts of interest?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Before accepting an appointment, we check for potential conflicts and disclose relevant fee arrangements, including who pays us. As your tenant representative, we act only for you, even if the landlord pays our fee. We won’t negotiate for you on a property we manage or lease for its owner."
+      }
+    },
+    {
+      "@type": "Question",
       "name": "What is tenant representation?",
       "acceptedAnswer": {
         "@type": "Answer",
@@ -111,7 +119,7 @@
       "name": "How are fees agreed?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Fee structures vary by engagement and are agreed in writing before work begins. Some engagements are fee-for-service to the tenant; in others the fee is met by the landlord. Either way the arrangement is disclosed at the outset. The initial discussion is complimentary. Advice and representation begin under a separately agreed appointment, with scope and fees confirmed in writing."
+        "text": "Fee structures vary by engagement and are agreed in writing before work begins. Some engagements are fee-for-service to the tenant; in others the fee is met by the landlord. Either way the arrangement is disclosed at the outset. The initial discussion is complimentary. Advice and representation begin under a separately agreed appointment, with scope and fees confirmed in writing. Compare the scope and fee models in our guide to commercial tenant representation fees in Brisbane."
       }
     },
     {
@@ -135,7 +143,7 @@
       "name": "Can you negotiate a commercial lease if I have already found premises?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. You can engage Represent Commercial specifically to assess and negotiate the commercial terms of a proposed lease. This may include reviewing the landlord’s proposal, assessing market evidence, calculating effective rent and occupancy costs, preparing a counterproposal and negotiating directly with the landlord or leasing agent on your behalf. A premises search is not required. Scope and fees are agreed in writing before work begins."
+        "text": "Yes. You can engage Represent Commercial specifically to assess and negotiate the commercial terms of a proposed lease. This may include reviewing the landlord’s proposal, assessing market evidence, calculating effective rent and occupancy costs, preparing a counterproposal and negotiating directly with the landlord or leasing agent on your behalf. A premises search is not required. Scope and fees are agreed in writing before work begins. Who can negotiate a commercial lease on my behalf?"
       }
     },
     {
@@ -158,9 +166,10 @@
 }
 </script>
 
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&amp;family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&amp;display=swap" rel="stylesheet" />
+<link rel="preload" href="/assets/fonts/barlow-condensed-normal-700.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/dm-sans-normal-400-700.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/cormorant-garamond-italic-400-600.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/assets/fonts/rc-local-fonts.v1.css" />
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png" />
 <link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png" />
 <link rel="apple-touch-icon" href="apple-touch-icon.png" />
@@ -934,11 +943,9 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
 @media(max-width:600px){.rc-adv-grid{grid-template-columns:minmax(0,1fr);gap:22px}.rc-adv-intro{font-size:17px}.rc-adv-grid p,.rc-adv-close{font-size:16px}.rc-review{padding:24px}.rc-adv-actions .btn{white-space:normal;text-align:center;max-width:100%}}
 </style>
 <link rel="stylesheet" href="/discovery-booking.v1.css" />
-<script src="/rc-enquiry-delivery.v1.js?v=20261219" defer></script>
+<link rel="stylesheet" href="/assets/performance/mobile-targets.v1.css" />
 </head>
 <body class="tenant-compact">
-<script src="/rc-enquiry-context.v1.js"></script>
-
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1090298970505526&amp;ev=PageView&amp;noscript=1" alt="" /></noscript>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 
@@ -966,7 +973,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
       <picture>
         <source media="(max-width:900px)" srcset="assets/nick-otoole-client-meeting-800.webp" type="image/webp" />
         <source srcset="assets/nick-otoole-client-meeting.webp" type="image/webp" />
-        <img src="assets/nick-otoole-client-meeting.jpg" alt="Nick O'Toole listening during a client meeting" width="1537" height="1023" fetchpriority="high" decoding="async" />
+        <img src="/assets/performance/nick-meeting-800.webp" srcset="/assets/performance/nick-meeting-480.webp 480w, /assets/performance/nick-meeting-800.webp 800w, /assets/performance/nick-meeting-1200.webp 1200w, assets/nick-otoole-client-meeting.webp 1537w" sizes="(max-width:600px) calc(100vw - 40px), (max-width:960px) 600px, 620px" alt="Nick O'Toole listening during a client meeting" width="1537" height="1023" fetchpriority="high" decoding="async" />
       </picture>
     </div>
     <div class="so-hero__fade" aria-hidden="true"></div>
@@ -992,7 +999,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
     </ul>
   </section>
 <section class="section tr-services" aria-labelledby="tr-services-h" data-screen-label="02 Service choices"><div class="container">
-<div class="tr-section-intro"><p class="so-k">Start where you are</p><h2 class="so-h2" id="tr-services-h">What do you need help with?</h2></div><div class="tr-service-grid"><article class="tr-service" id="renew" aria-labelledby="renew-heading"><p class="tr-card-k">Renew your lease</p><h2 id="renew-heading">Commercial lease renewal negotiation</h2><p>Test the landlord’s renewal proposal against market evidence, total occupancy costs and credible alternatives. Negotiate rent, incentives, reviews and flexibility before committing to another term.</p><p class="tr-card-links"><a href="/renew-or-relocate-commercial-premises-brisbane">Commercial lease renewal guide</a></p><a href="#lease-enquiry" class="btn btn--green" data-cta="tenant-rep-renew" data-lease="renew">Discuss My Renewal</a></article><article class="tr-service" id="relocate" aria-labelledby="relocate-heading"><p class="tr-card-k">Find new premises</p><h2 id="relocate-heading">Commercial tenant relocation</h2><p>Define what your business needs, find suitable premises and compare the full cost of moving. Nick handles the search, assessment and commercial negotiation from the tenant’s side.</p><a href="#lease-enquiry" class="btn btn--green" data-cta="tenant-rep-relocate" data-lease="relocate">Discuss My Relocation</a><p style="margin-top:16px"><a href="/how-do-i-find-commercial-premises-for-my-business-in-brisbane">How to find commercial premises in Brisbane</a></p></article><article class="tr-service" id="what-we-negotiate" aria-labelledby="lease-negotiation-heading"><p class="tr-card-k">Already found premises?</p><h2 id="lease-negotiation-heading">Commercial lease negotiation</h2><p>Engage Nick to assess a leasing proposal, heads of agreement or indicative terms and negotiate directly with the landlord or leasing agent. A premises search is not required.</p><p class="tr-card-links"><a href="/how-to-calculate-commercial-rent">How to calculate commercial rent</a></p><p class="tr-card-links"><a href="/effective-rent">Effective rent calculator</a> · <a href="/occupancy-cost">Occupancy cost calculator</a></p><a href="#lease-enquiry" class="btn btn--green" data-cta="tenant-rep-negotiate" data-lease="negotiate">Discuss My Lease Negotiation</a></article><article class="tr-service tr-expansion" id="expand" aria-labelledby="expand-heading"><p class="tr-card-k">Growing your business?</p><h2 id="expand-heading">Commercial premises expansion</h2><p>Need more production space, larger premises or an additional site? Nick can assess the space your business needs, compare the full occupancy costs and negotiate the commercial terms, with timing planned around your operations.</p><a href="#lease-enquiry" class="btn btn--green" data-cta="tenant-rep-expand" data-lease="expand">Discuss My Expansion</a></article></div></div></section>
+<div class="tr-section-intro"><p class="so-k">Start where you are</p><h2 class="so-h2" id="tr-services-h">What do you need help with?</h2></div><div class="tr-service-grid"><article class="tr-service" id="renew" aria-labelledby="renew-heading"><p class="tr-card-k">Renew your lease</p><h2 id="renew-heading">Commercial lease renewal negotiation</h2><p>Test the landlord’s renewal proposal against market evidence, total occupancy costs and credible alternatives. Negotiate rent, incentives, reviews and flexibility before committing to another term.</p><p class="tr-card-links"><a href="/renew-or-relocate-commercial-premises-brisbane">Commercial lease renewal guide</a></p><a href="#lease-enquiry" class="btn btn--green" data-cta="tenant-rep-renew" data-lease="renew">Discuss My Renewal</a></article><article class="tr-service" id="relocate" aria-labelledby="relocate-heading"><p class="tr-card-k">Find new premises</p><h2 id="relocate-heading">Commercial tenant relocation</h2><p>Define what your business needs, find suitable premises and compare the full cost of moving. Nick handles the search, assessment and commercial negotiation from the tenant’s side.</p><a href="#lease-enquiry" class="btn btn--green" data-cta="tenant-rep-relocate" data-lease="relocate">Discuss My Relocation</a><p style="margin-top:16px"><a href="/how-do-i-find-commercial-premises-for-my-business-in-brisbane">How to find commercial premises in Brisbane</a></p></article><article class="tr-service" id="what-we-negotiate" aria-labelledby="lease-negotiation-heading"><p class="tr-card-k">Already found premises?</p><h2 id="lease-negotiation-heading">Commercial lease negotiation</h2><p>Engage Nick to assess a leasing proposal, heads of agreement or indicative terms and negotiate directly with the landlord or leasing agent. A premises search is not required.</p><p class="tr-card-links"><a href="/how-to-calculate-commercial-rent">How to calculate commercial rent</a></p><p class="tr-card-links"><a href="/effective-rent">Effective rent calculator</a> · <a href="/occupancy-cost">Occupancy cost calculator</a></p><a href="#lease-enquiry" class="btn btn--green" data-cta="tenant-rep-negotiate" data-lease="negotiate">Discuss My Lease Negotiation</a></article><article class="tr-service tr-expansion" id="expand" aria-labelledby="expand-heading"><p class="tr-card-k">Growing your business?</p><h2 id="expand-heading">Commercial premises expansion</h2><p>Need more production space, larger premises or an additional site? Nick can assess the space your business needs, compare the full occupancy costs and negotiate the commercial terms, with timing planned around your operations.</p><a href="#lease-enquiry" class="btn btn--green" data-cta="tenant-rep-expand" data-lease="relocate">Discuss My Expansion</a></article></div></div></section>
 <section class="section section--light" id="negotiation-advantage" aria-labelledby="negotiation-advantage-title">
   <div class="container">
     <p class="so-k">Your negotiating position</p>
@@ -1004,7 +1011,17 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
       <li><h3>Credible alternatives</h3><p>The genuine alternatives available to your business.</p></li>
       <li><h3>Lease economics</h3><p>How incentives, reviews, lease duration and flexibility affect the landlord’s return.</p></li>
     </ul>
-    <p class="rc-adv-close">Nick brings more than 20 years of owner-side commercial property experience to the negotiation, focusing on your total occupancy costs and commercial terms while recognising the importance of the ongoing landlord-tenant relationship.</p>
+    <p class="rc-adv-close">Drawing on more than 20 years working with property owners, Nick can assess where a landlord may have room to move on rent, incentives or fit-out costs. He negotiates with your total occupancy costs and ongoing relationship with the landlord in mind.</p>
+  </div>
+</section>
+<section class="section" id="who-we-represent" aria-labelledby="representation-title" style="scroll-margin-top: 96px;">
+  <div class="container">
+    <p class="so-k">Who do we represent?</p>
+    <h2 class="so-h2" id="representation-title">We act for your business.</h2>
+    <ul class="rc-adv-grid">
+      <li><h3>One client per negotiation</h3><p>As your tenant representative, we act exclusively for you. We never represent both sides of the same negotiation.</p></li>
+      <li><h3>Conflict checks</h3><p>We check for conflicts before accepting an appointment. If we manage or lease a property for its owner, we won’t represent a tenant in negotiations for that property.</p></li>
+    </ul>
     <a href="#lease-enquiry" class="btn btn--lg btn--green" data-cta="tenant-rep-negotiation-advantage" data-lease="negotiate">Discuss My Lease Negotiation</a>
   </div>
 </section>
@@ -1017,7 +1034,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
         <p class="pr-fine">The initial discussion is complimentary. Advice and representation begin under a separately agreed appointment, with scope and fees confirmed in writing.</p>
       </div>
       <div class="form-card pr-form tq-card" id="tq-card">
-        <form id="tq-form" class="tq" method="POST" action="https://api.web3forms.com/submit" aria-labelledby="tq-h" data-clarity-mask="true">
+        <form id="tq-form" class="tq" method="POST" action="https://api.web3forms.com/submit" aria-labelledby="tq-h">
           <input type="hidden" name="access_key" value="35499d27-a409-4125-9171-b5df6f1dfa97" />
           <input type="hidden" name="redirect" value="https://represent.au/enquiry-received" />
           <input type="hidden" name="subject" value="New website enquiry (Lease or Renew) | Represent Commercial" />
@@ -1036,7 +1053,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
           <input type="hidden" name="utm_content" value="" />
           <input type="hidden" name="website_submission_id" value="" />
           <input type="checkbox" name="botcheck" style="display:none;" tabindex="-1" autocomplete="off" />
-          <div class="field tq-type"><label for="tq-type">What would you like help with?</label><select id="tq-type" name="enquiry_type" required><option value="">Select an option</option><option value="renew">Renew my lease</option><option value="relocate">Find new premises</option><option value="expand">Expand my business premises</option><option value="strategy">Initial premises strategy</option><option value="negotiate">Negotiate a lease only</option><option value="make-good">Negotiate make-good</option><option value="unsure">Not sure yet</option></select></div>
+          <div class="field tq-type"><label for="tq-type">What would you like help with?</label><select id="tq-type" name="enquiry_type" required><option value="">Select an option</option><option value="renew">Renew my lease</option><option value="relocate">Find new premises</option><option value="negotiate">Negotiate a lease only</option><option value="make-good">Negotiate make-good</option><option value="unsure">Not sure yet</option></select></div>
           <div class="tq-contact-row">
           <div class="field"><label for="tq-first">First name</label><input id="tq-first" name="first_name" type="text" autocomplete="given-name" autocapitalize="words" required /></div>
           <div class="field"><label for="tq-email">Email</label><input id="tq-email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" required /></div>
@@ -1068,7 +1085,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
       </div>
     </div>
   </section>
-<section class="section tr-adviser" data-screen-label="04 Adviser"><div class="container tr-adviser-grid"><picture><source srcset="nick-otoole-headshot.webp" type="image/webp"/><img src="nick-otoole-headshot.jpg" alt="Nick O'Toole, Founder and Director, Represent Commercial" width="200" height="250" loading="lazy"/></picture><div><p class="so-k">Personally led by Nick O’Toole</p><h2 class="so-h2">Owner-side experience. Tenant-side advice.</h2><p>More than 20 years in commercial leasing, asset management and development brings insight into how landlords price incentives and structure terms. You deal directly with Nick, with your solicitor advising on the lease documents.</p><p id="choose-tenant-representative"><a href="/how-to-choose-commercial-tenant-representative">Read our guide to choosing a commercial tenant representative</a>.</p></div></div></section>
+<section class="section tr-adviser" data-screen-label="04 Adviser"><div class="container tr-adviser-grid"><picture><source srcset="/assets/performance/nick-headshot-160.webp 160w, /assets/performance/nick-headshot-320.webp 320w, /assets/performance/nick-headshot-480.webp 480w" sizes="(max-width:600px) 160px, 220px" type="image/webp"/><img src="nick-otoole-headshot.jpg" alt="Nick O'Toole, Founder and Director, Represent Commercial" width="200" height="250" loading="lazy"/></picture><div><p class="so-k">Personally led by Nick O’Toole</p><h2 class="so-h2">Owner-side experience. Tenant-side advice.</h2><p>More than 20 years in commercial leasing, asset management and development brings insight into how landlords price incentives and structure terms. You deal directly with Nick, with your solicitor advising on the lease documents.</p><p id="choose-tenant-representative"><a href="/how-to-choose-commercial-tenant-representative">Read our guide to choosing a commercial tenant representative</a>.</p></div></div></section>
 
 <section class="section section--light" data-screen-label="06 FAQ">
     <div class="container">
@@ -1077,11 +1094,12 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
       <div class="so-faq">
         <details class="so-acc"><summary><h3>How do I choose a commercial tenant representative?</h3><span class="so-pm" aria-hidden="true"></span></summary><p>Ask who the representative acts for, how any landlord-paid fee is disclosed, and what is included in the written scope. Compare relevant premises and negotiation experience, local market research, search capability and like-for-like occupancy-cost analysis. Ask how renewal, relocation and buying would be assessed for your business, who leads the work and when fees become payable. Your solicitor should advise on the lease and legal obligations.</p></details>
         <details class="so-acc"><summary><h3>What is tenant representation?</h3><span class="so-pm" aria-hidden="true"></span></summary><p>A tenant representative acts only for the occupier: defining the requirement, searching on-market and off-market, shortlisting and inspecting, comparing options on total occupancy cost rather than headline rent, negotiating rent, incentive and term, and coordinating the lease documentation with the tenant’s solicitor through to occupation. The <a href="/occupancy-cost">Occupancy Cost Comparison Calculator</a> compares up to three premises on effective annual cost, net of incentives and fitout.</p></details>
+        <details class="so-acc"><summary><h3>How do you manage conflicts of interest?</h3><span class="so-pm" aria-hidden="true"></span></summary><p>Before accepting an appointment, we check for potential conflicts and disclose relevant fee arrangements, including who pays us. As your tenant representative, we act only for you, even if the landlord pays our fee. We won’t negotiate for you on a property we manage or lease for its owner.</p></details>
         <details class="so-acc"><summary><h3>How are fees agreed?</h3><span class="so-pm" aria-hidden="true"></span></summary><p>Fee structures vary by engagement and are agreed in writing before work begins. Some engagements are fee-for-service to the tenant; in others the fee is met by the landlord. Either way the arrangement is disclosed at the outset. The initial discussion is complimentary. Advice and representation begin under a separately agreed appointment, with scope and fees confirmed in writing.</p><p>Compare the scope and fee models in our <a href="/how-much-does-a-commercial-tenant-representative-cost-brisbane">guide to commercial tenant representation fees in Brisbane</a>.</p></details>
         <details class="so-acc"><summary><h3>Can you help with a renewal alone?</h3><span class="so-pm" aria-hidden="true"></span></summary><p>Yes. You do not need to be planning a move. Represent Commercial can confirm your lease dates, test the landlord’s renewal proposal against market evidence and credible alternatives, and negotiate the renewal terms from the tenant’s side.</p></details>
         <details class="so-acc"><summary><h3>Can you negotiate a commercial lease if I have already found premises?</h3><span class="so-pm" aria-hidden="true"></span></summary><p>Yes. You can engage Represent Commercial specifically to assess and negotiate the commercial terms of a proposed lease. This may include reviewing the landlord’s proposal, assessing market evidence, calculating effective rent and occupancy costs, preparing a counterproposal and negotiating directly with the landlord or leasing agent on your behalf. A premises search is not required. Scope and fees are agreed in writing before work begins. <a href="/who-can-negotiate-a-commercial-lease-on-my-behalf">Who can negotiate a commercial lease on my behalf?</a></p></details>
         <details class="so-acc"><summary><h3>Who handles legal documentation?</h3><span class="so-pm" aria-hidden="true"></span></summary><p>Agreed terms are recorded in a heads of agreement, then documented in the lease. We advise on the property and commercial terms and coordinate with your solicitor. Your solicitor advises on the legal documents and obligations. For a retail shop lease in Queensland, the landlord must give you a disclosure statement and the proposed lease at least 7 days before you enter into it.</p></details>
-        <details class="so-acc"><summary><h3>How early should I start?</h3><span class="so-pm" aria-hidden="true"></span></summary><p>Earlier than most occupiers expect. Option dates and notice periods often fall well before expiry, and losing the option removes your main negotiating lever. Where a relocation or fitout is possible, the search, negotiation and works timeline needs to be planned around the expiry rather than compressed into its final months.</p></details>
+        <details class="so-acc"><summary><h3>How early should I start?</h3><span class="so-pm" aria-hidden="true"></span></summary><p>Earlier than most occupiers expect. Option dates and notice periods often fall well before expiry, and losing the option removes your main negotiating lever. Where a relocation or fitout is possible, the search, negotiation and works timeline needs to be planned around the expiry rather than compressed into its final months. Read our guide to <a href="/how-far-before-my-commercial-lease-expires-should-i-start-looking">when to start before your lease expires</a>.</p></details>
       </div>
     </div>
   </section>
@@ -1103,6 +1121,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
         <ul>
           <li><a href="/business-premises">Renew, Relocate or Buy</a></li>
           <li><a href="/buyers-agency-owner-occupiers">Buy Business Premises</a></li>
+          <li><a href="/buyers-agency">Commercial Buyer’s Agency</a></li>
           <li><a href="/tenant-representation" style="color: var(--gold);">Tenant Representation</a></li>
           <li><a href="/renewal-vs-relocation">Renew or Relocate</a></li>
           <li><a href="/lease-vs-buy">Lease vs Buy</a></li>
@@ -1196,7 +1215,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
 </script>
 <noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
 
-  <script src="rc-attribution.v1.js?enquiry-audit=20261218"></script>
+  <script src="rc-attribution.v1.js"></script>
 <script>
 (function TENANTFORM() {
   // Lease or Renew enquiry: Web3Forms delivery only, qualified manually in HighLevel.
@@ -1216,8 +1235,8 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
   var choice = form.querySelector('select[name="enquiry_type"]');
   var groups = Array.prototype.slice.call(form.querySelectorAll('[data-tq]'));
   var cta = form.querySelector('[name="cta_clicked"]');
-  var LABELS = { renew: 'Tenant representation (renewing the current lease)', relocate: 'Tenant representation (relocating to leased premises)', expand: 'Tenant representation (business expansion)', strategy: 'Initial premises strategy', negotiate: 'Tenant representation (lease negotiation only)', 'make-good': 'Tenant representation (make-good negotiation)', unsure: 'Unsure / discussion required' };
-  var TYPES = { renew: 'Renewal / Renegotiation', relocate: 'Relocation', expand: 'Expansion / Contraction', strategy: 'Other', negotiate: 'Due Diligence / Negotiation', 'make-good': 'Other', unsure: 'Other' };
+  var LABELS = { renew: 'Tenant representation (renewing the current lease)', relocate: 'Tenant representation (relocating to leased premises)', negotiate: 'Tenant representation (lease negotiation only)', 'make-good': 'Tenant representation (make-good negotiation)', unsure: 'Business premises strategy (pathway not yet chosen)' };
+  var TYPES = { renew: 'Renewal / Renegotiation', relocate: 'Relocation', negotiate: 'Due Diligence / Negotiation', 'make-good': 'Other', unsure: 'Other' };
 
   function choose(v) { choice.value = Object.prototype.hasOwnProperty.call(LABELS, v) ? v : ''; sync(); }
   function sync() {
@@ -1286,7 +1305,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
     payload.delete('redirect');
     var controller = ('AbortController' in window) ? new AbortController() : null;
     var timer = controller ? setTimeout(function () { controller.abort(); }, 20000) : null;
-    (window.rcEnquiryDelivery ? window.rcEnquiryDelivery.send : fetch)('https://api.web3forms.com/submit', {
+    fetch('https://api.web3forms.com/submit', {
       method: 'POST', headers: { 'Accept': 'application/json' }, body: payload,
       signal: controller ? controller.signal : undefined
     }).then(function (r) {
@@ -1297,7 +1316,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
       if (timer) clearTimeout(timer);
       if (!(res && res.success === true)) { fail(FAIL); return; }
       sent = true;
-      try { try { if (window.rcEvents) window.rcEvents.enquirySuccess(payload); } catch (measurementError) { /* Delivery takes priority. */ } } catch (err) {}
+      try { if (window.rcEvents) window.rcEvents.enquirySuccess(payload); } catch (err) {}
       try { rcTrack('tenant_rep_form_submit', { form_stream: 'tenant-representation', process_stage: code || 'unsure', cta_location: payload.get('cta_clicked') || 'direct' }); } catch (err) { if (window.console) console.error('Represent event tracking:', err); }
       form.style.display = 'none';
       done.hidden = false;
@@ -1307,13 +1326,13 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
     }).catch(function (err) {
       if (timer) clearTimeout(timer);
       if (sent) return;
-      fail(UNCERTAIN);
+      fail(err && err.name === 'AbortError' ? UNCERTAIN : FAIL);
     });
   });
 })();
 </script>
 
-<script src="rc-events.v3.js?enquiry=20261219"></script>
+<script src="rc-events.v3.js"></script>
 <script src="nav.v25.js" defer></script>
 <script src="/discovery-booking.v1.js" defer></script>
 </body>

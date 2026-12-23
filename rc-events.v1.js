@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   if (window.rcEvents) return;
-  var acceptedIds = {}, enquirySent = false, calculatorSent = false, formStartSent = false, editedAt = 0;
+  var enquirySent = false, calculatorSent = false, formStartSent = false, editedAt = 0;
 
   function emit(name) {
     try {
@@ -17,8 +17,7 @@
   window.rcEvents = {
     // Call only inside the form's confirmed-success response branch.
     enquirySuccess: function () {
-      var acceptedId = field(payload, 'website_submission_id');
-        if (acceptedId && window.rcMeasurement.once('clarity_accepted', acceptedId)) emit('enquiry_submitted');
+      if (!enquirySent) enquirySent = emit('enquiry_submitted');
     },
     // Call after rendering a valid calculation. Initial example calculations,
     // resets, invalid models and contact-form edits are not completions.

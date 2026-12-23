@@ -892,11 +892,9 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
 .rc-ai-notice a:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:2px}
 .submit-row .privacy.rc-ai-notice{white-space:normal;flex:1 1 240px;max-width:40ch}
 </style>
-<script src="/rc-enquiry-delivery.v1.js?v=20261219" defer></script>
+<link rel="stylesheet" href="/guide-cta.v3.css" />
 </head>
 <body>
-<script src="/rc-enquiry-context.v1.js"></script>
-
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1090298970505526&amp;ev=PageView&amp;noscript=1" alt="" /></noscript>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 
@@ -931,7 +929,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
     <div class="so-hero__fade" aria-hidden="true"></div>
     <div class="container">
       <div class="so-hero__copy">
-        <p class="ba-crumb"><a href="/">Home</a> / <a href="/buyers-agency-owner-occupiers">Buy Business Premises</a> / How Nick assesses a purchase</p>
+        <p class="ba-crumb"><a href="/">Home</a> / <a href="/buyers-agency">Buyer’s Agency</a> / <a href="/buyers-agency-owner-occupiers">Buy Business Premises</a> / How Nick assesses a purchase</p>
         <p class="svc-h1">Buy Business Premises</p>
         <h1 class="brandline h-1">How Nick assesses a commercial property <span class="italic" style="color: var(--gold);">purchase.</span></h1>
         <hr class="gold-rule" style="margin-bottom: 22px;" />
@@ -1086,11 +1084,11 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
     </div>
   </section>
 
-  <section class="section ba-form-s" id="enquiry" aria-labelledby="isf-heading" style="scroll-margin-top:88px;" data-screen-label="10 Enquiry">
+  <section class="section ba-form-s" id="enquiry" data-guide-cta="booking" aria-labelledby="isf-heading" style="scroll-margin-top:88px;" data-screen-label="10 Enquiry">
     <div class="container pr-main">
       <div class="svc-lead reveal">
         <p class="so-k">Start with a conversation</p>
-        <h2 class="so-h2">Discuss buyer representation.</h2>
+        <h2 class="so-h2">Discuss buyer representation.</h2><div class="guide-booking-option"><p class="guide-booking-option__intro">Already have a property in mind? Discuss the proposed purchase, the example assessment and the buyer-side support you need.</p><a href="/book-a-call" class="btn btn--gold" data-discovery-call="guide">Book a Discovery Call</a><p class="guide-booking-option__note">Complimentary 20-minute phone call. Nick will call you at your selected time.</p></div>
         <p class="pr-p">Tell Nick what you are looking for and where your search is up to.</p>
         <ol class="pr-steps">
           <li><span>01</span><div><strong style="color: var(--green);">Your purchase:</strong> purpose, budget, timing and target locations.</div></li>
@@ -1100,8 +1098,8 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
         <p class="pr-fine" style="margin-top: 24px;">The initial discussion is complimentary. Advice and representation begin under a separately agreed appointment, with scope and fees confirmed in writing.</p>
       </div>
       <div class="ba-form-col">
-    <div class="isf-card" id="isf-card">
-      <form id="isf-form" class="isf-form" method="POST" action="https://api.web3forms.com/submit" data-clarity-mask="true">
+    <div class="isf-card" id="isf-card"><h3 class="guide-written-heading">Prefer to send your details?</h3>
+      <form id="isf-form" class="isf-form" method="POST" action="https://api.web3forms.com/submit">
         <input type="hidden" name="access_key" value="35499d27-a409-4125-9171-b5df6f1dfa97" />
         <input type="hidden" name="subject" value="Commercial buyer advisory enquiry, Represent Commercial" />
         <input type="hidden" name="from_name" value="Represent Commercial Website" />
@@ -1181,6 +1179,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
         <ul>
           <li><a href="/business-premises">Renew, Relocate or Buy</a></li>
           <li><a href="/buyers-agency-owner-occupiers">Buy Business Premises</a></li>
+          <li><a href="/buyers-agency">Commercial Buyer’s Agency</a></li>
           <li><a href="/tenant-representation">Tenant Representation</a></li>
           <li><a href="/renewal-vs-relocation">Renew or Relocate</a></li>
           <li><a href="/lease-vs-buy">Lease vs Buy</a></li>
@@ -1274,8 +1273,8 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
 </script>
 <noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
 
-<script src="rc-attribution.v1.js?enquiry-audit=20261218"></script>
-<script src="rc-events.v3.js?enquiry=20261219"></script>
+<script src="rc-attribution.v1.js"></script>
+<script src="rc-events.v3.js"></script>
 <script>
 (function FORMJS() {
   window.rcTrack = window.rcTrack || function (name, params) {
@@ -1348,9 +1347,9 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
     }
     var controller = ('AbortController' in window) ? new AbortController() : null;
     var timer = controller ? setTimeout(function () { controller.abort(); }, 20000) : null;
-    (window.rcEnquiryDelivery ? window.rcEnquiryDelivery.send : fetch)('https://api.web3forms.com/submit', {
+    fetch('https://api.web3forms.com/submit', {
       method: 'POST', headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
-      body: JSON.stringify(window.rcEnquiryContext ? window.rcEnquiryContext.prepare(payload, form) : payload),
+      body: JSON.stringify(payload),
       signal: controller ? controller.signal : undefined
     }).then(function (r) {
       var type = r.headers.get('content-type') || '';
@@ -1392,7 +1391,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
       ].filter(function (r) { return r[1]; }).map(function (r) { return r[0] + ': ' + r[1]; }).join('\n');
       crmPayload.opportunity_type = payload.buyer_type === 'Investment' ? 'Investor Acquisition' : (payload.buyer_type === 'Owner-occupier' ? 'Owner-Occupier Acquisition' : 'Acquisition Advisory');
       try {
-        (window.rcEnquiryDelivery ? window.rcEnquiryDelivery.send : fetch)('/api/website-lead', {
+        fetch('/api/website-lead', {
           method: 'POST',
           headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
           body: JSON.stringify(crmPayload),
@@ -1402,16 +1401,16 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
           return r.json();
         }).then(function (crm) {
           if (!crm || crm.ok !== true) throw new Error('CRM handoff unconfirmed');
-          /* CRM diagnostics disabled pending measurement/import review. */
+          try { rcTrack('crm_handoff_success', { form_stream: payload.form_stream, opportunity_created: crm.opportunity_created === true }); } catch (e) {}
         }).catch(function (crmErr) {
           console.error('Represent CRM handoff:', crmErr);
-          /* CRM diagnostics disabled pending measurement/import review. */
+          try { rcTrack('crm_handoff_failed', { form_stream: payload.form_stream }); } catch (e) {}
         });
       } catch (crmErr) { console.error('Represent CRM handoff:', crmErr); }
     }).catch(function (err) {
       if (timer) clearTimeout(timer);
       if (confirmed) { console.error('Post-submit step failed:', err); return; }
-      fail(UNCERTAIN);
+      fail(err && err.name === 'AbortError' ? UNCERTAIN : FAIL);
     });
   });
 })();
@@ -1481,5 +1480,6 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
 })();
 </script>
 <script src="nav.v25.js" defer></script>
+<script src="/discovery-booking.v1.js" defer></script>
 </body>
 </html>

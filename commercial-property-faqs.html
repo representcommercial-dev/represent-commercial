@@ -76,6 +76,14 @@
   "mainEntity": [
     {
       "@type": "Question",
+      "name": "How do you manage conflicts of interest?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Before accepting an appointment, we check for potential conflicts and disclose relevant fee arrangements, including who pays us. We act only for the client who appoints us in each matter. We never represent both buyer and vendor or both tenant and landlord in the same negotiation. We won’t represent a tenant on a property we manage or lease for its owner."
+      }
+    },
+    {
+      "@type": "Question",
       "name": "Do you act for sellers?",
       "acceptedAnswer": {
         "@type": "Answer",
@@ -1080,7 +1088,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
         <button type="button" class="fq-f" data-filter="leasing-my-property" aria-pressed="false">Commercial Leasing</button>
         <button type="button" class="fq-f" data-filter="commercial-asset-management" aria-pressed="false">Commercial Asset Management</button>
       </fieldset>
-      <p class="fq-count" id="fq-count" role="status" aria-live="polite">Showing all 94 questions.</p>
+      <p class="fq-count" id="fq-count" role="status" aria-live="polite">Showing all 96 questions.</p>
     </div>
   </section>
 
@@ -1098,6 +1106,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
       <p class="fq-aud__intro">For business owners buying the premises they will occupy, including through an SMSF.</p>
       <div class="fq-topic">
         <h4>Getting started</h4>
+        <details class="fq-q" id="conflicts-of-interest"><summary><h5>How do you manage conflicts of interest?</h5><span class="fq-pm" aria-hidden="true"></span></summary><p>Before accepting an appointment, we check for potential conflicts and disclose relevant fee arrangements, including who pays us. We act only for the client who appoints us in each matter. We never represent both buyer and vendor or both tenant and landlord in the same negotiation. We won’t represent a tenant on a property we manage or lease for its owner.</p></details>
         <details class="fq-q" id="do-you-act-for-sellers"><summary><h5>Do you act for sellers?</h5><span class="fq-pm" aria-hidden="true"></span></summary><p>No. Represent Commercial does not act for vendors and does not run vendor sales campaigns. That is what makes the advice on the buy side worth having.</p></details>
         <details class="fq-q" id="selling-agents-and-independence"><summary><h5>How do you work with selling agents?</h5><span class="fq-pm" aria-hidden="true"></span></summary><p>Every property is presented by someone acting for the seller. The selling agent is engaged by the vendor, and their role is to achieve the vendor’s outcome. When appointed, we act for you. We work with selling agents constructively, since many opportunities come through them, but price and terms are negotiated from comparable evidence and a walk-away position agreed with you, not from the agent’s guidance.</p></details>
         <details class="fq-q" id="lease-or-buy-premises"><summary><h5>Should my business lease or buy its premises?</h5><span class="fq-pm" aria-hidden="true"></span></summary><p>It depends on total cost over the intended period of occupation, the capital tied up, flexibility if the business grows or moves, and whether the property would still suit another occupier. The <a href="/guide-lease-vs-buy">Lease vs Buy guide</a> and <a href="/lease-vs-buy">calculator</a> set out how to compare the two before committing.</p></details>
@@ -1331,6 +1340,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
         <ul>
           <li><a href="/business-premises">Renew, Relocate or Buy</a></li>
           <li><a href="/buyers-agency-owner-occupiers">Buy Business Premises</a></li>
+          <li><a href="/buyers-agency">Commercial Buyer’s Agency</a></li>
           <li><a href="/tenant-representation">Tenant Representation</a></li>
           <li><a href="/renewal-vs-relocation">Renew or Relocate</a></li>
           <li><a href="/lease-vs-buy">Lease vs Buy</a></li>
@@ -1514,8 +1524,8 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
     openFromHash();
   })();
 </script>
-  <script src="rc-attribution.v1.js?enquiry-audit=20261218"></script>
-<script src="rc-events.v3.js?enquiry=20261219"></script>
+  <script src="rc-attribution.v1.js"></script>
+<script src="rc-events.v3.js"></script>
 <script src="nav.v25.js" defer></script>
 </body>
 </html>

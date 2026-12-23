@@ -1,0 +1,5274 @@
+[
+  {
+    "source": "/2027-cgt-changes-commercial-property#guide-form",
+    "attrs": {
+      "id": "guide-form",
+      "method": "POST",
+      "action": "https://api.web3forms.com/submit",
+      "aria-labelledby": "guide-enquiry-heading",
+      "data-opportunity-type": "Property Review / Advisory",
+      "novalidate": null
+    },
+    "controls": [
+      {
+        "type": "hidden",
+        "name": "access_key"
+      },
+      {
+        "type": "hidden",
+        "name": "redirect"
+      },
+      {
+        "type": "hidden",
+        "name": "from_name"
+      },
+      {
+        "type": "hidden",
+        "name": "subject"
+      },
+      {
+        "type": "hidden",
+        "name": "form_stream",
+        "value": "2027-cgt-changes-commercial-property"
+      },
+      {
+        "type": "hidden",
+        "name": "service_line",
+        "value": "Property Management & Leasing"
+      },
+      {
+        "type": "hidden",
+        "name": "enquiry_service",
+        "value": "Commercial Property Management"
+      },
+      {
+        "type": "hidden",
+        "name": "landing_page"
+      },
+      {
+        "type": "hidden",
+        "name": "website_submission_id"
+      },
+      {
+        "type": "hidden",
+        "name": "cta_clicked"
+      },
+      {
+        "type": "hidden",
+        "name": "referrer"
+      },
+      {
+        "type": "hidden",
+        "name": "gclid"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_source"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_medium"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_campaign"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_adgroup"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_term"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_content"
+      },
+      {
+        "type": "checkbox",
+        "name": "botcheck",
+        "style": "display:none",
+        "tabindex": "-1",
+        "autocomplete": "off"
+      },
+      {
+        "id": "guide-first",
+        "name": "first_name",
+        "autocomplete": "given-name",
+        "autocapitalize": "words",
+        "maxlength": "100",
+        "required": null
+      },
+      {
+        "id": "guide-last",
+        "name": "last_name",
+        "autocomplete": "family-name",
+        "autocapitalize": "words",
+        "maxlength": "100"
+      },
+      {
+        "id": "guide-email",
+        "name": "email",
+        "type": "email",
+        "autocomplete": "email",
+        "autocapitalize": "off",
+        "spellcheck": "false",
+        "maxlength": "320",
+        "required": null
+      },
+      {
+        "id": "guide-phone",
+        "name": "phone",
+        "type": "tel",
+        "autocomplete": "tel",
+        "maxlength": "40"
+      },
+      {
+        "id": "guide-message",
+        "name": "message",
+        "rows": "4",
+        "maxlength": "5000"
+      }
+    ]
+  },
+  {
+    "source": "/acquisition-yield#lead-form",
+    "attrs": {
+      "id": "lead-form"
+    },
+    "controls": [
+      {
+        "id": "acquisition-yield-first",
+        "name": "first_name",
+        "autocomplete": "given-name",
+        "autocapitalize": "words"
+      },
+      {
+        "id": "acquisition-yield-email",
+        "name": "email",
+        "type": "email",
+        "autocomplete": "email",
+        "required": null
+      },
+      {
+        "id": "acquisition-yield-phone",
+        "name": "phone",
+        "autocomplete": "tel"
+      },
+      {
+        "id": "acquisition-yield-last",
+        "name": "last_name",
+        "autocomplete": "family-name",
+        "autocapitalize": "words"
+      }
+    ]
+  },
+  {
+    "source": "/brisbane-tenant-representation#tr-form",
+    "attrs": {
+      "id": "tr-form",
+      "method": "POST",
+      "action": "https://api.web3forms.com/submit"
+    },
+    "controls": [
+      {
+        "type": "hidden",
+        "name": "access_key"
+      },
+      {
+        "type": "hidden",
+        "name": "subject"
+      },
+      {
+        "type": "hidden",
+        "name": "from_name"
+      },
+      {
+        "type": "hidden",
+        "name": "redirect"
+      },
+      {
+        "type": "hidden",
+        "name": "enquiry_type",
+        "value": "tenant"
+      },
+      {
+        "type": "hidden",
+        "name": "form_stream",
+        "value": "brisbane-tenant-representation"
+      },
+      {
+        "type": "hidden",
+        "name": "enquiry_service",
+        "value": "Commercial Tenant Representation"
+      },
+      {
+        "type": "hidden",
+        "name": "service_line",
+        "value": "Commercial Tenant Representation"
+      },
+      {
+        "type": "hidden",
+        "name": "intent_family"
+      },
+      {
+        "type": "hidden",
+        "name": "landing_page"
+      },
+      {
+        "type": "hidden",
+        "name": "cta_clicked"
+      },
+      {
+        "type": "hidden",
+        "name": "referrer"
+      },
+      {
+        "type": "hidden",
+        "name": "gclid"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_source"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_medium"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_campaign"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_adgroup"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_term"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_content"
+      },
+      {
+        "type": "hidden",
+        "name": "website_submission_id"
+      },
+      {
+        "type": "checkbox",
+        "name": "botcheck",
+        "style": "display:none;",
+        "tabindex": "-1",
+        "autocomplete": "off"
+      },
+      {
+        "id": "tr-first",
+        "name": "first_name",
+        "type": "text",
+        "autocomplete": "given-name",
+        "autocapitalize": "words",
+        "required": null
+      },
+      {
+        "id": "tr-phone",
+        "name": "phone",
+        "type": "tel",
+        "autocomplete": "tel",
+        "inputmode": "tel",
+        "pattern": "[0-9+\\(\\)\\s.\\-]{8,}",
+        "title": "Enter a phone number, for example 0401 825 999"
+      },
+      {
+        "id": "tr-email",
+        "name": "email",
+        "type": "email",
+        "autocomplete": "email",
+        "inputmode": "email",
+        "autocapitalize": "off",
+        "spellcheck": "false",
+        "required": null
+      },
+      {
+        "id": "tr-stage",
+        "name": "process_stage",
+        "required": null
+      },
+      {
+        "id": "tr-business",
+        "name": "business_name",
+        "type": "text",
+        "autocomplete": "organization"
+      },
+      {
+        "id": "tr-location",
+        "name": "preferred_location",
+        "type": "text",
+        "autocomplete": "off",
+        "placeholder": "Suburbs or area"
+      },
+      {
+        "id": "tr-size",
+        "name": "premises_size",
+        "type": "text",
+        "inputmode": "numeric",
+        "autocomplete": "off"
+      },
+      {
+        "id": "tr-budget",
+        "name": "rent_budget",
+        "type": "text",
+        "inputmode": "numeric",
+        "autocomplete": "off",
+        "placeholder": "For example, $120,000"
+      },
+      {
+        "id": "tr-expiry",
+        "name": "lease_expiry",
+        "type": "text",
+        "autocomplete": "off",
+        "placeholder": "For example, June 2027"
+      },
+      {
+        "id": "tr-context",
+        "name": "requirement_context",
+        "rows": "3",
+        "maxlength": "2000",
+        "aria-describedby": "tr-context-help"
+      }
+    ]
+  },
+  {
+    "source": "/buy-business-premises#enquiry-form",
+    "attrs": {
+      "id": "enquiry-form",
+      "method": "post",
+      "novalidate": null,
+      "aria-labelledby": "enquiry-title",
+      "aria-busy": "false"
+    },
+    "controls": [
+      {
+        "id": "first-name",
+        "name": "first_name",
+        "autocomplete": "given-name",
+        "autocapitalize": "words",
+        "maxlength": "100",
+        "required": null,
+        "aria-invalid": "false"
+      },
+      {
+        "id": "phone",
+        "name": "phone",
+        "type": "tel",
+        "inputmode": "tel",
+        "autocomplete": "tel",
+        "maxlength": "40",
+        "aria-invalid": "false"
+      },
+      {
+        "id": "email",
+        "name": "email",
+        "type": "email",
+        "inputmode": "email",
+        "autocomplete": "email",
+        "autocapitalize": "off",
+        "spellcheck": "false",
+        "maxlength": "150",
+        "required": null,
+        "aria-invalid": "false"
+      },
+      {
+        "id": "asset-class",
+        "name": "property_type",
+        "required": null,
+        "aria-invalid": "false"
+      },
+      {
+        "id": "size",
+        "name": "size",
+        "aria-invalid": "false",
+        "aria-describedby": "size-hint",
+        "disabled": null
+      }
+    ]
+  },
+  {
+    "source": "/buyers-agency-investors#isf-form",
+    "attrs": {
+      "id": "isf-form",
+      "class": "isf-form",
+      "method": "POST",
+      "action": "https://api.web3forms.com/submit"
+    },
+    "controls": [
+      {
+        "type": "hidden",
+        "name": "access_key"
+      },
+      {
+        "type": "hidden",
+        "name": "subject"
+      },
+      {
+        "type": "hidden",
+        "name": "from_name"
+      },
+      {
+        "type": "hidden",
+        "name": "redirect"
+      },
+      {
+        "type": "hidden",
+        "name": "enquiry_type",
+        "value": "acquisition"
+      },
+      {
+        "type": "hidden",
+        "name": "form_stream",
+        "value": "buyers-agency-investors"
+      },
+      {
+        "type": "hidden",
+        "name": "enquiry_service",
+        "value": "Buyer's Agency and Acquisition Advisory"
+      },
+      {
+        "type": "hidden",
+        "name": "service_line",
+        "value": "Buyer-Side Acquisition / Advisory"
+      },
+      {
+        "type": "hidden",
+        "name": "intent_family"
+      },
+      {
+        "type": "hidden",
+        "name": "buyer_type"
+      },
+      {
+        "type": "hidden",
+        "name": "landing_page"
+      },
+      {
+        "type": "hidden",
+        "name": "cta_clicked"
+      },
+      {
+        "type": "hidden",
+        "name": "referrer"
+      },
+      {
+        "type": "hidden",
+        "name": "gclid"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_source"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_medium"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_campaign"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_adgroup"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_term"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_content"
+      },
+      {
+        "type": "hidden",
+        "name": "website_submission_id"
+      },
+      {
+        "type": "checkbox",
+        "name": "botcheck",
+        "style": "display:none;",
+        "tabindex": "-1",
+        "autocomplete": "off"
+      },
+      {
+        "id": "isf-first",
+        "name": "first_name",
+        "type": "text",
+        "autocomplete": "given-name",
+        "autocapitalize": "words",
+        "required": null
+      },
+      {
+        "id": "isf-last",
+        "name": "last_name",
+        "type": "text",
+        "autocomplete": "family-name",
+        "autocapitalize": "words"
+      },
+      {
+        "id": "isf-email",
+        "name": "email",
+        "type": "email",
+        "autocomplete": "email",
+        "inputmode": "email",
+        "autocapitalize": "off",
+        "spellcheck": "false",
+        "required": null
+      },
+      {
+        "type": "hidden",
+        "id": "isf-support",
+        "name": "support_considered"
+      },
+      {
+        "id": "isf-phone",
+        "name": "phone",
+        "type": "tel",
+        "autocomplete": "tel",
+        "inputmode": "tel",
+        "pattern": "[0-9+\\(\\)\\s.\\-]{8,}",
+        "title": "Enter a phone number, for example 0401 825 999"
+      },
+      {
+        "id": "isf-budget",
+        "name": "budget"
+      },
+      {
+        "id": "isf-timing",
+        "name": "timing"
+      },
+      {
+        "id": "isf-location",
+        "name": "preferred_location",
+        "type": "text",
+        "autocomplete": "off"
+      },
+      {
+        "id": "isf-listing",
+        "name": "listing_url",
+        "type": "text",
+        "inputmode": "url",
+        "autocomplete": "off",
+        "autocapitalize": "off",
+        "spellcheck": "false",
+        "maxlength": "500"
+      }
+    ]
+  },
+  {
+    "source": "/buyers-agency-owner-occupiers#isf-form",
+    "attrs": {
+      "id": "isf-form",
+      "class": "isf-form",
+      "method": "POST",
+      "action": "https://api.web3forms.com/submit"
+    },
+    "controls": [
+      {
+        "type": "hidden",
+        "name": "access_key"
+      },
+      {
+        "type": "hidden",
+        "name": "subject"
+      },
+      {
+        "type": "hidden",
+        "name": "from_name"
+      },
+      {
+        "type": "hidden",
+        "name": "redirect"
+      },
+      {
+        "type": "hidden",
+        "name": "enquiry_type",
+        "value": "acquisition"
+      },
+      {
+        "type": "hidden",
+        "name": "form_stream",
+        "value": "buyers-agency-owner-occupiers"
+      },
+      {
+        "type": "hidden",
+        "name": "enquiry_service",
+        "value": "Buyer's Agency and Acquisition Advisory"
+      },
+      {
+        "type": "hidden",
+        "name": "service_line",
+        "value": "Buyer-Side Acquisition / Advisory"
+      },
+      {
+        "type": "hidden",
+        "name": "intent_family"
+      },
+      {
+        "type": "hidden",
+        "name": "buyer_type"
+      },
+      {
+        "type": "hidden",
+        "name": "landing_page"
+      },
+      {
+        "type": "hidden",
+        "name": "cta_clicked"
+      },
+      {
+        "type": "hidden",
+        "name": "referrer"
+      },
+      {
+        "type": "hidden",
+        "name": "gclid"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_source"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_medium"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_campaign"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_adgroup"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_term"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_content"
+      },
+      {
+        "type": "hidden",
+        "name": "website_submission_id"
+      },
+      {
+        "type": "checkbox",
+        "name": "botcheck",
+        "style": "display:none;",
+        "tabindex": "-1",
+        "autocomplete": "off"
+      },
+      {
+        "id": "isf-first",
+        "name": "first_name",
+        "type": "text",
+        "autocomplete": "given-name",
+        "autocapitalize": "words",
+        "required": null
+      },
+      {
+        "id": "isf-email",
+        "name": "email",
+        "type": "email",
+        "autocomplete": "email",
+        "inputmode": "email",
+        "autocapitalize": "off",
+        "spellcheck": "false",
+        "required": null
+      },
+      {
+        "id": "isf-phone",
+        "name": "phone",
+        "type": "tel",
+        "autocomplete": "tel",
+        "inputmode": "tel",
+        "pattern": "[0-9+\\(\\)\\s.\\-]{8,}",
+        "title": "Enter a phone number, for example 0401 825 999"
+      },
+      {
+        "type": "hidden",
+        "id": "isf-support",
+        "name": "support_considered"
+      },
+      {
+        "id": "isf-last",
+        "name": "last_name",
+        "type": "text",
+        "autocomplete": "family-name",
+        "autocapitalize": "words"
+      },
+      {
+        "id": "isf-budget",
+        "name": "budget"
+      },
+      {
+        "id": "isf-timing",
+        "name": "timing"
+      },
+      {
+        "id": "isf-location",
+        "name": "preferred_location",
+        "type": "text",
+        "autocomplete": "off"
+      },
+      {
+        "id": "isf-ptype",
+        "name": "property_type"
+      },
+      {
+        "id": "isf-listing",
+        "name": "listing_url",
+        "type": "text",
+        "inputmode": "url",
+        "autocomplete": "off",
+        "autocapitalize": "off",
+        "spellcheck": "false",
+        "maxlength": "500"
+      },
+      {
+        "id": "isf-smsf",
+        "name": "smsf_purchase"
+      }
+    ]
+  },
+  {
+    "source": "/calculator#lead-form",
+    "attrs": {
+      "id": "lead-form"
+    },
+    "controls": [
+      {
+        "id": "calculator-first",
+        "name": "first_name",
+        "autocomplete": "given-name",
+        "autocapitalize": "words"
+      },
+      {
+        "id": "calculator-email",
+        "name": "email",
+        "type": "email",
+        "autocomplete": "email",
+        "required": null
+      },
+      {
+        "id": "calculator-phone",
+        "name": "phone",
+        "autocomplete": "tel"
+      },
+      {
+        "id": "calculator-last",
+        "name": "last_name",
+        "autocomplete": "family-name",
+        "autocapitalize": "words"
+      }
+    ]
+  },
+  {
+    "source": "/can-i-buy-the-building-my-business-rents#guide-form",
+    "attrs": {
+      "id": "guide-form",
+      "method": "POST",
+      "action": "https://api.web3forms.com/submit",
+      "aria-labelledby": "guide-enquiry-heading",
+      "data-opportunity-type": "Owner-Occupier Acquisition",
+      "novalidate": null
+    },
+    "controls": [
+      {
+        "type": "hidden",
+        "name": "access_key"
+      },
+      {
+        "type": "hidden",
+        "name": "redirect"
+      },
+      {
+        "type": "hidden",
+        "name": "from_name"
+      },
+      {
+        "type": "hidden",
+        "name": "subject"
+      },
+      {
+        "type": "hidden",
+        "name": "form_stream",
+        "value": "can-i-buy-the-building-my-business-rents"
+      },
+      {
+        "type": "hidden",
+        "name": "service_line",
+        "value": "Buyer Representation"
+      },
+      {
+        "type": "hidden",
+        "name": "enquiry_service",
+        "value": "Buyer acquisition advisory"
+      },
+      {
+        "type": "hidden",
+        "name": "landing_page"
+      },
+      {
+        "type": "hidden",
+        "name": "website_submission_id"
+      },
+      {
+        "type": "hidden",
+        "name": "cta_clicked"
+      },
+      {
+        "type": "hidden",
+        "name": "referrer"
+      },
+      {
+        "type": "hidden",
+        "name": "gclid"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_source"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_medium"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_campaign"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_adgroup"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_term"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_content"
+      },
+      {
+        "type": "checkbox",
+        "name": "botcheck",
+        "style": "display:none",
+        "tabindex": "-1",
+        "autocomplete": "off"
+      },
+      {
+        "id": "guide-first",
+        "name": "first_name",
+        "autocomplete": "given-name",
+        "autocapitalize": "words",
+        "maxlength": "100",
+        "required": null
+      },
+      {
+        "id": "guide-last",
+        "name": "last_name",
+        "autocomplete": "family-name",
+        "autocapitalize": "words",
+        "maxlength": "100"
+      },
+      {
+        "id": "guide-email",
+        "name": "email",
+        "type": "email",
+        "autocomplete": "email",
+        "autocapitalize": "off",
+        "spellcheck": "false",
+        "maxlength": "320",
+        "required": null
+      },
+      {
+        "id": "guide-phone",
+        "name": "phone",
+        "type": "tel",
+        "autocomplete": "tel",
+        "maxlength": "40"
+      },
+      {
+        "id": "guide-message",
+        "name": "message",
+        "rows": "4",
+        "maxlength": "5000"
+      }
+    ]
+  },
+  {
+    "source": "/changing-commercial-property-managers-brisbane#mgmt-form",
+    "attrs": {
+      "id": "mgmt-form",
+      "method": "POST",
+      "action": "https://api.web3forms.com/submit",
+      "novalidate": null
+    },
+    "controls": [
+      {
+        "type": "hidden",
+        "name": "access_key"
+      },
+      {
+        "type": "hidden",
+        "name": "subject"
+      },
+      {
+        "type": "hidden",
+        "name": "from_name"
+      },
+      {
+        "type": "hidden",
+        "name": "enquiry_type",
+        "value": "management"
+      },
+      {
+        "type": "hidden",
+        "name": "form_stream",
+        "value": "changing-commercial-property-managers-brisbane"
+      },
+      {
+        "type": "hidden",
+        "name": "enquiry_service",
+        "value": "Commercial Property Management"
+      },
+      {
+        "type": "hidden",
+        "name": "service_line",
+        "value": "Property Management & Leasing"
+      },
+      {
+        "type": "hidden",
+        "name": "lead_offer"
+      },
+      {
+        "type": "hidden",
+        "name": "intent_family"
+      },
+      {
+        "type": "hidden",
+        "name": "landing_page"
+      },
+      {
+        "type": "hidden",
+        "name": "cta_clicked"
+      },
+      {
+        "type": "hidden",
+        "name": "referrer"
+      },
+      {
+        "type": "hidden",
+        "name": "gclid"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_source"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_medium"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_campaign"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_adgroup"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_term"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_content"
+      },
+      {
+        "type": "hidden",
+        "name": "website_submission_id"
+      },
+      {
+        "type": "checkbox",
+        "name": "botcheck",
+        "style": "display:none;",
+        "tabindex": "-1",
+        "autocomplete": "off"
+      },
+      {
+        "id": "mgmt-first",
+        "name": "first_name",
+        "type": "text",
+        "autocomplete": "given-name",
+        "autocapitalize": "words",
+        "maxlength": "100",
+        "required": null
+      },
+      {
+        "id": "mgmt-last",
+        "name": "last_name",
+        "type": "text",
+        "autocomplete": "family-name",
+        "autocapitalize": "words",
+        "maxlength": "100"
+      },
+      {
+        "id": "mgmt-phone",
+        "name": "phone",
+        "type": "tel",
+        "autocomplete": "tel",
+        "inputmode": "tel",
+        "maxlength": "40"
+      },
+      {
+        "id": "mgmt-email",
+        "name": "email",
+        "type": "email",
+        "autocomplete": "email",
+        "inputmode": "email",
+        "autocapitalize": "off",
+        "spellcheck": "false",
+        "maxlength": "320",
+        "required": null
+      },
+      {
+        "id": "mgmt-address",
+        "name": "property_address",
+        "type": "text",
+        "autocomplete": "street-address",
+        "maxlength": "500",
+        "required": null
+      },
+      {
+        "id": "mgmt-concern",
+        "name": "owner_concern",
+        "rows": "5",
+        "maxlength": "5000",
+        "required": null
+      }
+    ]
+  },
+  {
+    "source": "/commercial-buyer-advisory#isf-form",
+    "attrs": {
+      "id": "isf-form",
+      "class": "isf-form",
+      "method": "POST",
+      "action": "https://api.web3forms.com/submit"
+    },
+    "controls": [
+      {
+        "type": "hidden",
+        "name": "access_key"
+      },
+      {
+        "type": "hidden",
+        "name": "subject"
+      },
+      {
+        "type": "hidden",
+        "name": "from_name"
+      },
+      {
+        "type": "hidden",
+        "name": "redirect"
+      },
+      {
+        "type": "hidden",
+        "name": "enquiry_type",
+        "value": "acquisition"
+      },
+      {
+        "type": "hidden",
+        "name": "form_stream",
+        "value": "commercial-buyer-advisory"
+      },
+      {
+        "type": "hidden",
+        "name": "enquiry_service",
+        "value": "Buyer's Agency and Acquisition Advisory"
+      },
+      {
+        "type": "hidden",
+        "name": "service_line",
+        "value": "Buyer-Side Acquisition / Advisory"
+      },
+      {
+        "type": "hidden",
+        "name": "intent_family"
+      },
+      {
+        "type": "hidden",
+        "name": "landing_page"
+      },
+      {
+        "type": "hidden",
+        "name": "cta_clicked"
+      },
+      {
+        "type": "hidden",
+        "name": "referrer"
+      },
+      {
+        "type": "hidden",
+        "name": "gclid"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_source"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_medium"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_campaign"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_adgroup"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_term"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_content"
+      },
+      {
+        "type": "hidden",
+        "name": "website_submission_id"
+      },
+      {
+        "type": "checkbox",
+        "name": "botcheck",
+        "style": "display:none;",
+        "tabindex": "-1",
+        "autocomplete": "off"
+      },
+      {
+        "id": "isf-first",
+        "name": "first_name",
+        "type": "text",
+        "autocomplete": "given-name",
+        "autocapitalize": "words",
+        "required": null
+      },
+      {
+        "id": "isf-email",
+        "name": "email",
+        "type": "email",
+        "autocomplete": "email",
+        "inputmode": "email",
+        "autocapitalize": "off",
+        "spellcheck": "false",
+        "required": null
+      },
+      {
+        "id": "isf-phone",
+        "name": "phone",
+        "type": "tel",
+        "autocomplete": "tel",
+        "inputmode": "tel",
+        "pattern": "[0-9+\\(\\)\\s.\\-]{8,}",
+        "title": "Enter a phone number, for example 0401 825 999"
+      },
+      {
+        "type": "hidden",
+        "id": "isf-support",
+        "name": "support_considered"
+      },
+      {
+        "id": "isf-last",
+        "name": "last_name",
+        "type": "text",
+        "autocomplete": "family-name",
+        "autocapitalize": "words"
+      },
+      {
+        "id": "isf-purpose",
+        "name": "buyer_type"
+      },
+      {
+        "id": "isf-stage",
+        "name": "search_stage"
+      },
+      {
+        "id": "isf-budget",
+        "name": "budget"
+      },
+      {
+        "id": "isf-timing",
+        "name": "timing"
+      },
+      {
+        "id": "isf-location",
+        "name": "preferred_location",
+        "type": "text",
+        "autocomplete": "off"
+      },
+      {
+        "id": "isf-listing",
+        "name": "listing_url",
+        "type": "text",
+        "inputmode": "url",
+        "autocomplete": "off",
+        "autocapitalize": "off",
+        "spellcheck": "false",
+        "maxlength": "500"
+      }
+    ]
+  },
+  {
+    "source": "/commercial-lease-make-good-negotiation-brisbane#guide-form",
+    "attrs": {
+      "id": "guide-form",
+      "method": "POST",
+      "action": "https://api.web3forms.com/submit",
+      "aria-labelledby": "guide-enquiry-heading",
+      "data-opportunity-type": "Renewal / Renegotiation",
+      "novalidate": null
+    },
+    "controls": [
+      {
+        "type": "hidden",
+        "name": "access_key"
+      },
+      {
+        "type": "hidden",
+        "name": "redirect"
+      },
+      {
+        "type": "hidden",
+        "name": "from_name"
+      },
+      {
+        "type": "hidden",
+        "name": "subject"
+      },
+      {
+        "type": "hidden",
+        "name": "form_stream",
+        "value": "commercial-lease-make-good-negotiation-brisbane"
+      },
+      {
+        "type": "hidden",
+        "name": "service_line",
+        "value": "Commercial Tenant Representation"
+      },
+      {
+        "type": "hidden",
+        "name": "enquiry_service",
+        "value": "Tenant representation (make-good negotiation)"
+      },
+      {
+        "type": "hidden",
+        "name": "landing_page"
+      },
+      {
+        "type": "hidden",
+        "name": "website_submission_id"
+      },
+      {
+        "type": "hidden",
+        "name": "cta_clicked"
+      },
+      {
+        "type": "hidden",
+        "name": "referrer"
+      },
+      {
+        "type": "hidden",
+        "name": "gclid"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_source"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_medium"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_campaign"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_adgroup"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_term"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_content"
+      },
+      {
+        "type": "checkbox",
+        "name": "botcheck",
+        "style": "display:none",
+        "tabindex": "-1",
+        "autocomplete": "off"
+      },
+      {
+        "id": "guide-first",
+        "name": "first_name",
+        "autocomplete": "given-name",
+        "autocapitalize": "words",
+        "maxlength": "100",
+        "required": null
+      },
+      {
+        "id": "guide-last",
+        "name": "last_name",
+        "autocomplete": "family-name",
+        "autocapitalize": "words",
+        "maxlength": "100"
+      },
+      {
+        "id": "guide-email",
+        "name": "email",
+        "type": "email",
+        "autocomplete": "email",
+        "autocapitalize": "off",
+        "spellcheck": "false",
+        "maxlength": "320",
+        "required": null
+      },
+      {
+        "id": "guide-phone",
+        "name": "phone",
+        "type": "tel",
+        "autocomplete": "tel",
+        "maxlength": "40"
+      },
+      {
+        "id": "guide-message",
+        "name": "message",
+        "rows": "4",
+        "maxlength": "5000"
+      }
+    ]
+  },
+  {
+    "source": "/commercial-property-buyers-agent#ba-form",
+    "attrs": {
+      "id": "ba-form",
+      "method": "POST",
+      "action": "https://api.web3forms.com/submit"
+    },
+    "controls": [
+      {
+        "type": "hidden",
+        "name": "access_key"
+      },
+      {
+        "type": "hidden",
+        "name": "subject"
+      },
+      {
+        "type": "hidden",
+        "name": "from_name"
+      },
+      {
+        "type": "hidden",
+        "name": "redirect"
+      },
+      {
+        "type": "hidden",
+        "name": "enquiry_type",
+        "value": "acquisition"
+      },
+      {
+        "type": "hidden",
+        "name": "form_stream",
+        "value": "commercial-property-buyers-agent"
+      },
+      {
+        "type": "hidden",
+        "name": "enquiry_service",
+        "value": "Value-Add Investment"
+      },
+      {
+        "type": "hidden",
+        "name": "service_line",
+        "value": "Buyer-Side Acquisition / Advisory"
+      },
+      {
+        "type": "hidden",
+        "name": "intent_family"
+      },
+      {
+        "type": "hidden",
+        "name": "landing_page"
+      },
+      {
+        "type": "hidden",
+        "name": "buyer_type"
+      },
+      {
+        "type": "hidden",
+        "name": "cta_clicked"
+      },
+      {
+        "type": "hidden",
+        "name": "referrer"
+      },
+      {
+        "type": "hidden",
+        "name": "gclid"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_source"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_medium"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_campaign"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_adgroup"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_term"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_content"
+      },
+      {
+        "type": "hidden",
+        "name": "website_submission_id"
+      },
+      {
+        "type": "checkbox",
+        "name": "botcheck",
+        "style": "display:none;",
+        "tabindex": "-1",
+        "autocomplete": "off"
+      },
+      {
+        "id": "ba-first",
+        "name": "first_name",
+        "type": "text",
+        "autocomplete": "given-name",
+        "autocapitalize": "words",
+        "required": null
+      },
+      {
+        "id": "ba-last",
+        "name": "last_name",
+        "type": "text",
+        "autocomplete": "family-name",
+        "autocapitalize": "words"
+      },
+      {
+        "id": "ba-email",
+        "name": "email",
+        "type": "email",
+        "autocomplete": "email",
+        "inputmode": "email",
+        "autocapitalize": "off",
+        "spellcheck": "false",
+        "required": null
+      },
+      {
+        "id": "ba-phone",
+        "name": "phone",
+        "type": "tel",
+        "autocomplete": "tel",
+        "inputmode": "tel",
+        "pattern": "[0-9+\\(\\)\\s.\\-]{8,}",
+        "title": "Enter a phone number, for example 0401 825 999"
+      },
+      {
+        "id": "ba-context",
+        "name": "acquisition_context",
+        "rows": "3",
+        "maxlength": "2000",
+        "aria-describedby": "ba-context-help"
+      }
+    ]
+  },
+  {
+    "source": "/commercial-property-investor-school#isf-form",
+    "attrs": {
+      "id": "isf-form",
+      "class": "isf-form",
+      "method": "POST",
+      "action": "https://api.web3forms.com/submit"
+    },
+    "controls": [
+      {
+        "type": "hidden",
+        "name": "access_key"
+      },
+      {
+        "type": "hidden",
+        "name": "subject"
+      },
+      {
+        "type": "hidden",
+        "name": "from_name"
+      },
+      {
+        "type": "hidden",
+        "name": "redirect"
+      },
+      {
+        "type": "hidden",
+        "name": "enquiry_type",
+        "value": "acquisition"
+      },
+      {
+        "type": "hidden",
+        "name": "form_stream",
+        "value": "commercial-property-investor-school"
+      },
+      {
+        "type": "hidden",
+        "name": "enquiry_service",
+        "value": "Buyer's Agency and Acquisition Advisory"
+      },
+      {
+        "type": "hidden",
+        "name": "service_line",
+        "value": "Buyer-Side Acquisition / Advisory"
+      },
+      {
+        "type": "hidden",
+        "name": "intent_family"
+      },
+      {
+        "type": "hidden",
+        "name": "buyer_type"
+      },
+      {
+        "type": "hidden",
+        "name": "landing_page"
+      },
+      {
+        "type": "hidden",
+        "name": "cta_clicked"
+      },
+      {
+        "type": "hidden",
+        "name": "referrer"
+      },
+      {
+        "type": "hidden",
+        "name": "gclid"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_source"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_medium"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_campaign"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_adgroup"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_term"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_content"
+      },
+      {
+        "type": "hidden",
+        "name": "website_submission_id"
+      },
+      {
+        "type": "checkbox",
+        "name": "botcheck",
+        "style": "display:none;",
+        "tabindex": "-1",
+        "autocomplete": "off"
+      },
+      {
+        "id": "isf-first",
+        "name": "first_name",
+        "type": "text",
+        "autocomplete": "given-name",
+        "autocapitalize": "words",
+        "required": null
+      },
+      {
+        "id": "isf-email",
+        "name": "email",
+        "type": "email",
+        "autocomplete": "email",
+        "inputmode": "email",
+        "autocapitalize": "off",
+        "spellcheck": "false",
+        "required": null
+      },
+      {
+        "id": "isf-phone",
+        "name": "phone",
+        "type": "tel",
+        "autocomplete": "tel",
+        "inputmode": "tel",
+        "pattern": "[0-9+\\(\\)\\s.\\-]{8,}",
+        "title": "Enter a phone number, for example 0401 825 999"
+      },
+      {
+        "id": "isf-last",
+        "name": "last_name",
+        "type": "text",
+        "autocomplete": "family-name",
+        "autocapitalize": "words"
+      },
+      {
+        "id": "isf-budget",
+        "name": "budget"
+      },
+      {
+        "id": "isf-timing",
+        "name": "timing"
+      },
+      {
+        "id": "isf-location",
+        "name": "preferred_location",
+        "type": "text",
+        "autocomplete": "off"
+      },
+      {
+        "id": "isf-listing",
+        "name": "listing_url",
+        "type": "text",
+        "inputmode": "url",
+        "autocomplete": "off",
+        "autocapitalize": "off",
+        "spellcheck": "false",
+        "maxlength": "500"
+      }
+    ]
+  },
+  {
+    "source": "/commercial-property-leasing-vacancy#ba-form",
+    "attrs": {
+      "id": "ba-form",
+      "method": "POST",
+      "action": "https://api.web3forms.com/submit"
+    },
+    "controls": [
+      {
+        "type": "hidden",
+        "name": "access_key"
+      },
+      {
+        "type": "hidden",
+        "name": "subject"
+      },
+      {
+        "type": "hidden",
+        "name": "from_name"
+      },
+      {
+        "type": "hidden",
+        "name": "enquiry_type",
+        "value": "leasing"
+      },
+      {
+        "type": "hidden",
+        "name": "form_stream",
+        "value": "commercial-property-leasing-vacancy"
+      },
+      {
+        "type": "hidden",
+        "name": "enquiry_service",
+        "value": "Commercial Property Leasing"
+      },
+      {
+        "type": "hidden",
+        "name": "service_line",
+        "value": "Property Management & Leasing"
+      },
+      {
+        "type": "hidden",
+        "name": "lead_offer"
+      },
+      {
+        "type": "hidden",
+        "name": "intent_family"
+      },
+      {
+        "type": "hidden",
+        "name": "landing_page"
+      },
+      {
+        "type": "hidden",
+        "name": "cta_clicked"
+      },
+      {
+        "type": "hidden",
+        "name": "referrer"
+      },
+      {
+        "type": "hidden",
+        "name": "gclid"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_source"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_medium"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_campaign"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_adgroup"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_term"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_content"
+      },
+      {
+        "type": "hidden",
+        "name": "website_submission_id"
+      },
+      {
+        "type": "checkbox",
+        "name": "botcheck",
+        "style": "display:none;",
+        "tabindex": "-1",
+        "autocomplete": "off"
+      },
+      {
+        "id": "ba-first",
+        "name": "first_name",
+        "type": "text",
+        "autocomplete": "given-name",
+        "autocapitalize": "words",
+        "required": null
+      },
+      {
+        "id": "ba-last",
+        "name": "last_name",
+        "type": "text",
+        "autocomplete": "family-name",
+        "autocapitalize": "words"
+      },
+      {
+        "id": "ba-email",
+        "name": "email",
+        "type": "email",
+        "autocomplete": "email",
+        "inputmode": "email",
+        "autocapitalize": "off",
+        "spellcheck": "false",
+        "required": null
+      },
+      {
+        "id": "ba-phone",
+        "name": "phone",
+        "type": "tel",
+        "autocomplete": "tel",
+        "inputmode": "tel"
+      },
+      {
+        "id": "ba-address",
+        "name": "property_address",
+        "type": "text",
+        "autocomplete": "off",
+        "required": null
+      },
+      {
+        "id": "ba-status",
+        "name": "vacancy_status"
+      },
+      {
+        "id": "ba-avail",
+        "name": "expected_availability",
+        "type": "text",
+        "autocomplete": "off",
+        "placeholder": "e.g. March 2027"
+      },
+      {
+        "id": "ba-comments",
+        "name": "vacancy_comments",
+        "rows": "3",
+        "maxlength": "2000"
+      }
+    ]
+  },
+  {
+    "source": "/commercial-property-management-fees-reddit#guide-form",
+    "attrs": {
+      "id": "guide-form",
+      "method": "POST",
+      "action": "https://api.web3forms.com/submit",
+      "aria-labelledby": "guide-enquiry-heading",
+      "data-opportunity-type": "Management Only",
+      "novalidate": null
+    },
+    "controls": [
+      {
+        "type": "hidden",
+        "name": "access_key"
+      },
+      {
+        "type": "hidden",
+        "name": "redirect"
+      },
+      {
+        "type": "hidden",
+        "name": "from_name"
+      },
+      {
+        "type": "hidden",
+        "name": "subject"
+      },
+      {
+        "type": "hidden",
+        "name": "form_stream",
+        "value": "commercial-property-management-fees-reddit"
+      },
+      {
+        "type": "hidden",
+        "name": "service_line",
+        "value": "Property Management & Leasing"
+      },
+      {
+        "type": "hidden",
+        "name": "enquiry_service",
+        "value": "Commercial Property Management"
+      },
+      {
+        "type": "hidden",
+        "name": "landing_page"
+      },
+      {
+        "type": "hidden",
+        "name": "website_submission_id"
+      },
+      {
+        "type": "hidden",
+        "name": "cta_clicked"
+      },
+      {
+        "type": "hidden",
+        "name": "referrer"
+      },
+      {
+        "type": "hidden",
+        "name": "gclid"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_source"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_medium"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_campaign"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_adgroup"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_term"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_content"
+      },
+      {
+        "type": "checkbox",
+        "name": "botcheck",
+        "style": "display:none",
+        "tabindex": "-1",
+        "autocomplete": "off"
+      },
+      {
+        "id": "guide-first",
+        "name": "first_name",
+        "autocomplete": "given-name",
+        "autocapitalize": "words",
+        "maxlength": "100",
+        "required": null
+      },
+      {
+        "id": "guide-last",
+        "name": "last_name",
+        "autocomplete": "family-name",
+        "autocapitalize": "words",
+        "maxlength": "100"
+      },
+      {
+        "id": "guide-email",
+        "name": "email",
+        "type": "email",
+        "autocomplete": "email",
+        "autocapitalize": "off",
+        "spellcheck": "false",
+        "maxlength": "320",
+        "required": null
+      },
+      {
+        "id": "guide-phone",
+        "name": "phone",
+        "type": "tel",
+        "autocomplete": "tel",
+        "maxlength": "40"
+      },
+      {
+        "id": "guide-message",
+        "name": "message",
+        "rows": "4",
+        "maxlength": "5000"
+      }
+    ]
+  },
+  {
+    "source": "/commercial-property-performance-review#pr-form",
+    "attrs": {
+      "id": "pr-form",
+      "method": "POST",
+      "action": "https://api.web3forms.com/submit",
+      "novalidate": null
+    },
+    "controls": [
+      {
+        "type": "hidden",
+        "name": "access_key"
+      },
+      {
+        "type": "hidden",
+        "name": "subject"
+      },
+      {
+        "type": "hidden",
+        "name": "from_name"
+      },
+      {
+        "type": "hidden",
+        "name": "form_stream",
+        "value": "commercial-property-performance-review"
+      },
+      {
+        "type": "hidden",
+        "name": "enquiry_service",
+        "value": "Commercial Property Performance Review"
+      },
+      {
+        "type": "hidden",
+        "name": "service_line",
+        "value": "Property Management & Leasing"
+      },
+      {
+        "type": "hidden",
+        "name": "lead_offer"
+      },
+      {
+        "type": "hidden",
+        "name": "intent_family"
+      },
+      {
+        "type": "hidden",
+        "name": "landing_page"
+      },
+      {
+        "type": "hidden",
+        "name": "cta_clicked"
+      },
+      {
+        "type": "hidden",
+        "name": "referrer"
+      },
+      {
+        "type": "hidden",
+        "name": "gclid"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_source"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_medium"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_campaign"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_adgroup"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_term"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_content"
+      },
+      {
+        "type": "hidden",
+        "name": "website_submission_id"
+      },
+      {
+        "type": "checkbox",
+        "name": "botcheck",
+        "style": "display:none;",
+        "tabindex": "-1",
+        "autocomplete": "off"
+      },
+      {
+        "id": "pr-first",
+        "name": "first_name",
+        "type": "text",
+        "autocomplete": "given-name",
+        "required": null
+      },
+      {
+        "id": "pr-last",
+        "name": "last_name",
+        "type": "text",
+        "autocomplete": "family-name",
+        "required": null
+      },
+      {
+        "id": "pr-email",
+        "name": "email",
+        "type": "email",
+        "autocomplete": "email",
+        "required": null
+      },
+      {
+        "id": "pr-address",
+        "name": "property_address",
+        "type": "text",
+        "autocomplete": "off",
+        "required": null
+      },
+      {
+        "id": "pr-phone",
+        "name": "phone",
+        "type": "tel",
+        "autocomplete": "tel"
+      },
+      {
+        "id": "pr-status",
+        "name": "property_status"
+      },
+      {
+        "id": "pr-concern",
+        "name": "owner_concern",
+        "rows": "3"
+      }
+    ]
+  },
+  {
+    "source": "/contact#appraisal-form",
+    "attrs": {
+      "id": "appraisal-form",
+      "method": "POST",
+      "action": "https://api.web3forms.com/submit"
+    },
+    "controls": [
+      {
+        "type": "hidden",
+        "name": "access_key"
+      },
+      {
+        "type": "hidden",
+        "name": "redirect"
+      },
+      {
+        "type": "hidden",
+        "name": "form_stream",
+        "value": "enquiries"
+      },
+      {
+        "type": "hidden",
+        "name": "subject"
+      },
+      {
+        "type": "hidden",
+        "name": "from_name"
+      },
+      {
+        "type": "checkbox",
+        "name": "botcheck",
+        "style": "display:none;",
+        "tabindex": "-1",
+        "autocomplete": "off"
+      },
+      {
+        "type": "radio",
+        "name": "enquiry_type",
+        "value": "renew",
+        "required": null
+      },
+      {
+        "type": "radio",
+        "name": "enquiry_type",
+        "value": "relocate"
+      },
+      {
+        "type": "radio",
+        "name": "enquiry_type",
+        "value": "buy"
+      },
+      {
+        "type": "radio",
+        "name": "enquiry_type",
+        "value": "compare"
+      },
+      {
+        "type": "radio",
+        "name": "enquiry_type",
+        "value": "unsure"
+      },
+      {
+        "type": "radio",
+        "name": "enquiry_type",
+        "value": "acquisition"
+      },
+      {
+        "type": "radio",
+        "name": "enquiry_type",
+        "value": "management"
+      },
+      {
+        "type": "radio",
+        "name": "enquiry_type",
+        "value": "other"
+      },
+      {
+        "id": "first_name",
+        "name": "first_name",
+        "type": "text",
+        "autocomplete": "given-name",
+        "autocapitalize": "words",
+        "required": null
+      },
+      {
+        "id": "last_name",
+        "name": "last_name",
+        "type": "text",
+        "autocomplete": "family-name",
+        "autocapitalize": "words"
+      },
+      {
+        "id": "email",
+        "name": "email",
+        "type": "email",
+        "placeholder": "you@example.com",
+        "autocomplete": "email",
+        "required": null
+      },
+      {
+        "id": "phone",
+        "name": "phone",
+        "type": "tel",
+        "placeholder": "+61 4XX XXX XXX",
+        "autocomplete": "tel"
+      },
+      {
+        "id": "business_name",
+        "name": "business_name",
+        "type": "text",
+        "autocomplete": "organization"
+      },
+      {
+        "id": "brief",
+        "name": "brief",
+        "type": "text",
+        "placeholder": "Warehouse, 800\u20131,500m\u00b2 plus office"
+      },
+      {
+        "id": "budget",
+        "name": "budget",
+        "type": "text",
+        "placeholder": "$2,000,000 \u2013 $4,000,000"
+      },
+      {
+        "id": "precincts",
+        "name": "precincts",
+        "type": "text",
+        "placeholder": "Acacia Ridge, Brendale or open"
+      },
+      {
+        "id": "timing",
+        "name": "timing",
+        "type": "text",
+        "placeholder": "Ready now, or next 6 months"
+      },
+      {
+        "id": "cmp_requirement",
+        "name": "tenant_requirement",
+        "type": "text",
+        "placeholder": "Warehouse, approx. 1,000m\u00b2 plus office"
+      },
+      {
+        "id": "cmp_expiry",
+        "name": "tenant_expiry",
+        "type": "text",
+        "placeholder": "Option date June 2027"
+      },
+      {
+        "id": "cmp_budget",
+        "name": "budget",
+        "type": "text",
+        "placeholder": "$2,000,000 \u2013 $4,000,000"
+      },
+      {
+        "id": "cmp_timing",
+        "name": "timing",
+        "type": "text",
+        "placeholder": "Decision needed within 12 months"
+      },
+      {
+        "id": "tenant_requirement",
+        "name": "tenant_requirement",
+        "type": "text",
+        "placeholder": "Warehouse, approx. 1,000m\u00b2 plus office"
+      },
+      {
+        "id": "tenant_location",
+        "name": "tenant_location",
+        "type": "text",
+        "placeholder": "Currently Acacia Ridge, open to Brisbane south"
+      },
+      {
+        "id": "tenant_expiry",
+        "name": "tenant_expiry",
+        "type": "text",
+        "placeholder": "June 2027, or not currently leasing"
+      },
+      {
+        "id": "tenant_option_date",
+        "name": "tenant_option_date",
+        "type": "text",
+        "placeholder": "Option notice due March 2027"
+      },
+      {
+        "id": "notes",
+        "name": "notes",
+        "rows": "3",
+        "placeholder": "Anything else that helps: structure, finance position, specific concerns, timeline..."
+      }
+    ]
+  },
+  {
+    "source": "/cost-to-lease-commercial-property-brisbane#guide-form",
+    "attrs": {
+      "id": "guide-form",
+      "method": "POST",
+      "action": "https://api.web3forms.com/submit",
+      "aria-labelledby": "guide-enquiry-heading",
+      "data-opportunity-type": "New Lease Search",
+      "novalidate": null
+    },
+    "controls": [
+      {
+        "type": "hidden",
+        "name": "access_key"
+      },
+      {
+        "type": "hidden",
+        "name": "redirect"
+      },
+      {
+        "type": "hidden",
+        "name": "from_name"
+      },
+      {
+        "type": "hidden",
+        "name": "subject"
+      },
+      {
+        "type": "hidden",
+        "name": "form_stream",
+        "value": "cost-to-lease-commercial-property-brisbane"
+      },
+      {
+        "type": "hidden",
+        "name": "service_line",
+        "value": "Commercial Tenant Representation"
+      },
+      {
+        "type": "hidden",
+        "name": "enquiry_service",
+        "value": "Tenant representation (lease costs)"
+      },
+      {
+        "type": "hidden",
+        "name": "landing_page"
+      },
+      {
+        "type": "hidden",
+        "name": "website_submission_id"
+      },
+      {
+        "type": "hidden",
+        "name": "cta_clicked"
+      },
+      {
+        "type": "hidden",
+        "name": "referrer"
+      },
+      {
+        "type": "hidden",
+        "name": "gclid"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_source"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_medium"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_campaign"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_adgroup"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_term"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_content"
+      },
+      {
+        "type": "checkbox",
+        "name": "botcheck",
+        "style": "display:none",
+        "tabindex": "-1",
+        "autocomplete": "off"
+      },
+      {
+        "id": "guide-first",
+        "name": "first_name",
+        "autocomplete": "given-name",
+        "autocapitalize": "words",
+        "maxlength": "100",
+        "required": null
+      },
+      {
+        "id": "guide-last",
+        "name": "last_name",
+        "autocomplete": "family-name",
+        "autocapitalize": "words",
+        "maxlength": "100"
+      },
+      {
+        "id": "guide-email",
+        "name": "email",
+        "type": "email",
+        "autocomplete": "email",
+        "autocapitalize": "off",
+        "spellcheck": "false",
+        "maxlength": "320",
+        "required": null
+      },
+      {
+        "id": "guide-phone",
+        "name": "phone",
+        "type": "tel",
+        "autocomplete": "tel",
+        "maxlength": "40"
+      },
+      {
+        "id": "guide-message",
+        "name": "message",
+        "rows": "4",
+        "maxlength": "5000"
+      }
+    ]
+  },
+  {
+    "source": "/effective-rent#lead-form",
+    "attrs": {
+      "id": "lead-form"
+    },
+    "controls": [
+      {
+        "id": "effective-rent-first",
+        "name": "first_name",
+        "autocomplete": "given-name",
+        "autocapitalize": "words"
+      },
+      {
+        "id": "effective-rent-email",
+        "name": "email",
+        "type": "email",
+        "autocomplete": "email",
+        "required": null
+      },
+      {
+        "id": "effective-rent-phone",
+        "name": "phone",
+        "autocomplete": "tel"
+      },
+      {
+        "id": "effective-rent-last",
+        "name": "last_name",
+        "autocomplete": "family-name",
+        "autocapitalize": "words"
+      }
+    ]
+  },
+  {
+    "source": "/fractional-asset-management#ba-form",
+    "attrs": {
+      "id": "ba-form",
+      "method": "POST",
+      "action": "https://api.web3forms.com/submit"
+    },
+    "controls": [
+      {
+        "type": "hidden",
+        "name": "access_key"
+      },
+      {
+        "type": "hidden",
+        "name": "subject"
+      },
+      {
+        "type": "hidden",
+        "name": "from_name"
+      },
+      {
+        "type": "hidden",
+        "name": "enquiry_type",
+        "value": "asset-management"
+      },
+      {
+        "type": "hidden",
+        "name": "form_stream",
+        "value": "fractional-asset-management"
+      },
+      {
+        "type": "hidden",
+        "name": "enquiry_service",
+        "value": "Fractional Asset Management"
+      },
+      {
+        "type": "hidden",
+        "name": "service_line",
+        "value": "Property Management & Leasing"
+      },
+      {
+        "type": "hidden",
+        "name": "lead_offer"
+      },
+      {
+        "type": "hidden",
+        "name": "intent_family"
+      },
+      {
+        "type": "hidden",
+        "name": "landing_page"
+      },
+      {
+        "type": "hidden",
+        "name": "cta_clicked"
+      },
+      {
+        "type": "hidden",
+        "name": "referrer"
+      },
+      {
+        "type": "hidden",
+        "name": "gclid"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_source"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_medium"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_campaign"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_adgroup"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_term"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_content"
+      },
+      {
+        "type": "hidden",
+        "name": "website_submission_id"
+      },
+      {
+        "type": "checkbox",
+        "name": "botcheck",
+        "style": "display:none;",
+        "tabindex": "-1",
+        "autocomplete": "off"
+      },
+      {
+        "id": "ba-first",
+        "name": "first_name",
+        "type": "text",
+        "autocomplete": "given-name",
+        "autocapitalize": "words",
+        "required": null
+      },
+      {
+        "id": "ba-last",
+        "name": "last_name",
+        "type": "text",
+        "autocomplete": "family-name",
+        "autocapitalize": "words"
+      },
+      {
+        "id": "ba-email",
+        "name": "email",
+        "type": "email",
+        "autocomplete": "email",
+        "inputmode": "email",
+        "autocapitalize": "off",
+        "spellcheck": "false",
+        "required": null
+      },
+      {
+        "id": "ba-phone",
+        "name": "phone",
+        "type": "tel",
+        "autocomplete": "tel",
+        "inputmode": "tel"
+      },
+      {
+        "id": "ba-address",
+        "name": "property_address",
+        "type": "text",
+        "autocomplete": "off",
+        "required": null
+      },
+      {
+        "id": "ba-owner",
+        "name": "owner_type"
+      },
+      {
+        "id": "ba-asset",
+        "name": "asset_type"
+      },
+      {
+        "id": "ba-comments",
+        "name": "asset_comments",
+        "rows": "3",
+        "maxlength": "2000"
+      }
+    ]
+  },
+  {
+    "source": "/guide-lease-vs-buy#guide-form",
+    "attrs": {
+      "id": "guide-form",
+      "method": "POST",
+      "action": "https://api.web3forms.com/submit",
+      "aria-labelledby": "guide-enquiry-heading",
+      "data-opportunity-type": "Acquisition Advisory",
+      "novalidate": null
+    },
+    "controls": [
+      {
+        "type": "hidden",
+        "name": "access_key"
+      },
+      {
+        "type": "hidden",
+        "name": "redirect"
+      },
+      {
+        "type": "hidden",
+        "name": "from_name"
+      },
+      {
+        "type": "hidden",
+        "name": "subject"
+      },
+      {
+        "type": "hidden",
+        "name": "form_stream",
+        "value": "guide-lease-vs-buy"
+      },
+      {
+        "type": "hidden",
+        "name": "service_line",
+        "value": "Buyer Representation"
+      },
+      {
+        "type": "hidden",
+        "name": "enquiry_service",
+        "value": "Buyer acquisition advisory (lease versus buy)"
+      },
+      {
+        "type": "hidden",
+        "name": "landing_page"
+      },
+      {
+        "type": "hidden",
+        "name": "website_submission_id"
+      },
+      {
+        "type": "hidden",
+        "name": "cta_clicked"
+      },
+      {
+        "type": "hidden",
+        "name": "referrer"
+      },
+      {
+        "type": "hidden",
+        "name": "gclid"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_source"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_medium"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_campaign"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_adgroup"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_term"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_content"
+      },
+      {
+        "type": "checkbox",
+        "name": "botcheck",
+        "style": "display:none",
+        "tabindex": "-1",
+        "autocomplete": "off"
+      },
+      {
+        "id": "guide-first",
+        "name": "first_name",
+        "autocomplete": "given-name",
+        "autocapitalize": "words",
+        "maxlength": "100",
+        "required": null
+      },
+      {
+        "id": "guide-last",
+        "name": "last_name",
+        "autocomplete": "family-name",
+        "autocapitalize": "words",
+        "maxlength": "100"
+      },
+      {
+        "id": "guide-email",
+        "name": "email",
+        "type": "email",
+        "autocomplete": "email",
+        "autocapitalize": "off",
+        "spellcheck": "false",
+        "maxlength": "320",
+        "required": null
+      },
+      {
+        "id": "guide-phone",
+        "name": "phone",
+        "type": "tel",
+        "autocomplete": "tel",
+        "maxlength": "40"
+      },
+      {
+        "id": "guide-message",
+        "name": "message",
+        "rows": "4",
+        "maxlength": "5000"
+      }
+    ]
+  },
+  {
+    "source": "/how-do-i-find-commercial-premises-for-my-business-in-brisbane#guide-form",
+    "attrs": {
+      "id": "guide-form",
+      "method": "POST",
+      "action": "https://api.web3forms.com/submit",
+      "aria-labelledby": "guide-enquiry-heading",
+      "data-opportunity-type": "New Lease Search",
+      "novalidate": null
+    },
+    "controls": [
+      {
+        "type": "hidden",
+        "name": "access_key"
+      },
+      {
+        "type": "hidden",
+        "name": "redirect"
+      },
+      {
+        "type": "hidden",
+        "name": "from_name"
+      },
+      {
+        "type": "hidden",
+        "name": "subject"
+      },
+      {
+        "type": "hidden",
+        "name": "form_stream",
+        "value": "how-do-i-find-commercial-premises-for-my-business-in-brisbane"
+      },
+      {
+        "type": "hidden",
+        "name": "service_line",
+        "value": "Commercial Tenant Representation"
+      },
+      {
+        "type": "hidden",
+        "name": "enquiry_service",
+        "value": "Tenant representation (premises search guide)"
+      },
+      {
+        "type": "hidden",
+        "name": "landing_page"
+      },
+      {
+        "type": "hidden",
+        "name": "website_submission_id"
+      },
+      {
+        "type": "hidden",
+        "name": "cta_clicked"
+      },
+      {
+        "type": "hidden",
+        "name": "referrer"
+      },
+      {
+        "type": "hidden",
+        "name": "gclid"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_source"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_medium"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_campaign"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_adgroup"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_term"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_content"
+      },
+      {
+        "type": "checkbox",
+        "name": "botcheck",
+        "style": "display:none",
+        "tabindex": "-1",
+        "autocomplete": "off"
+      },
+      {
+        "id": "guide-first",
+        "name": "first_name",
+        "autocomplete": "given-name",
+        "autocapitalize": "words",
+        "maxlength": "100",
+        "required": null
+      },
+      {
+        "id": "guide-last",
+        "name": "last_name",
+        "autocomplete": "family-name",
+        "autocapitalize": "words",
+        "maxlength": "100"
+      },
+      {
+        "id": "guide-email",
+        "name": "email",
+        "type": "email",
+        "autocomplete": "email",
+        "autocapitalize": "off",
+        "spellcheck": "false",
+        "maxlength": "320",
+        "required": null
+      },
+      {
+        "id": "guide-phone",
+        "name": "phone",
+        "type": "tel",
+        "autocomplete": "tel",
+        "maxlength": "40"
+      },
+      {
+        "id": "guide-message",
+        "name": "message",
+        "rows": "4",
+        "maxlength": "5000"
+      }
+    ]
+  },
+  {
+    "source": "/how-far-before-my-commercial-lease-expires-should-i-start-looking#guide-form",
+    "attrs": {
+      "id": "guide-form",
+      "method": "POST",
+      "action": "https://api.web3forms.com/submit",
+      "aria-labelledby": "guide-enquiry-heading",
+      "data-opportunity-type": "Renewal / Renegotiation",
+      "novalidate": null
+    },
+    "controls": [
+      {
+        "type": "hidden",
+        "name": "access_key"
+      },
+      {
+        "type": "hidden",
+        "name": "redirect"
+      },
+      {
+        "type": "hidden",
+        "name": "from_name"
+      },
+      {
+        "type": "hidden",
+        "name": "subject"
+      },
+      {
+        "type": "hidden",
+        "name": "form_stream",
+        "value": "how-far-before-my-commercial-lease-expires-should-i-start-looking"
+      },
+      {
+        "type": "hidden",
+        "name": "service_line",
+        "value": "Commercial Tenant Representation"
+      },
+      {
+        "type": "hidden",
+        "name": "enquiry_service",
+        "value": "Tenant representation (lease expiry review)"
+      },
+      {
+        "type": "hidden",
+        "name": "landing_page"
+      },
+      {
+        "type": "hidden",
+        "name": "website_submission_id"
+      },
+      {
+        "type": "hidden",
+        "name": "cta_clicked"
+      },
+      {
+        "type": "hidden",
+        "name": "referrer"
+      },
+      {
+        "type": "hidden",
+        "name": "gclid"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_source"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_medium"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_campaign"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_adgroup"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_term"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_content"
+      },
+      {
+        "type": "checkbox",
+        "name": "botcheck",
+        "style": "display:none",
+        "tabindex": "-1",
+        "autocomplete": "off"
+      },
+      {
+        "id": "guide-first",
+        "name": "first_name",
+        "autocomplete": "given-name",
+        "autocapitalize": "words",
+        "maxlength": "100",
+        "required": null
+      },
+      {
+        "id": "guide-last",
+        "name": "last_name",
+        "autocomplete": "family-name",
+        "autocapitalize": "words",
+        "maxlength": "100"
+      },
+      {
+        "id": "guide-email",
+        "name": "email",
+        "type": "email",
+        "autocomplete": "email",
+        "autocapitalize": "off",
+        "spellcheck": "false",
+        "maxlength": "320",
+        "required": null
+      },
+      {
+        "id": "guide-phone",
+        "name": "phone",
+        "type": "tel",
+        "autocomplete": "tel",
+        "maxlength": "40"
+      },
+      {
+        "id": "guide-message",
+        "name": "message",
+        "rows": "4",
+        "maxlength": "5000"
+      }
+    ]
+  },
+  {
+    "source": "/how-much-does-a-commercial-buyers-agent-cost-brisbane#guide-form",
+    "attrs": {
+      "id": "guide-form",
+      "method": "POST",
+      "action": "https://api.web3forms.com/submit",
+      "aria-labelledby": "guide-enquiry-heading",
+      "data-opportunity-type": "Owner-Occupier Acquisition",
+      "novalidate": null
+    },
+    "controls": [
+      {
+        "type": "hidden",
+        "name": "access_key"
+      },
+      {
+        "type": "hidden",
+        "name": "redirect"
+      },
+      {
+        "type": "hidden",
+        "name": "from_name"
+      },
+      {
+        "type": "hidden",
+        "name": "subject"
+      },
+      {
+        "type": "hidden",
+        "name": "form_stream",
+        "value": "how-much-does-a-commercial-buyers-agent-cost-brisbane"
+      },
+      {
+        "type": "hidden",
+        "name": "service_line",
+        "value": "Buyer Representation"
+      },
+      {
+        "type": "hidden",
+        "name": "enquiry_service",
+        "value": "Buyer acquisition advisory"
+      },
+      {
+        "type": "hidden",
+        "name": "landing_page"
+      },
+      {
+        "type": "hidden",
+        "name": "website_submission_id"
+      },
+      {
+        "type": "hidden",
+        "name": "cta_clicked"
+      },
+      {
+        "type": "hidden",
+        "name": "referrer"
+      },
+      {
+        "type": "hidden",
+        "name": "gclid"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_source"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_medium"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_campaign"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_adgroup"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_term"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_content"
+      },
+      {
+        "type": "checkbox",
+        "name": "botcheck",
+        "style": "display:none",
+        "tabindex": "-1",
+        "autocomplete": "off"
+      },
+      {
+        "id": "guide-first",
+        "name": "first_name",
+        "autocomplete": "given-name",
+        "autocapitalize": "words",
+        "maxlength": "100",
+        "required": null
+      },
+      {
+        "id": "guide-last",
+        "name": "last_name",
+        "autocomplete": "family-name",
+        "autocapitalize": "words",
+        "maxlength": "100"
+      },
+      {
+        "id": "guide-email",
+        "name": "email",
+        "type": "email",
+        "autocomplete": "email",
+        "autocapitalize": "off",
+        "spellcheck": "false",
+        "maxlength": "320",
+        "required": null
+      },
+      {
+        "id": "guide-phone",
+        "name": "phone",
+        "type": "tel",
+        "autocomplete": "tel",
+        "maxlength": "40"
+      },
+      {
+        "id": "guide-message",
+        "name": "message",
+        "rows": "4",
+        "maxlength": "5000"
+      }
+    ]
+  },
+  {
+    "source": "/how-much-does-a-commercial-tenant-representative-cost-brisbane#guide-form",
+    "attrs": {
+      "id": "guide-form",
+      "method": "POST",
+      "action": "https://api.web3forms.com/submit",
+      "aria-labelledby": "guide-enquiry-heading",
+      "data-opportunity-type": "New Lease Search",
+      "novalidate": null
+    },
+    "controls": [
+      {
+        "type": "hidden",
+        "name": "access_key"
+      },
+      {
+        "type": "hidden",
+        "name": "redirect"
+      },
+      {
+        "type": "hidden",
+        "name": "from_name"
+      },
+      {
+        "type": "hidden",
+        "name": "subject"
+      },
+      {
+        "type": "hidden",
+        "name": "form_stream",
+        "value": "how-much-does-a-commercial-tenant-representative-cost-brisbane"
+      },
+      {
+        "type": "hidden",
+        "name": "service_line",
+        "value": "Commercial Tenant Representation"
+      },
+      {
+        "type": "hidden",
+        "name": "enquiry_service",
+        "value": "Tenant representation (fees guide)"
+      },
+      {
+        "type": "hidden",
+        "name": "landing_page"
+      },
+      {
+        "type": "hidden",
+        "name": "website_submission_id"
+      },
+      {
+        "type": "hidden",
+        "name": "cta_clicked"
+      },
+      {
+        "type": "hidden",
+        "name": "referrer"
+      },
+      {
+        "type": "hidden",
+        "name": "gclid"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_source"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_medium"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_campaign"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_adgroup"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_term"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_content"
+      },
+      {
+        "type": "checkbox",
+        "name": "botcheck",
+        "style": "display:none",
+        "tabindex": "-1",
+        "autocomplete": "off"
+      },
+      {
+        "id": "guide-first",
+        "name": "first_name",
+        "autocomplete": "given-name",
+        "autocapitalize": "words",
+        "maxlength": "100",
+        "required": null
+      },
+      {
+        "id": "guide-last",
+        "name": "last_name",
+        "autocomplete": "family-name",
+        "autocapitalize": "words",
+        "maxlength": "100"
+      },
+      {
+        "id": "guide-email",
+        "name": "email",
+        "type": "email",
+        "autocomplete": "email",
+        "autocapitalize": "off",
+        "spellcheck": "false",
+        "maxlength": "320",
+        "required": null
+      },
+      {
+        "id": "guide-phone",
+        "name": "phone",
+        "type": "tel",
+        "autocomplete": "tel",
+        "maxlength": "40"
+      },
+      {
+        "id": "guide-message",
+        "name": "message",
+        "rows": "4",
+        "maxlength": "5000"
+      }
+    ]
+  },
+  {
+    "source": "/how-to-avoid-buying-the-wrong-commercial-property#guide-form",
+    "attrs": {
+      "id": "guide-form",
+      "method": "POST",
+      "action": "https://api.web3forms.com/submit",
+      "aria-labelledby": "guide-enquiry-heading",
+      "data-opportunity-type": "Owner-Occupier Acquisition",
+      "novalidate": null
+    },
+    "controls": [
+      {
+        "type": "hidden",
+        "name": "access_key"
+      },
+      {
+        "type": "hidden",
+        "name": "redirect"
+      },
+      {
+        "type": "hidden",
+        "name": "from_name"
+      },
+      {
+        "type": "hidden",
+        "name": "subject"
+      },
+      {
+        "type": "hidden",
+        "name": "form_stream",
+        "value": "how-to-avoid-buying-the-wrong-commercial-property"
+      },
+      {
+        "type": "hidden",
+        "name": "service_line",
+        "value": "Buyer Representation"
+      },
+      {
+        "type": "hidden",
+        "name": "enquiry_service",
+        "value": "Buyer acquisition advisory"
+      },
+      {
+        "type": "hidden",
+        "name": "landing_page"
+      },
+      {
+        "type": "hidden",
+        "name": "website_submission_id"
+      },
+      {
+        "type": "hidden",
+        "name": "cta_clicked"
+      },
+      {
+        "type": "hidden",
+        "name": "referrer"
+      },
+      {
+        "type": "hidden",
+        "name": "gclid"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_source"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_medium"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_campaign"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_adgroup"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_term"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_content"
+      },
+      {
+        "type": "checkbox",
+        "name": "botcheck",
+        "style": "display:none",
+        "tabindex": "-1",
+        "autocomplete": "off"
+      },
+      {
+        "id": "guide-first",
+        "name": "first_name",
+        "autocomplete": "given-name",
+        "autocapitalize": "words",
+        "maxlength": "100",
+        "required": null
+      },
+      {
+        "id": "guide-last",
+        "name": "last_name",
+        "autocomplete": "family-name",
+        "autocapitalize": "words",
+        "maxlength": "100"
+      },
+      {
+        "id": "guide-email",
+        "name": "email",
+        "type": "email",
+        "autocomplete": "email",
+        "autocapitalize": "off",
+        "spellcheck": "false",
+        "maxlength": "320",
+        "required": null
+      },
+      {
+        "id": "guide-phone",
+        "name": "phone",
+        "type": "tel",
+        "autocomplete": "tel",
+        "maxlength": "40"
+      },
+      {
+        "id": "guide-message",
+        "name": "message",
+        "rows": "4",
+        "maxlength": "5000"
+      }
+    ]
+  },
+  {
+    "source": "/how-to-calculate-commercial-rent#guide-form",
+    "attrs": {
+      "id": "guide-form",
+      "method": "POST",
+      "action": "https://api.web3forms.com/submit",
+      "aria-labelledby": "guide-enquiry-heading",
+      "data-opportunity-type": "New Lease Search",
+      "novalidate": null
+    },
+    "controls": [
+      {
+        "type": "hidden",
+        "name": "access_key"
+      },
+      {
+        "type": "hidden",
+        "name": "redirect"
+      },
+      {
+        "type": "hidden",
+        "name": "from_name"
+      },
+      {
+        "type": "hidden",
+        "name": "subject"
+      },
+      {
+        "type": "hidden",
+        "name": "form_stream",
+        "value": "how-to-calculate-commercial-rent"
+      },
+      {
+        "type": "hidden",
+        "name": "service_line",
+        "value": "Commercial Tenant Representation"
+      },
+      {
+        "type": "hidden",
+        "name": "enquiry_service",
+        "value": "Tenant representation (commercial rent)"
+      },
+      {
+        "type": "hidden",
+        "name": "landing_page"
+      },
+      {
+        "type": "hidden",
+        "name": "website_submission_id"
+      },
+      {
+        "type": "hidden",
+        "name": "cta_clicked"
+      },
+      {
+        "type": "hidden",
+        "name": "referrer"
+      },
+      {
+        "type": "hidden",
+        "name": "gclid"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_source"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_medium"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_campaign"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_adgroup"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_term"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_content"
+      },
+      {
+        "type": "checkbox",
+        "name": "botcheck",
+        "style": "display:none",
+        "tabindex": "-1",
+        "autocomplete": "off"
+      },
+      {
+        "id": "guide-first",
+        "name": "first_name",
+        "autocomplete": "given-name",
+        "autocapitalize": "words",
+        "maxlength": "100",
+        "required": null
+      },
+      {
+        "id": "guide-last",
+        "name": "last_name",
+        "autocomplete": "family-name",
+        "autocapitalize": "words",
+        "maxlength": "100"
+      },
+      {
+        "id": "guide-email",
+        "name": "email",
+        "type": "email",
+        "autocomplete": "email",
+        "autocapitalize": "off",
+        "spellcheck": "false",
+        "maxlength": "320",
+        "required": null
+      },
+      {
+        "id": "guide-phone",
+        "name": "phone",
+        "type": "tel",
+        "autocomplete": "tel",
+        "maxlength": "40"
+      },
+      {
+        "id": "guide-message",
+        "name": "message",
+        "rows": "4",
+        "maxlength": "5000"
+      }
+    ]
+  },
+  {
+    "source": "/how-to-choose-commercial-tenant-representative#guide-form",
+    "attrs": {
+      "id": "guide-form",
+      "method": "POST",
+      "action": "https://api.web3forms.com/submit",
+      "aria-labelledby": "guide-enquiry-heading",
+      "data-opportunity-type": "New Lease Search",
+      "novalidate": null
+    },
+    "controls": [
+      {
+        "type": "hidden",
+        "name": "access_key"
+      },
+      {
+        "type": "hidden",
+        "name": "redirect"
+      },
+      {
+        "type": "hidden",
+        "name": "from_name"
+      },
+      {
+        "type": "hidden",
+        "name": "subject"
+      },
+      {
+        "type": "hidden",
+        "name": "form_stream",
+        "value": "how-to-choose-commercial-tenant-representative"
+      },
+      {
+        "type": "hidden",
+        "name": "service_line",
+        "value": "Commercial Tenant Representation"
+      },
+      {
+        "type": "hidden",
+        "name": "enquiry_service",
+        "value": "Tenant representation (choosing a representative)"
+      },
+      {
+        "type": "hidden",
+        "name": "landing_page"
+      },
+      {
+        "type": "hidden",
+        "name": "website_submission_id"
+      },
+      {
+        "type": "hidden",
+        "name": "cta_clicked"
+      },
+      {
+        "type": "hidden",
+        "name": "referrer"
+      },
+      {
+        "type": "hidden",
+        "name": "gclid"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_source"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_medium"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_campaign"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_adgroup"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_term"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_content"
+      },
+      {
+        "type": "checkbox",
+        "name": "botcheck",
+        "style": "display:none",
+        "tabindex": "-1",
+        "autocomplete": "off"
+      },
+      {
+        "id": "guide-first",
+        "name": "first_name",
+        "autocomplete": "given-name",
+        "autocapitalize": "words",
+        "maxlength": "100",
+        "required": null
+      },
+      {
+        "id": "guide-last",
+        "name": "last_name",
+        "autocomplete": "family-name",
+        "autocapitalize": "words",
+        "maxlength": "100"
+      },
+      {
+        "id": "guide-email",
+        "name": "email",
+        "type": "email",
+        "autocomplete": "email",
+        "autocapitalize": "off",
+        "spellcheck": "false",
+        "maxlength": "320",
+        "required": null
+      },
+      {
+        "id": "guide-phone",
+        "name": "phone",
+        "type": "tel",
+        "autocomplete": "tel",
+        "maxlength": "40"
+      },
+      {
+        "id": "guide-message",
+        "name": "message",
+        "rows": "4",
+        "maxlength": "5000"
+      }
+    ]
+  },
+  {
+    "source": "/industrial-shed-buyers-agent#ba-form",
+    "attrs": {
+      "id": "ba-form",
+      "method": "POST",
+      "action": "https://api.web3forms.com/submit"
+    },
+    "controls": [
+      {
+        "type": "hidden",
+        "name": "access_key"
+      },
+      {
+        "type": "hidden",
+        "name": "subject"
+      },
+      {
+        "type": "hidden",
+        "name": "from_name"
+      },
+      {
+        "type": "hidden",
+        "name": "redirect"
+      },
+      {
+        "type": "hidden",
+        "name": "enquiry_type",
+        "value": "acquisition"
+      },
+      {
+        "type": "hidden",
+        "name": "form_stream",
+        "value": "commercial-property-buyers-agent"
+      },
+      {
+        "type": "hidden",
+        "name": "enquiry_service",
+        "value": "Trade Shed Purchase"
+      },
+      {
+        "type": "hidden",
+        "name": "service_line",
+        "value": "Buyer-Side Acquisition / Advisory"
+      },
+      {
+        "type": "hidden",
+        "name": "intent_family"
+      },
+      {
+        "type": "hidden",
+        "name": "landing_page"
+      },
+      {
+        "type": "hidden",
+        "name": "buyer_type"
+      },
+      {
+        "type": "hidden",
+        "name": "cta_clicked"
+      },
+      {
+        "type": "hidden",
+        "name": "referrer"
+      },
+      {
+        "type": "hidden",
+        "name": "gclid"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_source"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_medium"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_campaign"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_adgroup"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_term"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_content"
+      },
+      {
+        "type": "hidden",
+        "name": "website_submission_id"
+      },
+      {
+        "type": "checkbox",
+        "name": "botcheck",
+        "style": "display:none;",
+        "tabindex": "-1",
+        "autocomplete": "off"
+      },
+      {
+        "id": "ba-first",
+        "name": "first_name",
+        "type": "text",
+        "autocomplete": "given-name",
+        "autocapitalize": "words",
+        "required": null
+      },
+      {
+        "id": "ba-last",
+        "name": "last_name",
+        "type": "text",
+        "autocomplete": "family-name",
+        "autocapitalize": "words"
+      },
+      {
+        "id": "ba-email",
+        "name": "email",
+        "type": "email",
+        "autocomplete": "email",
+        "inputmode": "email",
+        "autocapitalize": "off",
+        "spellcheck": "false",
+        "required": null
+      },
+      {
+        "id": "ba-phone",
+        "name": "phone",
+        "type": "tel",
+        "autocomplete": "tel",
+        "inputmode": "tel",
+        "pattern": "[0-9+\\(\\)\\s.\\-]{8,}",
+        "title": "Enter a phone number, for example 0401 825 999"
+      },
+      {
+        "id": "ba-business",
+        "name": "business_name",
+        "type": "text",
+        "autocomplete": "organization",
+        "autocapitalize": "words"
+      },
+      {
+        "id": "ba-budget",
+        "name": "budget"
+      },
+      {
+        "id": "ba-timing",
+        "name": "purchase_timeframe"
+      },
+      {
+        "id": "ba-location",
+        "name": "preferred_location",
+        "type": "text",
+        "autocomplete": "off"
+      },
+      {
+        "id": "ba-size",
+        "name": "building_size",
+        "type": "text",
+        "autocomplete": "off",
+        "placeholder": "e.g. 300 sqm"
+      },
+      {
+        "id": "ba-context",
+        "name": "acquisition_context",
+        "rows": "3",
+        "maxlength": "2000",
+        "aria-describedby": "ba-context-help"
+      }
+    ]
+  },
+  {
+    "source": "/lease-vs-buy#lead-form",
+    "attrs": {
+      "id": "lead-form"
+    },
+    "controls": [
+      {
+        "id": "lease-vs-buy-first",
+        "name": "first_name",
+        "autocomplete": "given-name",
+        "autocapitalize": "words"
+      },
+      {
+        "id": "lease-vs-buy-email",
+        "name": "email",
+        "type": "email",
+        "autocomplete": "email",
+        "required": null
+      },
+      {
+        "id": "lease-vs-buy-phone",
+        "name": "phone",
+        "autocomplete": "tel"
+      },
+      {
+        "id": "lease-vs-buy-last",
+        "name": "last_name",
+        "autocomplete": "family-name",
+        "autocapitalize": "words"
+      }
+    ]
+  },
+  {
+    "source": "/occupancy-cost#lead-form",
+    "attrs": {
+      "id": "lead-form"
+    },
+    "controls": [
+      {
+        "id": "occupancy-cost-first",
+        "name": "first_name",
+        "autocomplete": "given-name",
+        "autocapitalize": "words",
+        "required": null,
+        "pattern": ".*\\S.*",
+        "title": "Enter your first name."
+      },
+      {
+        "id": "occupancy-cost-last",
+        "name": "last_name",
+        "autocomplete": "family-name",
+        "autocapitalize": "words"
+      },
+      {
+        "id": "occupancy-cost-email",
+        "name": "email",
+        "type": "email",
+        "autocomplete": "email",
+        "required": null
+      },
+      {
+        "id": "occupancy-cost-phone",
+        "name": "phone",
+        "autocomplete": "tel"
+      }
+    ]
+  },
+  {
+    "source": "/refer-a-client#intro-form",
+    "attrs": {
+      "id": "intro-form",
+      "method": "POST",
+      "action": "https://api.web3forms.com/submit"
+    },
+    "controls": [
+      {
+        "type": "hidden",
+        "name": "access_key"
+      },
+      {
+        "type": "hidden",
+        "name": "redirect"
+      },
+      {
+        "type": "hidden",
+        "name": "form_stream",
+        "value": "referrals"
+      },
+      {
+        "type": "hidden",
+        "name": "subject"
+      },
+      {
+        "type": "hidden",
+        "name": "from_name"
+      },
+      {
+        "type": "checkbox",
+        "name": "botcheck",
+        "style": "display:none;",
+        "tabindex": "-1",
+        "autocomplete": "off"
+      },
+      {
+        "type": "radio",
+        "name": "service",
+        "value": "renew",
+        "required": null
+      },
+      {
+        "type": "radio",
+        "name": "service",
+        "value": "relocate"
+      },
+      {
+        "type": "radio",
+        "name": "service",
+        "value": "buy"
+      },
+      {
+        "type": "radio",
+        "name": "service",
+        "value": "compare"
+      },
+      {
+        "type": "radio",
+        "name": "service",
+        "value": "unsure"
+      },
+      {
+        "id": "ref-name",
+        "name": "referrer_name",
+        "type": "text",
+        "placeholder": "Your name",
+        "autocomplete": "name",
+        "required": null
+      },
+      {
+        "id": "ref-firm",
+        "name": "referrer_firm",
+        "type": "text",
+        "placeholder": "Agency, practice or company",
+        "autocomplete": "organization"
+      },
+      {
+        "id": "ref-email",
+        "name": "email",
+        "type": "email",
+        "placeholder": "you@example.com",
+        "autocomplete": "email",
+        "required": null
+      },
+      {
+        "id": "ref-phone",
+        "name": "referrer_phone",
+        "type": "tel",
+        "placeholder": "+61 4XX XXX XXX",
+        "autocomplete": "tel"
+      },
+      {
+        "id": "client-name",
+        "name": "client_name",
+        "type": "text",
+        "placeholder": "Person or entity",
+        "required": null
+      },
+      {
+        "id": "client-email",
+        "name": "client_email",
+        "type": "email",
+        "placeholder": "client@example.com"
+      },
+      {
+        "id": "client-phone",
+        "name": "client_phone",
+        "type": "tel",
+        "placeholder": "+61 4XX XXX XXX"
+      },
+      {
+        "id": "requirement",
+        "name": "requirement",
+        "rows": "3",
+        "placeholder": "Brief description: the business, its current premises or requirement, and any lease expiry or timing.",
+        "required": null
+      },
+      {
+        "id": "consent",
+        "name": "consent",
+        "type": "checkbox",
+        "value": "yes",
+        "required": null
+      }
+    ]
+  },
+  {
+    "source": "/renew-or-relocate-commercial-premises-brisbane#guide-form",
+    "attrs": {
+      "id": "guide-form",
+      "method": "POST",
+      "action": "https://api.web3forms.com/submit",
+      "aria-labelledby": "guide-enquiry-heading",
+      "data-opportunity-type": "Renewal / Renegotiation",
+      "novalidate": null
+    },
+    "controls": [
+      {
+        "type": "hidden",
+        "name": "access_key"
+      },
+      {
+        "type": "hidden",
+        "name": "redirect"
+      },
+      {
+        "type": "hidden",
+        "name": "from_name"
+      },
+      {
+        "type": "hidden",
+        "name": "subject"
+      },
+      {
+        "type": "hidden",
+        "name": "form_stream",
+        "value": "renew-or-relocate-commercial-premises-brisbane"
+      },
+      {
+        "type": "hidden",
+        "name": "service_line",
+        "value": "Commercial Tenant Representation"
+      },
+      {
+        "type": "hidden",
+        "name": "enquiry_service",
+        "value": "Tenant representation (lease renewal)"
+      },
+      {
+        "type": "hidden",
+        "name": "landing_page"
+      },
+      {
+        "type": "hidden",
+        "name": "website_submission_id"
+      },
+      {
+        "type": "hidden",
+        "name": "cta_clicked"
+      },
+      {
+        "type": "hidden",
+        "name": "referrer"
+      },
+      {
+        "type": "hidden",
+        "name": "gclid"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_source"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_medium"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_campaign"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_adgroup"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_term"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_content"
+      },
+      {
+        "type": "checkbox",
+        "name": "botcheck",
+        "style": "display:none",
+        "tabindex": "-1",
+        "autocomplete": "off"
+      },
+      {
+        "id": "guide-first",
+        "name": "first_name",
+        "autocomplete": "given-name",
+        "autocapitalize": "words",
+        "maxlength": "100",
+        "required": null
+      },
+      {
+        "id": "guide-last",
+        "name": "last_name",
+        "autocomplete": "family-name",
+        "autocapitalize": "words",
+        "maxlength": "100"
+      },
+      {
+        "id": "guide-email",
+        "name": "email",
+        "type": "email",
+        "autocomplete": "email",
+        "autocapitalize": "off",
+        "spellcheck": "false",
+        "maxlength": "320",
+        "required": null
+      },
+      {
+        "id": "guide-phone",
+        "name": "phone",
+        "type": "tel",
+        "autocomplete": "tel",
+        "maxlength": "40"
+      },
+      {
+        "id": "guide-message",
+        "name": "message",
+        "rows": "4",
+        "maxlength": "5000"
+      }
+    ]
+  },
+  {
+    "source": "/renewal-vs-relocation#lead-form",
+    "attrs": {
+      "id": "lead-form"
+    },
+    "controls": [
+      {
+        "id": "renewal-vs-relocation-first",
+        "name": "first_name",
+        "autocomplete": "given-name",
+        "autocapitalize": "words"
+      },
+      {
+        "id": "renewal-vs-relocation-email",
+        "name": "email",
+        "type": "email",
+        "autocomplete": "email",
+        "required": null
+      },
+      {
+        "id": "renewal-vs-relocation-phone",
+        "name": "phone",
+        "autocomplete": "tel"
+      },
+      {
+        "id": "renewal-vs-relocation-last",
+        "name": "last_name",
+        "autocomplete": "family-name",
+        "autocapitalize": "words"
+      }
+    ]
+  },
+  {
+    "source": "/rent-review#lead-form",
+    "attrs": {
+      "id": "lead-form"
+    },
+    "controls": [
+      {
+        "id": "rent-review-first",
+        "name": "first_name",
+        "autocomplete": "given-name",
+        "autocapitalize": "words"
+      },
+      {
+        "id": "rent-review-email",
+        "name": "email",
+        "type": "email",
+        "autocomplete": "email",
+        "required": null
+      },
+      {
+        "id": "rent-review-phone",
+        "name": "phone",
+        "autocomplete": "tel"
+      },
+      {
+        "id": "rent-review-last",
+        "name": "last_name",
+        "autocomplete": "family-name",
+        "autocapitalize": "words"
+      }
+    ]
+  },
+  {
+    "source": "/rental-reversion#lead-form",
+    "attrs": {
+      "id": "lead-form"
+    },
+    "controls": [
+      {
+        "id": "rental-reversion-first",
+        "name": "first_name",
+        "autocomplete": "given-name",
+        "autocapitalize": "words"
+      },
+      {
+        "id": "rental-reversion-email",
+        "name": "email",
+        "type": "email",
+        "autocomplete": "email",
+        "required": null
+      },
+      {
+        "id": "rental-reversion-phone",
+        "name": "phone",
+        "autocomplete": "tel"
+      },
+      {
+        "id": "rental-reversion-last",
+        "name": "last_name",
+        "autocomplete": "family-name",
+        "autocapitalize": "words"
+      }
+    ]
+  },
+  {
+    "source": "/smsf-commercial-property-calculator#sme-form",
+    "attrs": {
+      "id": "sme-form",
+      "class": "sme-form",
+      "method": "POST",
+      "action": "https://api.web3forms.com/submit"
+    },
+    "controls": [
+      {
+        "type": "hidden",
+        "name": "access_key"
+      },
+      {
+        "type": "hidden",
+        "name": "subject"
+      },
+      {
+        "type": "hidden",
+        "name": "from_name"
+      },
+      {
+        "type": "hidden",
+        "name": "redirect"
+      },
+      {
+        "type": "hidden",
+        "name": "enquiry_type",
+        "value": "acquisition"
+      },
+      {
+        "type": "hidden",
+        "name": "form_stream",
+        "value": "commercial-property-buyers-agent"
+      },
+      {
+        "type": "hidden",
+        "name": "enquiry_service",
+        "value": "Buyer's Agency and Acquisition Advisory"
+      },
+      {
+        "type": "hidden",
+        "name": "service_line",
+        "value": "Buyer-Side Acquisition / Advisory"
+      },
+      {
+        "type": "hidden",
+        "name": "intent_family"
+      },
+      {
+        "type": "hidden",
+        "name": "landing_page"
+      },
+      {
+        "type": "hidden",
+        "name": "cta_clicked"
+      },
+      {
+        "type": "hidden",
+        "name": "referrer"
+      },
+      {
+        "type": "hidden",
+        "name": "gclid"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_source"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_medium"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_campaign"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_adgroup"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_term"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_content"
+      },
+      {
+        "type": "hidden",
+        "name": "website_submission_id"
+      },
+      {
+        "type": "checkbox",
+        "name": "botcheck",
+        "style": "display:none;",
+        "tabindex": "-1",
+        "autocomplete": "off"
+      },
+      {
+        "id": "sme-first",
+        "name": "first_name",
+        "type": "text",
+        "autocomplete": "given-name",
+        "autocapitalize": "words",
+        "required": null
+      },
+      {
+        "id": "sme-email",
+        "name": "email",
+        "type": "email",
+        "autocomplete": "email",
+        "inputmode": "email",
+        "autocapitalize": "off",
+        "spellcheck": "false",
+        "required": null
+      },
+      {
+        "id": "sme-phone",
+        "name": "phone",
+        "type": "tel",
+        "autocomplete": "tel",
+        "inputmode": "tel",
+        "pattern": "[0-9+\\(\\)\\s.\\-]{8,}",
+        "title": "Enter a phone number, for example 0401 825 999",
+        "required": null
+      },
+      {
+        "type": "radio",
+        "name": "buyer_type",
+        "value": "Investment",
+        "required": null
+      },
+      {
+        "type": "radio",
+        "name": "buyer_type",
+        "value": "My business"
+      },
+      {
+        "type": "radio",
+        "name": "buyer_type",
+        "value": "Still deciding"
+      },
+      {
+        "id": "sme-last",
+        "name": "last_name",
+        "type": "text",
+        "autocomplete": "family-name",
+        "autocapitalize": "words"
+      },
+      {
+        "id": "sme-budget",
+        "name": "budget"
+      },
+      {
+        "id": "sme-location",
+        "name": "preferred_location",
+        "type": "text",
+        "autocomplete": "off"
+      },
+      {
+        "id": "sme-context",
+        "name": "acquisition_context",
+        "rows": "3",
+        "maxlength": "2000",
+        "aria-describedby": "sme-context-help"
+      }
+    ]
+  },
+  {
+    "source": "/smsf-owner-occupier-buyers-agent#ba-form",
+    "attrs": {
+      "id": "ba-form",
+      "method": "POST",
+      "action": "https://api.web3forms.com/submit"
+    },
+    "controls": [
+      {
+        "type": "hidden",
+        "name": "access_key"
+      },
+      {
+        "type": "hidden",
+        "name": "subject"
+      },
+      {
+        "type": "hidden",
+        "name": "from_name"
+      },
+      {
+        "type": "hidden",
+        "name": "redirect"
+      },
+      {
+        "type": "hidden",
+        "name": "enquiry_type",
+        "value": "acquisition"
+      },
+      {
+        "type": "hidden",
+        "name": "form_stream",
+        "value": "commercial-property-buyers-agent"
+      },
+      {
+        "type": "hidden",
+        "name": "enquiry_service",
+        "value": "SMSF Premises Purchase"
+      },
+      {
+        "type": "hidden",
+        "name": "service_line",
+        "value": "Buyer-Side Acquisition / Advisory"
+      },
+      {
+        "type": "hidden",
+        "name": "intent_family"
+      },
+      {
+        "type": "hidden",
+        "name": "landing_page"
+      },
+      {
+        "type": "hidden",
+        "name": "buyer_type"
+      },
+      {
+        "type": "hidden",
+        "name": "smsf_purchase"
+      },
+      {
+        "type": "hidden",
+        "name": "cta_clicked"
+      },
+      {
+        "type": "hidden",
+        "name": "referrer"
+      },
+      {
+        "type": "hidden",
+        "name": "gclid"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_source"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_medium"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_campaign"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_adgroup"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_term"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_content"
+      },
+      {
+        "type": "hidden",
+        "name": "website_submission_id"
+      },
+      {
+        "type": "checkbox",
+        "name": "botcheck",
+        "style": "display:none;",
+        "tabindex": "-1",
+        "autocomplete": "off"
+      },
+      {
+        "id": "ba-first",
+        "name": "first_name",
+        "type": "text",
+        "autocomplete": "given-name",
+        "autocapitalize": "words",
+        "required": null
+      },
+      {
+        "id": "ba-last",
+        "name": "last_name",
+        "type": "text",
+        "autocomplete": "family-name",
+        "autocapitalize": "words"
+      },
+      {
+        "id": "ba-email",
+        "name": "email",
+        "type": "email",
+        "autocomplete": "email",
+        "inputmode": "email",
+        "autocapitalize": "off",
+        "spellcheck": "false",
+        "required": null
+      },
+      {
+        "id": "ba-phone",
+        "name": "phone",
+        "type": "tel",
+        "autocomplete": "tel",
+        "inputmode": "tel",
+        "pattern": "[0-9+\\(\\)\\s.\\-]{8,}",
+        "title": "Enter a phone number, for example 0401 825 999"
+      },
+      {
+        "id": "ba-stage",
+        "name": "process_stage"
+      },
+      {
+        "id": "ba-budget",
+        "name": "budget"
+      },
+      {
+        "id": "ba-location",
+        "name": "preferred_location",
+        "type": "text",
+        "autocomplete": "off"
+      },
+      {
+        "id": "ba-context",
+        "name": "acquisition_context",
+        "rows": "3",
+        "maxlength": "2000",
+        "aria-describedby": "ba-context-help"
+      }
+    ]
+  },
+  {
+    "source": "/tenant-representation#tq-form",
+    "attrs": {
+      "id": "tq-form",
+      "class": "tq",
+      "method": "POST",
+      "action": "https://api.web3forms.com/submit",
+      "aria-labelledby": "tq-h"
+    },
+    "controls": [
+      {
+        "type": "hidden",
+        "name": "access_key"
+      },
+      {
+        "type": "hidden",
+        "name": "redirect"
+      },
+      {
+        "type": "hidden",
+        "name": "subject"
+      },
+      {
+        "type": "hidden",
+        "name": "from_name"
+      },
+      {
+        "type": "hidden",
+        "name": "form_stream",
+        "value": "tenant-representation"
+      },
+      {
+        "type": "hidden",
+        "name": "service_line",
+        "value": "Commercial Tenant Representation"
+      },
+      {
+        "type": "hidden",
+        "name": "landing_page"
+      },
+      {
+        "type": "hidden",
+        "name": "cta_clicked"
+      },
+      {
+        "type": "hidden",
+        "name": "referrer"
+      },
+      {
+        "type": "hidden",
+        "name": "gclid"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_source"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_medium"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_campaign"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_adgroup"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_term"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_content"
+      },
+      {
+        "type": "hidden",
+        "name": "website_submission_id"
+      },
+      {
+        "type": "checkbox",
+        "name": "botcheck",
+        "style": "display:none;",
+        "tabindex": "-1",
+        "autocomplete": "off"
+      },
+      {
+        "id": "tq-type",
+        "name": "enquiry_type",
+        "required": null
+      },
+      {
+        "id": "tq-first",
+        "name": "first_name",
+        "type": "text",
+        "autocomplete": "given-name",
+        "autocapitalize": "words",
+        "required": null
+      },
+      {
+        "id": "tq-email",
+        "name": "email",
+        "type": "email",
+        "autocomplete": "email",
+        "inputmode": "email",
+        "autocapitalize": "off",
+        "spellcheck": "false",
+        "required": null
+      },
+      {
+        "id": "tq-phone",
+        "name": "phone",
+        "type": "tel",
+        "autocomplete": "tel",
+        "inputmode": "tel"
+      },
+      {
+        "id": "tq-business",
+        "name": "business_name",
+        "type": "text",
+        "autocomplete": "organization"
+      },
+      {
+        "id": "tq-location",
+        "name": "tenant_location",
+        "type": "text",
+        "placeholder": "Currently Acacia Ridge, open to Brisbane south"
+      },
+      {
+        "id": "tq-expiry",
+        "name": "tenant_expiry",
+        "type": "text",
+        "placeholder": "June 2027"
+      },
+      {
+        "id": "tq-option",
+        "name": "tenant_option_date",
+        "type": "text",
+        "placeholder": "Option notice due March 2027"
+      },
+      {
+        "id": "tq-rent",
+        "name": "tenant_proposed_rent",
+        "type": "number",
+        "min": "0",
+        "step": "0.01",
+        "inputmode": "decimal",
+        "disabled": null
+      },
+      {
+        "id": "tq-proposal",
+        "name": "tenant_proposal_received",
+        "disabled": null
+      },
+      {
+        "id": "tq-deadline",
+        "name": "tenant_response_deadline",
+        "type": "text",
+        "maxlength": "200",
+        "placeholder": "For example, 22 January 2027",
+        "disabled": null
+      }
+    ]
+  },
+  {
+    "source": "/vacancy-vs-rent-reduction#lead-form",
+    "attrs": {
+      "id": "lead-form"
+    },
+    "controls": [
+      {
+        "id": "vacancy-vs-rent-reduction-first",
+        "name": "first_name",
+        "autocomplete": "given-name",
+        "autocapitalize": "words"
+      },
+      {
+        "id": "vacancy-vs-rent-reduction-email",
+        "name": "email",
+        "type": "email",
+        "autocomplete": "email",
+        "required": null
+      },
+      {
+        "id": "vacancy-vs-rent-reduction-phone",
+        "name": "phone",
+        "autocomplete": "tel"
+      },
+      {
+        "id": "vacancy-vs-rent-reduction-last",
+        "name": "last_name",
+        "autocomplete": "family-name",
+        "autocapitalize": "words"
+      }
+    ]
+  },
+  {
+    "source": "/wale-calculator#lead-form",
+    "attrs": {
+      "id": "lead-form"
+    },
+    "controls": [
+      {
+        "id": "wale-calculator-first",
+        "name": "first_name",
+        "autocomplete": "given-name",
+        "autocapitalize": "words"
+      },
+      {
+        "id": "wale-calculator-email",
+        "name": "email",
+        "type": "email",
+        "autocomplete": "email",
+        "required": null
+      },
+      {
+        "id": "wale-calculator-phone",
+        "name": "phone",
+        "autocomplete": "tel"
+      },
+      {
+        "id": "wale-calculator-last",
+        "name": "last_name",
+        "autocomplete": "family-name",
+        "autocapitalize": "words"
+      }
+    ]
+  },
+  {
+    "source": "/what-does-a-commercial-buyers-agent-do#guide-form",
+    "attrs": {
+      "id": "guide-form",
+      "method": "POST",
+      "action": "https://api.web3forms.com/submit",
+      "aria-labelledby": "guide-enquiry-heading",
+      "data-opportunity-type": "Owner-Occupier Acquisition",
+      "novalidate": null
+    },
+    "controls": [
+      {
+        "type": "hidden",
+        "name": "access_key"
+      },
+      {
+        "type": "hidden",
+        "name": "redirect"
+      },
+      {
+        "type": "hidden",
+        "name": "from_name"
+      },
+      {
+        "type": "hidden",
+        "name": "subject"
+      },
+      {
+        "type": "hidden",
+        "name": "form_stream",
+        "value": "what-does-a-commercial-buyers-agent-do"
+      },
+      {
+        "type": "hidden",
+        "name": "service_line",
+        "value": "Buyer Representation"
+      },
+      {
+        "type": "hidden",
+        "name": "enquiry_service",
+        "value": "Buyer acquisition advisory"
+      },
+      {
+        "type": "hidden",
+        "name": "landing_page"
+      },
+      {
+        "type": "hidden",
+        "name": "website_submission_id"
+      },
+      {
+        "type": "hidden",
+        "name": "cta_clicked"
+      },
+      {
+        "type": "hidden",
+        "name": "referrer"
+      },
+      {
+        "type": "hidden",
+        "name": "gclid"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_source"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_medium"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_campaign"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_adgroup"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_term"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_content"
+      },
+      {
+        "type": "checkbox",
+        "name": "botcheck",
+        "style": "display:none",
+        "tabindex": "-1",
+        "autocomplete": "off"
+      },
+      {
+        "id": "guide-first",
+        "name": "first_name",
+        "autocomplete": "given-name",
+        "autocapitalize": "words",
+        "maxlength": "100",
+        "required": null
+      },
+      {
+        "id": "guide-last",
+        "name": "last_name",
+        "autocomplete": "family-name",
+        "autocapitalize": "words",
+        "maxlength": "100"
+      },
+      {
+        "id": "guide-email",
+        "name": "email",
+        "type": "email",
+        "autocomplete": "email",
+        "autocapitalize": "off",
+        "spellcheck": "false",
+        "maxlength": "320",
+        "required": null
+      },
+      {
+        "id": "guide-phone",
+        "name": "phone",
+        "type": "tel",
+        "autocomplete": "tel",
+        "maxlength": "40"
+      },
+      {
+        "id": "guide-message",
+        "name": "message",
+        "rows": "4",
+        "maxlength": "5000"
+      }
+    ]
+  },
+  {
+    "source": "/who-can-negotiate-a-commercial-lease-on-my-behalf#guide-form",
+    "attrs": {
+      "id": "guide-form",
+      "method": "POST",
+      "action": "https://api.web3forms.com/submit",
+      "aria-labelledby": "guide-enquiry-heading",
+      "data-opportunity-type": "Due Diligence / Negotiation",
+      "novalidate": null
+    },
+    "controls": [
+      {
+        "type": "hidden",
+        "name": "access_key"
+      },
+      {
+        "type": "hidden",
+        "name": "redirect"
+      },
+      {
+        "type": "hidden",
+        "name": "from_name"
+      },
+      {
+        "type": "hidden",
+        "name": "subject"
+      },
+      {
+        "type": "hidden",
+        "name": "form_stream",
+        "value": "who-can-negotiate-a-commercial-lease-on-my-behalf"
+      },
+      {
+        "type": "hidden",
+        "name": "service_line",
+        "value": "Commercial Tenant Representation"
+      },
+      {
+        "type": "hidden",
+        "name": "enquiry_service",
+        "value": "Tenant representation (lease negotiation guide)"
+      },
+      {
+        "type": "hidden",
+        "name": "landing_page"
+      },
+      {
+        "type": "hidden",
+        "name": "website_submission_id"
+      },
+      {
+        "type": "hidden",
+        "name": "cta_clicked"
+      },
+      {
+        "type": "hidden",
+        "name": "referrer"
+      },
+      {
+        "type": "hidden",
+        "name": "gclid"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_source"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_medium"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_campaign"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_adgroup"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_term"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_content"
+      },
+      {
+        "type": "checkbox",
+        "name": "botcheck",
+        "style": "display:none",
+        "tabindex": "-1",
+        "autocomplete": "off"
+      },
+      {
+        "id": "guide-first",
+        "name": "first_name",
+        "autocomplete": "given-name",
+        "autocapitalize": "words",
+        "maxlength": "100",
+        "required": null
+      },
+      {
+        "id": "guide-last",
+        "name": "last_name",
+        "autocomplete": "family-name",
+        "autocapitalize": "words",
+        "maxlength": "100"
+      },
+      {
+        "id": "guide-email",
+        "name": "email",
+        "type": "email",
+        "autocomplete": "email",
+        "autocapitalize": "off",
+        "spellcheck": "false",
+        "maxlength": "320",
+        "required": null
+      },
+      {
+        "id": "guide-phone",
+        "name": "phone",
+        "type": "tel",
+        "autocomplete": "tel",
+        "maxlength": "40"
+      },
+      {
+        "id": "guide-message",
+        "name": "message",
+        "rows": "4",
+        "maxlength": "5000"
+      }
+    ]
+  },
+  {
+    "source": "/why-commercial-property-not-leasing#guide-form",
+    "attrs": {
+      "id": "guide-form",
+      "method": "POST",
+      "action": "https://api.web3forms.com/submit",
+      "aria-labelledby": "guide-enquiry-heading",
+      "data-opportunity-type": "Leasing Only",
+      "novalidate": null
+    },
+    "controls": [
+      {
+        "type": "hidden",
+        "name": "access_key"
+      },
+      {
+        "type": "hidden",
+        "name": "redirect"
+      },
+      {
+        "type": "hidden",
+        "name": "from_name"
+      },
+      {
+        "type": "hidden",
+        "name": "subject"
+      },
+      {
+        "type": "hidden",
+        "name": "form_stream",
+        "value": "why-commercial-property-not-leasing"
+      },
+      {
+        "type": "hidden",
+        "name": "service_line",
+        "value": "Property Management & Leasing"
+      },
+      {
+        "type": "hidden",
+        "name": "enquiry_service",
+        "value": "Commercial Property Leasing"
+      },
+      {
+        "type": "hidden",
+        "name": "landing_page"
+      },
+      {
+        "type": "hidden",
+        "name": "website_submission_id"
+      },
+      {
+        "type": "hidden",
+        "name": "cta_clicked"
+      },
+      {
+        "type": "hidden",
+        "name": "referrer"
+      },
+      {
+        "type": "hidden",
+        "name": "gclid"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_source"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_medium"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_campaign"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_adgroup"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_term"
+      },
+      {
+        "type": "hidden",
+        "name": "utm_content"
+      },
+      {
+        "type": "checkbox",
+        "name": "botcheck",
+        "style": "display:none",
+        "tabindex": "-1",
+        "autocomplete": "off"
+      },
+      {
+        "id": "guide-first",
+        "name": "first_name",
+        "autocomplete": "given-name",
+        "autocapitalize": "words",
+        "maxlength": "100",
+        "required": null
+      },
+      {
+        "id": "guide-last",
+        "name": "last_name",
+        "autocomplete": "family-name",
+        "autocapitalize": "words",
+        "maxlength": "100"
+      },
+      {
+        "id": "guide-email",
+        "name": "email",
+        "type": "email",
+        "autocomplete": "email",
+        "autocapitalize": "off",
+        "spellcheck": "false",
+        "maxlength": "320",
+        "required": null
+      },
+      {
+        "id": "guide-phone",
+        "name": "phone",
+        "type": "tel",
+        "autocomplete": "tel",
+        "maxlength": "40"
+      },
+      {
+        "id": "guide-message",
+        "name": "message",
+        "rows": "4",
+        "maxlength": "5000"
+      }
+    ]
+  },
+  {
+    "source": "/yield-value#lead-form",
+    "attrs": {
+      "id": "lead-form"
+    },
+    "controls": [
+      {
+        "id": "yield-value-first",
+        "name": "first_name",
+        "autocomplete": "given-name",
+        "autocapitalize": "words"
+      },
+      {
+        "id": "yield-value-email",
+        "name": "email",
+        "type": "email",
+        "autocomplete": "email",
+        "required": null
+      },
+      {
+        "id": "yield-value-phone",
+        "name": "phone",
+        "autocomplete": "tel"
+      },
+      {
+        "id": "yield-value-last",
+        "name": "last_name",
+        "autocomplete": "family-name",
+        "autocapitalize": "words"
+      }
+    ]
+  }
+]

@@ -1,4 +1,4 @@
-// Generated from current static forms, private calculator summaries, and retained dynamic contracts.
+// Current source contracts; no embedded delivery key.
 export const registry = {
   "/2027-cgt-changes-commercial-property#guide-form": {
     "source": "/2027-cgt-changes-commercial-property#guide-form",
@@ -442,8 +442,7 @@ export const registry = {
         "required": null
       },
       {
-        "name": "size",
-        "required": null
+        "name": "size"
       }
     ],
     "fields": [
@@ -6206,5 +6205,72 @@ export const registry = {
     "legacyCRM": true,
     "action": "dynamic custom controller",
     "event": "buyer_agency_form_submit"
+  },
+  "/how-far-before-my-commercial-lease-expires-should-i-start-looking#guide-form": {
+    "source": "/how-far-before-my-commercial-lease-expires-should-i-start-looking#guide-form",
+    "page": "/how-far-before-my-commercial-lease-expires-should-i-start-looking",
+    "form": "guide-form",
+    "stream": "how-far-before-my-commercial-lease-expires-should-i-start-looking",
+    "family": "guide",
+    "route": "tenant",
+    "controls": [
+      {
+        "type": "checkbox",
+        "name": "botcheck"
+      },
+      {
+        "name": "first_name",
+        "maxlength": "100",
+        "required": null
+      },
+      {
+        "name": "last_name",
+        "maxlength": "100"
+      },
+      {
+        "name": "email",
+        "type": "email",
+        "maxlength": "320",
+        "required": null
+      },
+      {
+        "name": "phone",
+        "type": "tel",
+        "maxlength": "40"
+      },
+      {
+        "name": "message",
+        "maxlength": "5000"
+      }
+    ],
+    "fields": [
+      "access_key",
+      "botcheck",
+      "cta_clicked",
+      "email",
+      "enquiry_service",
+      "first_name",
+      "form_stream",
+      "from_name",
+      "gclid",
+      "landing_page",
+      "last_name",
+      "message",
+      "phone",
+      "redirect",
+      "referrer",
+      "service_line",
+      "subject",
+      "utm_adgroup",
+      "utm_campaign",
+      "utm_content",
+      "utm_medium",
+      "utm_source",
+      "utm_term",
+      "website_submission_id"
+    ],
+    "legacyCRM": true,
+    "action": "https://api.web3forms.com/submit",
+    "event": "guide_enquiry_accepted"
   }
 };

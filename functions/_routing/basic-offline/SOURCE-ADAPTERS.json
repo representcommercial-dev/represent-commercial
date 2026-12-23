@@ -1,0 +1,14 @@
+{
+  "/buy-business-premises-brisbane#dynamic-contact-step": {
+    "controller": "assets/buy-premises-ads/page.v1.js",
+    "identification": "Unique page plus frozen form_stream buy-premises-ads; contract identity is not a DOM id",
+    "requiredPayload": ["first_name", "email"],
+    "domReadRequired": false
+  },
+  "/buy-business-premises#enquiry-form": {
+    "controller": "assets/buy-business-premises/enquiry-core.v2.js",
+    "identification": "Unique page plus buy-business-premises-brief stream",
+    "domSupplement": ["size"],
+    "reason": "Existing frozen email payload embeds size in requirement text; typed context also reads the selected size without changing delivery fields"
+  }
+}

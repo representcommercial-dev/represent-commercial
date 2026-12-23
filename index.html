@@ -72,9 +72,10 @@
 
 
 
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&amp;family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&amp;display=swap" rel="stylesheet" />
+<link rel="preload" href="/assets/fonts/barlow-condensed-normal-700.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/dm-sans-normal-400-700.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/cormorant-garamond-italic-400-600.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/assets/fonts/rc-local-fonts.v1.css" />
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png" />
 <link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png" />
 <link rel="apple-touch-icon" href="apple-touch-icon.png" />
@@ -208,6 +209,10 @@
         "Industrial and warehouse premises"
       ],
       "url": "https://represent.au/",
+      "sameAs": [
+        "https://www.linkedin.com/company/representcommercial/",
+        "https://www.google.com/maps?cid=9201287199919838839"
+      ],
       "telephone": "+61 401 825 999",
       "email": "enquiries@represent.au",
       "address": {
@@ -333,6 +338,7 @@
 @media(max-width:420px){.home-pathcards>.path{padding:24px 22px}.home-pathcards .path__label{margin-bottom:14px}.home-pathcards h3{font-size:34px}.home-pathcards .path__description{font-size:16px;line-height:1.7}}
 </style>
 <link rel="stylesheet" href="/discovery-booking.v1.css" />
+<link rel="stylesheet" href="/assets/performance/mobile-targets.v1.css" />
 </head>
 <body>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1090298970505526&amp;ev=PageView&amp;noscript=1" alt="" /></noscript>
@@ -415,7 +421,7 @@
         <article class="path">
           <p class="path__label">Own your business premises</p>
           <h3>Buy</h3>
-          <p class="path__description">Acquire premises that work operationally and commercially. Compare ownership with continued leasing, establish the premises brief and receive buyer-side representation through search, assessment and negotiation.</p>
+          <p class="path__description">Acquire premises that work operationally and commercially. Our <a href="/buyers-agency">commercial buyer’s agency service</a> helps you compare buying with leasing, define the brief and search, assess and negotiate the right property for your business.</p>
           <div class="path__svc">
             <a href="/buyers-agency-owner-occupiers" data-cta="homepage-buy">Explore Buying Premises</a>
           </div>
@@ -458,8 +464,8 @@
     <div class="container home-nick">
       <div class="home-nick__img reveal">
         <picture>
-          <source srcset="nick-otoole-headshot.webp" type="image/webp" />
-          <img src="nick-otoole-headshot.jpg" alt="Nick O’Toole, Founder &amp; Director of Represent Commercial" width="600" height="761" loading="lazy" decoding="async" />
+          <source srcset="/assets/performance/nick-headshot-160.webp 160w, /assets/performance/nick-headshot-320.webp 320w, /assets/performance/nick-headshot-480.webp 480w" sizes="(max-width:600px) 160px, 220px" type="image/webp" />
+          <img src="/assets/performance/nick-headshot-320.webp" srcset="/assets/performance/nick-headshot-160.webp 160w, /assets/performance/nick-headshot-320.webp 320w, /assets/performance/nick-headshot-480.webp 480w, nick-otoole-headshot.webp 600w" sizes="(max-width:768px) 180px, 280px" alt="Nick O’Toole, Founder &amp; Director of Represent Commercial" width="600" height="761" loading="lazy" decoding="async" />
         </picture>
       </div>
       <div class="reveal">
@@ -539,6 +545,7 @@
         <ul>
           <li><a href="/business-premises">Renew, Relocate or Buy</a></li>
           <li><a href="/buyers-agency-owner-occupiers">Buy Business Premises</a></li>
+          <li><a href="/buyers-agency">Commercial Buyer’s Agency</a></li>
           <li><a href="/tenant-representation">Tenant Representation</a></li>
           <li><a href="/renewal-vs-relocation">Renew or Relocate</a></li>
           <li><a href="/lease-vs-buy">Lease vs Buy</a></li>
@@ -641,8 +648,8 @@
   <style>.reveal { opacity: 1 !important; transform: none !important; }</style>
 </noscript>
 
-  <script src="rc-attribution.v1.js?enquiry-audit=20261218"></script>
-<script src="rc-events.v3.js?enquiry=20261219"></script>
+  <script src="rc-attribution.v1.js"></script>
+<script src="rc-events.v3.js"></script>
 <script src="nav.v25.js" defer></script>
 <script src="/discovery-booking.v1.js" defer></script>
 </body>

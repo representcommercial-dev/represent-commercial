@@ -274,11 +274,17 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
 .rc-ai-notice a:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:2px}
 .submit-row .privacy.rc-ai-notice{white-space:normal;flex:1 1 240px;max-width:40ch}
 </style>
-<script src="/rc-enquiry-delivery.v1.js?v=20261219" defer></script>
+<link rel="stylesheet" href="/guide-cta.v3.css" />
+<style id="mgmt-closing-booking-style">
+#enquiry .mgmt-closing-booking{margin:28px 0}
+#enquiry .mgmt-closing-booking p{margin:0 0 28px}
+#enquiry .mgmt-closing-booking .btn{box-sizing:border-box;max-width:100%;padding:17px 28px;min-height:54px;line-height:1.4;white-space:normal;text-align:center;color:#004225;background:var(--gold,#c9a84c);text-decoration:none}
+#enquiry .mgmt-closing-booking .btn:hover{background:#d9bd65}
+#enquiry .mgmt-closing-booking .btn:focus-visible{outline:3px solid #fff;outline-offset:4px}
+@media(max-width:600px){#enquiry .mgmt-closing-booking .btn{width:100%}}
+</style>
 </head>
 <body>
-<script src="/rc-enquiry-context.v1.js"></script>
-
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1090298970505526&amp;ev=PageView&amp;noscript=1" alt="" /></noscript>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 
@@ -312,9 +318,9 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
 <section class="ar-sec" id="questions"><h2>Questions owners ask</h2><div class="ar-faq"><details><summary><h3>Can I change my commercial property management company?</h3><span class="guide-expander" aria-hidden="true"></span></summary><p>A change may be possible, but first check the signed management appointment, any variations and separate leasing authority. Confirm termination rights, notice, fees and the handover date before committing. Residential notice rules do not automatically apply. Agree who will reconcile funds and outgoings, transfer records and security, notify tenants and keep urgent maintenance running. If the termination position is unclear or disputed, obtain your solicitor’s advice.</p></details><details><summary><h3>Can I change managers during a tenant’s lease?</h3><span class="guide-expander" aria-hidden="true"></span></summary><p>A tenant’s lease is separate from the management appointment. A change can be possible during the lease, subject to properly ending the current appointment and arranging the handover. Nick checks your agreement before a date is committed.</p></details><details><summary><h3>Do I need to contact the outgoing manager myself?</h3><span class="guide-expander" aria-hidden="true"></span></summary><p>Once you have appointed Represent Commercial, Nick prepares the notice for you to sign, sends it to your outgoing manager and coordinates the handover. You provide the current appointment and available property documents; Nick handles the changeover process. Any disputed termination issue should be referred to your solicitor.</p></details><details><summary><h3>How long does a change take?</h3><span class="guide-expander" aria-hidden="true"></span></summary><p>The timetable follows the notice requirements in your current appointment, record availability and open issues. Nick confirms the dates after those matters are checked rather than relying on a standard turnaround.</p></details></div></section>
 <p class="ar-note">General information only. The right course depends on the property, lease and agency appointment. Obtain legal advice on contractual or disputed matters. Real Estate Agent Licence 4949809.</p></article><nav class="ar-toc" aria-label="In this article"><p class="ar-toc__h">In this article</p><ol><li><a href="#who-does-what">You sign the notice. Nick coordinates the handover.</a></li><li><a href="#before-notice">Before giving notice</a></li><li><a href="#scope-and-fees">Agree the new scope and fees</a></li><li><a href="#handover-checklist">What Nick coordinates during the handover</a></li><li><a href="#tenants">Keep tenants informed</a></li><li><a href="#first-review">What should happen after the handover?</a></li><li><a href="#questions">Questions owners ask</a></li></ol></nav></div></section>
 <section class="section section--green" data-screen-label="Article enquiry"><div class="container ar-enq ar-close" id="enquiry">
-<div class="ar-enq__intro"><div class="eyebrow eyebrow--gold">Commercial property management</div><h2>Considering changing property managers?</h2><p>Tell Nick about your property, your current arrangements and what you would like improved.</p><div class="ar-enq__call"><span>Prefer to call?</span><a href="tel:+61401825999" data-location="article-enquiry">0401 825 999</a></div><p class="tagline">Exclusively on your side of the table.</p></div>
+<div class="ar-enq__intro"><div class="eyebrow eyebrow--gold">Commercial property management</div><h2>Considering changing property managers?</h2><p>Tell Nick about your property, your current arrangements and what you would like improved.</p><div class="mgmt-closing-booking"><a href="/book-a-call" class="btn btn--gold" data-discovery-call="guide">Book a Discovery Call</a><p class="guide-booking-option__note">Complimentary 20-minute phone call. Nick will call you at your selected time.</p></div><div class="ar-enq__call"><span>Prefer to call now?</span><a href="tel:+61401825999" data-location="article-enquiry">0401 825 999</a></div><p class="tagline">Exclusively on your side of the table.</p></div>
 <div class="ar-form" id="mgmt-card">
-<form id="mgmt-form" method="POST" action="https://api.web3forms.com/submit" novalidate data-clarity-mask="true">
+<form id="mgmt-form" method="POST" action="https://api.web3forms.com/submit" novalidate>
 <input type="hidden" name="access_key" value="35499d27-a409-4125-9171-b5df6f1dfa97" />
 <input type="hidden" name="subject" value="Property management enquiry (changing managers article), Represent Commercial" />
 <input type="hidden" name="from_name" value="Represent Commercial Website" />
@@ -350,7 +356,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
 <div class="form-success ar-done" id="mgmt-done" style="display:none;" tabindex="-1">
 <div class="form-success__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00A35E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg></div>
 <p>Thank you. Your enquiry has been received. Nick will be in touch to discuss your property.</p>
-<p>Prefer to call? <a href="tel:+61401825999" data-location="article-enquiry-success">0401 825 999</a></p>
+<p>Prefer to call now? <a href="tel:+61401825999" data-location="article-enquiry-success">0401 825 999</a></p>
 </div>
 </div>
 </div></section>
@@ -371,6 +377,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
         <ul>
           <li><a href="/business-premises">Renew, Relocate or Buy</a></li>
           <li><a href="/buyers-agency-owner-occupiers">Buy Business Premises</a></li>
+          <li><a href="/buyers-agency">Commercial Buyer’s Agency</a></li>
           <li><a href="/tenant-representation">Tenant Representation</a></li>
           <li><a href="/renewal-vs-relocation">Renew or Relocate</a></li>
           <li><a href="/lease-vs-buy">Lease vs Buy</a></li>
@@ -478,8 +485,8 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
   })();
 </script>
 <noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
-<script src="rc-attribution.v1.js?enquiry-audit=20261218"></script>
-<script src="rc-events.v3.js?enquiry=20261219"></script>
+<script src="rc-attribution.v1.js"></script>
+<script src="rc-events.v3.js"></script>
 <script>
 // Management-switch article enquiry (2026-11-09). Web3Forms (enquiries@represent.au) first; /api/website-lead
 // (Property Management & Leasing route) only after Web3Forms success === true. Sends only on exactly represent.au.
@@ -541,9 +548,9 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
     payload.replyto = payload.email;
     var controller = ('AbortController' in window) ? new AbortController() : null;
     var timer = controller ? setTimeout(function () { controller.abort(); }, 20000) : null;
-    (window.rcEnquiryDelivery ? window.rcEnquiryDelivery.send : fetch)('https://api.web3forms.com/submit', {
+    fetch('https://api.web3forms.com/submit', {
       method: 'POST', headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
-      body: JSON.stringify(window.rcEnquiryContext ? window.rcEnquiryContext.prepare(payload, form) : payload),
+      body: JSON.stringify(payload),
       signal: controller ? controller.signal : undefined
     }).then(function (r) {
       var type = r.headers.get('content-type') || '';
@@ -565,7 +572,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
       });
       crmPayload.opportunity_type = 'Management Only';
       try {
-        (window.rcEnquiryDelivery ? window.rcEnquiryDelivery.send : fetch)('/api/website-lead', {
+        fetch('/api/website-lead', {
           method: 'POST',
           headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
           body: JSON.stringify(crmPayload),
@@ -575,7 +582,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
           return r.json();
         }).then(function (crm) {
           if (!crm || crm.ok !== true) throw new Error('CRM handoff unconfirmed');
-          track('crm_handoff_queued', { form_stream: STREAM, opportunity_created: crm.opportunity_created === true });
+          track('crm_handoff_success', { form_stream: STREAM, opportunity_created: crm.opportunity_created === true });
         }).catch(function (crmErr) {
           console.error('Represent CRM handoff:', crmErr);
           track('crm_handoff_failed', { form_stream: STREAM });
@@ -586,11 +593,12 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
     }).catch(function (err) {
       if (timer) clearTimeout(timer);
       if (confirmed) { console.error('Post-submit step failed:', err); return; }
-      fail(UNCERTAIN);
+      fail(err && err.name === 'AbortError' ? UNCERTAIN : FAIL);
     });
   });
 })();
 </script>
 <script src="nav.v25.js" defer></script>
+<script src="/discovery-booking.v1.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,5 @@
+{
+  "dependencies": {
+    "mailauth": "8.2.1"
+  }
+}

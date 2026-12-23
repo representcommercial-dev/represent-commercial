@@ -12,7 +12,7 @@
     var query = new URLSearchParams(w.location.search);
     var flag = query.get('rc_test');
     if (query.getAll('rc_test').indexOf('1') !== -1 ||
-        query.getAll('utm_source').some(function (v) { return ['qa','website qa','tracking test'].indexOf(normalise(v)) !== -1; }) ||
+        query.getAll('utm_source').some(function (v) { return normalise(v) === 'qa'; }) ||
         query.getAll('utm_medium').some(function (v) { return normalise(v) === 'tracking test'; })) test = true;
     if (flag === '0') w.sessionStorage.removeItem(KEY);
     if (test) w.sessionStorage.setItem(KEY, '1');

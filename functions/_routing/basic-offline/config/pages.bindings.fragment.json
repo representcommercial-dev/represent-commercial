@@ -1,0 +1,22 @@
+{
+  "warning": "Merge fragment only after an authorised install and initialised hold ownership. Do not replace the site's existing configuration.",
+  "vars": {
+    "RC_ROUTING_MODE": "controlled",
+    "RC_CONTEXT_ENABLED": "off"
+  },
+  "services": [
+    {
+      "binding": "RC_ROUTING_CONTROL",
+      "service": "rc-enquiry-routing",
+      "entrypoint": "LegacyControl"
+    },
+    {
+      "binding": "RC_CONTEXT_ISSUER",
+      "service": "rc-enquiry-routing",
+      "entrypoint": "ContextIssuer"
+    }
+  ],
+  "compatibility_flags_add_only": [
+    "fetch_redirect_error"
+  ]
+}

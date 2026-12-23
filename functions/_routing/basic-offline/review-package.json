@@ -1,0 +1,12 @@
+{
+  "private": true,
+  "engines": {
+    "node": "24.24.0"
+  },
+  "dependencies": {
+    "mailauth": "8.2.1",
+    "miniflare": "5.20261216.0",
+    "esbuild": "0.28.2"
+  },
+  "description": "Review tooling only; no deployment script"
+}

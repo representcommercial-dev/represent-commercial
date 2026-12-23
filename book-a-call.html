@@ -102,14 +102,16 @@
 }
 </script>
 
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&amp;family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&amp;display=swap" rel="stylesheet" />
+<link rel="preload" href="/assets/fonts/barlow-condensed-normal-700.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/dm-sans-normal-400-700.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/cormorant-garamond-italic-400-600.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/assets/fonts/rc-local-fonts.v1.css" />
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png" />
 <link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png" />
 <link rel="apple-touch-icon" href="apple-touch-icon.png" />
 <link rel="stylesheet" href="styles.v3.css" />
 <link rel="stylesheet" href="/discovery-booking.v2.css" />
+<link rel="stylesheet" href="/assets/performance/mobile-targets.v1.css" />
 </head>
 <body class="discovery-page">
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1090298970505526&amp;ev=PageView&amp;noscript=1" alt="" /></noscript>
@@ -134,7 +136,7 @@
 </header>
 
 <main id="main-content" tabindex="-1">
-<section class="booking-intro"><div class="container"><p class="eyebrow">Renew · Relocate · Buy</p><h1 class="h-1">Book a complimentary <span class="italic" style="color:var(--gold)">20-minute call with Nick</span></h1><p>Considering whether to renew, relocate or buy your business premises?</p><p>Discuss your premises requirements, timing and next steps. Nick will call you at your selected time.</p></div></section>
+<section class="booking-intro"><div class="container"><p class="eyebrow">Renew · Relocate · Buy</p><h1 class="h-1">Book a complimentary <span class="italic" style="display:block;color:var(--gold)">20-minute call with Nick</span></h1><p>Considering whether to renew, relocate or buy your business premises?</p><p>Discuss your premises requirements, timing and next steps. Nick will call you at your selected time.</p></div></section>
 <div class="booking-layout"><section class="booking-card" aria-labelledby="booking-times"><h2 id="booking-times">Choose a time to talk</h2><p>20 minutes · Telephone · Complimentary</p><button type="button" class="btn btn--lg btn--green" id="discovery-load" aria-controls="discovery-calendar">Show available times</button><p class="booking-privacy">The calendar is provided by HighLevel and loads when you choose “Show available times”. Your booking details are handled as described in our <a href="/privacy">Privacy Policy</a>.</p><p id="discovery-status" role="status" tabindex="-1"></p><div id="discovery-calendar" class="booking-frame-wrap"></div><p class="discovery-note"><a href="https://api.leadconnectorhq.com/widget/booking/VKQj045GbpNxvyfeCvTr" data-discovery-call="calendar-fallback" target="_blank" rel="noopener noreferrer">Open the booking calendar directly<span class="sr-only"> (opens in a new tab)</span></a></p><noscript><p>Use the direct booking link above to choose your time.</p></noscript></section>
 <aside class="booking-aside"><h2>What we can discuss</h2><ul><li>Your premises requirements and timing.</li><li>Renewing, relocating or buying.</li><li>Practical next steps for your business.</li></ul><p>Please provide a phone number in the booking calendar so Nick can call you.</p><p>Prefer to send details in writing? <a href="/contact">Discuss Your Premises</a>.</p></aside></div></main><footer class="site-footer">
   <div class="site-footer__inner">
@@ -151,6 +153,7 @@
         <ul>
           <li><a href="/business-premises">Renew, Relocate or Buy</a></li>
           <li><a href="/buyers-agency-owner-occupiers">Buy Business Premises</a></li>
+          <li><a href="/buyers-agency">Commercial Buyer’s Agency</a></li>
           <li><a href="/tenant-representation">Tenant Representation</a></li>
           <li><a href="/renewal-vs-relocation">Renew or Relocate</a></li>
           <li><a href="/lease-vs-buy">Lease vs Buy</a></li>
@@ -213,4 +216,4 @@
     </div>
   </div>
 </footer>
-<script src="/rc-attribution.v1.js?v=20261219"></script><script src="rc-events.v3.js?enquiry=20261219"></script><script src="/nav.v25.js" defer></script><script src="/discovery-booking.v1.js" defer></script></body></html>
+<script src="/rc-attribution.v1.js"></script><script src="rc-events.v3.js"></script><script src="/nav.v25.js" defer></script><script src="/discovery-booking.v1.js" defer></script></body></html>
