@@ -822,6 +822,7 @@ window.rcTrack = function (name, params) {
     }
     var payload = {};
     new FormData(form).forEach(function (v, k) { payload[k] = v; });
+    var submissionPage = location.origin + location.pathname;
     payload.name = [payload.first_name, payload.last_name].map(function (s) { return String(s || '').trim(); }).filter(Boolean).join(' ');
     delete payload.redirect;
     payload.replyto = payload.email;
@@ -864,6 +865,7 @@ window.rcTrack = function (name, params) {
       Object.keys(payload).forEach(function (k) {
         if (['access_key', 'subject', 'from_name', 'replyto', 'botcheck'].indexOf(k) === -1) crmPayload[k] = payload[k];
       });
+      crmPayload.submission_page = submissionPage;
       crmPayload.requirement = [
         ['Business', payload.business_name], ['Stage', payload.process_stage], ['Preferred location', payload.preferred_location],
         ['Approximate size (m²)', payload.premises_size], ['Annual base rent budget (excl. GST and outgoings)', payload.rent_budget], ['Further context', payload.requirement_context]
