@@ -50,6 +50,7 @@ const CF = {
   utmTerm: '574uBMwTho0kd6U2ZHkY',
   utmContent: 'bkovS2za6tFPSBrIDU10',
   landingPage: 'YmhqCCMU145Vtmrbrqu2',
+  firstTouchLandingPage: 'XLId5aL1j8mndKhUriNk',
   formStream: 'rmnCsL58EePstE4CYePo',
   enquiryService: 'gbsSuGaJLVUhxmhOvXeU',
   ctaClicked: 'bHL6jo0HsnUeAOr9a5gr',
@@ -296,7 +297,9 @@ async function handleLegacy({ request, env }) {
     addField(fields, CF.utmAdGroup, clean(data.utm_adgroup, 500));
     addField(fields, CF.utmTerm, clean(data.utm_term, 500));
     addField(fields, CF.utmContent, clean(data.utm_content, 500));
-    addField(fields, CF.landingPage, clean(data.landing_page, 500));
+    // The legacy payload's landing_page still carries first-touch attribution.
+    addField(fields, CF.landingPage, submissionPageUrl(request, data.submission_page));
+    addField(fields, CF.firstTouchLandingPage, clean(data.landing_page, 500));
     addField(fields, CF.formStream, clean(data.form_stream, 500));
     addField(fields, CF.enquiryService, enquiryService);
     addField(fields, CF.ctaClicked, clean(data.cta_clicked, 500));
@@ -691,6 +694,21 @@ function fieldMap(fields) {
     else if (typeof f.value === 'string') out[f.id] = f.value;
   }
   return out;
+}
+
+function submissionPageUrl(request, submissionPage) {
+  const origin = new URL(request.url).origin;
+  // Same-origin browser requests also provide a referrer for older forms.
+  for (const candidate of [submissionPage, request.headers.get('Referer')]) {
+    if (typeof candidate !== 'string' || !candidate.trim()) continue;
+    try {
+      const page = new URL(candidate);
+      if (page.origin !== origin || page.username || page.password) continue;
+      const url = page.origin + page.pathname;
+      if (url.length <= 500) return url;
+    } catch { /* An invalid candidate is not a submission URL. */ }
+  }
+  return '';
 }
 
 function clean(value, max) {
