@@ -369,10 +369,9 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
 <style id="bbp-conversion-presentation">
 /* Paid-page conversion presentation: existing design tokens and native controls. */
 .contact-choices{max-width:520px;min-width:0}
-.contact-choices .call-explainer{margin-top:14px;color:#E5EEE8;font-size:14px;line-height:1.55;max-width:40ch}
-.written-choice{margin-top:18px!important;font-size:14px;line-height:1.65;color:#E5EEE8}
-.written-choice a{color:#E5EEE8;font-weight:400;text-decoration:underline}
-.written-choice a:hover{color:#E1C56F}
+.booking-choice{margin-top:18px!important;font-size:14px;line-height:1.65;color:#E5EEE8}
+.booking-choice a{color:#E5EEE8;font-weight:400;text-decoration:underline}
+.booking-choice a:hover{color:#E1C56F}
 .closing .contact-choices{flex:0 1 440px}
 .brief-intro .h2{font-size:clamp(2rem,3.4vw,2.7rem);line-height:1.05}
 .brief-intro .assessment-offer{font-size:16px;line-height:1.6}
@@ -390,9 +389,8 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
 @media(max-width:600px){
  .contact-choices{width:100%;max-width:none}
  .contact-choices .btn-gold{width:100%;padding-inline:18px}
- .contact-choices .call-explainer{font-size:13px;margin-top:12px}
- .written-choice{margin-top:14px!important;font-size:13px}
- .written-choice a{display:inline-block;padding-block:5px}
+ .booking-choice{margin-top:14px!important;font-size:13px}
+ .booking-choice a{display:inline-block;padding-block:5px}
  .brief-row{gap:22px}
  .brief-proof{margin-top:16px}
  .brief-proof img{flex-basis:72px;width:72px;height:92px}
@@ -482,9 +480,12 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <h1 id="hero-title"><span>Thinking of buying premises</span> <em>for your Brisbane business?</em></h1>
-        <p class="hero-lede">On a complimentary 20-minute call, talk with Nick about what your business needs, whether buying is worth exploring and what to check next.</p>
+        <p class="hero-lede">Tell Nick what space your business needs. He’ll review your brief and get in touch to discuss whether buying is worth exploring and what to check next.</p>
                 <div class="hero-cta-row">
-          <div class="contact-choices"><a class="btn-gold" href="#discovery-call" data-booking-link>Book a Discovery Call<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a><p class="call-explainer">A complimentary 20-minute phone call with Nick. Nick will call you at your selected time.</p><p class="written-choice"><a href="#premises-brief" data-cta="hero" data-enquiry-link>Prefer to send your requirements?</a></p></div>
+          <div class="contact-choices">
+            <a class="btn-gold" href="#premises-brief" data-cta="hero" data-enquiry-link>Send Nick My Premises Brief<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+            <p class="booking-choice"><a href="#discovery-call" data-booking-link>Book a complimentary 20-minute call</a></p>
+          </div>
         </div>
 
       </div>
@@ -539,7 +540,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
 
       <div id="premises-brief" class="premises-brief-target"><div id="enquiry">
         <h3 id="enquiry-title" tabindex="-1">Your premises brief</h3>
-        <p class="form-intro">Prefer to send your requirements? Nick will review your brief and get in touch.</p>
+        <p class="form-intro">Tell Nick about the space your business needs. He’ll review your brief and get in touch.</p>
         <p class="notice preview-note" id="enquiry-notice" data-unavailable-message=""></p>
         <form id="enquiry-form" method="post" novalidate aria-labelledby="enquiry-title" aria-busy="false">
           <div class="fields">
@@ -660,7 +661,10 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
         <h2 id="closing-title">Could owning work for your business?</h2>
         
       </div>
-      <div class="contact-choices"><a class="btn-gold" href="#discovery-call" data-booking-link>Book a Discovery Call<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a><p class="call-explainer">A complimentary 20-minute phone call with Nick. Nick will call you at your selected time.</p><p class="written-choice"><a href="#premises-brief" data-cta="closing" data-enquiry-link>Prefer to send your requirements?</a></p></div>
+      <div class="contact-choices">
+        <a class="btn-gold" href="#premises-brief" data-cta="closing" data-enquiry-link>Send Nick My Premises Brief<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+        <p class="booking-choice"><a href="#discovery-call" data-booking-link>Book a complimentary 20-minute call</a></p>
+      </div>
     </div>
   </section>
 </main>
@@ -673,7 +677,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
 </footer>
 
 <aside id="mobile-assessment" class="mobile-assessment" aria-label="Premises assessment" hidden>
-  <a class="quiet-enquiry" href="#premises-brief" data-cta="sticky-mobile" data-enquiry-link>Prefer to send your requirements? <span aria-hidden="true">↑</span></a>
+  <a class="quiet-enquiry" href="#premises-brief" data-cta="sticky-mobile" data-enquiry-link>Send Nick My Premises Brief <span aria-hidden="true">↑</span></a>
 </aside>
 <script src="assets/buy-business-premises/enquiry-core.v2.js?v=asset-size"></script>
 <script src="assets/buy-business-premises/enquiry-delivery.v2.js"></script>
