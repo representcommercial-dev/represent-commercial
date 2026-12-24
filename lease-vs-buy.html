@@ -467,6 +467,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
 @media(forced-colors:active){.calc-page .calc-body .input-shell:focus-within{outline-color:Highlight}}
 .calc-control-label{display:block;font-family:var(--f-cond);font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.11em;color:var(--calc-ink);margin-bottom:9px}
 @media(max-width:560px){.card-head{flex-wrap:wrap}.calc-result-jump{order:3;flex-basis:100%}}
+@media(min-width:861px){.calc-page .calc-grid>.card .grp-body>.field--single{width:calc((100% - 18px)/2)}}
 </style>
 </head>
 <body class="calc-page">
@@ -544,7 +545,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
                 </div>
               </div>
             </div>
-            <div class="field">
+            <div class="field field--single">
               <label for="loanamt">Loan amount</label>
               <div class="input-shell input-shell--calc">
                 <span class="affix affix--pre">$</span>
@@ -576,7 +577,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
               </div>
               <p class="hint" id="repay-hint">Repayments reduce the loan across the term, so equity builds through amortisation as well as growth.</p>
             </div>
-            <div class="field">
+            <div class="field field--single">
               <label for="oc">Annual ownership costs</label>
               <div class="input-shell">
                 <span class="affix affix--pre">$</span>
@@ -591,7 +592,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
         <section class="grp grp--static" id="purchase-costs" aria-labelledby="purchase-costs-heading">
           <h3 class="grp-h" id="purchase-costs-heading">Purchase costs</h3><span class="grp-sum" id="sum-costs" hidden></span>
           <div class="grp-body">
-            <div class="field">
+            <div class="field field--single">
               <label for="duty">Estimated Queensland transfer duty</label>
               <div class="input-shell">
                 <span class="affix affix--pre">$</span>
@@ -631,7 +632,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
                 </div>
               </div>
             </div>
-            <div class="field">
+            <div class="field field--single">
               <label for="othercost">Other acquisition costs</label>
               <div class="input-shell">
                 <span class="affix affix--pre">$</span>
@@ -663,7 +664,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
                 <p class="hint">Fixed review applied at each anniversary.</p>
               </div>
             </div>
-            <div class="field">
+            <div class="field field--single">
               <label for="leaseog">Annual outgoings</label>
               <div class="input-shell">
                 <span class="affix affix--pre">$</span>
@@ -672,7 +673,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
               </div>
               <p class="hint">Recoverable outgoings paid by the tenant on a net lease. Escalated at the ownership cost growth rate, and lower than the owner's total, which also carries structural upkeep and capital reserve.</p>
             </div>
-            <div class="field">
+            <div class="field field--single">
               <label for="leasecosts">Initial lease costs</label>
               <div class="input-shell">
                 <span class="affix affix--pre">$</span>
@@ -728,7 +729,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
               </div>
               <p class="hint" id="sale-hint">Disposal costs are not deducted from the ownership position; net sale proceeds are shown separately for reference.</p>
             </div>
-            <div class="field">
+            <div class="field field--single">
               <label for="disp">Disposal costs</label>
               <div class="input-shell">
                 <input id="disp" type="text" inputmode="decimal" autocomplete="off" value="2.5" />
