@@ -523,7 +523,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
           <a class="calc-result-jump" href="#calc-results">View results ↓</a>
           <button type="button" class="reset-btn" id="reset-btn">Reset assumptions</button>
         </div>
-        <p class="calc-input-guidance">Start with your property, finance and rent. Purchase costs and growth assumptions are included even when their sections are collapsed.</p>
+        <p class="calc-input-guidance">Enter your property, finance, purchase costs, rent and growth assumptions to compare the two options.</p>
 
         <details class="grp" open>
           <summary><span>Property &amp; finance</span><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
@@ -588,8 +588,8 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
           </div>
         </details>
 
-        <details class="grp" id="purchase-costs">
-          <summary><span>Purchase costs</span><span class="grp-sum" id="sum-costs"></span><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <section class="grp grp--static" id="purchase-costs" aria-labelledby="purchase-costs-heading">
+          <h3 class="grp-h" id="purchase-costs-heading">Purchase costs</h3><span class="grp-sum" id="sum-costs" hidden></span>
           <div class="grp-body">
             <div class="field">
               <label for="duty">Estimated Queensland transfer duty</label>
@@ -640,7 +640,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
             </div>
             <div class="grp-total"><span>Total cash required to buy</span><b id="g-total">$0</b></div>
           </div>
-        </details>
+        </section>
 
         <section class="grp grp--static" aria-labelledby="grp-h-lease">
           <h3 class="grp-h" id="grp-h-lease">Lease assumptions</h3><b class="grp-sum" id="sum-lease" hidden></b>
@@ -683,8 +683,8 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
           </div>
         </section>
 
-        <details class="grp" id="growth-assumptions">
-          <summary><span id="grp-h-growth">Growth &amp; investment assumptions</span><span class="grp-sum" id="sum-growth"></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6-6 6"/></svg></summary>
+        <section class="grp grp--static" id="growth-assumptions" aria-labelledby="growth-assumptions-heading">
+          <h3 class="grp-h" id="growth-assumptions-heading">Growth &amp; investment assumptions</h3><span class="grp-sum" id="sum-growth" hidden></span>
           <div class="grp-body">
             <div class="field-row">
               <div class="field">
@@ -737,7 +737,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
               <p class="hint">Agency, legal and marketing costs on sale.</p>
             </div>
           </div>
-        </details>
+        </section>
       </div>
 
       <!-- Result -->
@@ -1213,9 +1213,6 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
     while (caret < input.value.length && count < significant) { if (input.value[caret] !== ',') count++; caret++; }
     input.setSelectionRange(caret, caret);
   }
-  var wideInputs = window.matchMedia('(min-width:1041px)').matches;
-  document.getElementById('purchase-costs').open = wideInputs;
-  document.getElementById('growth-assumptions').open = wideInputs;
 
 
   function calc() {
