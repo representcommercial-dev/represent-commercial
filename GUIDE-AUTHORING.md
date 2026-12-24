@@ -1,4 +1,4 @@
-# Guide CTA authoring and publishing standard
+# Guide authoring and publishing standard
 
 Applies to new guides and revisions. Use the existing RC design system and this intent-led pattern; do not copy a paid landing-page funnel into a guide.
 
@@ -22,14 +22,27 @@ Where a written form follows a booking choice, introduce it with **Prefer to sen
 - Do not change HighLevel calendars, workflows, production analytics, privacy wording or provider configuration as part of guide CTA editing.
 - Retain existing guide/section anchors, tool and calculator links, examples and specialist caveats. Keep the example assessment prominent on commercial-buyer-advisory. Owner CTAs must preserve their correct owner-service destination.
 
+## Search and AI discovery: mandatory for every guide release
+
+Treat the page, Insights listing, crawler permissions, sitemap and AI content inventory as one release. A guide is not ready for approval until all five agree. This applies to new guides, URL changes and substantive revisions, not only CTA work.
+
+1. Decide whether the guide is approved for public indexing. For an indexable guide, use its clean HTTPS canonical URL (`https://represent.au/<slug>`), one self-canonical tag, indexable robots metadata and a contextual card in the appropriate Insights section. Keep intentionally non-indexable guides out of the sitemap and AI content inventory; never remove a noindex directive to make the check pass. A retiring or renamed guide must have its old inventory entries reconciled and its redirects verified.
+2. Update `robots.txt` in the **Search and user-requested fetchers** group for OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User, PerplexityBot and Perplexity-User. Use the three existing exact-match exceptions: `Allow: /<slug>$`, `Allow: /<slug>.html$`, `Allow: /<slug>/$`. Allow only approved, necessary public rendering assets by exact path. Preserve the group's default disallow, query exclusions, content signals, blocked training crawlers and all private/API/application restrictions. Google-Extended is a separate model-training and non-Search grounding policy; expand it only with explicit approval. Do not change Cloudflare Bot Preference Sync, security or authentication.
+3. Add the clean canonical URL exactly once to `sitemap.xml`. Do not include redirect variants, noindex pages, private pages or campaign-only URLs. If using lastmod, record the genuine material content modification date, not a synthetic refresh.
+4. Add one canonical Markdown link with a concise, factual description under `## Guides` in `llms.txt`. On revisions check that title, description and URL remain accurate. Do not add private content, lead details, campaign-only pages or non-indexable guides. The inventory is a voluntary discovery aid, not a guarantee of search indexing, AI citations or rankings.
+5. From the repository root, run `python3 scripts/check-guide-publishing.py` for the complete Insights guide inventory. For a new or changed guide also pass each clean path (for example `python3 scripts/check-guide-publishing.py /new-guide`); this catches a missing Insights card even if the page exists. The Guide publishing checks pull-request workflow also checks the entire Insights guide inventory and changed standard guide templates; it performs no deployment. Any failure blocks the guide handoff until corrected. Include the guide URL, Insights link, crawler group/variants and assets, sitemap entry, llms.txt entry and check result in the existing release summary. Avoid a separate review loop.
+6. In the controlled preview and, after authorised publication, on production, inspect the actual served guide, `/robots.txt` (including Cloudflare-managed rules), `/sitemap.xml` and `/llms.txt`. Confirm HTTP 200 for the canonical guide and public inventory files, appropriate canonical/redirect behaviour, correct content, no unintended noindex or X-Robots-Tag, correct group and exact rules for each approved search/user fetcher, and continued exclusions for private/query paths. Confirm the Insights card links to the canonical guide. Document any mismatch and stop rather than assuming source changes reached production.
+
+This is a release requirement in addition to the existing editorial, accessibility, conversion and privacy checks. Production publication still requires Nick's approval. PR #64 remains separate and held.
+
 ## Bounded release checklist
 
-1. Start from current main and record its commit; compare production again before eventual publication. Restrict the diff to approved CTA locations and this guidance.
+1. Start from current main and record its commit; compare production again before eventual publication. Restrict the diff to approved guide changes, their required discovery files and this guidance.
 2. Check guide intent, placement, primary action, supporting sentence and plain destination. Check that written forms and existing anchors remain reachable, with no duplicated close/review CTA.
 3. Compare unchanged forms, privacy copy, metadata, schema, executable tracking/delivery code, approved pricing/examples and calculator functionality against the baseline.
 4. Check each affected guide at desktop and mobile widths: readable wrapping, no page overflow, accessible CTA names and focus. Include verification-only pages in the inventory.
 5. Follow one changed booking link in controlled preview/QA. Verify `/book-a-call` and Show available times load the existing calendar. Do not submit an enquiry or appointment without separate authority. Use local/mocked attribution checks; never infer end-to-end conversion success from a click or loaded iframe.
-6. Hand back one page-by-page summary, preview, checks and limits. Leave merge/publication for approval. After authorised release, use one live check and one documentation update; avoid repetitive review loops. Specialist reviews and unrelated implementation holds remain open unless explicitly resolved.
+6. Complete the Search and AI discovery release checks above. Hand back one page-by-page summary, preview, checks and limits. Leave merge/publication for approval. After authorised release, use one live check and one documentation update; avoid repetitive review loops. Specialist reviews and unrelated implementation holds remain open unless explicitly resolved.
 
 ## Shared presentation and reader-led placement
 
