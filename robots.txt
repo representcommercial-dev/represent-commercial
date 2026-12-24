@@ -244,6 +244,9 @@ Allow: /buy-business-premises-brisbane.html$
 Allow: /buy-business-premises-brisbane/$
 Allow: /buy-business-premises.html$
 Allow: /buy-business-premises/$
+Allow: /buy-warehouse-trade-business-brisbane$
+Allow: /buy-warehouse-trade-business-brisbane.html$
+Allow: /buy-warehouse-trade-business-brisbane/$
 Allow: /buyers-agency$
 Allow: /buyers-agency-investors$
 Allow: /buyers-agency-investors.html$
@@ -326,6 +329,7 @@ Allow: /fractional-asset-management.html$
 Allow: /fractional-asset-management/$
 Allow: /google-review-logo.svg$
 Allow: /guide-booking-option.v1.css$
+Allow: /guide-cta.v3.css$
 Allow: /guide-enquiry.v1.css$
 Allow: /guide-enquiry.v1.js$
 Allow: /guide-enquiry.v2.js$
@@ -336,6 +340,9 @@ Allow: /guide-presentation.v1.css$
 Allow: /how-do-i-find-commercial-premises-for-my-business-in-brisbane$
 Allow: /how-do-i-find-commercial-premises-for-my-business-in-brisbane.html$
 Allow: /how-do-i-find-commercial-premises-for-my-business-in-brisbane/$
+Allow: /how-far-before-my-commercial-lease-expires-should-i-start-looking$
+Allow: /how-far-before-my-commercial-lease-expires-should-i-start-looking.html$
+Allow: /how-far-before-my-commercial-lease-expires-should-i-start-looking/$
 Allow: /how-much-does-a-commercial-buyers-agent-cost-brisbane$
 Allow: /how-much-does-a-commercial-buyers-agent-cost-brisbane.html$
 Allow: /how-much-does-a-commercial-buyers-agent-cost-brisbane/$
@@ -351,6 +358,9 @@ Allow: /how-to-calculate-commercial-rent/$
 Allow: /how-to-choose-commercial-tenant-representative$
 Allow: /how-to-choose-commercial-tenant-representative.html$
 Allow: /how-to-choose-commercial-tenant-representative/$
+Allow: /how-to-expand-your-restaurant-brand-brisbane-south-east-queensland$
+Allow: /how-to-expand-your-restaurant-brand-brisbane-south-east-queensland.html$
+Allow: /how-to-expand-your-restaurant-brand-brisbane-south-east-queensland/$
 Allow: /index$
 Allow: /index.html$
 Allow: /index/$
