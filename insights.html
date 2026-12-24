@@ -52,7 +52,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Business Premises Guides, Tools and Insights | Represent Commercial</title>
 <meta name="description" content="Practical guidance for Brisbane businesses renewing a lease, relocating, buying premises or comparing leasing with ownership." />
-<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+<meta name="robots" content="noindex, nofollow" />
 <link rel="canonical" href="https://represent.au/insights" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://represent.au/insights" />
@@ -131,6 +131,19 @@
     .kc-body { padding: 56px 0 32px; }
     .kc-grid, .kc-grid--2, .kc-grid--4, .kc-cs { grid-template-columns: 1fr; }
   }
+  .research-card .kc-kicker { margin-bottom: 12px; color: var(--gold-ink); }
+  .research-card .btn { align-self: flex-start; margin-top: 20px; }
+  .research-dialog { box-sizing: border-box; width: min(480px, calc(100% - 32px)); max-height: calc(100% - 32px); padding: clamp(22px, 5vw, 32px); border: 1px solid #E6E1D6; border-radius: 14px; color: var(--green); background: #fff; }
+  .research-dialog::backdrop { background: rgba(0, 31, 19, .72); }
+  .research-dialog-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+  .research-dialog h2 { font: 700 28px/1.08 var(--f-display); text-transform: uppercase; }
+  .research-dialog-close { display: grid; place-items: center; width: 44px; height: 44px; margin: -8px -8px 0 0; font-size: 24px; color: var(--green); background: none; border: 0; cursor: pointer; }
+  .research-dialog-intro { margin: 12px 0 20px; }
+  .research-field { display: block; margin-bottom: 14px; font-size: 14px; font-weight: 700; }
+  .research-field input { display: block; box-sizing: border-box; width: 100%; min-height: 44px; margin-top: 6px; padding: 8px 10px; border: 1px solid #829086; border-radius: 6px; font: 400 16px var(--f-body); }
+  .research-opt-in { display: flex; align-items: flex-start; gap: 9px; margin: 18px 0; font-size: 14px; line-height: 1.45; }
+  .research-opt-in input { margin-top: 3px; accent-color: var(--green); }
+  .research-preview-note { margin: 12px 0 0; font-size: 13px; }
 </style>
 <script type="application/ld+json">
 {
@@ -289,6 +302,7 @@
       <nav class="kc-jump" aria-label="Insights sections">
         <a href="#guides">Guides</a>
         <a href="#tools">Calculators &amp; tools</a>
+        <a href="#market-research">Market research</a>
         <a href="#owners">Property owners &amp; investors</a>
         <a href="#services">Advisory &amp; representation</a>
         <a href="/commercial-property-faqs">FAQs</a>
@@ -302,6 +316,53 @@
           <div style="padding: 22px 0; border-top: 2px solid var(--gold);"><h3 style="font-family: var(--f-display); font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; font-size: 24px; color: var(--green); margin: 0 0 8px;">Buy</h3><ul style="list-style: none; margin: 0; padding: 0;"><li><a style="font-family: var(--f-body); font-size: 15.5px; line-height: 1.8; color: var(--green);" href="/how-to-avoid-buying-the-wrong-commercial-property">Avoid buying the wrong premises</a></li><li><a style="font-family: var(--f-body); font-size: 15.5px; line-height: 1.8; color: var(--green);" href="/guide-lease-vs-buy">Lease vs Buy guide</a></li><li><a style="font-family: var(--f-body); font-size: 15.5px; line-height: 1.8; color: var(--green);" href="/lease-vs-buy">Lease vs Buy Calculator</a></li><li><a style="font-family: var(--f-body); font-size: 15.5px; line-height: 1.8; color: var(--green);" href="/buyers-agency-owner-occupiers">Buy business premises</a></li></ul></div>
         </div>
       </div>
+
+      <section class="kc-sec" id="market-research" aria-labelledby="market-research-title">
+        <div class="kc-head"><h2 id="market-research-title">Market research</h2></div>
+        <div class="kc-grid kc-grid--1">
+          <article class="kc-card research-card">
+            <p class="kc-kicker">July to September 2026</p>
+            <h3>Brisbane Industrial Strata Report</h3>
+            <p>What can $1.5 million buy in Brisbane’s industrial strata market? We reviewed 31 sales in the Brisbane City Council area to help business owners set a budget and compare premises.</p>
+            <button class="btn btn--md btn--gold" id="open-report-request" type="button" aria-haspopup="dialog">Email me the report</button>
+          </article>
+        </div>
+      </section>
+
+      <dialog class="research-dialog" id="report-request" aria-labelledby="report-request-title">
+        <div class="research-dialog-header">
+          <h2 id="report-request-title">Request the report</h2>
+          <form method="dialog">
+            <button type="submit" class="research-dialog-close" aria-label="Close request form">×</button>
+          </form>
+        </div>
+        <p class="research-dialog-intro">Enter your details to receive the Brisbane Industrial Strata Report by email.</p>
+        <form method="dialog" id="report-request-form">
+          <label class="research-field">First name<input type="text" autocomplete="given-name" required /></label>
+          <label class="research-field">Email address<input type="email" autocomplete="email" required /></label>
+          <label class="research-opt-in"><input type="checkbox" name="subscribe" /> Email me future Represent Commercial research (optional)</label>
+          <button class="btn btn--md btn--gold" type="submit">Email me the report</button>
+          <p class="research-preview-note">Staging preview. This form sends no emails and saves no details.</p>
+          <p class="research-preview-note" id="report-preview-confirmation" role="status"></p>
+        </form>
+      </dialog>
+      <script>
+        const reportRequest = document.getElementById('report-request');
+        const reportRequestForm = document.getElementById('report-request-form');
+        const reportPreviewConfirmation = document.getElementById('report-preview-confirmation');
+
+        document.getElementById('open-report-request').addEventListener('click', () => reportRequest.showModal());
+        reportRequestForm.addEventListener('submit', (event) => {
+          event.preventDefault();
+          reportPreviewConfirmation.textContent = reportRequestForm.elements.subscribe.checked
+            ? 'In the live version, you’d receive the PDF and join the research mailing list.'
+            : 'In the live version, you’d receive the PDF by email.';
+        });
+        reportRequest.addEventListener('close', () => {
+          reportRequestForm.reset();
+          reportPreviewConfirmation.textContent = '';
+        });
+      </script>
 
       <div class="kc-sec" id="guides">
         <div class="kc-head">
