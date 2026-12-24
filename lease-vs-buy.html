@@ -526,8 +526,8 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
         </div>
         <p class="calc-input-guidance">Enter your property, finance, purchase costs, rent and growth assumptions to compare the two options.</p>
 
-        <details class="grp" open>
-          <summary><span>Property &amp; finance</span><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <section class="grp grp--static" aria-labelledby="property-finance-heading">
+          <h3 class="grp-h" id="property-finance-heading">Property &amp; finance</h3>
           <div class="grp-body">
             <div class="field-row">
               <div class="field">
@@ -587,7 +587,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
               <p class="hint">Rates, land tax, insurance, structural upkeep and capital reserve carried by the owner.</p>
             </div>
           </div>
-        </details>
+        </section>
 
         <section class="grp grp--static" id="purchase-costs" aria-labelledby="purchase-costs-heading">
           <h3 class="grp-h" id="purchase-costs-heading">Purchase costs</h3><span class="grp-sum" id="sum-costs" hidden></span>
