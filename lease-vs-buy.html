@@ -448,6 +448,27 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
 </style>
 <link rel="stylesheet" href="/discovery-booking.v1.css" />
 <link rel="stylesheet" href="/calculator-booking.v1.css" />
+<style id="lease-buy-review-fixes">
+/* One focus boundary belongs to the complete currency/percentage control. */
+.calc-page .calc-body .input-shell input{border:0!important;border-radius:0!important;background:transparent!important;outline:none!important;box-shadow:none!important}
+.calc-page .calc-body .input-shell:focus-within{border-color:#004225;outline:3px solid #004225;outline-offset:3px;box-shadow:0 0 0 6px #fff}
+.calc-page .calc-body .input-shell--calc{border-style:solid;background:#edf3ee}
+.calc-page .calc-body .input-shell--calc input{color:#405548}
+.calc-page .calc-body .input-shell.is-invalid{border:2px solid #a32222!important}
+.calc-field-error{font:500 13px/1.5 var(--f-sans);color:#a32222;margin:8px 0 0}
+.calc-invalid-message{font:500 15px/1.6 var(--f-sans);color:#8d1b1b;margin:0 0 20px;padding:14px;border-left:3px solid #a32222;background:#fff4f2}
+.calc-has-errors .result-card .pos-row,.calc-has-errors .result-card .adv-block,.calc-has-errors .result-card .result-stats,.calc-has-errors .lvb-mini,.calc-has-errors .chart-card,.calc-has-errors .table-card{display:none}
+.calc-sr-status{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.calc-result-jump{font:600 15px/1.4 var(--f-sans);display:inline-flex;align-items:center;min-height:44px;color:#004225;text-underline-offset:4px}
+.calc-input-guidance{grid-column:1/-1;font:400 13px/1.6 var(--f-sans);color:#526057;margin:-12px 0 20px}
+#calc-results{scroll-margin-top:100px}
+.calc-page .grp>summary{min-height:44px}.calc-page .grp>summary>span:first-child{min-width:0}
+@media(max-width:560px){.calc-page .grp>summary{gap:8px}.calc-page .grp-sum{display:none}}
+@media(forced-colors:active){.calc-page .calc-body .input-shell:focus-within{outline-color:Highlight}}
+.calc-control-label{display:block;font-family:var(--f-cond);font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.11em;color:var(--calc-ink);margin-bottom:9px}
+@media(max-width:560px){.card-head{flex-wrap:wrap}.calc-result-jump{order:3;flex-basis:100%}}
+@media(min-width:861px){.calc-page .calc-grid>.card .grp-body>.field--single{width:calc((100% - 18px)/2)}}
+</style>
 </head>
 <body class="calc-page">
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1090298970505526&amp;ev=PageView&amp;noscript=1" alt="" /></noscript>
@@ -500,11 +521,13 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
       <div class="card">
         <div class="card-head">
           <p class="card-label">Your numbers</p>
+          <a class="calc-result-jump" href="#calc-results">View results ↓</a>
           <button type="button" class="reset-btn" id="reset-btn">Reset assumptions</button>
         </div>
+        <p class="calc-input-guidance">Enter your property, finance, purchase costs, rent and growth assumptions to compare the two options.</p>
 
-        <details class="grp" open>
-          <summary><span>Property &amp; finance</span><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <section class="grp grp--static" aria-labelledby="property-finance-heading">
+          <h3 class="grp-h" id="property-finance-heading">Property &amp; finance</h3>
           <div class="grp-body">
             <div class="field-row">
               <div class="field">
@@ -522,7 +545,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
                 </div>
               </div>
             </div>
-            <div class="field">
+            <div class="field field--single">
               <label for="loanamt">Loan amount</label>
               <div class="input-shell input-shell--calc">
                 <span class="affix affix--pre">$</span>
@@ -547,14 +570,14 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
               </div>
             </div>
             <div class="field">
-              <label>Loan structure</label>
-              <div class="seg seg--full" id="repay-seg">
-                <button type="button" data-mode="pi" class="is-on">Principal &amp; interest</button>
-                <button type="button" data-mode="io">Interest only</button>
+              <span class="calc-control-label" id="repay-label">Loan structure</span>
+              <div class="seg seg--full" id="repay-seg" role="group" aria-labelledby="repay-label">
+                <button type="button" data-mode="pi" class="is-on" aria-pressed="true">Principal &amp; interest</button>
+                <button type="button" data-mode="io" aria-pressed="false">Interest only</button>
               </div>
               <p class="hint" id="repay-hint">Repayments reduce the loan across the term, so equity builds through amortisation as well as growth.</p>
             </div>
-            <div class="field">
+            <div class="field field--single">
               <label for="oc">Annual ownership costs</label>
               <div class="input-shell">
                 <span class="affix affix--pre">$</span>
@@ -564,18 +587,18 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
               <p class="hint">Rates, land tax, insurance, structural upkeep and capital reserve carried by the owner.</p>
             </div>
           </div>
-        </details>
+        </section>
 
-        <details class="grp" open>
-          <summary><span>Purchase costs</span><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <section class="grp grp--static" id="purchase-costs" aria-labelledby="purchase-costs-heading">
+          <h3 class="grp-h" id="purchase-costs-heading">Purchase costs</h3><span class="grp-sum" id="sum-costs" hidden></span>
           <div class="grp-body">
-            <div class="field">
+            <div class="field field--single">
               <label for="duty">Estimated Queensland transfer duty</label>
               <div class="input-shell">
                 <span class="affix affix--pre">$</span>
                 <input id="duty" type="text" inputmode="numeric" autocomplete="off" value="" />
               </div>
-              <p class="hint" id="duty-hint">Estimated at the Queensland general transfer duty rate on the purchase price. Editable. Foreign acquirer surcharge, concessions and GST are not modelled.</p>
+              <p class="hint" id="duty-hint">Estimated at the Queensland general transfer duty rate on the purchase price.</p>
             </div>
             <div class="field-row">
               <div class="field">
@@ -609,7 +632,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
                 </div>
               </div>
             </div>
-            <div class="field">
+            <div class="field field--single">
               <label for="othercost">Other acquisition costs</label>
               <div class="input-shell">
                 <span class="affix affix--pre">$</span>
@@ -618,7 +641,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
             </div>
             <div class="grp-total"><span>Total cash required to buy</span><b id="g-total">$0</b></div>
           </div>
-        </details>
+        </section>
 
         <section class="grp grp--static" aria-labelledby="grp-h-lease">
           <h3 class="grp-h" id="grp-h-lease">Lease assumptions</h3><b class="grp-sum" id="sum-lease" hidden></b>
@@ -641,6 +664,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
                 <p class="hint">Fixed review applied at each anniversary.</p>
               </div>
             </div>
+            <div class="field-row">
             <div class="field">
               <label for="leaseog">Annual outgoings</label>
               <div class="input-shell">
@@ -658,11 +682,12 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
               </div>
               <p class="hint">Lease documentation, fit-out contribution and bank guarantee costs at commencement.</p>
             </div>
+            </div>
           </div>
         </section>
 
-        <section class="grp grp--static" aria-labelledby="grp-h-growth">
-          <h3 class="grp-h" id="grp-h-growth">Growth &amp; investment assumptions</h3><b class="grp-sum" id="sum-growth" hidden></b>
+        <section class="grp grp--static" id="growth-assumptions" aria-labelledby="growth-assumptions-heading">
+          <h3 class="grp-h" id="growth-assumptions-heading">Growth &amp; investment assumptions</h3><span class="grp-sum" id="sum-growth" hidden></span>
           <div class="grp-body">
             <div class="field-row">
               <div class="field">
@@ -699,14 +724,14 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
               </div>
             </div>
             <div class="field">
-              <label>Assume sale at end of period</label>
-              <div class="seg seg--full" id="sale-seg">
-                <button type="button" data-sale="no" class="is-on">No, continue to hold</button>
-                <button type="button" data-sale="yes">Yes, sell</button>
+              <span class="calc-control-label" id="sale-label">Assume sale at end of period</span>
+              <div class="seg seg--full" id="sale-seg" role="group" aria-labelledby="sale-label">
+                <button type="button" data-sale="no" class="is-on" aria-pressed="true">No, continue to hold</button>
+                <button type="button" data-sale="yes" aria-pressed="false">Yes, sell</button>
               </div>
               <p class="hint" id="sale-hint">Disposal costs are not deducted from the ownership position; net sale proceeds are shown separately for reference.</p>
             </div>
-            <div class="field">
+            <div class="field field--single">
               <label for="disp">Disposal costs</label>
               <div class="input-shell">
                 <input id="disp" type="text" inputmode="decimal" autocomplete="off" value="2.5" />
@@ -720,14 +745,16 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
 
       <!-- Result -->
       <div class="calc-col">
-      <div class="card result-card">
+      <div class="card result-card" id="calc-results" tabindex="-1" aria-label="Your lease or buy comparison">
+        <p id="calc-invalid-message" class="calc-invalid-message" hidden>Update the highlighted assumptions to see your comparison. Previous results are hidden until the entries are valid.</p>
+        <p id="calc-status" class="calc-sr-status" role="status" aria-live="polite" aria-atomic="true"></p>
         <div class="period-pick">
-          <label for="period-seg">Analysis period</label>
-          <div class="seg seg--full" id="period-seg">
-            <button type="button" data-yrs="5">5 yrs</button>
-            <button type="button" data-yrs="10">10 yrs</button>
-            <button type="button" data-yrs="15" class="is-on">15 yrs</button>
-            <button type="button" data-yrs="20">20 yrs</button>
+          <span class="calc-control-label" id="period-label">Analysis period</span>
+          <div class="seg seg--full" id="period-seg" role="group" aria-labelledby="period-label">
+            <button type="button" data-yrs="5" aria-pressed="false">5 yrs</button>
+            <button type="button" data-yrs="10" aria-pressed="false">10 yrs</button>
+            <button type="button" data-yrs="15" class="is-on" aria-pressed="true">15 yrs</button>
+            <button type="button" data-yrs="20" aria-pressed="false">20 yrs</button>
           </div>
           <p class="hint">Sets the period the headline result below is measured at.</p>
         </div>
@@ -864,7 +891,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
         <h4>Alternative capital</h4>
         <p>The lease scenario starts with the cash the purchase would have absorbed (deposit plus acquisition costs, less any initial lease costs) and compounds it at the alternative return. Each year the difference between the cost of owning (repayments plus ownership costs) and the cost of leasing (rent plus outgoings) is added to or drawn from that capital, so both strategies assume the same total spend on premises. That is what makes the two sides comparable: every dollar of acquisition cost, interest and ownership cost sits on the lease side of the ledger as capital the tenant still holds.</p>
         <h4>Net advantage</h4>
-        <p>At each year the modelled ownership position is compared against the modelled lease position. Where a sale is assumed at the end of the period, disposal costs are deducted from the ownership position; where it is not, property equity is shown gross and net sale proceeds appear separately for reference.</p>
+        <p>At each year the modelled ownership position is compared against the modelled lease position. Where a sale is assumed at the end of the period, disposal costs are deducted from the ownership position; where it is not, property equity is shown gross and net sale proceeds appear separately for reference. The crossover is the first year-end when owning is ahead or level; it does not mean owning stays ahead in every later year.</p>
         <h4>What is excluded</h4>
         <p>Taxation, depreciation and GST effects are excluded from the model because outcomes depend on ownership structure, transaction structure and individual circumstances. Vacancy, incentives, market rent reviews and refinancing are also outside the model.</p>
       </div>
@@ -1086,13 +1113,13 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
     var deposit = price * num(el.deposit) / 100;
     return {
       price: price, deposit: deposit, loan: Math.max(0, price - deposit),
-      rate: num(el.rate), term: Math.max(1, num(el.term)),
+      rate: num(el.rate), term: num(el.term),
       g: num(el.growth, true) / 100, disp: num(el.disp) / 100,
       oc: num(el.oc), ocg: num(el.ocg) / 100,
       duty: duty, acq: duty + acqOther, acqOther: acqOther,
       rent1: num(el.rent), ri: num(el.rentinc) / 100, leaseOg: num(el.leaseog), leaseCosts: num(el.leasecosts),
       a: num(el.altret) / 100,
-      years: Math.max(1, Math.round(num(el.years)))
+      years: num(el.years)
     };
   }
 
@@ -1133,7 +1160,82 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
 
   var store = {}, cs = null;
 
+  var LIMITS = {
+    price: [1, 1000000000], deposit: [0, 100], rate: [0, 100], term: [1, 50, true],
+    oc: [0, 1000000000], duty: [0, 1000000000], legal: [0, 1000000000], dd: [0, 1000000000],
+    valn: [0, 1000000000], fincost: [0, 1000000000], othercost: [0, 1000000000],
+    rent: [0, 1000000000], rentinc: [0, 100], leaseog: [0, 1000000000], leasecosts: [0, 1000000000],
+    growth: [-99.99, 100], ocg: [0, 100], altret: [0, 100], years: [1, 50, true], disp: [0, 100]
+  };
+  var body = document.querySelector('.calc-body');
+  var resultStatus = document.getElementById('calc-status');
+  var announcementTimer;
+  function parseEntry(input) {
+    var raw = input.value.trim().replace(/[,$\s]/g, '').replace(/−/g, '-');
+    return /^-?\d+(?:\.\d+)?$/.test(raw) ? Number(raw) : NaN;
+  }
+  Object.keys(LIMITS).forEach(function (id) {
+    var input = el[id], field = input.closest('.field');
+    var error = document.createElement('p');
+    error.id = id + '-error'; error.className = 'calc-field-error'; error.hidden = true;
+    field.appendChild(error);
+    var hint = field.querySelector('.hint');
+    if (hint && !hint.id) hint.id = id + '-hint';
+    input.setAttribute('aria-describedby', [input.getAttribute('aria-describedby'), hint && hint.id, error.id].filter(Boolean).join(' '));
+    input.setAttribute('aria-invalid', 'false');
+  });
+  function validateInputs() {
+    var invalid = [];
+    Object.keys(LIMITS).forEach(function (id) {
+      var input = el[id], range = LIMITS[id], value = parseEntry(input);
+      var valid = Number.isFinite(value) && value >= range[0] && value <= range[1] && (!range[2] || Number.isInteger(value));
+      var error = document.getElementById(id + '-error');
+      input.setAttribute('aria-invalid', valid ? 'false' : 'true');
+      input.closest('.input-shell').classList.toggle('is-invalid', !valid);
+      error.hidden = valid;
+      if (!valid) {
+        error.textContent = 'Enter ' + (range[2] ? 'a whole number' : 'a number') + ' from ' + range[0].toLocaleString('en-AU') + ' to ' + range[1].toLocaleString('en-AU') + '.';
+        invalid.push(input);
+      }
+    });
+    body.classList.toggle('calc-has-errors', invalid.length > 0);
+    document.getElementById('calc-invalid-message').hidden = !invalid.length;
+    return invalid;
+  }
+  function setPressed(group) {
+    group.querySelectorAll('button').forEach(function (button) { button.setAttribute('aria-pressed', button.classList.contains('is-on') ? 'true' : 'false'); });
+  }
+  function formatAmount(input) {
+    var raw = input.value.replace(/,/g, '');
+    if (!/^-?\d+(?:\.\d{0,2})?$/.test(raw)) return;
+    var pos = input.selectionStart, significant = input.value.slice(0, pos).replace(/,/g, '').length;
+    var parts = raw.split('.');
+    var integer = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    input.value = integer + (parts.length > 1 ? '.' + parts[1] : '');
+    var caret = 0, count = 0;
+    while (caret < input.value.length && count < significant) { if (input.value[caret] !== ',') count++; caret++; }
+    input.setSelectionRange(caret, caret);
+  }
+
+
   function calc() {
+    clearTimeout(announcementTimer);
+    setPressed(document.getElementById('repay-seg'));
+    setPressed(document.getElementById('sale-seg'));
+    setPressed(document.getElementById('period-seg'));
+    var priceValue = parseEntry(el.price);
+    if (!dutyEdited && Number.isFinite(priceValue) && priceValue >= 1 && priceValue <= LIMITS.price[1]) el.duty.value = fmt0.format(Math.round(qldDuty(priceValue)));
+    var invalid = validateInputs();
+    if (invalid.length) {
+      store = { valid: false };
+      loanOut.value = '';
+      document.getElementById('r-atyear').textContent = 'Comparison unavailable';
+      resultStatus.textContent = 'Update ' + invalid.length + ' highlighted assumption' + (invalid.length === 1 ? '' : 's') + ' to see your comparison.';
+      return false;
+    }
+    setPressed(document.getElementById('repay-seg'));
+    setPressed(document.getElementById('sale-seg'));
+    setPressed(document.getElementById('period-seg'));
     var p = readInputs();
     loanOut.value = fmt0.format(Math.round(p.loan));
 
@@ -1160,9 +1262,10 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
     for (var y = 1; y <= p.years; y++) {
       if (rows[y].ownPos >= rows[y].leasePos) { cross = y; break; }
     }
+    var reverses = cross !== null && rows.slice(cross + 1, p.years + 1).some(function (row) { return row.ownPos < row.leasePos; });
     document.getElementById('r-cross').textContent = cross
-      ? 'Modelled crossover: year ' + cross
-      : 'No crossover within selected period';
+      ? 'First year owning is ahead or level: year ' + cross + (reverses ? '. Leasing moves ahead again later in this period.' : '.')
+      : 'Owning is not ahead at a year-end within the selected period.';
 
     [5, 10, 15, 20].forEach(function (h) {
       var r = rows[h], a = r.ownPos - r.leasePos;
@@ -1195,10 +1298,13 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
     document.getElementById('sum-growth').textContent =
       'Growth ' + (el.growth.value || '0') + '% · Return ' + (el.altret.value || '0') + '%';
 
-    store = { p: p, years: p.years, ownPos: end.ownPos, leasePos: end.leasePos, adv: adv, ownAhead: ownAhead, cross: cross };
+    store = { valid: true, p: p, years: p.years, ownPos: end.ownPos, leasePos: end.leasePos, adv: adv, ownAhead: ownAhead, cross: cross };
     buildTables(rows, p.years, cross);
     drawChart(rows, p.years, cross);
+    document.getElementById('sum-costs').textContent = 'Initial cash ' + money(p.deposit + p.acq);
+    announcementTimer = setTimeout(function () { resultStatus.textContent = 'At year ' + p.years + ', ' + (ownAhead ? 'owning' : 'leasing') + ' is ahead by ' + money(adv) + '. ' + document.getElementById('r-cross').textContent; }, 450);
     if (window.rcEvents) window.rcEvents.calculatorComplete(p.price > 0 && num(el.rent) > 0 && isFinite(adv));
+    return true;
   }
 
   function leadPill(r) {
@@ -1276,7 +1382,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
     if (cross && cross <= n) {
       var bx = px(cross).toFixed(1);
       parts.push('<line class="be-line" x1="' + bx + '" y1="' + padT + '" x2="' + bx + '" y2="' + (padT + plotH) + '"/>');
-      parts.push('<text class="be-lbl" x="' + bx + '" y="' + (padT + 12) + '" text-anchor="middle">MODELLED CROSSOVER</text>');
+      parts.push('<text class="be-lbl" x="' + bx + '" y="' + (padT + 12) + '" text-anchor="middle">FIRST CROSSOVER</text>');
     }
     parts.push('<path class="line line-lease" d="' + path(leasePts) + '"/>');
     parts.push('<path class="line line-buy" d="' + path(ownPts) + '"/>');
@@ -1330,10 +1436,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
     var input = el[id]; if (!input) return;
     input.addEventListener('input', function () {
       if (id === 'duty') dutyEdited = true;
-      var atEnd = input.selectionStart === input.value.length;
-      var digits = input.value.replace(/[^0-9]/g, '');
-      input.value = digits === '' ? '' : fmt0.format(parseInt(digits, 10));
-      if (atEnd) input.setSelectionRange(input.value.length, input.value.length);
+      formatAmount(input);
       calc();
     });
   });
@@ -1367,7 +1470,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
 
   var periodSeg = document.getElementById('period-seg');
   function syncPeriodSeg() {
-    var v = Math.round(num(el.years));
+    var v = parseEntry(el.years);
     periodSeg.querySelectorAll('button').forEach(function (b) {
       b.classList.toggle('is-on', parseInt(b.getAttribute('data-yrs'), 10) === v);
     });
@@ -1403,6 +1506,11 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
     e.preventDefault();
     if (btn && btn.disabled) return; // in-flight guard: one request at a time
     if (!form.reportValidity()) return;
+    if (!calc()) {
+      var invalidInput = body.querySelector('[aria-invalid="true"]');
+      if (invalidInput) { var closed = invalidInput.closest('details'); if (closed) closed.open = true; invalidInput.focus(); }
+      return;
+    }
     errEl.style.display = 'none';
     btn.disabled = true; btn.textContent = 'Sending…';
     var p = store.p || readInputs();
@@ -1427,7 +1535,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
       total_initial_cash: money(p.deposit + p.acq),
       annual_net_rent: money(p.rent1),
       annual_outgoings: money(p.leaseOg),
-      capital_growth: num(el.growth) + '% p.a.',
+      capital_growth: num(el.growth, true) + '% p.a.',
       alternative_return: num(el.altret) + '% p.a.',
       analysis_period: store.years + ' yrs',
       sale_assumed: assumeSale ? 'Yes' : 'No',
@@ -1473,12 +1581,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
   <script src="rc-attribution.v1.js"></script>
 <script src="rc-events.v3.js"></script>
 <script src="nav.v25.js" defer></script>
-<script>
-/* Live thousand separators for decimal inputs (integer part only; decimals kept) */
-(function(){function rcCaret(el,f,keepCls){var p=el.selectionStart==null?el.value.length:el.selectionStart,b=el.value.slice(0,p).replace(keepCls,'').length,v=f(el.value);if(v===el.value)return;el.value=v;var i=0,c=0;while(i<v.length&&c<b){if(!keepCls.test(v[i]))c++;i++}try{el.setSelectionRange(i,i)}catch(e){}}
-function g(s,signed){var sign=signed&&/^\s*[-−]/.test(s)?'-':'',c=s.replace(/[^0-9.]/g,''),k=c.indexOf('.');if(k>=0)c=c.slice(0,k+1)+c.slice(k+1).replace(/\./g,'');var parts=c.split('.'),n=parts[0].replace(/^0+(?=\d)/,'').replace(/\B(?=(\d{3})+(?!\d))/g,',');return sign+(parts.length>1?n+'.'+parts[1]:n)}
-document.querySelectorAll('input[inputmode="decimal"]:not([readonly])').forEach(function(el){el.addEventListener('input',function(){rcCaret(el,function(v){return g(v,el.id==='growth')},/,/g)})});})();
-</script>
+
 <script src="/discovery-booking.v1.js" defer></script>
 </body>
 </html>
