@@ -1,0 +1,20 @@
+name: Guide publishing checks
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  guide-discovery:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Validate guide discovery metadata
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: python3 scripts/check-guide-publishing.py --changed-from "$BASE_SHA"
