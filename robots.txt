@@ -337,6 +337,9 @@ Allow: /guide-lease-vs-buy$
 Allow: /guide-lease-vs-buy.html$
 Allow: /guide-lease-vs-buy/$
 Allow: /guide-presentation.v1.css$
+Allow: /how-much-does-it-cost-to-buy-commercial-property-queensland$
+Allow: /how-much-does-it-cost-to-buy-commercial-property-queensland.html$
+Allow: /how-much-does-it-cost-to-buy-commercial-property-queensland/$
 Allow: /buying-industrial-strata-unit-brisbane$
 Allow: /buying-industrial-strata-unit-brisbane.html$
 Allow: /buying-industrial-strata-unit-brisbane/$
