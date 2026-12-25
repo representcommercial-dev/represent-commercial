@@ -340,6 +340,9 @@ Allow: /guide-presentation.v1.css$
 Allow: /buying-commercial-property-through-smsf-queensland$
 Allow: /buying-commercial-property-through-smsf-queensland.html$
 Allow: /buying-commercial-property-through-smsf-queensland/$
+Allow: /how-to-negotiate-commercial-property-purchase-brisbane$
+Allow: /how-to-negotiate-commercial-property-purchase-brisbane.html$
+Allow: /how-to-negotiate-commercial-property-purchase-brisbane/$
 Allow: /how-much-does-it-cost-to-buy-commercial-property-queensland$
 Allow: /how-much-does-it-cost-to-buy-commercial-property-queensland.html$
 Allow: /how-much-does-it-cost-to-buy-commercial-property-queensland/$
