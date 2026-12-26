@@ -178,7 +178,14 @@ def main():
             if path + "$" not in exact_allows or not allowed(rules, path):
                 errors.append(f"Guides directory: review exact Allow for public rendering asset {path}")
     cards = Counter(library.guide_cards)
-    featured = Counter(Page((ROOT / "insights.html").read_text(encoding="utf-8")).guide_cards)
+    insights_source = (ROOT / "insights.html").read_text(encoding="utf-8")
+    featured = Counter(Page(insights_source).guide_cards)
+    selected = re.search(r'<div\b[^>]*id="guides"[^>]*>(.*?)(?=<div\b[^>]*id="tools")', insights_source, re.S)
+    selected_cards = Page(selected.group(0)).guide_cards if selected else []
+    if len(selected_cards) != 6 or len(set(selected_cards)) != 6:
+        errors.append("Insights must retain exactly six distinct selected guide cards")
+    if not selected or 'href="/guides"' not in selected.group(0) or "View all guides" not in selected.group(0):
+        errors.append("Insights selected guides require a View all guides directory link")
     if not cards:
         errors.append("No Read guide cards found in Guides directory")
     for path, count in featured.items():
