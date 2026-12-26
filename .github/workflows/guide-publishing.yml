@@ -18,3 +18,5 @@ jobs:
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: python3 scripts/check-guide-publishing.py --changed-from "$BASE_SHA"
+      - name: Validate site identity and sharing images
+        run: python3 scripts/check-sharing-metadata.py
