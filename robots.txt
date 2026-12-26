@@ -95,6 +95,9 @@ User-agent: PerplexityBot
 User-agent: Perplexity-User
 Disallow: /
 Content-Signal: search=yes,ai-input=yes,ai-train=no,use=full
+Allow: /commercial-lease-negotiation-checklist-brisbane$
+Allow: /commercial-lease-negotiation-checklist-brisbane.html$
+Allow: /commercial-lease-negotiation-checklist-brisbane/$
 Disallow: /api$
 Disallow: /api?
 Disallow: /api/
