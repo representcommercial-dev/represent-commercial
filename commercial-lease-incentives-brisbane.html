@@ -517,7 +517,8 @@
 .lease-incentives-guide .incentive-table{display:table;width:100%;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums}
 .lease-incentives-guide .ar .incentive-table[data-columns="3"]{min-width:580px!important;table-layout:fixed!important}
 .lease-incentives-guide .incentive-table :is(th,td){box-sizing:border-box;padding:14px 12px;border:1px solid #ccd9d1;vertical-align:top;text-align:right;font-size:15px!important;line-height:1.6!important}
-.lease-incentives-guide .incentive-table th:first-child{width:44%;text-align:left;font-weight:600}
+.lease-incentives-guide .ar .incentive-table th:first-child{width:44%!important;text-align:left;font-weight:600}
+.lease-incentives-guide .ar .incentive-table[data-columns="3"] :is(th,td):not(:first-child){width:28%!important}
 .lease-incentives-guide .incentive-table thead th{background:var(--green);color:#fff!important;font-weight:700;border-bottom:2px solid var(--gold);text-align:left}
 .lease-incentives-guide .incentive-table thead a{color:#fff}
 .lease-incentives-guide .incentive-table tbody tr:nth-child(even){background:#f4f7f5}
@@ -525,7 +526,8 @@
 .lease-incentives-guide #lease-offer-example tbody tr:nth-last-child(-n+2)>*{font-weight:700;background:#edf4ef;color:#004225}
 .lease-incentives-guide .tr-table-wrap:focus-visible{outline:3px solid #947215;outline-offset:4px}
 @media(max-width:550px){.lease-incentives-guide .incentive-table :is(th,td){padding:12px 10px}.lease-incentives-guide .incentive-table[data-columns="2"] th:first-child{width:58%}}
-@media print{.lease-incentives-guide .ar-wrap{display:block}.lease-incentives-guide .incentive-table{min-width:0!important}.lease-incentives-guide .incentive-table thead th{background:#fff!important;color:#000!important}.lease-incentives-guide tr{break-inside:avoid}}
+@media print{.lease-incentives-guide .ar-wrap{display:block}.lease-incentives-guide .incentive-table{min-width:0!important}.lease-incentives-guide .ar .incentive-table[data-columns="3"] :is(th,td):not(:first-child){width:28%!important}
+.lease-incentives-guide .incentive-table thead th{background:#fff!important;color:#000!important}.lease-incentives-guide tr{break-inside:avoid}}
 </style>
 </head>
 <body>
