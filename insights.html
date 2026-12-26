@@ -241,6 +241,20 @@
 /* Scoped supporting-text and placeholder contrast corrections. */
 #main-content > section:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1){color:#CBD7CF !important;}
 </style>
+<style id="insights-guide-subjects">
+/* Guide subject controls reuse the FAQ filter treatment. */
+.kc-guide-tools{margin:0 0 26px}
+.kc-guide-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0;padding:0;border:0;min-width:0;min-inline-size:0;max-width:100%}
+.kc-guide-filters legend{font-family:var(--f-body);font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-ink);margin:0 0 12px;padding:0}
+.kc-guide-filter{min-width:0;min-height:48px;padding:10px 16px;font-family:var(--f-body);font-size:14px;font-weight:600;line-height:1.2;color:var(--green);background:#fff;border:1px solid rgba(0,66,37,.28);border-radius:999px;cursor:pointer;text-align:center;white-space:normal}
+.kc-guide-filter:hover{border-color:var(--green)}
+.kc-guide-filter[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+.kc-guide-filter:focus-visible{outline:3px solid var(--gold-ink);outline-offset:2px}
+.kc-guide-count{font-family:var(--f-body);font-size:14px;line-height:1.5;color:#3E4A44;margin:16px 0 0}
+#guide-results>.kc-card[hidden],#calculator-results>.kc-card[hidden]{display:none!important}
+@media(max-width:760px){.kc-guide-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.kc-guide-filter{padding:10px 12px;font-size:13px}}
+@media print{.kc-guide-tools{display:none!important}#guide-results>.kc-card[hidden],#calculator-results>.kc-card[hidden]{display:flex!important}}
+</style>
 </head>
 <body>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1090298970505526&amp;ev=PageView&amp;noscript=1" alt="" /></noscript>
@@ -307,63 +321,69 @@
         <div class="kc-head">
           <div>
             <h2>Guides</h2>
-            <p>Longer-form guidance for renewing or relocating, buying business premises and comparing leasing with buying, plus guides for owners who already hold commercial property.</p>
+            <p>Practical guidance for renewing or relocating, buying business premises and comparing leasing with buying.</p>
           </div>
         </div>
-        <div class="kc-grid">
-<a class="kc-card" href="/buying-commercial-property-through-smsf-queensland"><div class="kc-kicker">Buying business premises</div><h3>Buying your business premises through an SMSF</h3><p>Understand SMSF commercial property acquisition, the August 2026 borrowing changes, related-party leases, purchase costs, liquidity and property due diligence.</p><span class="kc-open">Read guide <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></a>
-<a class="kc-card" href="/how-to-negotiate-commercial-property-purchase-brisbane"><div class="kc-kicker">Buying Commercial Premises</div><h3>How to negotiate the purchase of commercial property in Brisbane</h3><p>Assess the asking price, compare purchase terms and negotiate an acquisition for business premises you have already identified.</p><span class="kc-open">Read guide <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></a>
-<a class="kc-card" href="/how-much-does-it-cost-to-buy-commercial-property-queensland"><div class="kc-kicker">Buying business premises</div><h3>How much does it cost to buy commercial premises in Queensland?</h3><p>Compare purchase costs, transfer duty, GST, commercial finance and working capital requirements using a worked $1 million property purchase example.</p><span class="kc-open">Read guide <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></a>
-<a class="kc-card" href="/buying-industrial-strata-unit-brisbane"><div class="kc-kicker">Industrial property</div><h3>Buying an industrial strata unit in Brisbane</h3><p>A practical guide to body corporate costs, parking rights, mezzanine approvals, warehouse functionality and industrial property purchase due diligence.</p><span class="kc-open">Read guide <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></a>
-<a class="kc-card" href="/buy-warehouse-trade-business-brisbane"><div class="kc-kicker">Buying trade premises</div><h3>Is it time for your trade business to buy its premises?</h3><p>Compare buying and leasing a warehouse, with practical checks for established trade businesses in Brisbane and SEQ.</p><span class="kc-open">Read guide <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></a>
-<a class="kc-card" href="/how-to-expand-your-restaurant-brand-brisbane-south-east-queensland"><div class="kc-kicker">Hospitality / Tenant representation</div><h3>How to expand your restaurant, café or food business into Brisbane and South East Queensland</h3><p>Plan locations, kitchen infrastructure, occupancy costs and lease terms for your restaurant, café, bakery or takeaway expansion.</p><span class="kc-open">Read guide <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></a>
-<a class="kc-card" href="/how-much-does-a-commercial-buyers-agent-cost-brisbane"><div class="kc-kicker">Buying commercial premises</div><h3>How much does a commercial buyer’s agent cost in Brisbane?</h3><p>Compare fees at seven purchase prices and see when a full search is worthwhile.</p><span class="kc-open">Read guide <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></a>
-<a class="kc-card" href="/how-far-before-my-commercial-lease-expires-should-i-start-looking"><div class="kc-kicker">Commercial leasing / Lease expiry</div><h3>How far before my commercial lease expires should I start looking?</h3><p>See how timing changes your options to renew, relocate or buy, with a lease-expiry timeline and worked rent comparison.</p><span class="kc-open">Read guide <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></a>
-<a class="kc-card" href="/how-to-negotiate-a-warehouse-lease-in-brisbane"><div class="kc-kicker">Industrial leasing / Tenant representation</div><h3>How to negotiate a warehouse lease in Brisbane</h3><p>Assess rental evidence, warehouse suitability, landlord works and the full lease package, with a worked three-year comparison.</p><span class="kc-open">Read guide <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></a>
-<a class="kc-card" href="/how-to-negotiate-a-commercial-lease-fit-out-contribution"><div class="kc-kicker">Tenant Representation</div><h3>How to negotiate a commercial lease fit-out contribution</h3><p>Understand how landlord fit-out contributions work, how they affect your upfront capital requirements and what to consider before committing to a commercial lease.</p><span class="kc-open">Read guide <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></a>
-<a class="kc-card" href="/how-to-negotiate-a-rent-free-period-commercial-lease"><div class="kc-kicker">Commercial leasing guide</div><h3>How to negotiate a rent-free period on a commercial lease</h3><p>Assess rent-free incentives, fit-out access, cash-flow timing, outgoings and the commercial terms of your proposed lease.</p><span class="kc-open">Read guide <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></a>
-<a class="kc-card" href="/commercial-lease-incentives-brisbane"><div class="kc-kicker">Commercial leasing guide</div><h3>Commercial lease incentives in Brisbane</h3><p>Understand rent-free periods, fit-out contributions, Brisbane market benchmarks and how incentives affect the commercial cost of leasing.</p><span class="kc-open">Read guide <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></a>
-<a class="kc-card" href="/commercial-lease-negotiation-checklist-brisbane"><div class="kc-kicker">Commercial leasing guide</div><h3>Commercial lease negotiation checklist</h3><p>24 commercial considerations to review before committing to a new lease or renewing your business premises.</p><span class="kc-open">Read guide <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></a>
-<a class="kc-card" href="/how-to-compare-commercial-lease-offers"><div class="kc-kicker">Commercial leasing guide</div><h3>How to compare commercial lease offers</h3><p>Compare rent, incentives, fit-out and commercial risks with a worked five-year occupancy-cost example.</p><span class="kc-open">Read guide <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></a>
-<a class="kc-card" href="/how-to-lease-a-small-office-in-brisbane"><div class="kc-kicker">Commercial leasing guide</div><h3>How to lease a small office in Brisbane</h3><p>Compare locations, fitted offices, occupancy costs and lease terms for offices under 200 m².</p><span class="kc-open">Read guide <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></a>
-<a class="kc-card" href="/how-do-i-find-commercial-premises-for-my-business-in-brisbane"><div class="kc-kicker">Commercial leasing guide</div><h3>How do I find commercial premises for my business in Brisbane?</h3><p>See how location, fit-out and negotiation can change which property makes sense for your business.</p><span class="kc-open">Read guide <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></a>
-<a class="kc-card" href="/who-can-negotiate-a-commercial-lease-on-my-behalf"><div class="kc-kicker">Commercial leasing guide</div><h3>Who can negotiate a commercial lease on my behalf?</h3><p>Decide when to call a tenant representative or solicitor and compare two warehouse lease offers.</p><span class="kc-open">Read guide <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></a>
-<a class="kc-card" href="/how-much-does-a-commercial-tenant-representative-cost-brisbane"><div class="kc-kicker">Commercial leasing guide</div><h3>How much does a commercial tenant representative cost in Brisbane?</h3><p>Compare fee structures, renewal and search scopes, with a hypothetical five-year rental example.</p><span class="kc-open">Read guide <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></a>
-<a class="kc-card" href="/how-to-calculate-commercial-rent"><div class="kc-kicker">Guide</div><h3>How to calculate commercial rent</h3><p>Annual and monthly rent, outgoings, GST, reviews and incentives, with worked examples for business premises.</p><span class="kc-open">Read guide <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></a>
+        <div class="kc-guide-tools" id="guide-subject-tools" hidden>
+          <fieldset class="kc-guide-filters"><legend>Choose a guide subject</legend>
+            <button type="button" class="kc-guide-filter" data-guide-filter="all" aria-controls="guide-results" aria-pressed="true">All guides</button>
+            <button type="button" class="kc-guide-filter" data-guide-filter="tenant-representation" aria-controls="guide-results" aria-pressed="false">Tenant representation</button>
+            <button type="button" class="kc-guide-filter" data-guide-filter="commercial-leasing" aria-controls="guide-results" aria-pressed="false">Commercial leasing</button>
+            <button type="button" class="kc-guide-filter" data-guide-filter="lease-renewals" aria-controls="guide-results" aria-pressed="false">Lease renewals</button>
+            <button type="button" class="kc-guide-filter" data-guide-filter="buying-business-premises" aria-controls="guide-results" aria-pressed="false">Buying business premises</button>
+            <button type="button" class="kc-guide-filter" data-guide-filter="lease-versus-buy" aria-controls="guide-results" aria-pressed="false">Lease versus buy</button>
+          </fieldset>
+          <p class="kc-guide-count" id="guide-subject-count" role="status" aria-live="polite" aria-atomic="true"></p>
+        </div>
+        <div class="kc-grid" id="guide-results">
+<a class="kc-card" href="/buying-commercial-property-through-smsf-queensland" data-guide-subject="buying-business-premises"><div class="kc-kicker">Buying business premises</div><h3>Buying your business premises through an SMSF</h3><p>Understand SMSF commercial property acquisition, the August 2026 borrowing changes, related-party leases, purchase costs, liquidity and property due diligence.</p><span class="kc-open">Read guide <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></a>
+<a class="kc-card" href="/how-to-negotiate-commercial-property-purchase-brisbane" data-guide-subject="buying-business-premises"><div class="kc-kicker">Buying business premises</div><h3>How to negotiate the purchase of commercial property in Brisbane</h3><p>Assess the asking price, compare purchase terms and negotiate an acquisition for business premises you have already identified.</p><span class="kc-open">Read guide <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></a>
+<a class="kc-card" href="/how-much-does-it-cost-to-buy-commercial-property-queensland" data-guide-subject="buying-business-premises"><div class="kc-kicker">Buying business premises</div><h3>How much does it cost to buy commercial premises in Queensland?</h3><p>Compare purchase costs, transfer duty, GST, commercial finance and working capital requirements using a worked $1 million property purchase example.</p><span class="kc-open">Read guide <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></a>
+<a class="kc-card" href="/buying-industrial-strata-unit-brisbane" data-guide-subject="buying-business-premises"><div class="kc-kicker">Buying business premises</div><h3>Buying an industrial strata unit in Brisbane</h3><p>A practical guide to body corporate costs, parking rights, mezzanine approvals, warehouse functionality and industrial property purchase due diligence.</p><span class="kc-open">Read guide <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></a>
+<a class="kc-card" href="/buy-warehouse-trade-business-brisbane" data-guide-subject="buying-business-premises"><div class="kc-kicker">Buying business premises</div><h3>Is it time for your trade business to buy its premises?</h3><p>Compare buying and leasing a warehouse, with practical checks for established trade businesses in Brisbane and SEQ.</p><span class="kc-open">Read guide <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></a>
+<a class="kc-card" href="/how-to-expand-your-restaurant-brand-brisbane-south-east-queensland" data-guide-subject="commercial-leasing"><div class="kc-kicker">Commercial leasing</div><h3>How to expand your restaurant, café or food business into Brisbane and South East Queensland</h3><p>Plan locations, kitchen infrastructure, occupancy costs and lease terms for your restaurant, café, bakery or takeaway expansion.</p><span class="kc-open">Read guide <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></a>
+<a class="kc-card" href="/how-much-does-a-commercial-buyers-agent-cost-brisbane" data-guide-subject="buying-business-premises"><div class="kc-kicker">Buying business premises</div><h3>How much does a commercial buyer’s agent cost in Brisbane?</h3><p>Compare fees at seven purchase prices and see when a full search is worthwhile.</p><span class="kc-open">Read guide <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></a>
+<a class="kc-card" href="/how-far-before-my-commercial-lease-expires-should-i-start-looking" data-guide-subject="lease-renewals"><div class="kc-kicker">Lease renewals</div><h3>How far before my commercial lease expires should I start looking?</h3><p>See how timing changes your options to renew, relocate or buy, with a lease-expiry timeline and worked rent comparison.</p><span class="kc-open">Read guide <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></a>
+<a class="kc-card" href="/how-to-negotiate-a-warehouse-lease-in-brisbane" data-guide-subject="commercial-leasing"><div class="kc-kicker">Commercial leasing</div><h3>How to negotiate a warehouse lease in Brisbane</h3><p>Assess rental evidence, warehouse suitability, landlord works and the full lease package, with a worked three-year comparison.</p><span class="kc-open">Read guide <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></a>
+<a class="kc-card" href="/how-to-negotiate-a-commercial-lease-fit-out-contribution" data-guide-subject="commercial-leasing"><div class="kc-kicker">Commercial leasing</div><h3>How to negotiate a commercial lease fit-out contribution</h3><p>Understand how landlord fit-out contributions work, how they affect your upfront capital requirements and what to consider before committing to a commercial lease.</p><span class="kc-open">Read guide <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></a>
+<a class="kc-card" href="/how-to-negotiate-a-rent-free-period-commercial-lease" data-guide-subject="commercial-leasing"><div class="kc-kicker">Commercial leasing</div><h3>How to negotiate a rent-free period on a commercial lease</h3><p>Assess rent-free incentives, fit-out access, cash-flow timing, outgoings and the commercial terms of your proposed lease.</p><span class="kc-open">Read guide <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></a>
+<a class="kc-card" href="/commercial-lease-incentives-brisbane" data-guide-subject="commercial-leasing"><div class="kc-kicker">Commercial leasing</div><h3>Commercial lease incentives in Brisbane</h3><p>Understand rent-free periods, fit-out contributions, Brisbane market benchmarks and how incentives affect the commercial cost of leasing.</p><span class="kc-open">Read guide <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></a>
+<a class="kc-card" href="/commercial-lease-negotiation-checklist-brisbane" data-guide-subject="commercial-leasing"><div class="kc-kicker">Commercial leasing</div><h3>Commercial lease negotiation checklist</h3><p>24 commercial considerations to review before committing to a new lease or renewing your business premises.</p><span class="kc-open">Read guide <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></a>
+<a class="kc-card" href="/how-to-compare-commercial-lease-offers" data-guide-subject="commercial-leasing"><div class="kc-kicker">Commercial leasing</div><h3>How to compare commercial lease offers</h3><p>Compare rent, incentives, fit-out and commercial risks with a worked five-year occupancy-cost example.</p><span class="kc-open">Read guide <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></a>
+<a class="kc-card" href="/how-to-lease-a-small-office-in-brisbane" data-guide-subject="commercial-leasing"><div class="kc-kicker">Commercial leasing</div><h3>How to lease a small office in Brisbane</h3><p>Compare locations, fitted offices, occupancy costs and lease terms for offices under 200 m².</p><span class="kc-open">Read guide <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></a>
+<a class="kc-card" href="/how-do-i-find-commercial-premises-for-my-business-in-brisbane" data-guide-subject="commercial-leasing"><div class="kc-kicker">Commercial leasing</div><h3>How do I find commercial premises for my business in Brisbane?</h3><p>See how location, fit-out and negotiation can change which property makes sense for your business.</p><span class="kc-open">Read guide <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></a>
+<a class="kc-card" href="/who-can-negotiate-a-commercial-lease-on-my-behalf" data-guide-subject="tenant-representation"><div class="kc-kicker">Tenant representation</div><h3>Who can negotiate a commercial lease on my behalf?</h3><p>Decide when to call a tenant representative or solicitor and compare two warehouse lease offers.</p><span class="kc-open">Read guide <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></a>
+<a class="kc-card" href="/how-much-does-a-commercial-tenant-representative-cost-brisbane" data-guide-subject="tenant-representation"><div class="kc-kicker">Tenant representation</div><h3>How much does a commercial tenant representative cost in Brisbane?</h3><p>Compare fee structures, renewal and search scopes, with a hypothetical five-year rental example.</p><span class="kc-open">Read guide <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></a>
+<a class="kc-card" href="/how-to-calculate-commercial-rent" data-guide-subject="commercial-leasing"><div class="kc-kicker">Commercial leasing</div><h3>How to calculate commercial rent</h3><p>Annual and monthly rent, outgoings, GST, reviews and incentives, with worked examples for business premises.</p><span class="kc-open">Read guide <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></a>
 
-        <a class="kc-card" href="/renew-or-relocate-commercial-premises-brisbane">
-          <div class="kc-kicker">Guide</div>
+        <a class="kc-card" href="/renew-or-relocate-commercial-premises-brisbane" data-guide-subject="lease-renewals">
+          <div class="kc-kicker">Lease renewals</div>
           <h3>How to negotiate a commercial lease renewal</h3>
           <p>Check option dates, assess market rent, compare incentives and whole-of-term costs, and decide whether to renew, relocate or buy.</p>
           <span class="kc-open">Read guide <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
         </a>
-        <a class="kc-card" href="/commercial-lease-make-good-negotiation-brisbane">
-          <div class="kc-kicker">Guide</div>
+        <a class="kc-card" href="/commercial-lease-make-good-negotiation-brisbane" data-guide-subject="commercial-leasing">
+          <div class="kc-kicker">Commercial leasing</div>
           <h3>Make-good negotiation</h3>
           <p>Understanding the obligation, condition records, scopes and costs, timing and handover.</p>
           <span class="kc-open">Read guide <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
         </a>
-        <a class="kc-card" href="/how-to-avoid-buying-the-wrong-commercial-property">
-          <div class="kc-kicker">Guide</div>
+        <a class="kc-card" href="/how-to-avoid-buying-the-wrong-commercial-property" data-guide-subject="buying-business-premises">
+          <div class="kc-kicker">Buying business premises</div>
           <h3>How do I avoid buying the wrong business premises?</h3>
           <p>Operational fit, access, power, planning, flood, strata, fit-out costs and future flexibility.</p>
           <span class="kc-open">Read guide <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
         </a>
-        <a class="kc-card" href="/guide-lease-vs-buy">
-          <div class="kc-kicker">Guide</div>
+        <a class="kc-card" href="/guide-lease-vs-buy" data-guide-subject="lease-versus-buy">
+          <div class="kc-kicker">Lease versus buy</div>
           <h3>Lease vs buy for the owner-occupier</h3>
           <p>The real cost comparison beyond the mortgage: equity, outgoings, capital works and freed capital.</p>
           <span class="kc-open">Read guide <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
         </a>
-        <a class="kc-card" href="/2027-cgt-changes-commercial-property">
-          <div class="kc-kicker">Owner guide</div>
-          <h3>2027 CGT changes: sell, hold or improve?</h3>
-          <p>For owners who already hold commercial property: the 1 July 2027 transition, valuation timing and what to check first.</p>
-          <span class="kc-open">Read guide <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
-        </a>
-        <a class="kc-card" href="/how-to-choose-commercial-tenant-representative"><div class="kc-kicker">Guide</div><h3>How to choose a commercial tenant representative</h3><p>Compare independence, experience, scope and fees, with an appointment checklist and a worked five-year lease example.</p><span class="kc-open">Read guide <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></a>
-<a class="kc-card" href="/what-does-a-commercial-buyers-agent-do"><div class="kc-kicker">Guide</div><h3>What does a commercial buyer’s agent do?</h3><p>Understand buyer representation, property assessment, fees and appointments, with a checklist for businesses buying their premises.</p><span class="kc-open">Read guide <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></a>
-<a class="kc-card" href="/can-i-buy-the-building-my-business-rents"><div class="kc-kicker">Guide</div><h3>Buying the building your business rents with Represent Commercial</h3><p>How Nick can assess the premises, approach the owner and negotiate the purchase on your behalf.</p><span class="kc-open">Read guide <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></a>
+
+        <a class="kc-card" href="/how-to-choose-commercial-tenant-representative" data-guide-subject="tenant-representation"><div class="kc-kicker">Tenant representation</div><h3>How to choose a commercial tenant representative</h3><p>Compare independence, experience, scope and fees, with an appointment checklist and a worked five-year lease example.</p><span class="kc-open">Read guide <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></a>
+<a class="kc-card" href="/what-does-a-commercial-buyers-agent-do" data-guide-subject="buying-business-premises"><div class="kc-kicker">Buying business premises</div><h3>What does a commercial buyer’s agent do?</h3><p>Understand buyer representation, property assessment, fees and appointments, with a checklist for businesses buying their premises.</p><span class="kc-open">Read guide <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></a>
+<a class="kc-card" href="/can-i-buy-the-building-my-business-rents" data-guide-subject="buying-business-premises"><div class="kc-kicker">Buying business premises</div><h3>Buying the building your business rents with Represent Commercial</h3><p>How Nick can assess the premises, approach the owner and negotiate the purchase on your behalf.</p><span class="kc-open">Read guide <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></a>
 </div>
       </div>
 
@@ -375,39 +395,49 @@
             <p>Compare renewal against relocation, effective rents and occupancy costs, and test rent reviews, lease-versus-buy assumptions and the cash required for an SMSF premises purchase.</p>
           </div>
         </div>
-        <div class="kc-grid">
-        <a class="kc-card" href="/renewal-vs-relocation">
-          <div class="kc-kicker">Calculator</div>
+        <div class="kc-guide-tools" id="calculator-subject-tools" hidden>
+          <fieldset class="kc-guide-filters"><legend>Choose a calculator subject</legend>
+            <button type="button" class="kc-guide-filter" data-calculator-filter="all" aria-controls="calculator-results" aria-pressed="true">All calculators</button>
+            <button type="button" class="kc-guide-filter" data-calculator-filter="commercial-leasing" aria-controls="calculator-results" aria-pressed="false">Commercial leasing</button>
+            <button type="button" class="kc-guide-filter" data-calculator-filter="lease-renewals" aria-controls="calculator-results" aria-pressed="false">Lease renewals</button>
+            <button type="button" class="kc-guide-filter" data-calculator-filter="buying-business-premises" aria-controls="calculator-results" aria-pressed="false">Buying business premises</button>
+            <button type="button" class="kc-guide-filter" data-calculator-filter="lease-versus-buy" aria-controls="calculator-results" aria-pressed="false">Lease versus buy</button>
+          </fieldset>
+          <p class="kc-guide-count" id="calculator-subject-count" role="status" aria-live="polite" aria-atomic="true"></p>
+        </div>
+        <div class="kc-grid" id="calculator-results">
+        <a class="kc-card" href="/renewal-vs-relocation" data-calculator-subject="lease-renewals">
+          <div class="kc-kicker">Lease renewals</div>
           <h3>Lease renewal vs relocation</h3>
           <p>The total cost of staying against moving, including fitout, make-good and overlap rent, with the break-even rent.</p>
           <span class="kc-open">Open tool <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
         </a>
-        <a class="kc-card" href="/effective-rent">
-          <div class="kc-kicker">Calculator</div>
+        <a class="kc-card" href="/effective-rent" data-calculator-subject="commercial-leasing">
+          <div class="kc-kicker">Commercial leasing</div>
           <h3>Lease incentives and effective rent</h3>
           <p>Convert a face rent and incentive package into one comparable effective rent.</p>
           <span class="kc-open">Open tool <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
         </a>
-        <a class="kc-card" href="/occupancy-cost">
-          <div class="kc-kicker">Calculator</div>
+        <a class="kc-card" href="/occupancy-cost" data-calculator-subject="commercial-leasing">
+          <div class="kc-kicker">Commercial leasing</div>
           <h3>Occupancy cost comparison</h3>
           <p>Compare up to three premises on one basis, net of incentives and fitout, per m&sup2; and per person.</p>
           <span class="kc-open">Open tool <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
         </a>
-        <a class="kc-card" href="/rent-review">
-          <div class="kc-kicker">Calculator</div>
+        <a class="kc-card" href="/rent-review" data-calculator-subject="commercial-leasing">
+          <div class="kc-kicker">Commercial leasing</div>
           <h3>Rent review calculator</h3>
           <p>Project a fixed, CPI or greater-of review year by year across the lease term.</p>
           <span class="kc-open">Open tool <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
         </a>
-        <a class="kc-card" href="/lease-vs-buy">
-          <div class="kc-kicker">Calculator</div>
+        <a class="kc-card" href="/lease-vs-buy" data-calculator-subject="lease-versus-buy">
+          <div class="kc-kicker">Lease versus buy</div>
           <h3>Lease vs Buy Calculator</h3>
           <p>Compare the indicative costs of leasing or buying your business premises.</p>
           <span class="kc-open">Open tool <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
         </a>
-        <a class="kc-card" href="/smsf-commercial-property-calculator">
-          <div class="kc-kicker">Calculator</div>
+        <a class="kc-card" href="/smsf-commercial-property-calculator" data-calculator-subject="buying-business-premises">
+          <div class="kc-kicker">Buying business premises</div>
           <h3>SMSF business premises calculator</h3>
           <p>Estimate the cash an SMSF would need for a Queensland purchase and test cash flow under different assumptions.</p>
           <span class="kc-open">Open tool <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
@@ -453,62 +483,68 @@
           <a href="/property-owners-investors">Owner and investor services →</a>
         </div>
         <div class="kc-grid">
+<a class="kc-card" href="/2027-cgt-changes-commercial-property" data-guide-subject="property-ownership">
+          <div class="kc-kicker">Property ownership</div>
+          <h3>2027 CGT changes: sell, hold or improve?</h3>
+          <p>For owners who already hold commercial property: the 1 July 2027 transition, valuation timing and what to check first.</p>
+          <span class="kc-open">Read guide <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
+        </a>
         <a class="kc-card" href="/commercial-property-investor-school">
           <div class="kc-kicker">Course</div>
           <h3>Commercial Property Investor School</h3>
           <p>Free interactive lessons for commercial property investors: yield and value, value-add, leasing and vacancy, refinancing and downside cash flow.</p>
           <span class="kc-open">Open course <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
         </a>
-        <a class="kc-card" href="/commercial-property-management-fees-reddit">
-          <div class="kc-kicker">Owner guide</div>
+        <a class="kc-card" href="/commercial-property-management-fees-reddit" data-guide-subject="property-ownership">
+          <div class="kc-kicker">Property ownership</div>
           <h3>Commercial property management fees</h3>
           <p>What Australian forum discussions reveal, and how to compare fee bases, inclusions and separate charges.</p>
           <span class="kc-open">Read guide <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
         </a>
-        <a class="kc-card" href="/changing-commercial-property-managers-brisbane">
-          <div class="kc-kicker">Owner guide</div>
+        <a class="kc-card" href="/changing-commercial-property-managers-brisbane" data-guide-subject="property-ownership">
+          <div class="kc-kicker">Property ownership</div>
           <h3>How to change commercial property managers in Brisbane</h3>
           <p>What to check in the appointment, what must transfer and how to plan the handover.</p>
           <span class="kc-open">Read guide <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
         </a>
-        <a class="kc-card" href="/why-commercial-property-not-leasing">
-          <div class="kc-kicker">Owner guide</div>
+        <a class="kc-card" href="/why-commercial-property-not-leasing" data-guide-subject="property-ownership">
+          <div class="kc-kicker">Property ownership</div>
           <h3>Why is my commercial property not leasing?</h3>
           <p>Demand, asking rent, competing stock, presentation, enquiries and inspections.</p>
           <span class="kc-open">Read guide <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
         </a>
-        <a class="kc-card" href="/acquisition-yield">
-          <div class="kc-kicker">Owner calculator</div>
+        <a class="kc-card" href="/acquisition-yield" data-calculator-subject="investment-returns">
+          <div class="kc-kicker">Investment returns</div>
           <h3>Acquisition cost and yield</h3>
           <p>Build the full cost of a commercial acquisition, including duty, due diligence and finance, then test yield on cost, cash on cash return and sensitivity.</p>
           <span class="kc-open">Open tool <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
         </a>
-        <a class="kc-card" href="/yield-value">
-          <div class="kc-kicker">Owner calculator</div>
+        <a class="kc-card" href="/yield-value" data-calculator-subject="investment-returns">
+          <div class="kc-kicker">Investment returns</div>
           <h3>Net yield and property value</h3>
           <p>Work out the net yield a commercial property earns at a given price, or capitalise net income at a market yield to estimate value.</p>
           <span class="kc-open">Open tool <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
         </a>
-        <a class="kc-card" href="/wale-calculator">
-          <div class="kc-kicker">Owner calculator</div>
+        <a class="kc-card" href="/wale-calculator" data-calculator-subject="lease-income">
+          <div class="kc-kicker">Lease income</div>
           <h3>WALE calculator</h3>
           <p>Calculate weighted average lease expiry by income from your tenancy schedule, with an income expiry profile.</p>
           <span class="kc-open">Open tool <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
         </a>
-        <a class="kc-card" href="/vacancy-vs-rent-reduction">
-          <div class="kc-kicker">Owner calculator</div>
+        <a class="kc-card" href="/vacancy-vs-rent-reduction" data-calculator-subject="lease-income">
+          <div class="kc-kicker">Lease income</div>
           <h3>Vacancy vs rent reduction</h3>
           <p>Test whether holding out for a target rent through vacancy beats accepting a lower rent now, with break-even vacancy and break-even rent.</p>
           <span class="kc-open">Open tool <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
         </a>
-        <a class="kc-card" href="/management-estimator">
-          <div class="kc-kicker">Owner calculator</div>
+        <a class="kc-card" href="/management-estimator" data-calculator-subject="property-management">
+          <div class="kc-kicker">Property management</div>
           <h3>Management Value Estimator</h3>
           <p>See what active commercial management could recover on your portfolio, against the fee to do it.</p>
           <span class="kc-open">Open tool <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
         </a>
-        <a class="kc-card" href="/rental-reversion">
-          <div class="kc-kicker">Owner calculator</div>
+        <a class="kc-card" href="/rental-reversion" data-calculator-subject="lease-income">
+          <div class="kc-kicker">Lease income</div>
           <h3>Rental reversion and value uplift</h3>
           <p>Measure how far a passing rent sits below market and what capturing the reversion is worth in value at a given yield.</p>
           <span class="kc-open">Open tool <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
@@ -672,5 +708,36 @@
   <script src="rc-attribution.v1.js"></script>
 <script src="rc-events.v3.js"></script>
 <script src="nav.v25.js" defer></script>
+<script id="insights-guide-subjects-script">
+(function () {
+  function initSubjectFilter(kind, noun) {
+    var tools = document.getElementById(kind + '-subject-tools');
+    var results = document.getElementById(kind + '-results');
+    var count = document.getElementById(kind + '-subject-count');
+    if (!tools || !results || !count) return;
+    var filterAttribute = 'data-' + kind + '-filter';
+    var subjectAttribute = 'data-' + kind + '-subject';
+    var buttons = Array.prototype.slice.call(tools.querySelectorAll('[' + filterAttribute + ']'));
+    var cards = Array.prototype.slice.call(results.querySelectorAll('[' + subjectAttribute + ']'));
+    if (!buttons.length || !cards.length) return;
+    function showSubject(button) {
+      var subject = button.getAttribute(filterAttribute);
+      var visible = 0;
+      cards.forEach(function (card) {
+        var show = subject === 'all' || card.getAttribute(subjectAttribute) === subject;
+        card.hidden = !show;
+        if (show) visible++;
+      });
+      buttons.forEach(function (item) { item.setAttribute('aria-pressed', item === button ? 'true' : 'false'); });
+      count.textContent = subject === 'all' ? 'Showing all ' + cards.length + ' ' + noun + 's.' : 'Showing ' + visible + ' ' + noun + (visible === 1 ? '' : 's') + ' in ' + button.textContent.toLowerCase() + '.';
+    }
+    buttons.forEach(function (button) { button.addEventListener('click', function () { showSubject(button); }); });
+    showSubject(buttons[0]);
+    tools.hidden = false;
+  }
+  initSubjectFilter('guide', 'guide');
+  initSubjectFilter('calculator', 'calculator');
+})();
+</script>
 </body>
 </html>

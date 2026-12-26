@@ -63,3 +63,13 @@ Nick's direction: all guides must keep the same approved look and feel. Use the 
 - Compare each new or substantially revised guide beside an existing approved guide at desktop and mobile sizes before handing it back. Check headline scale and wrapping, introduction/byline, section rhythm, table legibility, FAQ and both applicable enquiry/booking placements. Report the comparison once with the normal bounded review; do not start a separate review loop.
 
 This is the default for future guides and revisions. Topic-specific content may vary; the editorial design should remain recognisably consistent. Preserve form, privacy, accessibility, routing and measurement safeguards.
+
+## Insights guide subjects
+
+Give every Insights guide card a concise subject label rather than a generic “Guide” label. Retain “Read guide” as the action and preserve the article title, description and canonical destination.
+
+Use the existing subject selector in the Guides section: Tenant representation (adviser selection, scope and fees), Commercial leasing (premises search, lease terms, costs and incentives), Lease renewals (renewal decisions and expiry timing), Buying business premises (owner-occupier acquisition) and Lease versus buy. Assign one primary subject through the card's matching `data-guide-subject` value. Keep owner-only resources under Property owners and investors with the Property ownership label.
+
+Reuse the FAQ-style buttons, selected state, keyboard focus and result count. Filters are a convenience: deliver every card and canonical link in HTML, show all by default and keep the full list usable without JavaScript. Do not add filter tracking, storage, internal UTMs or duplicate cards. Confirm category results and reset-to-all on desktop and mobile after adding a guide.
+
+Apply the same subject-label and progressive-filter pattern to Insights calculator cards. Keep “Open tool” as the action. The business-premises calculator selector uses Commercial leasing, Lease renewals, Buying business premises and Lease versus buy, with a matching `data-calculator-subject` value. Keep owner/investor calculators in their existing section with Investment returns, Lease income or Property management labels. Guide and calculator selectors operate independently; preserve all calculator files, assumptions, results, forms, attribution and indexing settings.
