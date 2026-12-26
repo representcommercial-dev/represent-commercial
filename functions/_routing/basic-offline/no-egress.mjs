@@ -1,0 +1,1 @@
+import {writeFileSync} from 'node:fs';const attempts=[];globalThis.fetch=async input=>{attempts.push(String(input?.url||input));throw Error('UNMOCKED_NETWORK_BLOCKED')};process.on('exit',()=>{writeFileSync(new URL('./egress-audit/'+process.pid+'.json',import.meta.url),JSON.stringify({attempts}));if(attempts.length)process.exitCode=1});

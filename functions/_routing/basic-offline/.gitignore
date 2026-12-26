@@ -1,0 +1,11 @@
+node_modules/
+tools/node_modules/
+.wrangler/
+*.log
+*.bundle.mjs
+*.sqlite*
+local-d1*/
+test-build/
+dist/
+egree-audit/
+egress-audit/

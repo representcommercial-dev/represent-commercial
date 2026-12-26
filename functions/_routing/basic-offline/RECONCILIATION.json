@@ -1,0 +1,20 @@
+{
+  "registrySources": 47,
+  "htmlEnquiryForms": 45,
+  "guideForms": 17,
+  "dynamicSources": 2,
+  "manualSources": [
+    "/refer-a-client#intro-form",
+    "/referrals-agents#referral-live"
+  ],
+  "changes": [
+    {
+      "source": "/how-far-before-my-commercial-lease-expires-should-i-start-looking#guide-form",
+      "change": "add missing lease-expiry guide to browser and server registry; retain tenant context; no opportunity writes"
+    },
+    {
+      "source": "/buy-business-premises#enquiry-form",
+      "change": "current size is optional; remove obsolete backend required flag"
+    }
+  ]
+}

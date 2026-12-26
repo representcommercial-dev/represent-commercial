@@ -1,0 +1,75 @@
+{
+  "date": "2026-12-23",
+  "status": "SAFE_CHECKPOINT_NOT_RELEASE_READY",
+  "productionMain": "71a42b942e5a26502746c07bfc5038598afdc609",
+  "productionDeploymentBefore": "db83d6d1-ac29-45c4-adf1-0678c03ca46e",
+  "previousPrHead": "e0c4a7756f03fd8a90b80e64da23b34d69713b7a",
+  "sourceScope": "Completed basic offline candidate plus retained deferred branch modules. Not a full broad-PR release certification.",
+  "mergeConflictsInitially": 22,
+  "mergeConflictsRemaining": 0,
+  "preservedProductionPRs": {
+    "93": "75d80205c8065924ed6c6e58970d51186d408c7a Add commercial lease expiry timing guide (#93)",
+    "95": "a8caa2512b3fb0720ed3a1e5d7f17e6122ebfd78 Update Buy Premises landing page and inline Discovery Call calendar (#95)",
+    "96": "f5027fe5667fed9a304d53a4311e621e8703e243 Improve mobile fonts, images and tap targets (#96)",
+    "97": "e7c0e2d631f503b44a99b157635b7f11511679f1 Record website enquiry submission and first-touch pages separately (#97)",
+    "98": "881821b3a2aa2bc0099a694e38ae14c6ce086c5d Place booking heading accent on a separate line (#98)",
+    "99": "f0595682a2ed6eaa4a7daf76aa9d60ee20c03653 Show the written review offer beside the property enquiry form (#99)",
+    "100": "71a42b942e5a26502746c07bfc5038598afdc609 Make the premises brief the primary enquiry action (#100)"
+  },
+  "currentMainFiles": 221,
+  "byteIdenticalCurrentMainFiles": 220,
+  "currentMainChangedFiles": [
+    "assets/routing/sources.mjs"
+  ],
+  "basicNode": {
+    "passed": 475,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "basicPublicSyntheticWorkers": {
+    "passed": 54,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "earlierFullLocalWorkers": {
+    "passed": 79,
+    "scope": "Earlier bounded same-source local pass including 25 archived receipt-profile checks; not rerun by portable public review command"
+  },
+  "checkpointCompiledPages": {
+    "passed": 11,
+    "failed": 0,
+    "skipped": 0
+  },
+  "checkpointSyntax": {
+    "passed": 123,
+    "failed": 0,
+    "skipped": 0
+  },
+  "deferredDefectRegressions": {
+    "passed": 0,
+    "failed": 4,
+    "skipped": 0,
+    "cancelled": 0,
+    "fixed": false
+  },
+  "sourceInventory": {
+    "registered": 47,
+    "staticHtmlForms": 45,
+    "dynamic": 2,
+    "guideForms": 17,
+    "manual": 2
+  },
+  "liveProviderTests": 0,
+  "liveBookings": 0,
+  "liveEnquiries": 0,
+  "ga4LiveConversionsVerified": 0,
+  "activation": "held",
+  "bookingAttribution": "held",
+  "reviews": "open",
+  "costs": "provisional",
+  "retention": "provisional",
+  "deployment": "forbidden",
+  "detailedLogsAndArchivedRealReceipts": "not committed"
+}

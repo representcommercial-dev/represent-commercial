@@ -1,0 +1,6 @@
+import './runtime-pins.mjs';
+import {spawnSync} from 'node:child_process';
+import {readdirSync,openSync,closeSync} from 'node:fs';
+const cwd=new URL('./',import.meta.url).pathname;
+const steps=[['Build production wiring',['build-production.mjs'],'build-production.log'],['Production wiring runtime',['production-runtime-tests.mjs'],'production-runtime.log'],['Node tests',['--import','./no-egress.mjs','--test',...readdirSync(new URL('./tests/',import.meta.url)).filter(n=>n.endsWith('.test.mjs')).map(n=>'tests/'+n)],'node-tests.log'],['Bundle local Workers',['build.mjs'],'build.log'],['Core runtime',['runtime-tests.mjs'],'runtime.log'],['Private bindings',['control-runtime-tests.mjs'],'control-runtime.log'],['Context endpoint',['context-runtime-tests.mjs'],'context-runtime.log'],['ARC profile',['arc-runtime-checks.mjs'],'arc-runtime.log'],['Saved receipt compatibility',['--import','./no-egress.mjs','saved-receipt-checks.mjs'],'saved-receipt.log']];
+for(const [name,args,log] of steps){const fd=openSync(new URL(log,import.meta.url),'w');let r;try{r=spawnSync(process.execPath,args,{cwd,stdio:['ignore',fd,fd]});}finally{closeSync(fd);}if(r.error||r.status!==0){console.error(name+' FAILED; see '+log);process.exit(r.status||1);}console.log(name+' passed');}
