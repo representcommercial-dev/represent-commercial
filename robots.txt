@@ -95,6 +95,9 @@ User-agent: PerplexityBot
 User-agent: Perplexity-User
 Disallow: /
 Content-Signal: search=yes,ai-input=yes,ai-train=no,use=full
+Allow: /how-to-negotiate-a-commercial-lease-fit-out-contribution$
+Allow: /how-to-negotiate-a-commercial-lease-fit-out-contribution.html$
+Allow: /how-to-negotiate-a-commercial-lease-fit-out-contribution/$
 Allow: /how-to-negotiate-a-rent-free-period-commercial-lease$
 Allow: /how-to-negotiate-a-rent-free-period-commercial-lease.html$
 Allow: /how-to-negotiate-a-rent-free-period-commercial-lease/$
@@ -339,6 +342,7 @@ Allow: /fractional-asset-management/$
 Allow: /google-review-logo.svg$
 Allow: /guide-booking-option.v1.css$
 Allow: /guide-cta.v3.css$
+Allow: /guide-cta.v2.css$
 Allow: /guide-enquiry.v1.css$
 Allow: /guide-enquiry.v1.js$
 Allow: /guide-enquiry.v2.js$
