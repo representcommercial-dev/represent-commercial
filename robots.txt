@@ -95,6 +95,10 @@ User-agent: PerplexityBot
 User-agent: Perplexity-User
 Disallow: /
 Content-Signal: search=yes,ai-input=yes,ai-train=no,use=full
+Allow: /guides$
+Allow: /guides.html$
+Allow: /guides/$
+Allow: /nav.v26.js$
 Allow: /how-to-negotiate-a-commercial-lease-fit-out-contribution$
 Allow: /how-to-negotiate-a-commercial-lease-fit-out-contribution.html$
 Allow: /how-to-negotiate-a-commercial-lease-fit-out-contribution/$
