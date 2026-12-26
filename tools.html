@@ -236,6 +236,36 @@
 #main-content > section:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > a:nth-of-type(2) > span:nth-of-type(1){color:#705518 !important;}
 #main-content > section:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(5){color:#526057 !important;}
 </style>
+<style id="tools-subject-controls">
+/* Guide subject controls reuse the FAQ filter treatment. */
+.kc-guide-tools{margin:0 0 26px}
+.kc-guide-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0;padding:0;border:0;min-width:0;min-inline-size:0;max-width:100%}
+.kc-guide-filters legend{font-family:var(--f-body);font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-ink);margin:0 0 12px;padding:0}
+.kc-guide-filter{min-width:0;min-height:48px;padding:10px 16px;font-family:var(--f-body);font-size:14px;font-weight:600;line-height:1.2;color:var(--green);background:#fff;border:1px solid rgba(0,66,37,.28);border-radius:999px;cursor:pointer;text-align:center;white-space:normal}
+.kc-guide-filter:hover{border-color:var(--green)}
+.kc-guide-filter[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+.kc-guide-filter:focus-visible{outline:3px solid var(--gold-ink);outline-offset:2px}
+.kc-guide-count{font-family:var(--f-body);font-size:14px;line-height:1.5;color:#3E4A44;margin:16px 0 0}
+#guide-results>.kc-card[hidden],#calculator-results>.kc-card[hidden]{display:none!important}
+@media(max-width:760px){.kc-guide-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.kc-guide-filter{padding:10px 12px;font-size:13px}}
+@media print{.kc-guide-tools{display:none!important}#guide-results>.kc-card[hidden],#calculator-results>.kc-card[hidden]{display:flex!important}}
+
+.library-search-label{display:block;font-family:var(--f-body);font-size:15px;font-weight:600;color:var(--green);margin:0 0 10px}
+.library-search-row{display:flex;align-items:stretch;gap:12px;margin:0 0 20px}
+.library-search-input{box-sizing:border-box;flex:1;min-width:0;min-height:52px;padding:12px 16px;border:1px solid #C9CFC9;border-radius:8px;background:#fff;color:#0E1A14;font:400 17px/1.4 var(--f-body)}
+.library-search-input:focus-visible,.library-reset:focus-visible{outline:3px solid var(--gold-ink);outline-offset:2px}
+.library-reset{box-sizing:border-box;min-height:48px;padding:10px 18px;border:1px solid rgba(0,66,37,.28);border-radius:8px;background:#fff;color:var(--green);font:600 14px/1.4 var(--f-body);cursor:pointer}
+.library-reset:hover{border-color:var(--green)}
+.library-empty{font:400 16px/1.6 var(--f-body);color:#3E4A44;padding:24px;border:1px solid #E6E1D6;border-radius:12px;background:#fff;margin:0 0 26px}
+[data-subject-group][hidden]{display:none!important}
+.tools-page .calculator-subject-label{font:700 10.5px/1.5 var(--f-body);letter-spacing:.15em;text-transform:uppercase;color:var(--gold-ink);margin:0 0 12px}
+#calculator-results .tool-card[hidden]{display:none!important}
+@media(max-width:620px){.library-search-row{flex-direction:column}.library-reset{align-self:flex-start}}
+@media print{[data-subject-group][hidden]{display:block!important}#calculator-results .tool-card[hidden]{display:flex!important}.library-empty{display:none!important}}
+#calculator-results [data-subject-group]>h2{margin-top:0!important}
+#calculator-results [data-subject-group]+[data-subject-group]{margin-top:56px}
+#calculator-results [data-subject-group][hidden]+[data-subject-group]{margin-top:0}
+</style>
 </head>
 <body class="tools-page">
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1090298970505526&amp;ev=PageView&amp;noscript=1" alt="" /></noscript>
@@ -281,28 +311,41 @@
 <!-- ─── TOOL GRID ─── -->
 <section class="tools-body">
   <div class="tools-wrap">
+<div class="kc-guide-tools" id="calculator-subject-tools" hidden>
+          <label class="library-search-label" for="calculator-search">Search calculators</label><div class="library-search-row"><input class="library-search-input" id="calculator-search" type="search" maxlength="200" placeholder="Search titles and descriptions" aria-controls="calculator-results" autocomplete="off" /><button type="button" class="library-reset" id="calculator-reset">Reset search and subject</button></div>
+          <fieldset class="kc-guide-filters"><legend>Choose a calculator subject</legend>
+            <button type="button" class="kc-guide-filter" data-calculator-filter="all" aria-controls="calculator-results" aria-pressed="true">All calculators</button>
+            <button type="button" class="kc-guide-filter" data-calculator-filter="commercial-leasing" aria-controls="calculator-results" aria-pressed="false">Commercial leasing</button>
+            <button type="button" class="kc-guide-filter" data-calculator-filter="lease-renewals" aria-controls="calculator-results" aria-pressed="false">Lease renewals</button>
+            <button type="button" class="kc-guide-filter" data-calculator-filter="buying-business-premises" aria-controls="calculator-results" aria-pressed="false">Buying business premises</button>
+            <button type="button" class="kc-guide-filter" data-calculator-filter="lease-versus-buy" aria-controls="calculator-results" aria-pressed="false">Lease versus buy</button>
+          </fieldset>
+          <p class="kc-guide-count" id="calculator-subject-count" role="status" aria-live="polite" aria-atomic="true"></p>
+        </div>
+        <p class="library-empty" id="calculator-empty" hidden>No calculators match your search and subject. Try different words or reset to see all calculators.</p>
+        <div id="calculator-results"><div data-subject-group>
     <h2 style="font-family: var(--f-display); font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; font-size: clamp(26px, 3vw, 34px); color: var(--green); margin: 0 0 8px;">Renewing or relocating</h2>
     <p style="font-family: var(--f-body); font-size: 16px; line-height: 1.65; color: #3E4A44; max-width: 780px; margin: 0 0 20px;">For a business deciding whether to renew its lease or move. Start with the renewal vs relocation calculator, then test the rent, incentive and total cost of each option.</p>
     <div class="tools-grid">
-      <a class="tool-card" href="/renewal-vs-relocation">
+      <a class="tool-card" href="/renewal-vs-relocation" data-calculator-subject="lease-renewals"><div class="calculator-subject-label">Lease renewals</div>
         <div class="tool-icon"><svg viewBox="0 0 24 24"><path d="M4 12h11"/><path d="M11 8l4 4-4 4"/><rect x="18" y="6" width="3" height="12"/></svg></div>
         <h3>Lease Renewal vs Relocation</h3>
         <p>The total cost of staying against moving, including fitout, removals, make-good and overlap rent, with the break-even rent.</p>
         <span class="tool-open">Open tool <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
       </a>
-      <a class="tool-card" href="/occupancy-cost">
+      <a class="tool-card" href="/occupancy-cost" data-calculator-subject="commercial-leasing"><div class="calculator-subject-label">Commercial leasing</div>
         <div class="tool-icon"><svg viewBox="0 0 24 24"><rect x="4" y="12" width="4" height="9"/><rect x="10" y="6" width="4" height="15"/><rect x="16" y="15" width="4" height="6"/></svg></div>
         <h3>Occupancy Cost Comparison</h3>
         <p>Compare up to three premises on effective annual cost, cost per square metre and cost per person, net of incentives and fitout.</p>
         <span class="tool-open">Open tool <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
       </a>
-      <a class="tool-card" href="/effective-rent">
+      <a class="tool-card" href="/effective-rent" data-calculator-subject="commercial-leasing"><div class="calculator-subject-label">Commercial leasing</div>
         <div class="tool-icon"><svg viewBox="0 0 24 24"><path d="M4 16h8"/><path d="M14 8h6"/><path d="M12 16l2-8"/></svg></div>
         <h3>Lease Incentive &amp; Effective Rent</h3>
         <p>Convert a face rent and its incentive package into one comparable effective rent, with the cash flow year by year.</p>
         <span class="tool-open">Open tool <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
       </a>
-      <a class="tool-card" href="/rent-review">
+      <a class="tool-card" href="/rent-review" data-calculator-subject="commercial-leasing"><div class="calculator-subject-label">Commercial leasing</div>
         <div class="tool-icon"><svg viewBox="0 0 24 24"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M3 20h18"/></svg></div>
         <h3>Rent Review Calculator</h3>
         <p>Apply a fixed, CPI or greater-of review and project the rent year by year across the lease term.</p>
@@ -310,16 +353,17 @@
       </a>
     </div>
     <p style="font-family: var(--f-body); font-size: 15px; line-height: 1.65; color: #3E4A44; margin: 18px 0 0;">Related: <a href="/renew-or-relocate-commercial-premises-brisbane" style="color: var(--green); text-decoration: underline; text-underline-offset: 3px;">renew or relocate guide</a>, <a href="/tenant-representation#renew" style="color: var(--green); text-decoration: underline; text-underline-offset: 3px;">renewing a commercial lease</a> and <a href="/tenant-representation" style="color: var(--green); text-decoration: underline; text-underline-offset: 3px;">tenant representation</a>.</p>
+</div><div data-subject-group>
     <h2 style="font-family: var(--f-display); font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; font-size: clamp(26px, 3vw, 34px); color: var(--green); margin: 56px 0 8px;">Buying or comparing ownership</h2>
     <p style="font-family: var(--f-body); font-size: 16px; line-height: 1.65; color: #3E4A44; max-width: 780px; margin: 0 0 20px;">For a business weighing ownership against continued leasing, or estimating what an SMSF purchase would require.</p>
     <div class="tools-grid">
-      <a class="tool-card" href="/lease-vs-buy">
+      <a class="tool-card" href="/lease-vs-buy" data-calculator-subject="lease-versus-buy"><div class="calculator-subject-label">Lease versus buy</div>
         <div class="tool-icon"><svg viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M6 7h12"/><path d="M6 7l-3 6h6z"/><path d="M18 7l-3 6h6z"/><path d="M8 21h8"/></svg></div>
         <h3>Lease vs Buy Calculator</h3>
         <p>Compare the indicative costs of leasing or buying your business premises.</p>
         <span class="tool-open">Open tool <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
       </a>
-      <a class="tool-card" href="/smsf-commercial-property-calculator">
+      <a class="tool-card" href="/smsf-commercial-property-calculator" data-calculator-subject="buying-business-premises"><div class="calculator-subject-label">Buying business premises</div>
         <div class="tool-icon"><svg viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M6 7h12"/><path d="M6 7l-3 6h6z"/><path d="M18 7l-3 6h6z"/><path d="M8 21h8"/></svg></div>
         <h3>SMSF Business Premises Calculator</h3>
         <p>Estimate the cash an SMSF would need to buy Queensland business premises and test cash flow under different borrowing, cost and vacancy assumptions.</p>
@@ -327,6 +371,7 @@
       </a>
     </div>
     <p style="font-family: var(--f-body); font-size: 15px; line-height: 1.65; color: #3E4A44; margin: 18px 0 0;">Related: <a href="/guide-lease-vs-buy" style="color: var(--green); text-decoration: underline; text-underline-offset: 3px;">lease vs buy guide</a>, <a href="/how-to-avoid-buying-the-wrong-commercial-property" style="color: var(--green); text-decoration: underline; text-underline-offset: 3px;">how to avoid buying the wrong premises</a> and <a href="/buyers-agency-owner-occupiers" style="color: var(--green); text-decoration: underline; text-underline-offset: 3px;">buy business premises</a>. The SMSF calculator gives general estimates only and is not SMSF, tax or financial advice.</p>
+</div></div>
     <p class="tools-note">Results are indicative only. Funding, tax and SMSF questions should be confirmed with your qualified advisers.</p>
     <div style="margin-top: 28px;"><a href="/contact" class="btn btn--lg btn--green">Discuss Your Premises</a></div>
   </div>
@@ -417,5 +462,59 @@
   <script src="rc-attribution.v1.js"></script>
 <script src="rc-events.v3.js"></script>
 <script src="nav.v25.js" defer></script>
+<script id="library-subject-search-script">
+(function () {
+  function normalise(value) {
+    value = String(value || '').toLowerCase().replace(/[\u2018\u2019']/g, '').replace(/[-\u2013\u2014]/g, ' ');
+    return value.normalize ? value.normalize('NFD').replace(/[\u0300-\u036f]/g, '') : value;
+  }
+  function initLibrary(kind, noun) {
+    var tools = document.getElementById(kind + '-subject-tools');
+    var results = document.getElementById(kind + '-results');
+    var count = document.getElementById(kind + '-subject-count');
+    var input = document.getElementById(kind + '-search');
+    var reset = document.getElementById(kind + '-reset');
+    var empty = document.getElementById(kind + '-empty');
+    if (!tools || !results || !count || !input || !reset || !empty) return;
+    var filterAttribute = 'data-' + kind + '-filter';
+    var subjectAttribute = 'data-' + kind + '-subject';
+    var buttons = Array.prototype.slice.call(tools.querySelectorAll('[' + filterAttribute + ']'));
+    var cards = Array.prototype.slice.call(results.querySelectorAll('[' + subjectAttribute + ']'));
+    var groups = Array.prototype.slice.call(results.querySelectorAll('[data-subject-group]'));
+    if (!buttons.length || !cards.length) return;
+    var selected = buttons[0];
+    var entries = cards.map(function (card) {
+      var title = card.querySelector('h3');
+      var description = card.querySelector('p');
+      return { card: card, words: normalise((title ? title.textContent : '') + ' ' + (description ? description.textContent : '')).split(/[^a-z0-9]+/).filter(Boolean) };
+    });
+    function apply() {
+      var subject = selected.getAttribute(filterAttribute);
+      var raw = input.value.trim();
+      var terms = normalise(raw).split(/[^a-z0-9]+/).filter(Boolean);
+      var visible = 0;
+      entries.forEach(function (entry) {
+        var show = (subject === 'all' || entry.card.getAttribute(subjectAttribute) === subject) && terms.every(function (term) { return entry.words.some(function (word) { return word.indexOf(term) === 0; }); });
+        entry.card.hidden = !show;
+        if (show) visible++;
+      });
+      groups.forEach(function (group) { group.hidden = !group.querySelector('[' + subjectAttribute + ']:not([hidden])'); });
+      buttons.forEach(function (button) { button.setAttribute('aria-pressed', button === selected ? 'true' : 'false'); });
+      var where = subject === 'all' ? '' : ' in ' + selected.textContent.toLowerCase();
+      var matching = terms.length ? ' matching “' + raw + '”' : '';
+      count.textContent = subject === 'all' && !terms.length ? 'Showing all ' + cards.length + ' ' + noun + 's.' : 'Showing ' + visible + ' ' + noun + (visible === 1 ? '' : 's') + where + matching + '.';
+      empty.hidden = visible > 0;
+    }
+    buttons.forEach(function (button) { button.addEventListener('click', function () { selected = button; apply(); }); });
+    input.addEventListener('input', apply);
+    input.addEventListener('keydown', function (event) { if (event.key === 'Escape') { input.value = ''; apply(); } });
+    reset.addEventListener('click', function () { input.value = ''; selected = buttons[0]; apply(); input.focus(); });
+    apply();
+    tools.hidden = false;
+  }
+  initLibrary('guide', 'guide');
+  initLibrary('calculator', 'calculator');
+})();
+</script>
 </body>
 </html>

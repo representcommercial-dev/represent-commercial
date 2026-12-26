@@ -255,6 +255,20 @@
 @media(max-width:760px){.kc-guide-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.kc-guide-filter{padding:10px 12px;font-size:13px}}
 @media print{.kc-guide-tools{display:none!important}#guide-results>.kc-card[hidden],#calculator-results>.kc-card[hidden]{display:flex!important}}
 </style>
+<style id="library-search-presentation">
+.library-search-label{display:block;font-family:var(--f-body);font-size:15px;font-weight:600;color:var(--green);margin:0 0 10px}
+.library-search-row{display:flex;align-items:stretch;gap:12px;margin:0 0 20px}
+.library-search-input{box-sizing:border-box;flex:1;min-width:0;min-height:52px;padding:12px 16px;border:1px solid #C9CFC9;border-radius:8px;background:#fff;color:#0E1A14;font:400 17px/1.4 var(--f-body)}
+.library-search-input:focus-visible,.library-reset:focus-visible{outline:3px solid var(--gold-ink);outline-offset:2px}
+.library-reset{box-sizing:border-box;min-height:48px;padding:10px 18px;border:1px solid rgba(0,66,37,.28);border-radius:8px;background:#fff;color:var(--green);font:600 14px/1.4 var(--f-body);cursor:pointer}
+.library-reset:hover{border-color:var(--green)}
+.library-empty{font:400 16px/1.6 var(--f-body);color:#3E4A44;padding:24px;border:1px solid #E6E1D6;border-radius:12px;background:#fff;margin:0 0 26px}
+[data-subject-group][hidden]{display:none!important}
+.tools-page .calculator-subject-label{font:700 10.5px/1.5 var(--f-body);letter-spacing:.15em;text-transform:uppercase;color:var(--gold-ink);margin:0 0 12px}
+#calculator-results .tool-card[hidden]{display:none!important}
+@media(max-width:620px){.library-search-row{flex-direction:column}.library-reset{align-self:flex-start}}
+@media print{[data-subject-group][hidden]{display:block!important}#calculator-results .tool-card[hidden]{display:flex!important}.library-empty{display:none!important}}
+</style>
 </head>
 <body>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1090298970505526&amp;ev=PageView&amp;noscript=1" alt="" /></noscript>
@@ -325,6 +339,7 @@
           </div>
         </div>
         <div class="kc-guide-tools" id="guide-subject-tools" hidden>
+          <label class="library-search-label" for="guide-search">Search guides</label><div class="library-search-row"><input class="library-search-input" id="guide-search" type="search" maxlength="200" placeholder="Search titles and descriptions" aria-controls="guide-results" autocomplete="off" /><button type="button" class="library-reset" id="guide-reset">Reset search and subject</button></div>
           <fieldset class="kc-guide-filters"><legend>Choose a guide subject</legend>
             <button type="button" class="kc-guide-filter" data-guide-filter="all" aria-controls="guide-results" aria-pressed="true">All guides</button>
             <button type="button" class="kc-guide-filter" data-guide-filter="tenant-representation" aria-controls="guide-results" aria-pressed="false">Tenant representation</button>
@@ -335,6 +350,7 @@
           </fieldset>
           <p class="kc-guide-count" id="guide-subject-count" role="status" aria-live="polite" aria-atomic="true"></p>
         </div>
+        <p class="library-empty" id="guide-empty" hidden>No guides match your search and subject. Try different words or reset to see all guides.</p>
         <div class="kc-grid" id="guide-results">
 <a class="kc-card" href="/buying-commercial-property-through-smsf-queensland" data-guide-subject="buying-business-premises"><div class="kc-kicker">Buying business premises</div><h3>Buying your business premises through an SMSF</h3><p>Understand SMSF commercial property acquisition, the August 2026 borrowing changes, related-party leases, purchase costs, liquidity and property due diligence.</p><span class="kc-open">Read guide <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></a>
 <a class="kc-card" href="/how-to-negotiate-commercial-property-purchase-brisbane" data-guide-subject="buying-business-premises"><div class="kc-kicker">Buying business premises</div><h3>How to negotiate the purchase of commercial property in Brisbane</h3><p>Assess the asking price, compare purchase terms and negotiate an acquisition for business premises you have already identified.</p><span class="kc-open">Read guide <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></a>
@@ -396,6 +412,7 @@
           </div>
         </div>
         <div class="kc-guide-tools" id="calculator-subject-tools" hidden>
+          <label class="library-search-label" for="calculator-search">Search calculators</label><div class="library-search-row"><input class="library-search-input" id="calculator-search" type="search" maxlength="200" placeholder="Search titles and descriptions" aria-controls="calculator-results" autocomplete="off" /><button type="button" class="library-reset" id="calculator-reset">Reset search and subject</button></div>
           <fieldset class="kc-guide-filters"><legend>Choose a calculator subject</legend>
             <button type="button" class="kc-guide-filter" data-calculator-filter="all" aria-controls="calculator-results" aria-pressed="true">All calculators</button>
             <button type="button" class="kc-guide-filter" data-calculator-filter="commercial-leasing" aria-controls="calculator-results" aria-pressed="false">Commercial leasing</button>
@@ -405,6 +422,7 @@
           </fieldset>
           <p class="kc-guide-count" id="calculator-subject-count" role="status" aria-live="polite" aria-atomic="true"></p>
         </div>
+        <p class="library-empty" id="calculator-empty" hidden>No calculators match your search and subject. Try different words or reset to see all calculators.</p>
         <div class="kc-grid" id="calculator-results">
         <a class="kc-card" href="/renewal-vs-relocation" data-calculator-subject="lease-renewals">
           <div class="kc-kicker">Lease renewals</div>
@@ -708,35 +726,58 @@
   <script src="rc-attribution.v1.js"></script>
 <script src="rc-events.v3.js"></script>
 <script src="nav.v25.js" defer></script>
-<script id="insights-guide-subjects-script">
+<script id="library-subject-search-script">
 (function () {
-  function initSubjectFilter(kind, noun) {
+  function normalise(value) {
+    value = String(value || '').toLowerCase().replace(/[\u2018\u2019']/g, '').replace(/[-\u2013\u2014]/g, ' ');
+    return value.normalize ? value.normalize('NFD').replace(/[\u0300-\u036f]/g, '') : value;
+  }
+  function initLibrary(kind, noun) {
     var tools = document.getElementById(kind + '-subject-tools');
     var results = document.getElementById(kind + '-results');
     var count = document.getElementById(kind + '-subject-count');
-    if (!tools || !results || !count) return;
+    var input = document.getElementById(kind + '-search');
+    var reset = document.getElementById(kind + '-reset');
+    var empty = document.getElementById(kind + '-empty');
+    if (!tools || !results || !count || !input || !reset || !empty) return;
     var filterAttribute = 'data-' + kind + '-filter';
     var subjectAttribute = 'data-' + kind + '-subject';
     var buttons = Array.prototype.slice.call(tools.querySelectorAll('[' + filterAttribute + ']'));
     var cards = Array.prototype.slice.call(results.querySelectorAll('[' + subjectAttribute + ']'));
+    var groups = Array.prototype.slice.call(results.querySelectorAll('[data-subject-group]'));
     if (!buttons.length || !cards.length) return;
-    function showSubject(button) {
-      var subject = button.getAttribute(filterAttribute);
+    var selected = buttons[0];
+    var entries = cards.map(function (card) {
+      var title = card.querySelector('h3');
+      var description = card.querySelector('p');
+      return { card: card, words: normalise((title ? title.textContent : '') + ' ' + (description ? description.textContent : '')).split(/[^a-z0-9]+/).filter(Boolean) };
+    });
+    function apply() {
+      var subject = selected.getAttribute(filterAttribute);
+      var raw = input.value.trim();
+      var terms = normalise(raw).split(/[^a-z0-9]+/).filter(Boolean);
       var visible = 0;
-      cards.forEach(function (card) {
-        var show = subject === 'all' || card.getAttribute(subjectAttribute) === subject;
-        card.hidden = !show;
+      entries.forEach(function (entry) {
+        var show = (subject === 'all' || entry.card.getAttribute(subjectAttribute) === subject) && terms.every(function (term) { return entry.words.some(function (word) { return word.indexOf(term) === 0; }); });
+        entry.card.hidden = !show;
         if (show) visible++;
       });
-      buttons.forEach(function (item) { item.setAttribute('aria-pressed', item === button ? 'true' : 'false'); });
-      count.textContent = subject === 'all' ? 'Showing all ' + cards.length + ' ' + noun + 's.' : 'Showing ' + visible + ' ' + noun + (visible === 1 ? '' : 's') + ' in ' + button.textContent.toLowerCase() + '.';
+      groups.forEach(function (group) { group.hidden = !group.querySelector('[' + subjectAttribute + ']:not([hidden])'); });
+      buttons.forEach(function (button) { button.setAttribute('aria-pressed', button === selected ? 'true' : 'false'); });
+      var where = subject === 'all' ? '' : ' in ' + selected.textContent.toLowerCase();
+      var matching = terms.length ? ' matching “' + raw + '”' : '';
+      count.textContent = subject === 'all' && !terms.length ? 'Showing all ' + cards.length + ' ' + noun + 's.' : 'Showing ' + visible + ' ' + noun + (visible === 1 ? '' : 's') + where + matching + '.';
+      empty.hidden = visible > 0;
     }
-    buttons.forEach(function (button) { button.addEventListener('click', function () { showSubject(button); }); });
-    showSubject(buttons[0]);
+    buttons.forEach(function (button) { button.addEventListener('click', function () { selected = button; apply(); }); });
+    input.addEventListener('input', apply);
+    input.addEventListener('keydown', function (event) { if (event.key === 'Escape') { input.value = ''; apply(); } });
+    reset.addEventListener('click', function () { input.value = ''; selected = buttons[0]; apply(); input.focus(); });
+    apply();
     tools.hidden = false;
   }
-  initSubjectFilter('guide', 'guide');
-  initSubjectFilter('calculator', 'calculator');
+  initLibrary('guide', 'guide');
+  initLibrary('calculator', 'calculator');
 })();
 </script>
 </body>
