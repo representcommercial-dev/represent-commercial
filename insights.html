@@ -241,34 +241,6 @@
 /* Scoped supporting-text and placeholder contrast corrections. */
 #main-content > section:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1){color:#CBD7CF !important;}
 </style>
-<style id="insights-guide-subjects">
-/* Guide subject controls reuse the FAQ filter treatment. */
-.kc-guide-tools{margin:0 0 26px}
-.kc-guide-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0;padding:0;border:0;min-width:0;min-inline-size:0;max-width:100%}
-.kc-guide-filters legend{font-family:var(--f-body);font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-ink);margin:0 0 12px;padding:0}
-.kc-guide-filter{min-width:0;min-height:48px;padding:10px 16px;font-family:var(--f-body);font-size:14px;font-weight:600;line-height:1.2;color:var(--green);background:#fff;border:1px solid rgba(0,66,37,.28);border-radius:999px;cursor:pointer;text-align:center;white-space:normal}
-.kc-guide-filter:hover{border-color:var(--green)}
-.kc-guide-filter[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
-.kc-guide-filter:focus-visible{outline:3px solid var(--gold-ink);outline-offset:2px}
-.kc-guide-count{font-family:var(--f-body);font-size:14px;line-height:1.5;color:#3E4A44;margin:16px 0 0}
-#guide-results>.kc-card[hidden],#calculator-results>.kc-card[hidden]{display:none!important}
-@media(max-width:760px){.kc-guide-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.kc-guide-filter{padding:10px 12px;font-size:13px}}
-@media print{.kc-guide-tools{display:none!important}#guide-results>.kc-card[hidden],#calculator-results>.kc-card[hidden]{display:flex!important}}
-</style>
-<style id="library-search-presentation">
-.library-search-label{display:block;font-family:var(--f-body);font-size:15px;font-weight:600;color:var(--green);margin:0 0 10px}
-.library-search-row{display:flex;align-items:stretch;gap:12px;margin:0 0 20px}
-.library-search-input{box-sizing:border-box;flex:1;min-width:0;min-height:52px;padding:12px 16px;border:1px solid #C9CFC9;border-radius:8px;background:#fff;color:#0E1A14;font:400 17px/1.4 var(--f-body)}
-.library-search-input:focus-visible,.library-reset:focus-visible{outline:3px solid var(--gold-ink);outline-offset:2px}
-.library-reset{box-sizing:border-box;min-height:48px;padding:10px 18px;border:1px solid rgba(0,66,37,.28);border-radius:8px;background:#fff;color:var(--green);font:600 14px/1.4 var(--f-body);cursor:pointer}
-.library-reset:hover{border-color:var(--green)}
-.library-empty{font:400 16px/1.6 var(--f-body);color:#3E4A44;padding:24px;border:1px solid #E6E1D6;border-radius:12px;background:#fff;margin:0 0 26px}
-[data-subject-group][hidden]{display:none!important}
-.tools-page .calculator-subject-label{font:700 10.5px/1.5 var(--f-body);letter-spacing:.15em;text-transform:uppercase;color:var(--gold-ink);margin:0 0 12px}
-#calculator-results .tool-card[hidden]{display:none!important}
-@media(max-width:620px){.library-search-row{flex-direction:column}.library-reset{align-self:flex-start}}
-@media print{[data-subject-group][hidden]{display:block!important}#calculator-results .tool-card[hidden]{display:flex!important}.library-empty{display:none!important}}
-</style>
 <style id="insights-decision-paths">
 #start .kc-decision-links{list-style:none;margin:0;padding:0}
 #start .kc-decision-links a{display:inline-flex;align-items:center;box-sizing:border-box;min-height:44px;padding:4px 0;max-width:100%}
@@ -282,6 +254,14 @@
 .kc-browse-guides svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .kc-all .kc-browse-guides:focus-visible{outline:3px solid var(--gold-ink);outline-offset:4px}
 @media(max-width:620px){.kc-all .kc-browse-guides{width:100%;min-width:0}}
+</style>
+<style id="insights-owner-shortlist">
+.kc-owner-tools{margin-top:24px}
+#owners .kc-head>a{white-space:normal;max-width:100%;min-height:44px;display:inline-flex;align-items:center}
+.kc-owner-tools h3{font:700 12px/1.5 var(--f-body);letter-spacing:.13em;text-transform:uppercase;color:var(--gold-ink);margin:0 0 8px}
+.kc-owner-tools ul{display:flex;flex-wrap:wrap;gap:4px 28px;list-style:none;margin:0;padding:0}
+.kc-owner-tools a{display:inline-flex;align-items:center;min-height:44px;font:400 15px/1.6 var(--f-body);color:var(--green);max-width:100%}
+.kc-owner-tools a:focus-visible{outline:3px solid var(--gold-ink);outline-offset:3px}
 </style>
 </head>
 <body>
@@ -358,65 +338,22 @@
           <span class="kc-open">Read guide <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
         </a></div><p class="kc-all"><a class="btn btn--lg btn--green kc-browse-guides" href="/guides"><span>View all guides</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a></p></div>
 
-      <div class="kc-sec" id="tools">
-        <span id="explainers" class="kc-alias" aria-hidden="true"></span>
-        <div class="kc-head">
-          <div>
-            <h2>Calculators and decision tools</h2>
-            <p>Compare renewal against relocation, effective rents and occupancy costs, and test rent reviews, lease-versus-buy assumptions and the cash required for an SMSF premises purchase.</p>
-          </div>
-        </div>
-        <div class="kc-guide-tools" id="calculator-subject-tools" hidden>
-          <label class="library-search-label" for="calculator-search">Search calculators</label><div class="library-search-row"><input class="library-search-input" id="calculator-search" type="search" maxlength="200" placeholder="Search titles and descriptions" aria-controls="calculator-results" autocomplete="off" /><button type="button" class="library-reset" id="calculator-reset">Reset search and subject</button></div>
-          <fieldset class="kc-guide-filters"><legend>Choose a calculator subject</legend>
-            <button type="button" class="kc-guide-filter" data-calculator-filter="all" aria-controls="calculator-results" aria-pressed="true">All calculators</button>
-            <button type="button" class="kc-guide-filter" data-calculator-filter="commercial-leasing" aria-controls="calculator-results" aria-pressed="false">Commercial leasing</button>
-            <button type="button" class="kc-guide-filter" data-calculator-filter="lease-renewals" aria-controls="calculator-results" aria-pressed="false">Lease renewals</button>
-            <button type="button" class="kc-guide-filter" data-calculator-filter="buying-business-premises" aria-controls="calculator-results" aria-pressed="false">Buying business premises</button>
-            <button type="button" class="kc-guide-filter" data-calculator-filter="lease-versus-buy" aria-controls="calculator-results" aria-pressed="false">Lease versus buy</button>
-          </fieldset>
-          <p class="kc-guide-count" id="calculator-subject-count" role="status" aria-live="polite" aria-atomic="true"></p>
-        </div>
-        <p class="library-empty" id="calculator-empty" hidden>No calculators match your search and subject. Try different words or reset to see all calculators.</p>
-        <div class="kc-grid" id="calculator-results">
-        <a class="kc-card" href="/renewal-vs-relocation" data-calculator-subject="lease-renewals">
+<div class="kc-sec" id="tools"><span id="explainers" class="kc-alias" aria-hidden="true"></span><div class="kc-head"><div><h2>Selected calculators</h2><p>A starting point for comparing renewal, relocation and ownership costs. Find more calculators and subject search in Tools.</p></div><a href="/tools">View all calculators →</a></div><div class="kc-grid"><a class="kc-card" href="/renewal-vs-relocation" data-calculator-subject="lease-renewals">
           <div class="kc-kicker">Lease renewals</div>
           <h3>Lease renewal vs relocation</h3>
           <p>The total cost of staying against moving, including fitout, make-good and overlap rent, with the break-even rent.</p>
           <span class="kc-open">Open tool <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
-        </a>
-        <a class="kc-card" href="/effective-rent" data-calculator-subject="commercial-leasing">
-          <div class="kc-kicker">Commercial leasing</div>
-          <h3>Lease incentives and effective rent</h3>
-          <p>Convert a face rent and incentive package into one comparable effective rent.</p>
-          <span class="kc-open">Open tool <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
-        </a>
-        <a class="kc-card" href="/occupancy-cost" data-calculator-subject="commercial-leasing">
+        </a><a class="kc-card" href="/occupancy-cost" data-calculator-subject="commercial-leasing">
           <div class="kc-kicker">Commercial leasing</div>
           <h3>Occupancy cost comparison</h3>
           <p>Compare up to three premises on one basis, net of incentives and fitout, per m&sup2; and per person.</p>
           <span class="kc-open">Open tool <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
-        </a>
-        <a class="kc-card" href="/rent-review" data-calculator-subject="commercial-leasing">
-          <div class="kc-kicker">Commercial leasing</div>
-          <h3>Rent review calculator</h3>
-          <p>Project a fixed, CPI or greater-of review year by year across the lease term.</p>
-          <span class="kc-open">Open tool <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
-        </a>
-        <a class="kc-card" href="/lease-vs-buy" data-calculator-subject="lease-versus-buy">
+        </a><a class="kc-card" href="/lease-vs-buy" data-calculator-subject="lease-versus-buy">
           <div class="kc-kicker">Lease versus buy</div>
           <h3>Lease vs Buy Calculator</h3>
           <p>Compare the indicative costs of leasing or buying your business premises.</p>
           <span class="kc-open">Open tool <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
-        </a>
-        <a class="kc-card" href="/smsf-commercial-property-calculator" data-calculator-subject="buying-business-premises">
-          <div class="kc-kicker">Buying business premises</div>
-          <h3>SMSF business premises calculator</h3>
-          <p>Estimate the cash an SMSF would need for a Queensland purchase and test cash flow under different assumptions.</p>
-          <span class="kc-open">Open tool <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
-        </a>
-        </div>
-      </div>
+        </a></div><p class="kc-all"><a class="btn btn--lg btn--green kc-browse-guides" href="/tools"><span>View all calculators</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a></p></div>
 
       <div class="kc-sec" id="services">
         <div class="kc-head">
@@ -427,19 +364,19 @@
         </div>
         <div class="kc-grid">
         <a class="kc-card" href="/tenant-representation">
-          <div class="kc-kicker">Service</div>
+          <div class="kc-kicker">Tenant representation</div>
           <h3>Commercial tenant advisory and representation</h3>
           <p>Independent tenant-side advice for lease renewals, premises searches, relocations and commercial lease negotiations.</p>
           <span class="kc-open">Read more <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
         </a>
         <a class="kc-card" href="/buyers-agency-owner-occupiers">
-          <div class="kc-kicker">Service</div>
+          <div class="kc-kicker">Buyer representation</div>
           <h3>Buy business premises</h3>
           <p>Full buyer representation for businesses buying their own premises: brief, search, assessment and negotiation.</p>
           <span class="kc-open">Read more <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
         </a>
         <a class="kc-card" href="/commercial-buyer-advisory">
-          <div class="kc-kicker">Guide</div>
+          <div class="kc-kicker">Purchase assessment</div>
           <h3>How Nick assesses a purchase</h3>
           <p>How Nick assesses a commercial property purchase, as part of buyer representation.</p>
           <span class="kc-open">Read more <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
@@ -447,85 +384,23 @@
         </div>
       </div>
 
-      <div class="kc-sec" id="owners" data-screen-label="Property owners and investors">
-        <div class="kc-head">
-          <div>
-            <h2>Property owners and investors</h2>
-            <p>Guides, calculators and Investor School lessons for investors and owners buying, holding, managing or leasing commercial property.</p>
-          </div>
-          <a href="/property-owners-investors">Owner and investor services →</a>
-        </div>
-        <div class="kc-grid">
-<a class="kc-card" href="/2027-cgt-changes-commercial-property" data-guide-subject="property-ownership">
-          <div class="kc-kicker">Property ownership</div>
-          <h3>2027 CGT changes: sell, hold or improve?</h3>
-          <p>For owners who already hold commercial property: the 1 July 2027 transition, valuation timing and what to check first.</p>
-          <span class="kc-open">Read guide <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
-        </a>
-        <a class="kc-card" href="/commercial-property-investor-school">
+<div class="kc-sec" id="owners" data-screen-label="Property owners and investors"><div class="kc-head"><div><h2>Property owners and investors</h2><p>Selected resources for buying, owning, managing and leasing commercial investment property.</p></div><a href="/property-owners-investors">Explore owner and investor services →</a></div><div class="kc-grid"><a class="kc-card" href="/commercial-property-investor-school">
           <div class="kc-kicker">Course</div>
           <h3>Commercial Property Investor School</h3>
           <p>Free interactive lessons for commercial property investors: yield and value, value-add, leasing and vacancy, refinancing and downside cash flow.</p>
           <span class="kc-open">Open course <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
-        </a>
-        <a class="kc-card" href="/commercial-property-management-fees-reddit" data-guide-subject="property-ownership">
+        </a><a class="kc-card" href="/commercial-property-management-fees-reddit" data-guide-subject="property-ownership">
           <div class="kc-kicker">Property ownership</div>
           <h3>Commercial property management fees</h3>
           <p>What Australian forum discussions reveal, and how to compare fee bases, inclusions and separate charges.</p>
           <span class="kc-open">Read guide <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
-        </a>
-        <a class="kc-card" href="/changing-commercial-property-managers-brisbane" data-guide-subject="property-ownership">
-          <div class="kc-kicker">Property ownership</div>
-          <h3>How to change commercial property managers in Brisbane</h3>
-          <p>What to check in the appointment, what must transfer and how to plan the handover.</p>
-          <span class="kc-open">Read guide <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
-        </a>
-        <a class="kc-card" href="/why-commercial-property-not-leasing" data-guide-subject="property-ownership">
-          <div class="kc-kicker">Property ownership</div>
-          <h3>Why is my commercial property not leasing?</h3>
-          <p>Demand, asking rent, competing stock, presentation, enquiries and inspections.</p>
-          <span class="kc-open">Read guide <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
-        </a>
-        <a class="kc-card" href="/acquisition-yield" data-calculator-subject="investment-returns">
+        </a><a class="kc-card" href="/acquisition-yield" data-calculator-subject="investment-returns">
           <div class="kc-kicker">Investment returns</div>
           <h3>Acquisition cost and yield</h3>
           <p>Build the full cost of a commercial acquisition, including duty, due diligence and finance, then test yield on cost, cash on cash return and sensitivity.</p>
           <span class="kc-open">Open tool <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
-        </a>
-        <a class="kc-card" href="/yield-value" data-calculator-subject="investment-returns">
-          <div class="kc-kicker">Investment returns</div>
-          <h3>Net yield and property value</h3>
-          <p>Work out the net yield a commercial property earns at a given price, or capitalise net income at a market yield to estimate value.</p>
-          <span class="kc-open">Open tool <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
-        </a>
-        <a class="kc-card" href="/wale-calculator" data-calculator-subject="lease-income">
-          <div class="kc-kicker">Lease income</div>
-          <h3>WALE calculator</h3>
-          <p>Calculate weighted average lease expiry by income from your tenancy schedule, with an income expiry profile.</p>
-          <span class="kc-open">Open tool <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
-        </a>
-        <a class="kc-card" href="/vacancy-vs-rent-reduction" data-calculator-subject="lease-income">
-          <div class="kc-kicker">Lease income</div>
-          <h3>Vacancy vs rent reduction</h3>
-          <p>Test whether holding out for a target rent through vacancy beats accepting a lower rent now, with break-even vacancy and break-even rent.</p>
-          <span class="kc-open">Open tool <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
-        </a>
-        <a class="kc-card" href="/management-estimator" data-calculator-subject="property-management">
-          <div class="kc-kicker">Property management</div>
-          <h3>Management Value Estimator</h3>
-          <p>See what active commercial management could recover on your portfolio, against the fee to do it.</p>
-          <span class="kc-open">Open tool <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
-        </a>
-        <a class="kc-card" href="/rental-reversion" data-calculator-subject="lease-income">
-          <div class="kc-kicker">Lease income</div>
-          <h3>Rental reversion and value uplift</h3>
-          <p>Measure how far a passing rent sits below market and what capturing the reversion is worth in value at a given yield.</p>
-          <span class="kc-open">Open tool <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
-        </a>
-        </div>
-      </div>
+        </a></div><nav class="kc-owner-tools" aria-label="More owner and investor calculators"><h3>More owner calculators</h3><ul><li><a href="/yield-value">Net yield and property value</a></li><li><a href="/wale-calculator">WALE calculator</a></li><li><a href="/vacancy-vs-rent-reduction">Vacancy vs rent reduction</a></li><li><a href="/management-estimator">Management Value Estimator</a></li><li><a href="/rental-reversion">Rental reversion and value uplift</a></li></ul></nav></div>
 
-      <!-- Precinct data -->
       <div class="kc-sec">
         <div class="kc-head">
           <div>
@@ -681,59 +556,5 @@
   <script src="rc-attribution.v1.js"></script>
 <script src="rc-events.v3.js"></script>
 <script src="nav.v26.js" defer></script>
-<script id="library-subject-search-script">
-(function () {
-  function normalise(value) {
-    value = String(value || '').toLowerCase().replace(/[\u2018\u2019']/g, '').replace(/[-\u2013\u2014]/g, ' ');
-    return value.normalize ? value.normalize('NFD').replace(/[\u0300-\u036f]/g, '') : value;
-  }
-  function initLibrary(kind, noun) {
-    var tools = document.getElementById(kind + '-subject-tools');
-    var results = document.getElementById(kind + '-results');
-    var count = document.getElementById(kind + '-subject-count');
-    var input = document.getElementById(kind + '-search');
-    var reset = document.getElementById(kind + '-reset');
-    var empty = document.getElementById(kind + '-empty');
-    if (!tools || !results || !count || !input || !reset || !empty) return;
-    var filterAttribute = 'data-' + kind + '-filter';
-    var subjectAttribute = 'data-' + kind + '-subject';
-    var buttons = Array.prototype.slice.call(tools.querySelectorAll('[' + filterAttribute + ']'));
-    var cards = Array.prototype.slice.call(results.querySelectorAll('[' + subjectAttribute + ']'));
-    var groups = Array.prototype.slice.call(results.querySelectorAll('[data-subject-group]'));
-    if (!buttons.length || !cards.length) return;
-    var selected = buttons[0];
-    var entries = cards.map(function (card) {
-      var title = card.querySelector('h3');
-      var description = card.querySelector('p');
-      return { card: card, words: normalise((title ? title.textContent : '') + ' ' + (description ? description.textContent : '')).split(/[^a-z0-9]+/).filter(Boolean) };
-    });
-    function apply() {
-      var subject = selected.getAttribute(filterAttribute);
-      var raw = input.value.trim();
-      var terms = normalise(raw).split(/[^a-z0-9]+/).filter(Boolean);
-      var visible = 0;
-      entries.forEach(function (entry) {
-        var show = (subject === 'all' || entry.card.getAttribute(subjectAttribute) === subject) && terms.every(function (term) { return entry.words.some(function (word) { return word.indexOf(term) === 0; }); });
-        entry.card.hidden = !show;
-        if (show) visible++;
-      });
-      groups.forEach(function (group) { group.hidden = !group.querySelector('[' + subjectAttribute + ']:not([hidden])'); });
-      buttons.forEach(function (button) { button.setAttribute('aria-pressed', button === selected ? 'true' : 'false'); });
-      var where = subject === 'all' ? '' : ' in ' + selected.textContent.toLowerCase();
-      var matching = terms.length ? ' matching “' + raw + '”' : '';
-      count.textContent = subject === 'all' && !terms.length ? 'Showing all ' + cards.length + ' ' + noun + 's.' : 'Showing ' + visible + ' ' + noun + (visible === 1 ? '' : 's') + where + matching + '.';
-      empty.hidden = visible > 0;
-    }
-    buttons.forEach(function (button) { button.addEventListener('click', function () { selected = button; apply(); }); });
-    input.addEventListener('input', apply);
-    input.addEventListener('keydown', function (event) { if (event.key === 'Escape') { input.value = ''; apply(); } });
-    reset.addEventListener('click', function () { input.value = ''; selected = buttons[0]; apply(); input.focus(); });
-    apply();
-    tools.hidden = false;
-  }
-  initLibrary('guide', 'guide');
-  initLibrary('calculator', 'calculator');
-})();
-</script>
 </body>
 </html>

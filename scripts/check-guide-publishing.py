@@ -35,6 +35,7 @@ class Page(HTMLParser):
         self.robots = []
         self.resources = set()
         self.guide_cards = []
+        self.tool_cards = []
         self.card = None
         self.card_text = []
         self.feed(source)
@@ -43,7 +44,7 @@ class Page(HTMLParser):
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
         rel = (a.get("rel") or "").lower().split()
-        if tag == "a" and "kc-card" in (a.get("class") or "").split():
+        if tag == "a" and {"kc-card", "tool-card"} & set((a.get("class") or "").split()):
             self.card = a.get("href")
             self.card_text = []
         if tag == "meta" and (a.get("name") or "").lower() == "robots":
@@ -66,6 +67,8 @@ class Page(HTMLParser):
         if tag == "a" and self.card is not None:
             if re.search(r"\bRead\s+guide\b", " ".join(self.card_text), re.I):
                 self.guide_cards.append(self.card)
+            if re.search(r"\bOpen\s+tool\b", " ".join(self.card_text), re.I):
+                self.tool_cards.append(self.card)
             self.card = None
 
 
@@ -186,6 +189,17 @@ def main():
         errors.append("Insights must retain exactly six distinct selected guide cards")
     if not selected or 'href="/guides"' not in selected.group(0) or "View all guides" not in selected.group(0):
         errors.append("Insights selected guides require a View all guides directory link")
+    calculators = re.search(r'<div\b[^>]*id="tools"[^>]*>(.*?)(?=<div\b[^>]*id="services")', insights_source, re.S)
+    selected_tools = Page(calculators.group(0)).tool_cards if calculators else []
+    if len(selected_tools) != 3 or len(set(selected_tools)) != 3:
+        errors.append("Insights must retain exactly three distinct selected calculators")
+    if not calculators or 'href="/tools"' not in calculators.group(0) or "View all calculators" not in calculators.group(0):
+        errors.append("Insights selected calculators require a View all calculators link")
+    tools_source = (ROOT / "tools.html").read_text(encoding="utf-8")
+    tool_inventory = Counter(Page(tools_source).tool_cards)
+    for path in selected_tools:
+        if tool_inventory[path] != 1:
+            errors.append(f"{path}: featured calculator must have one Tools directory card")
     if not cards:
         errors.append("No Read guide cards found in Guides directory")
     for path, count in featured.items():
