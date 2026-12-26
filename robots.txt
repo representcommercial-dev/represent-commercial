@@ -95,6 +95,9 @@ User-agent: PerplexityBot
 User-agent: Perplexity-User
 Disallow: /
 Content-Signal: search=yes,ai-input=yes,ai-train=no,use=full
+Allow: /how-to-negotiate-a-rent-free-period-commercial-lease$
+Allow: /how-to-negotiate-a-rent-free-period-commercial-lease.html$
+Allow: /how-to-negotiate-a-rent-free-period-commercial-lease/$
 Allow: /commercial-lease-incentives-brisbane$
 Allow: /commercial-lease-incentives-brisbane.html$
 Allow: /commercial-lease-incentives-brisbane/$
