@@ -30,6 +30,7 @@ Additional services for investors and property owners:
 - [Lease vs Buy](https://represent.au/lease-vs-buy): Compare leasing with owning business premises
 - [Commercial Property Questions](https://represent.au/commercial-property-faqs): FAQs for businesses buying premises and for tenants leasing or renewing
 - [Insights](https://represent.au/insights): Guides and tools for businesses renewing, relocating or buying premises
+- [Commercial property guides](https://represent.au/guides): Searchable guide library covering tenant representation, commercial leasing, renewals, buying business premises, lease versus buy and property ownership.
 - [Experience](https://represent.au/case-studies): Selected examples from Nick O'Toole's owner-side experience and the lessons for occupiers
 - [Locations](https://represent.au/locations): Brisbane industrial precincts covered, with lease and sale evidence
 - [About](https://represent.au/about): Nick O’Toole’s owner-side experience applied to commercial property and occupier advisory for established businesses

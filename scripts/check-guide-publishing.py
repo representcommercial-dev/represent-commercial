@@ -35,6 +35,7 @@ class Page(HTMLParser):
         self.robots = []
         self.resources = set()
         self.guide_cards = []
+        self.tool_cards = []
         self.card = None
         self.card_text = []
         self.feed(source)
@@ -43,7 +44,7 @@ class Page(HTMLParser):
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
         rel = (a.get("rel") or "").lower().split()
-        if tag == "a" and "kc-card" in (a.get("class") or "").split():
+        if tag == "a" and {"kc-card", "tool-card"} & set((a.get("class") or "").split()):
             self.card = a.get("href")
             self.card_text = []
         if tag == "meta" and (a.get("name") or "").lower() == "robots":
@@ -66,6 +67,8 @@ class Page(HTMLParser):
         if tag == "a" and self.card is not None:
             if re.search(r"\bRead\s+guide\b", " ".join(self.card_text), re.I):
                 self.guide_cards.append(self.card)
+            if re.search(r"\bOpen\s+tool\b", " ".join(self.card_text), re.I):
+                self.tool_cards.append(self.card)
             self.card = None
 
 
@@ -119,7 +122,7 @@ def main():
             if path.parent != Path(".") or path.suffix != ".html" or not (ROOT / path).is_file():
                 continue
             source = (ROOT / path).read_text(encoding="utf-8")
-            if re.search(r'"@type"\s*:\s*"(?:Article|BlogPosting)"', source) and re.search(r'href=["\']/insights#guides["\']', source):
+            if re.search(r'"@type"\s*:\s*"(?:Article|BlogPosting)"', source) and re.search(r'href=["\'](?:/insights#guides|/guides)["\']', source):
                 args.guides.append("/" + path.stem)
     errors = []
     groups = parse_robots((ROOT / "robots.txt").read_text(encoding="utf-8"))
@@ -150,23 +153,74 @@ def main():
     section = guide_section.group(1) if guide_section else ""
     llms_links = Counter(re.findall(r"\]\((https://represent\.au/[^)\s]*)\)", inventory))
     described = Counter(re.findall(r"^-\s+\[[^\]]+\]\((https://represent\.au/[^)\s]+)\):\s+\S.+$", section, re.M))
-    cards = Counter(Page((ROOT / "insights.html").read_text(encoding="utf-8")).guide_cards)
+    library_file = ROOT / "guides.html"
+    if not library_file.is_file():
+        print("FAIL: guides.html directory is missing", file=sys.stderr)
+        return 1
+    library = Page(library_file.read_text(encoding="utf-8"))
+    directory_url = ORIGIN + "/guides"
+    if library.canonicals != [directory_url]:
+        errors.append("Guides directory must have one self-canonical /guides URL")
+    directory_directives = {token.strip().lower() for r in library.robots for token in r.split(",")}
+    if "index" not in directory_directives or directory_directives & {"noindex", "none"}:
+        errors.append("Guides directory must be indexable")
+    if sitemap[directory_url] != 1 or llms_links[directory_url] != 1:
+        errors.append("Guides directory requires one sitemap and one AI Pages entry")
+    pages_section = re.search(r"^## Pages\s*\n(.*?)(?=^## |\Z)", inventory, re.M | re.S)
+    if not pages_section or "](https://represent.au/guides)" not in pages_section.group(1):
+        errors.append("Guides directory must be listed under llms.txt Pages")
+    for variant in ("/guides", "/guides.html", "/guides/"):
+        if variant + "$" not in exact_allows or not allowed(rules, variant):
+            errors.append(f"Guides directory lacks exact retrieval Allow: {variant}")
+        if allowed(rules, variant + "?q=test"):
+            errors.append(f"Guides directory query variant unexpectedly allowed: {variant}")
+    for resource in sorted(library.resources):
+        target = urlsplit(urljoin(directory_url, resource))
+        if target.netloc == "represent.au" and target.scheme == "https":
+            path = target.path + ("?" + target.query if target.query else "")
+            if path + "$" not in exact_allows or not allowed(rules, path):
+                errors.append(f"Guides directory: review exact Allow for public rendering asset {path}")
+    cards = Counter(library.guide_cards)
+    insights_source = (ROOT / "insights.html").read_text(encoding="utf-8")
+    featured = Counter(Page(insights_source).guide_cards)
+    selected = re.search(r'<div\b[^>]*id="guides"[^>]*>(.*?)(?=<div\b[^>]*id="tools")', insights_source, re.S)
+    selected_cards = Page(selected.group(0)).guide_cards if selected else []
+    if len(selected_cards) != 6 or len(set(selected_cards)) != 6:
+        errors.append("Insights must retain exactly six distinct selected guide cards")
+    if not selected or 'href="/guides"' not in selected.group(0) or "View all guides" not in selected.group(0):
+        errors.append("Insights selected guides require a View all guides directory link")
+    calculators = re.search(r'<div\b[^>]*id="tools"[^>]*>(.*?)(?=<div\b[^>]*id="services")', insights_source, re.S)
+    selected_tools = Page(calculators.group(0)).tool_cards if calculators else []
+    if len(selected_tools) != 3 or len(set(selected_tools)) != 3:
+        errors.append("Insights must retain exactly three distinct selected calculators")
+    if not calculators or 'href="/tools"' not in calculators.group(0) or "View all calculators" not in calculators.group(0):
+        errors.append("Insights selected calculators require a View all calculators link")
+    tools_source = (ROOT / "tools.html").read_text(encoding="utf-8")
+    tool_inventory = Counter(Page(tools_source).tool_cards)
+    for path in selected_tools:
+        if tool_inventory[path] != 1:
+            errors.append(f"{path}: featured calculator must have one Tools directory card")
     if not cards:
-        errors.append("No Read guide cards found in Insights")
+        errors.append("No Read guide cards found in Guides directory")
+    for path, count in featured.items():
+        if count != 1 or cards[path] != 1:
+            errors.append(f"{path}: Insights card must have exactly one corresponding directory card")
     for path in args.guides:
+        if path == "/guides":
+            continue
         if cards[path] != 1:
-            errors.append(f"{path}: expected exactly one Read guide card in Insights")
+            errors.append(f"{path}: expected exactly one Read guide card in Guides directory")
     for url in described:
         if url.startswith(ORIGIN) and url[len(ORIGIN):] not in cards:
-            errors.append(f"{url}: AI guide entry lacks a corresponding Insights card")
+            errors.append(f"{url}: AI guide entry lacks a corresponding Guides directory card")
 
     indexed, excluded = 0, 0
-    for path in sorted(set(cards) | set(args.guides)):
+    for path in sorted((set(cards) | set(args.guides)) - {"/guides"}):
         if not SLUG.fullmatch(path):
             errors.append(f"{path}: expected clean canonical guide path")
             continue
         if cards[path] != 1:
-            errors.append(f"{path}: expected one Insights guide card, found {cards[path]}")
+            errors.append(f"{path}: expected one Guides directory card, found {cards[path]}")
         file = ROOT / (path.lstrip("/") + ".html")
         if not file.is_file():
             errors.append(f"{path}: HTML source missing")
@@ -205,8 +259,8 @@ def main():
     if errors:
         print("\n".join("FAIL: " + e for e in errors), file=sys.stderr)
         return 1
-    print(f"PASS: {indexed} indexable Insights guides; {excluded} noindex guides correctly excluded.")
-    print("Crawler group, exact path variants, direct public resources, sitemap and AI inventory checked.")
+    print(f"PASS: {indexed} indexable directory guides; {excluded} noindex guides correctly excluded.")
+    print("Directory, featured Insights cards, crawler paths/assets, sitemap and AI inventory checked.")
     return 0
 
 
