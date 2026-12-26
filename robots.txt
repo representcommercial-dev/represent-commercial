@@ -437,6 +437,7 @@ Allow: /occupancy-cost$
 Allow: /occupancy-cost.html$
 Allow: /occupancy-cost/$
 Allow: /og-default.jpg$
+Allow: /og-default.v2.jpg$
 Allow: /privacy$
 Allow: /privacy.html$
 Allow: /privacy/$

@@ -205,11 +205,6 @@ def main():
     for path, count in featured.items():
         if count != 1 or cards[path] != 1:
             errors.append(f"{path}: Insights card must have exactly one corresponding directory card")
-    for path in args.guides:
-        if path == "/guides":
-            continue
-        if cards[path] != 1:
-            errors.append(f"{path}: expected exactly one Read guide card in Guides directory")
     for url in described:
         if url.startswith(ORIGIN) and url[len(ORIGIN):] not in cards:
             errors.append(f"{url}: AI guide entry lacks a corresponding Guides directory card")
@@ -219,8 +214,6 @@ def main():
         if not SLUG.fullmatch(path):
             errors.append(f"{path}: expected clean canonical guide path")
             continue
-        if cards[path] != 1:
-            errors.append(f"{path}: expected one Guides directory card, found {cards[path]}")
         file = ROOT / (path.lstrip("/") + ".html")
         if not file.is_file():
             errors.append(f"{path}: HTML source missing")
@@ -232,10 +225,16 @@ def main():
         directives = {token.strip().lower() for r in page.robots for token in r.split(",")}
         if "noindex" in directives or "none" in directives:
             excluded += 1
+            # A changed, intentionally excluded article need not be promoted into
+            # the public directory. Still check its canonical and exclusions.
+            if cards[path] > 1:
+                errors.append(f"{path}: duplicate noindex guide cards")
             if sitemap[url] or llms_links[url]:
                 errors.append(f"{path}: noindex guide appears in sitemap or llms.txt")
             continue
         indexed += 1
+        if cards[path] != 1:
+            errors.append(f"{path}: expected one Guides directory card, found {cards[path]}")
         if not page.robots or "index" not in directives:
             errors.append(f"{path}: explicit indexable robots metadata required")
         if sitemap[url] != 1:

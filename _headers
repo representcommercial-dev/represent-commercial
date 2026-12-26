@@ -34,3 +34,11 @@
   Cache-Control: public, max-age=0, must-revalidate
 /
   Cache-Control: public, max-age=0, must-revalidate
+
+# Sharing image refresh: keep old links fresh; new filename is immutable.
+/og-default.jpg
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate
+/og-default.v2.jpg
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
