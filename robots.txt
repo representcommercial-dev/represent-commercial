@@ -393,6 +393,9 @@ Allow: /how-to-avoid-buying-the-wrong-commercial-property/$
 Allow: /how-to-calculate-commercial-rent$
 Allow: /how-to-calculate-commercial-rent.html$
 Allow: /how-to-calculate-commercial-rent/$
+Allow: /commercial-property-due-diligence-checklist-queensland$
+Allow: /commercial-property-due-diligence-checklist-queensland.html$
+Allow: /commercial-property-due-diligence-checklist-queensland/$
 Allow: /how-to-choose-commercial-buyers-agent-brisbane$
 Allow: /how-to-choose-commercial-buyers-agent-brisbane.html$
 Allow: /how-to-choose-commercial-buyers-agent-brisbane/$
