@@ -474,6 +474,18 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
 @media(max-width:560px){.card-head{flex-wrap:wrap}.calc-result-jump{order:3;flex-basis:100%}}
 @media(min-width:861px){.calc-page .calc-grid>.card .grp-body>.field--single{width:calc((100% - 18px)/2)}}
 </style>
+
+<style id="rc-static-financial-content">
+.rc-static-example{margin:32px 0;color:var(--calc-green,#004225);min-width:0}
+.rc-static-example h2,.rc-static-example h3{font-family:var(--f-cond,"Barlow Condensed",sans-serif);font-size:28px;line-height:1.2;margin:0 0 16px}
+.rc-static-example p{font-size:16px;line-height:1.7;color:#3E4A44;margin:14px 0;max-width:900px}
+.rc-static-example .rc-example-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:15px;line-height:1.6;margin:20px 0}
+.rc-example-table caption{text-align:left;font-weight:600;padding:0 0 12px;color:#004225}
+.rc-static-example .rc-example-table :is(th,td){padding:12px 10px;text-align:left;vertical-align:top;border-bottom:1px solid #dedfd8;overflow-wrap:anywhere;white-space:normal}
+.rc-example-table thead th{background:#edf3ee;color:#004225;border-bottom:2px solid #004225!important;font-weight:700}
+.rc-example-table tbody th{font-weight:600}.rc-service-pricing .rc-static-example{max-width:900px;margin:20px 0 0}
+@media(max-width:560px){.rc-static-example .rc-example-table{font-size:14px}.rc-static-example .rc-example-table :is(th,td){padding:10px 6px}.rc-static-example h2{font-size:26px}}
+</style>
 </head>
 <body class="calc-page">
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1090298970505526&amp;ev=PageView&amp;noscript=1" alt="" /></noscript>
@@ -916,7 +928,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
       <h2>Worked example</h2>
       <p>The <a href="/guide-lease-vs-buy#worked-example">Lease vs Buy guide</a> runs a hypothetical 500m² industrial unit through the same comparison. In that illustrative example, buying first pulls ahead at the end of year five and is about $298,000 ahead by year ten at 3% annual property growth. At flat property values, buying does not pull ahead within 20 years. Because duty and acquisition costs are paid up front, short holding periods rarely favour buying.</p>
     </div>
-    <div class="cg-b">
+<section class="rc-static-example" id="static-worked-example" aria-labelledby="static-example-title"><h2 id="static-example-title">A simplified five-year cash-purchase example</h2><p>This separate hypothetical scenario makes the model’s capital comparison explicit. Enter a $1,000,000 price, a 100% deposit, $38,025 duty and $0 other acquisition costs. Use $10,000 annual owner costs, $60,000 annual net rent to lease equivalent premises, and $0 tenant outgoings or lease setup costs. Set property growth, rental reviews, ownership cost growth and alternative return to 0%, compare five years and choose no disposal. With no loan, debt service is nil.</p><table class="rc-example-table"><caption>Illustrative inputs and outputs in Australian dollars</caption><thead><tr><th scope="col">Five-year input or result</th><th scope="col">Amount</th></tr></thead><tbody><tr><th scope="row">Property price paid from cash</th><td>$1,000,000</td></tr><tr><th scope="row">Transfer duty paid upfront</th><td>$38,025</td></tr><tr><th scope="row">Initial capital retained when leasing</th><td>$1,038,025</td></tr><tr><th scope="row">Five years of owner costs</th><td>$50,000</td></tr><tr><th scope="row">Five years of lease rent</th><td>$300,000</td></tr><tr><th scope="row">Ownership position: property value less debt</th><td>$1,000,000</td></tr><tr><th scope="row">Leasing position: retained capital after cost differences</th><td>$788,025</td></tr><tr><th scope="row">Stronger modelled position from owning</th><td>$211,975</td></tr></tbody></table><p>The leasing fund starts with the deposit plus acquisition costs less lease setup costs. Each year it earns the chosen alternative return and receives the difference between owner cash costs and lease cash costs. Here, $1,038,025 + 5 × ($10,000 − $60,000) = $788,025. The ownership position is the unchanged property value less the nil loan. The $211,975 difference is not a rental saving or a forecast investment return.</p><p>All figures are hypothetical and exclude GST, tax, depreciation and sale costs. Cash flows are nominal, not discounted. This simplified cash purchase differs from the financed example linked above and from the default inputs. Finance, capital growth, rent reviews, ownership costs, sale assumptions and the alternative return can materially change the result. Duty assumes the price is the dutiable value with no concessions; see <a href="https://qro.qld.gov.au/duties/transfer-duty/calculate/rates/">Queensland Revenue Office rates</a>, checked 27 December 2026.</p></section>    <div class="cg-b">
       <h2>Before relying on the result</h2>
       <p>The answer is sensitive to the growth rate, interest rate and return on capital you enter. Test several scenarios, and ask your accountant and finance broker to confirm the tax, funding and structure. If buying looks right, <a href="/buyers-agency-owner-occupiers">buyer representation for business premises</a> covers the search, assessment and negotiation. If leasing looks right, <a href="/tenant-representation">tenant representation</a> covers renewals and relocations.</p>
     </div>

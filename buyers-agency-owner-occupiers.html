@@ -951,6 +951,18 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
 @media(max-width:600px){.rc-adv-grid{grid-template-columns:minmax(0,1fr);gap:22px}.rc-adv-intro{font-size:17px}.rc-adv-grid p,.rc-adv-close{font-size:16px}.rc-review{padding:24px}.rc-adv-actions .btn{white-space:normal;text-align:center;max-width:100%}}
 </style>
 <link rel="stylesheet" href="/discovery-booking.v1.css" />
+
+<style id="rc-static-financial-content">
+.rc-static-example{margin:32px 0;color:var(--calc-green,#004225);min-width:0}
+.rc-static-example h2,.rc-static-example h3{font-family:var(--f-cond,"Barlow Condensed",sans-serif);font-size:28px;line-height:1.2;margin:0 0 16px}
+.rc-static-example p{font-size:16px;line-height:1.7;color:#3E4A44;margin:14px 0;max-width:900px}
+.rc-static-example .rc-example-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:15px;line-height:1.6;margin:20px 0}
+.rc-example-table caption{text-align:left;font-weight:600;padding:0 0 12px;color:#004225}
+.rc-static-example .rc-example-table :is(th,td){padding:12px 10px;text-align:left;vertical-align:top;border-bottom:1px solid #dedfd8;overflow-wrap:anywhere;white-space:normal}
+.rc-example-table thead th{background:#edf3ee;color:#004225;border-bottom:2px solid #004225!important;font-weight:700}
+.rc-example-table tbody th{font-weight:600}.rc-service-pricing .rc-static-example{max-width:900px;margin:20px 0 0}
+@media(max-width:560px){.rc-static-example .rc-example-table{font-size:14px}.rc-static-example .rc-example-table :is(th,td){padding:10px 6px}.rc-static-example h2{font-size:26px}}
+</style>
 </head>
 <body class="buyer-compact">
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1090298970505526&amp;ev=PageView&amp;noscript=1" alt="" /></noscript>
@@ -1120,7 +1132,8 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
     </div>
   </section>
 
-  <section class="section pr-adv-s" data-screen-label="06 Adviser">
+  <section class="section rc-service-pricing" id="buyer-representation-pricing" aria-labelledby="buyer-pricing-title"><div class="container"><h2 class="so-h2" id="buyer-pricing-title">How much does a commercial buyer’s agent cost?</h2><div class="rc-static-example"><p>Represent Commercial’s standard fee for a full property search and acquisition is <strong>2% of the purchase price plus GST</strong>, subject to the agreed scope and any applicable minimum fee.</p><p>For example, the indicative fee on a $1,000,000 commercial property purchase is $20,000 plus GST.</p><p>The scope of the engagement, any engagement payment, applicable minimum fee and payment arrangements are confirmed in writing before appointment.</p><p>The initial Discovery Call is complimentary.</p><table class="rc-example-table"><caption>Illustrative full-service fees before GST</caption><thead><tr><th scope="col">Purchase price</th><th scope="col">Fee excluding GST</th></tr></thead><tbody><tr><th scope="row">$750,000</th><td>$15,000</td></tr><tr><th scope="row">$1,000,000</th><td>$20,000</td></tr><tr><th scope="row">$1,500,000</th><td>$30,000</td></tr><tr><th scope="row">$2,000,000</th><td>$40,000</td></tr></tbody></table><p>These figures illustrate the standard 2% calculation before any minimum fee adjustment or separate engagement payment. Confirm the fee basis and treatment of any engagement payment in your written appointment.</p><p><a href="/how-much-does-a-commercial-buyers-agent-cost-brisbane">Read our guide to commercial buyer’s agent fees in Brisbane</a>.</p></div></div></section>
+<section class="section pr-adv-s" data-screen-label="06 Adviser">
     <div class="container">
       <div class="pr-adv reveal">
         <picture><source srcset="nick-otoole-headshot.webp" type="image/webp" /><img src="nick-otoole-headshot.jpg" alt="Nick O'Toole, Founder and Director, Represent Commercial" width="200" height="250" loading="lazy" /></picture>

@@ -52,7 +52,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>CGT Treatment Calculator | Represent Commercial</title>
 <meta name="description" content="Compare the former CGT treatment (50% discount) against the legislated rules (CPI cost-base indexation with a 30% minimum floor) for a commercial property acquired 1 July 2027." />
-<meta name="robots" content="noindex, follow">
+<meta name="robots" content="index, follow">
 <link rel="canonical" href="https://represent.au/cgt-calculator" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://represent.au/cgt-calculator" />
@@ -160,6 +160,18 @@
 #main-content > section:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(3) > div:nth-of-type(1) > span:nth-of-type(1){color:#CBD7CF !important;}
 #main-content > section:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(5){color:#526057 !important;}
 #main-content > section:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1){color:#CBD7CF !important;}
+</style>
+
+<style id="rc-static-financial-content">
+.rc-static-example{margin:32px 0;color:var(--calc-green,#004225);min-width:0}
+.rc-static-example h2,.rc-static-example h3{font-family:var(--f-cond,"Barlow Condensed",sans-serif);font-size:28px;line-height:1.2;margin:0 0 16px}
+.rc-static-example p{font-size:16px;line-height:1.7;color:#3E4A44;margin:14px 0;max-width:900px}
+.rc-static-example .rc-example-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:15px;line-height:1.6;margin:20px 0}
+.rc-example-table caption{text-align:left;font-weight:600;padding:0 0 12px;color:#004225}
+.rc-static-example .rc-example-table :is(th,td){padding:12px 10px;text-align:left;vertical-align:top;border-bottom:1px solid #dedfd8;overflow-wrap:anywhere;white-space:normal}
+.rc-example-table thead th{background:#edf3ee;color:#004225;border-bottom:2px solid #004225!important;font-weight:700}
+.rc-example-table tbody th{font-weight:600}.rc-service-pricing .rc-static-example{max-width:900px;margin:20px 0 0}
+@media(max-width:560px){.rc-static-example .rc-example-table{font-size:14px}.rc-static-example .rc-example-table :is(th,td){padding:10px 6px}.rc-static-example h2{font-size:26px}}
 </style>
 </head>
 <body>
@@ -295,7 +307,7 @@
     </div>
   </section>
 
-  <!-- ─── CTA ─── -->
+  <section class="section"><div class="container"><section class="rc-static-example" id="static-worked-example" aria-labelledby="static-example-title"><h2 id="static-example-title">Worked example: the existing simplified CGT comparison</h2><p>For the model’s hypothetical acquisition on 1 July 2027, use a $1,000,000 purchase price, 5% annual capital growth, 3% annual CPI, ten years held and a 47% marginal tax rate. Growth, inflation and the selected rate are illustrative inputs, not forecasts or a personal tax assessment.</p><table class="rc-example-table"><caption>Illustrative inputs and outputs in Australian dollars</caption><thead><tr><th scope="col">Model input or result</th><th scope="col">Amount</th></tr></thead><tbody><tr><th scope="row">Purchase price</th><td>$1,000,000</td></tr><tr><th scope="row">Assumed growth / CPI / hold</th><td>5% / 3% / 10 years</td></tr><tr><th scope="row">Assumed marginal rate</th><td>47%</td></tr><tr><th scope="row">Compounded sale value</th><td>$1,628,894.63</td></tr><tr><th scope="row">Nominal gain</th><td>$628,894.63</td></tr><tr><th scope="row">CPI-indexed purchase cost</th><td>$1,343,916.38</td></tr><tr><th scope="row">Modelled real gain</th><td>$284,978.25</td></tr><tr><th scope="row">Former-treatment comparison: nominal gain × 50% × 47%</th><td>$147,790.24</td></tr><tr><th scope="row">Indexed comparison: real gain × 47%</th><td>$133,939.78</td></tr><tr><th scope="row">Difference: indexed comparison is lower by</th><td>$13,850.46</td></tr></tbody></table><p>The engine compounds price at the growth rate and cost at CPI. It floors negative gains at zero, and uses the greater of the entered marginal rate and its existing 30% floor for the indexed comparison. At 47%, that floor does not bind. Results change with growth, CPI, holding period and rate; the chart and displayed totals use rounded values.</p><p>Amounts exclude GST, rental income, holding and purchase costs, financing, cost-base adjustments, tax losses, concessions and entity-specific treatment. These are nominal amounts at sale, not discounted values. The simplified output does not establish a tax liability or suitability. Check the <a href="https://www.ato.gov.au/individuals-and-families/investments-and-assets/capital-gains-tax/capital-gains-tax-reform">ATO’s CGT reform guidance</a> and obtain qualified tax advice. The existing model does not cover transitional calculations for property already held. Read the <a href="/2027-cgt-changes-commercial-property">existing-owner transition guide</a> for that separate context.</p></section></div></section><!-- ─── CTA ─── -->
   <section class="section section--deep section--narrow">
     <div class="container" style="display: flex; justify-content: space-between; align-items: center; gap: 32px; flex-wrap: wrap;">
       <div>

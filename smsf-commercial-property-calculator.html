@@ -76,7 +76,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>SMSF Commercial Property Calculator | Represent Commercial</title>
 <meta name="description" content="Estimate the cash an SMSF needs to buy a Queensland commercial property and test cash flow under different borrowing, cost and vacancy assumptions." />
-<meta name="robots" content="noindex, follow" />
+<meta name="robots" content="index, follow" />
 <link rel="canonical" href="https://represent.au/smsf-commercial-property-calculator" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://represent.au/smsf-commercial-property-calculator" />
@@ -251,6 +251,18 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
 .rc-ai-notice a{color:inherit;text-decoration:underline;text-underline-offset:3px;white-space:normal}
 .rc-ai-notice a:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:2px}
 .submit-row .privacy.rc-ai-notice{white-space:normal;flex:1 1 240px;max-width:40ch}
+</style>
+
+<style id="rc-static-financial-content">
+.rc-static-example{margin:32px 0;color:var(--calc-green,#004225);min-width:0}
+.rc-static-example h2,.rc-static-example h3{font-family:var(--f-cond,"Barlow Condensed",sans-serif);font-size:28px;line-height:1.2;margin:0 0 16px}
+.rc-static-example p{font-size:16px;line-height:1.7;color:#3E4A44;margin:14px 0;max-width:900px}
+.rc-static-example .rc-example-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:15px;line-height:1.6;margin:20px 0}
+.rc-example-table caption{text-align:left;font-weight:600;padding:0 0 12px;color:#004225}
+.rc-static-example .rc-example-table :is(th,td){padding:12px 10px;text-align:left;vertical-align:top;border-bottom:1px solid #dedfd8;overflow-wrap:anywhere;white-space:normal}
+.rc-example-table thead th{background:#edf3ee;color:#004225;border-bottom:2px solid #004225!important;font-weight:700}
+.rc-example-table tbody th{font-weight:600}.rc-service-pricing .rc-static-example{max-width:900px;margin:20px 0 0}
+@media(max-width:560px){.rc-static-example .rc-example-table{font-size:14px}.rc-static-example .rc-example-table :is(th,td){padding:10px 6px}.rc-static-example h2{font-size:26px}}
 </style>
 </head>
 <body class="calc-page">
@@ -511,7 +523,8 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
       </div>
     </div>
 
-    <details class="fold fold--method">
+    <section class="rc-static-example" id="static-worked-example" aria-labelledby="static-example-title"><h2 id="static-example-title">Worked example: purchase funding and annual cash flow</h2><p>Assume advisers are investigating an eligible Queensland commercial acquisition at $1,000,000 with no additional purchase GST and no higher dutiable value. Select borrowing, a $1,000,000 valuation, 60% LVR, 7% interest and a 20-year monthly principal-and-interest term. These are hypothetical assumptions, not eligibility, reserve or lending requirements.</p><table class="rc-example-table"><caption>Illustrative inputs and outputs in Australian dollars</caption><thead><tr><th scope="col">Input or result</th><th scope="col">Amount</th></tr></thead><tbody><tr><th scope="row">Property price</th><td>$1,000,000</td></tr><tr><th scope="row">General transfer duty</th><td>$38,025</td></tr><tr><th scope="row">Legal / due diligence; setup; other costs</th><td>$20,000; $10,000; $10,000</td></tr><tr><th scope="row">Total acquisition cost</th><td>$1,078,025</td></tr><tr><th scope="row">Assumed loan</th><td>$600,000</td></tr><tr><th scope="row">SMSF cash required across acquisition</th><td>$478,025</td></tr><tr><th scope="row">Available liquid fund cash</th><td>$500,000</td></tr><tr><th scope="row">Cash left after acquisition</th><td>$21,975</td></tr><tr><th scope="row">Chosen reserve target</th><td>$50,000</td></tr><tr><th scope="row">Shortfall against this chosen reserve</th><td>$28,025</td></tr><tr><th scope="row">Annual base rent, no vacancy</th><td>$75,000</td></tr><tr><th scope="row">Annual owner costs; admin; capital allowance</th><td>$8,000; $4,000; $3,000</td></tr><tr><th scope="row">Monthly loan payment, rounded</th><td>$4,651.79</td></tr><tr><th scope="row">Annual loan repayments, rounded</th><td>$55,821.52</td></tr><tr><th scope="row">Year-one cash surplus before income tax</th><td>$4,178.48</td></tr></tbody></table><p>Set extra vacancy costs, net contributions, allocated outflows, rent growth and holding cost growth to 0. Settlement cash is price plus any purchase GST, duty and upfront costs less the loan. Year-one cash flow is $75,000 − $8,000 − $4,000 − $3,000 − $55,821.52. The reserve is retained cash, not acquisition expenditure. Loan totals use unrounded monthly payments.</p><p>With three months vacant and the other assumptions unchanged, collected rent falls to $56,250 and year-one cash flow becomes a $14,571.52 shortfall. A larger loan, higher rates, higher expenses or benefit outflows can reduce liquidity further. Principal repayments use cash but are not treated as interest expense or tax deductions.</p><p>Figures are hypothetical, in Australian dollars, excluding GST and income tax effects, depreciation, capital gains, property growth and sale. This is neither a whole-fund model nor an investment return. Duty uses <a href="https://qro.qld.gov.au/duties/transfer-duty/calculate/rates/">Queensland general rates</a>, checked 27 December 2026. Qualified advisers must determine the structure, compliance, suitability and liquidity requirements. See <a href="/buyers-agency-owner-occupiers">buyer representation for business premises</a> for the property acquisition role.</p></section>
+<details class="fold fold--method">
       <summary><span>How this is calculated</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
       <div class="method-body">
         <h4>Queensland transfer duty</h4>
