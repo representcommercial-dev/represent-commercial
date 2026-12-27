@@ -402,6 +402,9 @@ Allow: /how-to-determine-commercial-property-value-brisbane/$
 Allow: /how-to-find-off-market-commercial-properties-brisbane$
 Allow: /how-to-find-off-market-commercial-properties-brisbane.html$
 Allow: /how-to-find-off-market-commercial-properties-brisbane/$
+Allow: /how-to-buy-commercial-property-at-auction-queensland$
+Allow: /how-to-buy-commercial-property-at-auction-queensland.html$
+Allow: /how-to-buy-commercial-property-at-auction-queensland/$
 Allow: /how-to-choose-commercial-buyers-agent-brisbane$
 Allow: /how-to-choose-commercial-buyers-agent-brisbane.html$
 Allow: /how-to-choose-commercial-buyers-agent-brisbane/$
