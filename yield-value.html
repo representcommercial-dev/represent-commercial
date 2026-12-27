@@ -97,6 +97,18 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
 .rc-ai-notice a:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:2px}
 .submit-row .privacy.rc-ai-notice{white-space:normal;flex:1 1 240px;max-width:40ch}
 </style>
+
+<style id="rc-static-financial-content">
+.rc-static-example{margin:32px 0;color:var(--calc-green,#004225);min-width:0}
+.rc-static-example h2,.rc-static-example h3{font-family:var(--f-cond,"Barlow Condensed",sans-serif);font-size:28px;line-height:1.2;margin:0 0 16px}
+.rc-static-example p{font-size:16px;line-height:1.7;color:#3E4A44;margin:14px 0;max-width:900px}
+.rc-static-example .rc-example-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:15px;line-height:1.6;margin:20px 0}
+.rc-example-table caption{text-align:left;font-weight:600;padding:0 0 12px;color:#004225}
+.rc-static-example .rc-example-table :is(th,td){padding:12px 10px;text-align:left;vertical-align:top;border-bottom:1px solid #dedfd8;overflow-wrap:anywhere;white-space:normal}
+.rc-example-table thead th{background:#edf3ee;color:#004225;border-bottom:2px solid #004225!important;font-weight:700}
+.rc-example-table tbody th{font-weight:600}.rc-service-pricing .rc-static-example{max-width:900px;margin:20px 0 0}
+@media(max-width:560px){.rc-static-example .rc-example-table{font-size:14px}.rc-static-example .rc-example-table :is(th,td){padding:10px 6px}.rc-static-example h2{font-size:26px}}
+</style>
 </head>
 <body class="calc-page">
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1090298970505526&amp;ev=PageView&amp;noscript=1" alt="" /></noscript>
@@ -338,7 +350,8 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
       </details>
     </div>
 
-    <details class="fold fold--method">
+    <section class="rc-static-example" id="static-worked-example" aria-labelledby="static-example-title"><h2 id="static-example-title">Worked example: from rental income to net yield</h2><p>Consider a hypothetical commercial investment with $200,000 annual rent before recoveries, $30,000 tenant outgoings recoveries and $40,000 property outgoings. Enter a 5% vacancy/non-recovery allowance on the $200,000 rent, a $3,000,000 price and 6% acquisition costs.</p><table class="rc-example-table"><caption>Illustrative inputs and outputs in Australian dollars</caption><thead><tr><th scope="col">Input or result</th><th scope="col">Amount</th></tr></thead><tbody><tr><th scope="row">Annual rent before recoveries</th><td>$200,000</td></tr><tr><th scope="row">Annual outgoings recovered</th><td>$30,000</td></tr><tr><th scope="row">Annual property outgoings</th><td>($40,000)</td></tr><tr><th scope="row">Vacancy/non-recovery allowance: 5% of rent</th><td>($10,000)</td></tr><tr><th scope="row">Annual net income</th><td>$180,000</td></tr><tr><th scope="row">Purchase price</th><td>$3,000,000</td></tr><tr><th scope="row">Acquisition allowance: 6% of price</th><td>$180,000</td></tr><tr><th scope="row">Total cost</th><td>$3,180,000</td></tr><tr><th scope="row">Gross yield: rent ÷ price</th><td>6.67%</td></tr><tr><th scope="row">Net yield: net income ÷ price</th><td>6.00%</td></tr><tr><th scope="row">Net yield on total cost</th><td>5.66%</td></tr></tbody></table><p>The model calculates net income as rent plus recoveries, less property outgoings and the vacancy allowance. In value mode, the same $180,000 annual net income divided by a 6% target yield gives an indicative $3,000,000 value. A higher target yield reduces value; lower recoveries reduce net income.</p><p>Figures are hypothetical, exclude GST, tax, finance, capital expenditure and sale costs, and use nominal annual income. The 6% cost allowance is an input, not a calculation of duty or actual transaction charges. This is not a valuation. Review the <a href="/acquisition-yield">acquisition cost and yield calculator</a> for individual cost allowances.</p></section>
+<details class="fold fold--method">
       <summary>
         <span>How this is calculated</span>
         <svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>

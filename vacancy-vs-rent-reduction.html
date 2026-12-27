@@ -98,6 +98,18 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
 .rc-ai-notice a:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:2px}
 .submit-row .privacy.rc-ai-notice{white-space:normal;flex:1 1 240px;max-width:40ch}
 </style>
+
+<style id="rc-static-financial-content">
+.rc-static-example{margin:32px 0;color:var(--calc-green,#004225);min-width:0}
+.rc-static-example h2,.rc-static-example h3{font-family:var(--f-cond,"Barlow Condensed",sans-serif);font-size:28px;line-height:1.2;margin:0 0 16px}
+.rc-static-example p{font-size:16px;line-height:1.7;color:#3E4A44;margin:14px 0;max-width:900px}
+.rc-static-example .rc-example-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:15px;line-height:1.6;margin:20px 0}
+.rc-example-table caption{text-align:left;font-weight:600;padding:0 0 12px;color:#004225}
+.rc-static-example .rc-example-table :is(th,td){padding:12px 10px;text-align:left;vertical-align:top;border-bottom:1px solid #dedfd8;overflow-wrap:anywhere;white-space:normal}
+.rc-example-table thead th{background:#edf3ee;color:#004225;border-bottom:2px solid #004225!important;font-weight:700}
+.rc-example-table tbody th{font-weight:600}.rc-service-pricing .rc-static-example{max-width:900px;margin:20px 0 0}
+@media(max-width:560px){.rc-static-example .rc-example-table{font-size:14px}.rc-static-example .rc-example-table :is(th,td){padding:10px 6px}.rc-static-example h2{font-size:26px}}
+</style>
 </head>
 <body class="calc-page">
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1090298970505526&amp;ev=PageView&amp;noscript=1" alt="" /></noscript>
@@ -245,7 +257,8 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
       </details>
     </div>
 
-    <details class="fold fold--method">
+    <section class="rc-static-example" id="static-worked-example" aria-labelledby="static-example-title"><h2 id="static-example-title">Worked example: wait for more rent or lease now?</h2><p>A hypothetical 500m² investment is compared over five years from today, with 0% annual reviews. Holding out seeks $240/m² annual net rent after six months vacant. The immediate alternative is $220/m² with no downtime. Enter $40/m² annual outgoings while vacant and a letting fee of 10% of the first year’s annual net rent in each case. This fee is an example input, not a published service fee.</p><table class="rc-example-table"><caption>Illustrative inputs and outputs in Australian dollars</caption><thead><tr><th scope="col">Five-year comparison</th><th scope="col">Wait six months</th><th scope="col">Lease now</th></tr></thead><tbody><tr><th scope="row">Annual net rent once occupied</th><td>$120,000</td><td>$110,000</td></tr><tr><th scope="row">Months collecting rent</th><td>54</td><td>60</td></tr><tr><th scope="row">Rent collected over comparison</th><td>$540,000</td><td>$550,000</td></tr><tr><th scope="row">Outgoings during vacancy</th><td>($10,000)</td><td>$0</td></tr><tr><th scope="row">Letting fee deducted once</th><td>($12,000)</td><td>($11,000)</td></tr><tr><th scope="row">Net income over five years</th><td>$518,000</td><td>$539,000</td></tr></tbody></table><p>Accepting the lower rent produces $21,000 more nominal net income over the common five-year period. The engine accrues rent monthly from commencement, applies any review on each lease anniversary and charges outgoings while vacant.</p><p>These hypothetical figures exclude GST, incentives, fit-out, marketing, tax, financing, discounting and capital value effects. A longer vacancy increases lost rent and owner outgoings; annual reviews and tenant quality can change the decision. A lower passing rent may affect value beyond this income comparison. Discuss the evidence and leasing strategy through <a href="/commercial-property-leasing">commercial leasing</a>.</p></section>
+<details class="fold fold--method">
       <summary><span>How this is calculated</span><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
       <div class="method-body">
         <h4>Net income</h4>

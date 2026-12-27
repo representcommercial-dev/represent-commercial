@@ -97,6 +97,18 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
 .rc-ai-notice a:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:2px}
 .submit-row .privacy.rc-ai-notice{white-space:normal;flex:1 1 240px;max-width:40ch}
 </style>
+
+<style id="rc-static-financial-content">
+.rc-static-example{margin:32px 0;color:var(--calc-green,#004225);min-width:0}
+.rc-static-example h2,.rc-static-example h3{font-family:var(--f-cond,"Barlow Condensed",sans-serif);font-size:28px;line-height:1.2;margin:0 0 16px}
+.rc-static-example p{font-size:16px;line-height:1.7;color:#3E4A44;margin:14px 0;max-width:900px}
+.rc-static-example .rc-example-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:15px;line-height:1.6;margin:20px 0}
+.rc-example-table caption{text-align:left;font-weight:600;padding:0 0 12px;color:#004225}
+.rc-static-example .rc-example-table :is(th,td){padding:12px 10px;text-align:left;vertical-align:top;border-bottom:1px solid #dedfd8;overflow-wrap:anywhere;white-space:normal}
+.rc-example-table thead th{background:#edf3ee;color:#004225;border-bottom:2px solid #004225!important;font-weight:700}
+.rc-example-table tbody th{font-weight:600}.rc-service-pricing .rc-static-example{max-width:900px;margin:20px 0 0}
+@media(max-width:560px){.rc-static-example .rc-example-table{font-size:14px}.rc-static-example .rc-example-table :is(th,td){padding:10px 6px}.rc-static-example h2{font-size:26px}}
+</style>
 </head>
 <body class="calc-page">
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1090298970505526&amp;ev=PageView&amp;noscript=1" alt="" /></noscript>
@@ -241,7 +253,8 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
       </details>
     </div>
 
-    <details class="fold fold--method">
+    <section class="rc-static-example" id="static-worked-example" aria-labelledby="static-example-title"><h2 id="static-example-title">Worked example: capturing a rental reversion</h2><p>Assume a hypothetical 1,000m² investment has passing net rent of $180/m² a year and an assumed market net rent of $200/m². Enter $10,000 annual non-recoverable outgoings, two years to reversion, 0% market rental growth, a 6% capitalisation yield, a $3,000,000 purchase price and $50,000 cost to capture the rent.</p><table class="rc-example-table"><caption>Illustrative inputs and outputs in Australian dollars</caption><thead><tr><th scope="col">Input or result</th><th scope="col">Amount</th></tr></thead><tbody><tr><th scope="row">Passing annual rent before non-recoverable costs</th><td>$180,000</td></tr><tr><th scope="row">Assumed market annual rent before those costs</th><td>$200,000</td></tr><tr><th scope="row">Annual non-recoverable costs</th><td>$10,000</td></tr><tr><th scope="row">Passing annual net income</th><td>$170,000</td></tr><tr><th scope="row">Reversionary annual net income</th><td>$190,000</td></tr><tr><th scope="row">Passing income capitalised at 6%</th><td>$2,833,333</td></tr><tr><th scope="row">Reversionary value before capture cost</th><td>$3,166,667</td></tr><tr><th scope="row">Cost to capture, deducted once</th><td>$50,000</td></tr><tr><th scope="row">Reversionary value after capture cost</th><td>$3,116,667</td></tr><tr><th scope="row">Indicative uplift, rounded</th><td>$283,333</td></tr></tbody></table><p>The model divides each annual income by the same yield, then deducts the capture cost from the reversionary value. The two-year wait does not discount that value. Passing rent is 10% below the assumed market rent; this is a percentage of market rent, not a 10% growth forecast.</p><p>All figures are hypothetical and exclude GST, tax, vacancy, letting fees, financing and transaction costs. Values are nominal and undiscounted. Rounding individual values can create a $1 difference when subtracting the displayed figures. A higher yield reduces value; a larger capture cost reduces uplift.</p><p>The assumed rent must be supported by evidence and be achievable under the lease or reletting arrangements. This is not a valuation or promised gain. Explore <a href="/commercial-asset-management">commercial asset management</a> when assessing the practical leasing strategy.</p></section>
+<details class="fold fold--method">
       <summary><span>How this is calculated</span><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
       <div class="method-body">
         <h4>Passing and market income</h4>

@@ -97,6 +97,18 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
 .rc-ai-notice a:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:2px}
 .submit-row .privacy.rc-ai-notice{white-space:normal;flex:1 1 240px;max-width:40ch}
 </style>
+
+<style id="rc-static-financial-content">
+.rc-static-example{margin:32px 0;color:var(--calc-green,#004225);min-width:0}
+.rc-static-example h2,.rc-static-example h3{font-family:var(--f-cond,"Barlow Condensed",sans-serif);font-size:28px;line-height:1.2;margin:0 0 16px}
+.rc-static-example p{font-size:16px;line-height:1.7;color:#3E4A44;margin:14px 0;max-width:900px}
+.rc-static-example .rc-example-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:15px;line-height:1.6;margin:20px 0}
+.rc-example-table caption{text-align:left;font-weight:600;padding:0 0 12px;color:#004225}
+.rc-static-example .rc-example-table :is(th,td){padding:12px 10px;text-align:left;vertical-align:top;border-bottom:1px solid #dedfd8;overflow-wrap:anywhere;white-space:normal}
+.rc-example-table thead th{background:#edf3ee;color:#004225;border-bottom:2px solid #004225!important;font-weight:700}
+.rc-example-table tbody th{font-weight:600}.rc-service-pricing .rc-static-example{max-width:900px;margin:20px 0 0}
+@media(max-width:560px){.rc-static-example .rc-example-table{font-size:14px}.rc-static-example .rc-example-table :is(th,td){padding:10px 6px}.rc-static-example h2{font-size:26px}}
+</style>
 </head>
 <body class="calc-page">
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1090298970505526&amp;ev=PageView&amp;noscript=1" alt="" /></noscript>
@@ -256,7 +268,8 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
       </details>
     </div>
 
-    <details class="fold fold--method">
+    <section class="rc-static-example" id="static-worked-example" aria-labelledby="static-example-title"><h2 id="static-example-title">Worked example: purchase price versus total cost</h2><p>A hypothetical Queensland commercial investment costs $1,000,000 and receives $75,000 annual net income after outgoings. The example assumes no additional purchase GST, no duty concessions, a $1,000,000 dutiable value, a 60% loan-to-value ratio and 7% annual interest-only finance. These are scenario assumptions, not finance offers or market benchmarks.</p><table class="rc-example-table"><caption>Illustrative inputs and outputs in Australian dollars</caption><thead><tr><th scope="col">Input or result</th><th scope="col">Amount</th></tr></thead><tbody><tr><th scope="row">Purchase price</th><td>$1,000,000</td></tr><tr><th scope="row">Annual net income</th><td>$75,000</td></tr><tr><th scope="row">Queensland general transfer duty</th><td>$38,025</td></tr><tr><th scope="row">Legal, due diligence, advisory, finance and immediate works</th><td>$40,000</td></tr><tr><th scope="row">Total acquisition cost</th><td>$1,078,025</td></tr><tr><th scope="row">Loan: 60% of price</th><td>$600,000</td></tr><tr><th scope="row">Equity required</th><td>$478,025</td></tr><tr><th scope="row">Annual interest at 7%</th><td>$42,000</td></tr><tr><th scope="row">Annual cash flow after interest</th><td>$33,000</td></tr><tr><th scope="row">Net yield on price</th><td>7.50%</td></tr><tr><th scope="row">Net yield on total cost</th><td>6.96%</td></tr><tr><th scope="row">Cash on cash after interest</th><td>6.90%</td></tr></tbody></table><p>To reproduce the costs, enter $5,000 legal, $5,000 due diligence, $20,000 advisory, $5,000 finance establishment and $5,000 immediate capital works. These allowances are not quotes or Represent Commercial’s fee proposal.</p><p>Total cost is price plus duty and the listed costs. Net yield on cost is $75,000 ÷ $1,078,025. Cash on cash is ($75,000 − $42,000) ÷ $478,025. A higher price or costs reduce yield; more debt changes equity and interest exposure.</p><p>The $38,025 duty calculation uses <a href="https://qro.qld.gov.au/duties/transfer-duty/calculate/rates/">Queensland Revenue Office general rates</a>, checked 27 December 2026. Confirm actual dutiable value, GST and duty with your solicitor. The example excludes principal repayments, tax, depreciation, vacancy, rental growth and sale costs. It is nominal year-one modelling, not a total investment return. See <a href="/buyers-agency-investors">investment buyer’s agency</a> for acquisition assistance.</p></section>
+<details class="fold fold--method">
       <summary><span>How this is calculated</span><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
       <div class="method-body">
         <h4>Total cost to acquire</h4>

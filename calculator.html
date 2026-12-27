@@ -185,6 +185,18 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
 .rc-ai-notice a:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:2px}
 .submit-row .privacy.rc-ai-notice{white-space:normal;flex:1 1 240px;max-width:40ch}
 </style>
+
+<style id="rc-static-financial-content">
+.rc-static-example{margin:32px 0;color:var(--calc-green,#004225);min-width:0}
+.rc-static-example h2,.rc-static-example h3{font-family:var(--f-cond,"Barlow Condensed",sans-serif);font-size:28px;line-height:1.2;margin:0 0 16px}
+.rc-static-example p{font-size:16px;line-height:1.7;color:#3E4A44;margin:14px 0;max-width:900px}
+.rc-static-example .rc-example-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:15px;line-height:1.6;margin:20px 0}
+.rc-example-table caption{text-align:left;font-weight:600;padding:0 0 12px;color:#004225}
+.rc-static-example .rc-example-table :is(th,td){padding:12px 10px;text-align:left;vertical-align:top;border-bottom:1px solid #dedfd8;overflow-wrap:anywhere;white-space:normal}
+.rc-example-table thead th{background:#edf3ee;color:#004225;border-bottom:2px solid #004225!important;font-weight:700}
+.rc-example-table tbody th{font-weight:600}.rc-service-pricing .rc-static-example{max-width:900px;margin:20px 0 0}
+@media(max-width:560px){.rc-static-example .rc-example-table{font-size:14px}.rc-static-example .rc-example-table :is(th,td){padding:10px 6px}.rc-static-example h2{font-size:26px}}
+</style>
 </head>
 <body class="calc-page">
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1090298970505526&amp;ev=PageView&amp;noscript=1" alt="" /></noscript>
@@ -296,7 +308,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
   </div>
 </section>
 
-<!-- ─── CTA / LEAD ─── -->
+<section class="cg"><div class="calc-wrap"><section class="rc-static-example" id="static-worked-example" aria-labelledby="static-example-title"><h2 id="static-example-title">Worked example: rent held in your own offset</h2><p>Assume an owner receives $12,000 monthly rent, excluding GST, into an offset against their own loan at an assumed constant 6% annual interest rate. The rent stays for an average 15.2 days each month and the holding period is ten years.</p><table class="rc-example-table"><caption>Illustrative inputs and outputs in Australian dollars</caption><thead><tr><th scope="col">Input or result</th><th scope="col">Amount</th></tr></thead><tbody><tr><th scope="row">Monthly rent received</th><td>$12,000</td></tr><tr><th scope="row">Annual rent received</th><td>$144,000</td></tr><tr><th scope="row">Average days held each month</th><td>15.2</td></tr><tr><th scope="row">Average offset balance</th><td>$6,000</td></tr><tr><th scope="row">Assumed annual interest rate</th><td>6%</td></tr><tr><th scope="row">Indicative interest saved each year</th><td>$360</td></tr><tr><th scope="row">Indicative saving over ten years</th><td>$3,600</td></tr></tbody></table><p>The existing model uses a 30.4-day month: average offset balance = monthly rent × days held ÷ 30.4, capped at one month’s rent. Annual saving = average balance × interest rate; total saving = annual saving × years. Longer holding time or a higher rate increases the result until the balance cap applies.</p><p>This hypothetical example is nominal and does not compound savings. It excludes account fees, tax, changes in interest rates and the effect of other deposits or withdrawals. It assumes sufficient eligible loan balance throughout. It concerns the owner’s own funds and loan, not rent held for another lessor in a statutory trust account. Confirm account eligibility and arrangements with your lender and advisers. See <a href="/commercial-property-management">commercial property management</a> for the wider operational issues.</p></section></div></section><!-- ─── CTA / LEAD ─── -->
 <section class="calc-cta">
   <div class="calc-wrap lead-wrap">
     <div class="lead-aside">

@@ -110,6 +110,18 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
 .rc-ai-notice a:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:2px}
 .submit-row .privacy.rc-ai-notice{white-space:normal;flex:1 1 240px;max-width:40ch}
 </style>
+
+<style id="rc-static-financial-content">
+.rc-static-example{margin:32px 0;color:var(--calc-green,#004225);min-width:0}
+.rc-static-example h2,.rc-static-example h3{font-family:var(--f-cond,"Barlow Condensed",sans-serif);font-size:28px;line-height:1.2;margin:0 0 16px}
+.rc-static-example p{font-size:16px;line-height:1.7;color:#3E4A44;margin:14px 0;max-width:900px}
+.rc-static-example .rc-example-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:15px;line-height:1.6;margin:20px 0}
+.rc-example-table caption{text-align:left;font-weight:600;padding:0 0 12px;color:#004225}
+.rc-static-example .rc-example-table :is(th,td){padding:12px 10px;text-align:left;vertical-align:top;border-bottom:1px solid #dedfd8;overflow-wrap:anywhere;white-space:normal}
+.rc-example-table thead th{background:#edf3ee;color:#004225;border-bottom:2px solid #004225!important;font-weight:700}
+.rc-example-table tbody th{font-weight:600}.rc-service-pricing .rc-static-example{max-width:900px;margin:20px 0 0}
+@media(max-width:560px){.rc-static-example .rc-example-table{font-size:14px}.rc-static-example .rc-example-table :is(th,td){padding:10px 6px}.rc-static-example h2{font-size:26px}}
+</style>
 </head>
 <body class="calc-page">
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1090298970505526&amp;ev=PageView&amp;noscript=1" alt="" /></noscript>
@@ -259,7 +271,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
         <p style="font-family: var(--f-cond); font-size: 20px; font-weight: 600; letter-spacing: 0.02em; line-height: 1.4; color: var(--calc-green); margin-top: 18px;">WALE = sum of (annual net rent × years remaining) ÷ total annual net rent</p>
         <h3 style="font-family: var(--f-cond); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.16em; color: #806318; margin: 24px 0 6px;">Worked example (illustrative figures only)</h3>
         <p style="color: #3E4A44;">Tenant A pays $300,000 a year with 5.0 years remaining. Tenant B pays $100,000 a year with 1.0 year remaining. ($300,000 × 5.0 + $100,000 × 1.0) ÷ $400,000 = 4.0 years. Tenant A pays 75% of the income, so it carries 75% of the weight. These figures are not market data.</p>
-        <p style="color: #3E4A44;">Testing the WALE and expiry profile before you buy is part of our <a href="/buyers-agency-investors">investment buyer’s agency</a> work. Owners managing an expiry profile can see <a href="/commercial-asset-management">commercial asset management</a>.</p>
+        <div class="rc-static-example" id="static-worked-example"><table class="rc-example-table"><caption>Existing WALE example: annual net rent excluding GST</caption><thead><tr><th scope="col">Tenant</th><th scope="col">Annual net rent</th><th scope="col">Years remaining</th></tr></thead><tbody><tr><th scope="row">Tenant A</th><td>$300,000</td><td>5.0</td></tr><tr><th scope="row">Tenant B</th><td>$100,000</td><td>1.0</td></tr><tr><th scope="row">Total income / weighted result</th><td>$400,000</td><td>4.00 years WALE</td></tr></tbody></table><p>The weighted numerator is $1,600,000 rent-years. Dividing by $400,000 annual net rent gives 4.00 years. Tenant A carries 75% of the weight. The live calculator derives remaining years from actual expiry dates using days ÷ 365.25, so date-based results can differ slightly from these assumed whole years. For example, from 1 January 2027 to 1 January 2032 and 1 January 2028, respectively, the displayed WALE rounds to 4.00 years. This is not a forecast of occupancy or income; vacancies, options, incentives and covenant risk are excluded.</p></div><p style="color: #3E4A44;">Testing the WALE and expiry profile before you buy is part of our <a href="/buyers-agency-investors">investment buyer’s agency</a> work. Owners managing an expiry profile can see <a href="/commercial-asset-management">commercial asset management</a>.</p>
       </div>
     </div>
 
