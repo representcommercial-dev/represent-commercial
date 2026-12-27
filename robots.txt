@@ -414,6 +414,9 @@ Allow: /freehold-vs-industrial-strata-brisbane/$
 Allow: /how-long-does-it-take-to-buy-commercial-property-queensland$
 Allow: /how-long-does-it-take-to-buy-commercial-property-queensland.html$
 Allow: /how-long-does-it-take-to-buy-commercial-property-queensland/$
+Allow: /buying-equipment-hire-premises-brisbane$
+Allow: /buying-equipment-hire-premises-brisbane.html$
+Allow: /buying-equipment-hire-premises-brisbane/$
 Allow: /buying-logistics-transport-depot-brisbane$
 Allow: /buying-logistics-transport-depot-brisbane.html$
 Allow: /buying-logistics-transport-depot-brisbane/$
