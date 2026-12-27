@@ -411,6 +411,9 @@ Allow: /buying-vacant-vs-tenanted-commercial-property/$
 Allow: /freehold-vs-industrial-strata-brisbane$
 Allow: /freehold-vs-industrial-strata-brisbane.html$
 Allow: /freehold-vs-industrial-strata-brisbane/$
+Allow: /how-long-does-it-take-to-buy-commercial-property-queensland$
+Allow: /how-long-does-it-take-to-buy-commercial-property-queensland.html$
+Allow: /how-long-does-it-take-to-buy-commercial-property-queensland/$
 Allow: /how-to-choose-commercial-buyers-agent-brisbane$
 Allow: /how-to-choose-commercial-buyers-agent-brisbane.html$
 Allow: /how-to-choose-commercial-buyers-agent-brisbane/$
