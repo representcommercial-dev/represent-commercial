@@ -393,6 +393,9 @@ Allow: /how-to-avoid-buying-the-wrong-commercial-property/$
 Allow: /how-to-calculate-commercial-rent$
 Allow: /how-to-calculate-commercial-rent.html$
 Allow: /how-to-calculate-commercial-rent/$
+Allow: /how-to-choose-commercial-buyers-agent-brisbane$
+Allow: /how-to-choose-commercial-buyers-agent-brisbane.html$
+Allow: /how-to-choose-commercial-buyers-agent-brisbane/$
 Allow: /how-to-choose-commercial-tenant-representative$
 Allow: /how-to-choose-commercial-tenant-representative.html$
 Allow: /how-to-choose-commercial-tenant-representative/$
