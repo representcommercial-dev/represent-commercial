@@ -1,6 +1,6 @@
 # Calculator content, discovery and service pricing review
 
-Branch: `draft/calculator-pricing-accessibility`. Base: `c2a96dc0d4f28cf3c63cabb1f788b03912056d74` (current main). Material changes made 27 December 2026. [Draft PR #128](https://github.com/representcommercial-dev/represent-commercial/pull/128). [Review preview](https://4f58933a.represent-commercial.pages.dev/renewal-vs-relocation). Draft for Nick’s approval only. No merge or production publication is authorised.
+Branch: `draft/calculator-pricing-accessibility`. Base: `c2a96dc0d4f28cf3c63cabb1f788b03912056d74` (current main). Material changes made 27 December 2026. [Draft PR #128](https://github.com/representcommercial-dev/represent-commercial/pull/128). [Review preview](https://draft-calculator-pricing-acc.represent-commercial.pages.dev/renewal-vs-relocation). Draft for Nick’s approval only. No merge or production publication is authorised.
 
 ## Scope and files
 
@@ -112,7 +112,7 @@ Official sources checked 27 December 2026: [QRO general transfer duty rates](htt
 
 Source validation after the approved indexing update: 932 assertions passed, including unchanged executable scripts, JSON-LD, form markup, controls, metadata except the seven approved robots directives, and H1s, static-table accessibility, sitemap canonicals and indexability, all six retrieval crawlers and existing policy preservation. Engine-extracted/offline arithmetic checks: 31 assertions passed. Both existing repository publishing scripts passed (28 indexable directory guides plus two existing noindex guide exclusions; sharing checker covers homepage and 82 image pages). No package.json or additional repository test suite is present on current main. Git diff whitespace check passed.
 
-Hosted preview checks: **140 passed**, covering all 15 reviewed calculator/service pages, booking and the three discovery files, exact static example tables in the initial response, canonical/robots/schema/form preservation and HTTP 200 reads of the production booking page using each of the six approved fetcher names. Preview hosting sends its intentional noindex response header; source indexability now reflects the seven explicitly approved changes; other noindex policies remain unchanged. This preview header must not be mistaken for a production-page restriction.
+Hosted preview checks after the indexing addition: **140 passed**, covering all 15 reviewed calculator/service pages, booking and the three discovery files, exact static example tables in the initial response, canonical/robots/schema/form preservation and HTTP 200 reads of the production booking page using each of the six approved fetcher names. Preview hosting sends its intentional noindex response header; source indexability now reflects the seven explicitly approved changes; other noindex policies remain unchanged. This preview header must not be mistaken for a production-page restriction.
 
 **Responsive and manual review:** 48 layout checks across the 12 changed HTML pages at 375px, 390px, 768px and 1440px found no page-level overflow or overflowing new tables. Visually reviewed renewal examples, SMSF tablet content and both service pricing sections at representative phone and desktop sizes against the existing design. All 13 calculators’ initial rendered outputs matched the baseline preview. A representative input on each changed its output and restored the original result when reset. The full renewal scenario was entered in controlled preview and produced exactly $595,000 renewal / $607,500 relocation. Native methodology disclosure worked with the keyboard. No console errors were captured on the 13 calculator pages.
 
@@ -120,7 +120,7 @@ Hosted preview checks: **140 passed**, covering all 15 reviewed calculator/servi
 
 **Performance:** no scripts, dependencies, stylesheets or network resource references added. Only inline scoped CSS and HTML content were added; no extra render-blocking request. This is a source/resource and visual check, not a lab performance score or a guarantee about real-user timings.
 
-**CI:** Guide publishing checks passed on the implementation commit (`7fc86cf848ddd6214627acf444776bccd09951a3`, run 52059649631). CI also passed on the prior documentation head (`9742d5e6b4368f0be8e905ff938b5736a1c4684f`, run 52060154258). The new indexing commit must pass the same checks and hosted readback before handoff.
+**CI:** Guide publishing checks passed on indexing implementation commit `f22052a501e4e1c18a0ccfe3db46ac96f4e9cf19`, run 52061529126. The hosted readback of that implementation passed all 140 checks. Subsequent review-note changes do not modify the site HTML or calculator logic.
 
 **Screenshots supplied with the handoff:** renewal example at desktop, 390px and 375px; SMSF example at 768px; tenant pricing at desktop/mobile; buyer pricing at desktop/mobile. Local evidence folder: `outputs/small-office-guide-20261225/calculator-pricing-accessibility-evidence/`. The screenshot and audit evidence are review artefacts, not new website download assets.
 
