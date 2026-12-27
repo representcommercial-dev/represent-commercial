@@ -408,6 +408,9 @@ Allow: /how-to-buy-commercial-property-at-auction-queensland/$
 Allow: /buying-vacant-vs-tenanted-commercial-property$
 Allow: /buying-vacant-vs-tenanted-commercial-property.html$
 Allow: /buying-vacant-vs-tenanted-commercial-property/$
+Allow: /freehold-vs-industrial-strata-brisbane$
+Allow: /freehold-vs-industrial-strata-brisbane.html$
+Allow: /freehold-vs-industrial-strata-brisbane/$
 Allow: /how-to-choose-commercial-buyers-agent-brisbane$
 Allow: /how-to-choose-commercial-buyers-agent-brisbane.html$
 Allow: /how-to-choose-commercial-buyers-agent-brisbane/$
