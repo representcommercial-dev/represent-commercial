@@ -396,6 +396,9 @@ Allow: /how-to-calculate-commercial-rent/$
 Allow: /commercial-property-due-diligence-checklist-queensland$
 Allow: /commercial-property-due-diligence-checklist-queensland.html$
 Allow: /commercial-property-due-diligence-checklist-queensland/$
+Allow: /how-to-determine-commercial-property-value-brisbane$
+Allow: /how-to-determine-commercial-property-value-brisbane.html$
+Allow: /how-to-determine-commercial-property-value-brisbane/$
 Allow: /how-to-choose-commercial-buyers-agent-brisbane$
 Allow: /how-to-choose-commercial-buyers-agent-brisbane.html$
 Allow: /how-to-choose-commercial-buyers-agent-brisbane/$
