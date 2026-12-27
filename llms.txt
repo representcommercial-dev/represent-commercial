@@ -101,6 +101,13 @@ Additional services for investors and property owners:
 - [SMSF Business Premises Calculator](https://represent.au/smsf-commercial-property-calculator)
 - [WALE Calculator](https://represent.au/wale-calculator): Weighted average lease expiry for investors and property owners
 
+- [Acquisition Cost and Yield Calculator](https://represent.au/acquisition-yield): Compare the purchase price, acquisition expenses, equity, interest-only cash flow and net yield on total cost for a commercial investment.
+- [Net Yield and Property Value Calculator](https://represent.au/yield-value): Calculate annual net income, yield on price and total cost, and indicative capitalised value using explicit income and expense assumptions.
+- [Rental Reversion and Value Uplift Calculator](https://represent.au/rental-reversion): Compare passing and assumed market rents, capitalised values and the cost to capture a rental reversion; illustrative modelling, not a valuation.
+- [Vacancy vs Rent Reduction Calculator](https://represent.au/vacancy-vs-rent-reduction): Compare waiting for a target rent with leasing at a lower rent, including vacancy outgoings and letting costs over a common period.
+- [Rent Offset Saving Calculator](https://represent.au/calculator): Estimate nominal interest savings from an owner’s own rental income held in an offset against their own loan, with methodology and exclusions.
+- [CGT Treatment Calculator](https://represent.au/cgt-calculator): Illustrate the existing simplified capital gains tax comparison for a hypothetical acquisition from 1 July 2027, with assumptions, exclusions and tax-advice qualifications.
+
 ## Contact
 - Nick O'Toole, Founder & Director
 - Phone: +61 401 825 999

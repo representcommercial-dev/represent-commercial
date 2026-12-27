@@ -4,7 +4,7 @@ Branch: `draft/calculator-pricing-accessibility`. Base: `c2a96dc0d4f28cf3c63cabb
 
 ## Scope and files
 
-* `llms.txt`: adds one Book a Discovery Call link under Pages, retaining all previous content.
+* `llms.txt`: adds one Book a Discovery Call link under Pages and six newly inventoried calculator links under Tools. The existing SMSF entry and all previous content are retained.
 * `renewal-vs-relocation.html`: engine-matched five-year renewal/relocation comparison.
 * `acquisition-yield.html`: total acquisition cost, yield and equity example.
 * `rental-reversion.html`: passing and reversionary income/value example.
@@ -17,9 +17,11 @@ Branch: `draft/calculator-pricing-accessibility`. Base: `c2a96dc0d4f28cf3c63cabb
 * `cgt-calculator.html`: table illustrating the existing simplified model, with exclusions and ATO guidance.
 * `tenant-representation.html`: visible concise pricing section before the lower enquiry.
 * `buyers-agency-owner-occupiers.html`: equivalent pricing section with four illustrative 2% fees.
-* `sitemap.xml`: genuine lastmod updates for the five materially changed indexed pages; same 60 URLs.
+* `sitemap.xml`: genuine lastmod updates for five existing entries plus seven newly indexable calculator entries, bringing the total to 67 unique URLs.
 * `GUIDE-AUTHORING.md`: permanent static-calculator and conversion-page discovery requirements.
 * `releases/calculator-pricing-accessibility/REVIEW.md`: this audit and review handoff.
+
+Nick subsequently approved adding all seven previously noindex calculators to indexing. Their robots metadata changes to `index, follow`; all other titles, descriptions, canonical URLs and identity metadata stay unchanged. This approves the PR scope, not merge or deployment.
 
 No scripts, engines, defaults, controls, forms, paid landing pages, provider configuration, attribution or conversion definitions changed. No new dependencies, requests, pricing products or forms. New presentation reuses existing service/calculator layouts and scoped text-table styling. Adequate existing content is retained.
 
@@ -90,15 +92,15 @@ Both sections match the current authoritative fee guides and conflict disclosure
 
 * Production and repository llms.txt and sitemap.xml matched before editing. Booking was the only sitemap URL missing from llms.txt.
 * All 60 canonical sitemap URLs returned HTTP 200 in the production baseline. Ten additional discovery/tool requests also returned 200. Booking has its self-canonical, indexable robots metadata, no restrictive X-Robots-Tag and existing clean, .html and trailing-slash allowances.
-* Updated llms.txt covers all 60 sitemap URLs. It now has 61 unique canonical URLs because the existing noindex SMSF calculator remains inventoried. Lease vs Buy is already linked from Pages and Tools, so it has two contextual entries; retained as requested rather than silently deduplicated.
-* All 60 sitemap paths have existing access for the six approved search/user fetchers, exact variant rules and query exclusions. Served robots.txt includes Cloudflare-managed content followed by the origin rules. No robots.txt or Cloudflare changes are necessary.
-* Seven tools are intentionally noindex and absent from sitemap: /calculator, /cgt-calculator, /smsf-commercial-property-calculator, /yield-value, /rental-reversion, /acquisition-yield and /vacancy-vs-rent-reduction. Their status and inventory treatment are unchanged. They still benefit human readers from accessible examples.
+* Updated llms.txt covers all 67 sitemap URLs exactly as a unique URL set. It has 67 unique canonical links and 68 contextual entries because Lease vs Buy remains linked from Pages and Tools. No original entry was removed.
+* All 67 proposed sitemap paths have existing access for the six approved search/user fetchers, exact variant rules and query exclusions. Served robots.txt includes Cloudflare-managed content followed by the origin rules. No robots.txt or Cloudflare changes are necessary.
+* Seven tools were noindex in the production baseline: /calculator, /cgt-calculator, /smsf-commercial-property-calculator, /yield-value, /rental-reversion, /acquisition-yield and /vacancy-vs-rent-reduction. Nick’s follow-up instruction, “Add to indexing”, authorises making all seven indexable in this PR. Each now has `index, follow`, one self-canonical, one sitemap entry dated 27 December 2026 and one Tools inventory entry. Existing clean, HTML and slash crawler rules already allow them, so no robots.txt or Cloudflare permission expansion is needed. Production remains unchanged until separate release approval.
 * Existing Google-Extended rules have approved exact-path exceptions and an origin ai-train=yes signal for those exceptions. Cloudflare also prepends a default Disallow. This existing configuration is preserved, not described as a blanket Google-Extended block or changed by this PR. Other training policies, private/API paths and query restrictions remain unchanged.
-* Metadata, H1s, canonicals and structured data are byte-preserved. No misleading pricing schema or new entities added. Sitemap remains 60 unique URLs; only five existing lastmod values change to the genuine modification date.
+* Metadata is preserved except the seven explicitly approved robots directives. H1s, canonical URLs and structured data are byte-preserved. No pricing schema or new entities added. Sitemap now has 67 unique URLs: the original 60 plus seven newly indexable tools, with genuine modification dates.
 
 ## Existing discrepancies and limits
 
-1. **SMSF inventory inconsistency:** /smsf-commercial-property-calculator is noindex, follow, absent from sitemap, but present in llms.txt and linked from Tools. No indexing or inventory policy changes made. Nick should decide whether to keep it intentionally noindex and remove its AI inventory entry, or separately approve indexing after review.
+1. **SMSF inventory inconsistency reconciled in this PR:** the original noindex/inventory mismatch is addressed by Nick’s approval to index the calculator. Its existing llms entry is retained and aligned with indexable source metadata and a new sitemap entry. The production mismatch remains until authorised deployment. Other specialist reviews remain open; the indexing change does not assert tax, SMSF or investment advice suitability.
 2. **Lease vs Buy duty rounding:** existing qldDuty uses a continuous percentage rather than rounding each part of $100 upwards as QRO specifies. At $1,000,001 it calculates $38,025.0575, versus $38,030.75 under the published general rates. No engine change made. New example uses exactly $1,000,000, where the methods agree. Separate approval is needed for a functional fix and relevant regression tests.
 3. CGT and SMSF tools retain their existing simplified models and legal qualifications. New numerical tables illustrate those models and do not establish tax liability, compliance, lending eligibility or investment suitability. Existing specialist reviews remain open.
 4. **Existing editorial claim:** the acquisition-yield methodology says acquisition costs “routinely” remove 30 to 40 basis points. This is not verified market evidence and the actual gap depends on costs and yield. The new hypothetical case produces about 54 basis points. The original sentence is retained; recommend separately replacing it with a transaction-dependent explanation.
@@ -108,9 +110,9 @@ Official sources checked 27 December 2026: [QRO general transfer duty rates](htt
 
 ## Validation status
 
-Source validation: 848 assertions passed, including unchanged executable scripts, JSON-LD, form markup, controls, metadata and H1s, static-table accessibility, sitemap canonicals and indexability, all six retrieval crawlers and existing policy preservation. Engine-extracted/offline arithmetic checks: 31 assertions passed. Both existing repository publishing scripts passed (28 indexable directory guides plus two existing noindex guide exclusions; sharing checker covers homepage and 82 image pages). No package.json or additional repository test suite is present on current main. Git diff whitespace check passed.
+Source validation after the approved indexing update: 932 assertions passed, including unchanged executable scripts, JSON-LD, form markup, controls, metadata except the seven approved robots directives, and H1s, static-table accessibility, sitemap canonicals and indexability, all six retrieval crawlers and existing policy preservation. Engine-extracted/offline arithmetic checks: 31 assertions passed. Both existing repository publishing scripts passed (28 indexable directory guides plus two existing noindex guide exclusions; sharing checker covers homepage and 82 image pages). No package.json or additional repository test suite is present on current main. Git diff whitespace check passed.
 
-Hosted preview checks: **140 passed**, covering all 15 reviewed calculator/service pages, booking and the three discovery files, exact static example tables in the initial response, canonical/robots/schema/form preservation and HTTP 200 reads of the production booking page using each of the six approved fetcher names. Preview hosting sends its intentional noindex response header; source indexability and all existing noindex policies remain unchanged. This preview header must not be mistaken for a production-page restriction.
+Hosted preview checks: **140 passed**, covering all 15 reviewed calculator/service pages, booking and the three discovery files, exact static example tables in the initial response, canonical/robots/schema/form preservation and HTTP 200 reads of the production booking page using each of the six approved fetcher names. Preview hosting sends its intentional noindex response header; source indexability now reflects the seven explicitly approved changes; other noindex policies remain unchanged. This preview header must not be mistaken for a production-page restriction.
 
 **Responsive and manual review:** 48 layout checks across the 12 changed HTML pages at 375px, 390px, 768px and 1440px found no page-level overflow or overflowing new tables. Visually reviewed renewal examples, SMSF tablet content and both service pricing sections at representative phone and desktop sizes against the existing design. All 13 calculators’ initial rendered outputs matched the baseline preview. A representative input on each changed its output and restored the original result when reset. The full renewal scenario was entered in controlled preview and produced exactly $595,000 renewal / $607,500 relocation. Native methodology disclosure worked with the keyboard. No console errors were captured on the 13 calculator pages.
 
@@ -118,10 +120,24 @@ Hosted preview checks: **140 passed**, covering all 15 reviewed calculator/servi
 
 **Performance:** no scripts, dependencies, stylesheets or network resource references added. Only inline scoped CSS and HTML content were added; no extra render-blocking request. This is a source/resource and visual check, not a lab performance score or a guarantee about real-user timings.
 
-**CI:** Guide publishing checks passed on the implementation commit (`7fc86cf848ddd6214627acf444776bccd09951a3`, run 52059649631). The final documentation-only commit requires the same CI to pass before approval.
+**CI:** Guide publishing checks passed on the implementation commit (`7fc86cf848ddd6214627acf444776bccd09951a3`, run 52059649631). CI also passed on the prior documentation head (`9742d5e6b4368f0be8e905ff938b5736a1c4684f`, run 52060154258). The new indexing commit must pass the same checks and hosted readback before handoff.
 
 **Screenshots supplied with the handoff:** renewal example at desktop, 390px and 375px; SMSF example at 768px; tenant pricing at desktop/mobile; buyer pricing at desktop/mobile. Local evidence folder: `outputs/small-office-guide-20261225/calculator-pricing-accessibility-evidence/`. The screenshot and audit evidence are review artefacts, not new website download assets.
 
 **Sources:** QRO and ATO CGT guidance both returned HTTP 200. The ATO page required a curl retry after the system Python TLS client failed; its server-delivered guidance was then read successfully. Production has only been read for baseline verification. The new content is not live. After authorised publication, verify the served changed pages, canonical/indexability, llms.txt, sitemap.xml and effective Cloudflare-managed robots rules.
 
 PR #64 remains held and untouched. No live enquiry, booking or test conversion has been submitted. No unrelated PR or review has been changed.
+
+## Approved calculator indexing addition
+
+The following canonical URLs are added to sitemap.xml exactly once and are indexable in the PR source:
+
+* https://represent.au/smsf-commercial-property-calculator
+* https://represent.au/acquisition-yield
+* https://represent.au/yield-value
+* https://represent.au/rental-reversion
+* https://represent.au/vacancy-vs-rent-reduction
+* https://represent.au/calculator
+* https://represent.au/cgt-calculator
+
+All seven already have exact clean, .html and trailing-slash allowances in the existing approved retrieval group. Robots.txt, training policies, Google-Extended permissions, Cloudflare settings, calculator logic, presentation, tracking and forms are unchanged by this indexing addition. No rankings or indexing outcomes are promised. The preview platform’s own noindex header remains appropriate for review deployments; after approved publication, verify the production headers and page-level robots directives and submit these canonical URLs through the existing Search Console process if appropriate. No production reindex request or deployment has been performed.
