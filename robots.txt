@@ -525,6 +525,17 @@ Allow: /styles.v3.css$
 Allow: /commercial-lease-negotiation-brisbane$
 Allow: /commercial-lease-negotiation-brisbane.html$
 Allow: /commercial-lease-negotiation-brisbane/$
+Allow: /assets/fonts/barlow-condensed-normal-700.woff2$
+Allow: /assets/fonts/cormorant-garamond-italic-400-600.woff2$
+Allow: /assets/fonts/dm-sans-normal-400-700.woff2$
+Allow: /assets/fonts/rc-local-fonts.v1.css$
+Allow: /assets/performance/mobile-targets.v1.css$
+Allow: /assets/performance/nick-headshot-160.webp$
+Allow: /assets/performance/nick-headshot-320.webp$
+Allow: /assets/performance/nick-headshot-480.webp$
+Allow: /assets/performance/nick-meeting-1200.webp$
+Allow: /assets/performance/nick-meeting-480.webp$
+Allow: /assets/performance/nick-meeting-800.webp$
 Allow: /tenant-representation$
 Allow: /tenant-representation.html$
 Allow: /tenant-representation/$
