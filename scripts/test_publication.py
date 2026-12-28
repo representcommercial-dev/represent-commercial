@@ -1,6 +1,7 @@
 """Local negative fixtures. No network, analytics, forms or production mutations."""
 import importlib.util
 import json
+import hashlib
 from pathlib import Path
 import tempfile
 import unittest
@@ -35,6 +36,56 @@ class RobotsTests(unittest.TestCase):
     def test_utf8_bom_and_ignored_directives(self):
         groups=parse_robots('\ufeffUser-agent: Bot\nContent-Signal: ai-train=no\nDisallow: / # note\nAllow: /ok$\nSitemap: https://example.com/sitemap.xml\n')
         self.assertTrue(allowed(rules_for(groups,'Bot'),'/ok'));self.assertFalse(allowed(rules_for(groups,'Bot'),'/not-ok'))
+
+
+class ApprovedGoogleExtendedSnapshot(unittest.TestCase):
+    """Pinned approval, independent of the current or any future sitemap."""
+    @classmethod
+    def setUpClass(cls):
+        root=Path(__file__).resolve().parents[1]
+        cls.approval=json.loads((root/'releases/google-extended-approval/approval.json').read_text())
+        cls.groups=parse_robots((root/'robots.txt').read_text())
+        cls.rules=rules_for(cls.groups,'Google-Extended')
+        cls.baseline=json.loads((root/'scripts/publication-baseline.json').read_text())
+
+    def test_exact_approved_expansion(self):
+        paths=self.approval['approved_canonical_paths']
+        self.assertEqual(len(paths),29);self.assertEqual(len(set(paths)),29)
+        additions={p+s for p in paths for s in ('$','.html$','/$')}
+        allows=[v for k,v in self.rules if k=='allow']
+        self.assertEqual(len(additions),87)
+        self.assertTrue(additions.issubset(allows))
+        self.assertEqual(len(allows),len(set(allows)))
+        self.assertTrue(all(v.endswith('$') and '*' not in v for v in additions))
+        previous=sorted(v for v in allows if v not in additions)
+        digest=hashlib.sha256(json.dumps(previous,separators=(',',':')).encode()).hexdigest()
+        self.assertEqual(digest,self.approval['previous_approved_allows_sha256'])
+        self.assertEqual(sorted(allows),self.baseline['google_extended_allows'])
+
+    def test_release_inventory_and_query_boundaries(self):
+        from urllib.parse import urlsplit
+        urls=self.approval['reference_release_urls']
+        self.assertEqual(len(urls),81);self.assertEqual(len(set(urls)),81)
+        self.assertTrue(all(allowed(self.rules,urlsplit(u).path) for u in urls))
+        for path in self.approval['approved_canonical_paths']:
+            for suffix in ('','.html','/'):
+                target=path+suffix
+                with self.subTest(target=target):
+                    self.assertTrue(allowed(self.rules,target))
+                    self.assertFalse(allowed(self.rules,target+'?q=test'))
+                    self.assertFalse(allowed(self.rules,target+'?'))
+                    self.assertFalse(allowed(self.rules,target+'unapproved'))
+
+    def test_local_sensitive_future_and_training_exclusions(self):
+        targets=['/future-unapproved-guide','/future-unapproved-guide.html','/future-unapproved-guide/',
+                 '/unknown-route','/unknown-route?q=1','/.env','/.git/config']
+        targets += ['/'+p+s for p in PUB.PRIVATE for s in ('','/','/child','?q=1')]
+        for target in targets:
+            with self.subTest(target=target):self.assertFalse(allowed(self.rules,target))
+        for bot in ('GPTBot','ClaudeBot'):
+            rules=rules_for(self.groups,bot)
+            for path in self.approval['approved_canonical_paths']+targets:
+                with self.subTest(bot=bot,path=path):self.assertFalse(allowed(rules,path))
 
 
 class NegativeFixtures(unittest.TestCase):
