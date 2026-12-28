@@ -689,9 +689,6 @@ Allow: /buying-food-manufacturing-premises-brisbane/$
 Allow: /buying-warehouse-wholesale-distribution-brisbane$
 Allow: /buying-warehouse-wholesale-distribution-brisbane.html$
 Allow: /buying-warehouse-wholesale-distribution-brisbane/$
-Allow: /when-to-appoint-commercial-buyers-agent-brisbane$
-Allow: /when-to-appoint-commercial-buyers-agent-brisbane.html$
-Allow: /when-to-appoint-commercial-buyers-agent-brisbane/$
 Allow: /buying-logistics-transport-depot-brisbane$
 Allow: /buying-logistics-transport-depot-brisbane.html$
 Allow: /buying-logistics-transport-depot-brisbane/$
