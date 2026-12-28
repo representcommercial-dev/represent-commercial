@@ -20,3 +20,7 @@ jobs:
         run: python3 scripts/check-guide-publishing.py --changed-from "$BASE_SHA"
       - name: Validate site identity and sharing images
         run: python3 scripts/check-sharing-metadata.py
+      - name: Validate public publishing inventory and legacy review findings
+        run: python3 scripts/check-publication.py
+      - name: Exercise negative publishing fixtures and robots matching
+        run: python3 -m unittest discover -s scripts -p 'test_*.py' -v
