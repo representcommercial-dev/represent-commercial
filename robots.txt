@@ -285,9 +285,6 @@ Allow: /can-i-buy-the-building-my-business-rents/$
 Allow: /case-studies$
 Allow: /case-studies.html$
 Allow: /case-studies/$
-Allow: /cgt-calculator$
-Allow: /cgt-calculator.html$
-Allow: /cgt-calculator/$
 Allow: /changing-commercial-property-managers-brisbane$
 Allow: /changing-commercial-property-managers-brisbane.html$
 Allow: /changing-commercial-property-managers-brisbane/$
@@ -750,9 +747,6 @@ Allow: /can-i-buy-the-building-my-business-rents/$
 Allow: /case-studies$
 Allow: /case-studies.html$
 Allow: /case-studies/$
-Allow: /cgt-calculator$
-Allow: /cgt-calculator.html$
-Allow: /cgt-calculator/$
 Allow: /changing-commercial-property-managers-brisbane$
 Allow: /changing-commercial-property-managers-brisbane.html$
 Allow: /changing-commercial-property-managers-brisbane/$

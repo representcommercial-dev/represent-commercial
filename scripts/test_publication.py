@@ -47,6 +47,7 @@ class ApprovedGoogleExtendedSnapshot(unittest.TestCase):
         cls.groups=parse_robots((root/'robots.txt').read_text())
         cls.rules=rules_for(cls.groups,'Google-Extended')
         cls.baseline=json.loads((root/'scripts/publication-baseline.json').read_text())
+        cls.retired=json.loads((root/'releases/calculator-schema-retirement/retired-paths.json').read_text())['retired_canonical_paths']
 
     def test_exact_approved_expansion(self):
         paths=self.approval['approved_canonical_paths']
@@ -57,7 +58,10 @@ class ApprovedGoogleExtendedSnapshot(unittest.TestCase):
         self.assertTrue(additions.issubset(allows))
         self.assertEqual(len(allows),len(set(allows)))
         self.assertTrue(all(v.endswith('$') and '*' not in v for v in additions))
-        previous=sorted(v for v in allows if v not in additions)
+        retired_rules={p+s for p in self.retired for s in ('$','.html$','/$')}
+        self.assertTrue(retired_rules.isdisjoint(allows))
+        # Reconstruct the historical approval for its original digest check.
+        previous=sorted((set(allows)|retired_rules)-additions)
         digest=hashlib.sha256(json.dumps(previous,separators=(',',':')).encode()).hexdigest()
         self.assertEqual(digest,self.approval['previous_approved_allows_sha256'])
         self.assertEqual(sorted(allows),self.baseline['google_extended_allows'])
@@ -66,7 +70,7 @@ class ApprovedGoogleExtendedSnapshot(unittest.TestCase):
         from urllib.parse import urlsplit
         urls=self.approval['reference_release_urls']
         self.assertEqual(len(urls),81);self.assertEqual(len(set(urls)),81)
-        self.assertTrue(all(allowed(self.rules,urlsplit(u).path) for u in urls))
+        self.assertTrue(all(allowed(self.rules,urlsplit(u).path)==(urlsplit(u).path not in self.retired) for u in urls))
         for path in self.approval['approved_canonical_paths']:
             for suffix in ('','.html','/'):
                 target=path+suffix
@@ -75,6 +79,17 @@ class ApprovedGoogleExtendedSnapshot(unittest.TestCase):
                     self.assertFalse(allowed(self.rules,target+'?q=test'))
                     self.assertFalse(allowed(self.rules,target+'?'))
                     self.assertFalse(allowed(self.rules,target+'unapproved'))
+
+    def test_authorised_cgt_retirement(self):
+        root=Path(__file__).resolve().parents[1]
+        self.assertEqual(self.retired,['/cgt-calculator'])
+        for path in self.retired:
+            self.assertFalse((root/(path.lstrip('/')+'.html')).exists())
+            self.assertNotIn('https://represent.au'+path+'<', (root/'sitemap.xml').read_text())
+            self.assertNotIn('https://represent.au'+path+')', (root/'llms.txt').read_text())
+            for bot in (*PUB.SEARCH,'Google-Extended'):
+                for suffix in ('','.html','/','?q=1'):
+                    self.assertFalse(allowed(rules_for(self.groups,bot),path+suffix),(bot,path+suffix))
 
     def test_local_sensitive_future_and_training_exclusions(self):
         targets=['/future-unapproved-guide','/future-unapproved-guide.html','/future-unapproved-guide/',
