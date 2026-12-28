@@ -2,6 +2,22 @@
 
 Applies to new guides and revisions. Use the existing RC design system and this intent-led pattern; do not copy a paid landing-page funnel into a guide.
 
+## Mandatory duplication check before drafting or revising a guide
+
+1. Write down the reader, their primary question and the decision the page helps them make. Search the proposed title, slug, synonyms and question variants before drafting or reserving a URL.
+2. Check the live Guides directory, sitemap and relevant live pages against current main. Search guide, service, calculator and FAQ content, including H1s, H2s, worked examples and canonical destinations. Check aliases, redirects and campaign pages separately. A missing directory card does not establish a gap.
+3. Review all open PRs, including drafts. Inspect changed files and proposed copy for related topics, competing URLs and shared edits. Compare the closest matches by audience, decision and evidence. Shared template language alone does not make two guides duplicates.
+4. Choose **retain**, **expand**, **consolidate** or **create**. Prefer the existing canonical page when it answers the same question. A new URL requires a distinct reader decision and a specific contribution, such as a comparison or worked example that belongs on that page. A different keyword or suburb alone is insufficient. Obtain separate approval for consolidation, redirects or removal.
+5. Record the outcome in the handoff and guide PR using the template below. Refresh the check against live pages, latest main and open PRs before publication. If evidence is missing or overlap remains unresolved, hold publication and report the gap.
+
+### Duplication review for the PR
+
+- Date, main commit and search terms
+- Reader, question and decision
+- Closest live URLs, repository paths and relevant open PRs (or none found), with overlapping sections
+- Decision and rationale, target canonical, distinct contribution and internal links
+- Pre-publication recheck and any outstanding conflicts
+
 ## Site identity, sharing images and search thumbnails
 
 - Retain the homepage's single `WebSite` entity, `https://represent.au/#website`, named **Represent Commercial**, with homepage URL `https://represent.au/` and publisher `https://represent.au/#organisation`. Keep `og:site_name` consistent. Do not add another WebSite entity as part of guide work or replace the organisation logo or Nick's author portrait with an article image.
@@ -47,7 +63,7 @@ This is a release requirement in addition to the existing editorial, accessibili
 
 ## Bounded release checklist
 
-1. Start from current main and record its commit; compare production again before eventual publication. Restrict the diff to approved guide changes, their required discovery files and this guidance.
+1. Complete the mandatory duplication check above and include the review in the PR. Start from current main and record its commit; compare production again before eventual publication. Restrict the diff to approved guide changes, their required discovery files and this guidance.
 2. Check guide intent, placement, primary action, supporting sentence and plain destination. Check that written forms and existing anchors remain reachable, with no duplicated close/review CTA.
 3. Compare unchanged forms, privacy copy, metadata, schema, executable tracking/delivery code, approved pricing/examples and calculator functionality against the baseline.
 4. Check each affected guide at desktop and mobile widths: readable wrapping, no page overflow, accessible CTA names and focus. Include verification-only pages in the inventory.
