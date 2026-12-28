@@ -7,6 +7,7 @@ Legacy findings in publication-baseline.json stay visible as WARNING. New
 regressions are ERROR. --audit records defects without a failing exit code.
 """
 import argparse
+from datetime import date
 from collections import Counter, defaultdict, deque
 from concurrent.futures import ThreadPoolExecutor
 from html.parser import HTMLParser
@@ -50,7 +51,7 @@ class Page(HTMLParser):
         if tag in ('h1','h2','h3'):self.headings.append(tag)
         if tag=='meta':self.meta[a.get('name',a.get('property','')).lower()].append(a.get('content',''))
         if tag=='link'and'canonical'in a.get('rel','').split():self.canonicals.append(a.get('href'))
-        if tag=='a'and a.get('href')is not None:self.link={'href':a['href'],'text':[],'rel':a.get('rel','')}
+        if tag=='a'and a.get('href')is not None:self.link={'href':a['href'],'text':[],'rel':a.get('rel',''),'class':a.get('class','')}
         if tag=='label'and a.get('for'):self.labels.add(a['for'])
         if tag in ('input','textarea','select'):self.fields.append(a)
         if tag=='script':self.scripts.append(a)
@@ -143,6 +144,8 @@ def check(root, host=None):
         if len(a)>=3 and not l.lstrip().startswith('#'):redirects[a[0]]=a[1]
     listed=Counter(re.findall(r'\]\((https://represent\.au[^)\s]*)\)',llms))
     groups=parse_robots(rob)
+    tool_paths={clean_path(urlsplit(urljoin(ORIGIN,link['href'])).path)for link in pages.get('/tools',Page('')).links if 'tool-card'in link.get('class','').split()}
+    calculator_pages={p for p in approved if p in pages and (re.search(r'\bcalculator\b',pages[p].title,re.I)or p in tool_paths)}
     for path in baseline.get('protected_noindex',[]):
         if path not in pages or not pages[path].noindex:finding('EXCLUDED_INDEXING_CHANGED',path,'Approved noindex control changed')
     for u,n in counts.items():
@@ -170,6 +173,16 @@ def check(root, host=None):
                 seen_nodes.add(key)
         types={n.get('@type')if isinstance(n.get('@type'),str)else''for n in p.nodes if isinstance(n,dict)}
         for node in p.nodes:
+            if node.get('@type')=='Article':
+                for field,identifier in [('author','https://represent.au/#nick'),('publisher','https://represent.au/#organisation')]:
+                    value=node.get(field,{})
+                    if not isinstance(value,dict)or value.get('@id')!=identifier:finding('ARTICLE_IDENTITY',path,field+' must reference '+identifier)
+                missing=[field for field in ('datePublished','dateModified')if not node.get(field)]
+                if missing:finding('ARTICLE_DATES',path,'Missing '+', '.join(missing)+'; verify genuine dates, never invent them')
+                for field in ('datePublished','dateModified'):
+                    if node.get(field):
+                        try:date.fromisoformat(node[field][:10])
+                        except (ValueError,TypeError):finding('ARTICLE_DATE_FORMAT',path,field+' must use an accurate ISO date')
             if not isinstance(node,dict):finding('SCHEMA_NODE',path,'JSON-LD nodes must be objects');continue
             for key in ('url','mainEntityOfPage'):
                 value=node.get(key)
@@ -178,7 +191,8 @@ def check(root, host=None):
                 if node.get('@id')!=u+'#application' or node.get('url')!=u:finding('APPLICATION_ID',path,'Application must reference the canonical page')
                 if node.get('publisher',{}).get('@id')!='https://represent.au/#organisation':finding('APPLICATION_PUBLISHER',path,'Application must reference the existing publisher')
                 if not node.get('name')or not node.get('description'):finding('APPLICATION_CONTENT',path,'Application name and description required')
-        if path[1:]in CALCULATORS and not {'WebPage','WebApplication','BreadcrumbList'}<=types:finding('CALCULATOR_SCHEMA',path,'Require visible-content-supported WebPage, WebApplication and BreadcrumbList')
+        if path in calculator_pages and not {'WebPage','WebApplication','BreadcrumbList'}<=types:
+            finding('CALCULATOR_SCHEMA',path,'Require visible-content-supported WebPage, WebApplication and BreadcrumbList')
         for bot in SEARCH:
             rr=rules_for(groups,bot)
             if not allowed(rr,quote(path,safe='/')):finding('SEARCH_DENIED',path,bot+' canonical denied')
@@ -253,7 +267,7 @@ def check(root, host=None):
     # Existing Google-Extended permissions are individually approved. Never auto-enrol.
     extended=sorted(v for k,v in rules_for(groups,'Google-Extended')if k=='allow')
     if 'google_extended_allows'in baseline and extended!=baseline['google_extended_allows']:finding('GOOGLE_EXTENDED_CHANGED','/robots.txt','Individually approved allow inventory changed; separate approval required')
-    metrics.update(sitemap_urls=len(urls),unique_sitemap_urls=len(counts),source_html_pages=len(pages),self_canonical=sum(pages[p].canonicals==[ORIGIN+quote(p,safe='/')]for p in paths if p in pages),indexable=sum(not pages[p].noindex for p in paths if p in pages),unique_titles=len(titles),single_h1=sum(len(pages[p].h1)==1 for p in paths if p in pages),llms_covered=sum(bool(listed[ORIGIN+quote(p,safe='/')])for p in paths),ai_search_covered=sum(all(allowed(rules_for(groups,b),quote(p,safe='/'))for b in SEARCH)for p in paths),google_extended_covered=sum(allowed(rules_for(groups,'Google-Extended'),quote(p,safe='/'))for p in paths),schema_pages=sum(bool(pages[p].nodes)for p in paths if p in pages),schema_errors=sum(bool(p.json_errors)for p in pages.values()),duplicate_schema_nodes=sum(len([n for n in p.nodes if isinstance(n,dict)and n.get('@id')])-len({json.dumps(n,sort_keys=True)for n in p.nodes if isinstance(n,dict)and n.get('@id')})for p in pages.values()),calculator_schema_coverage=sum({'WebPage','WebApplication','BreadcrumbList'}<={n.get('@type')for n in pages['/'+p].nodes if isinstance(n.get('@type'),str)}for p in CALCULATORS if '/'+p in pages),calculator_targets=sum('/'+p in pages for p in CALCULATORS),reachable_sitemap=len(approved&reached),orphans=orphans,zero_incoming=zero,javascript_only_candidates=js_candidates,broken_links=len(broken),broken_fragments=len(fragments),editorial_campaign_links=len(campaign_links),redirect_links=len(redirect_links),editorial_noindex_links=len(noindex_links))
+    metrics.update(sitemap_urls=len(urls),unique_sitemap_urls=len(counts),source_html_pages=len(pages),self_canonical=sum(pages[p].canonicals==[ORIGIN+quote(p,safe='/')]for p in paths if p in pages),indexable=sum(not pages[p].noindex for p in paths if p in pages),unique_titles=len(titles),single_h1=sum(len(pages[p].h1)==1 for p in paths if p in pages),llms_covered=sum(bool(listed[ORIGIN+quote(p,safe='/')])for p in paths),ai_search_covered=sum(all(allowed(rules_for(groups,b),quote(p,safe='/'))for b in SEARCH)for p in paths),google_extended_covered=sum(allowed(rules_for(groups,'Google-Extended'),quote(p,safe='/'))for p in paths),schema_pages=sum(bool(pages[p].nodes)for p in paths if p in pages),schema_errors=sum(bool(p.json_errors)for p in pages.values()),duplicate_schema_nodes=sum(len([n for n in p.nodes if isinstance(n,dict)and n.get('@id')])-len({json.dumps(n,sort_keys=True)for n in p.nodes if isinstance(n,dict)and n.get('@id')})for p in pages.values()),calculator_schema_coverage=sum({'WebPage','WebApplication','BreadcrumbList'}<={n.get('@type')for n in pages['/'+p].nodes if isinstance(n.get('@type'),str)}for p in CALCULATORS if '/'+p in pages),calculator_targets=sum('/'+p in pages for p in CALCULATORS),all_calculators=len(calculator_pages),reachable_sitemap=len(approved&reached),orphans=orphans,zero_incoming=zero,javascript_only_candidates=js_candidates,broken_links=len(broken),broken_fragments=len(fragments),editorial_campaign_links=len(campaign_links),redirect_links=len(redirect_links),editorial_noindex_links=len(noindex_links))
     if host:metrics['http_200']=sum(live.get(urlsplit(u).path,{}).get('status')==200 for u in urls)
     dedup={json.dumps(x,sort_keys=True):x for x in issues};issues=list(dedup.values());active={x['code']+' '+x['path']+' | '+x['message'].split(' Legacy review:')[0] for x in issues}
     # Stale exceptions are reviewable, not invisible permanent exemptions.

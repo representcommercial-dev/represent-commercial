@@ -42,7 +42,7 @@ class NegativeFixtures(unittest.TestCase):
         self.temp=tempfile.TemporaryDirectory();self.root=Path(self.temp.name);(self.root/'scripts').mkdir()
         def page(path,title,body='',schema='WebPage',robots='index, follow'):
             url=PUB.ORIGIN+path
-            return '<!doctype html><html lang="en-AU"><head><title>'+title+'</title><meta name="description" content="Specific description"><meta name="robots" content="'+robots+'"><link rel="canonical" href="'+url+'"><script type="application/ld+json">'+json.dumps({'@context':'https://schema.org','@type':schema,'url':url})+'</script></head><body><main id="main"><h1>'+title+'</h1>'+body+'</main></body></html>'
+            return '<!doctype html><html lang="en-AU"><head><title>'+title+'</title><meta name="description" content="Specific description"><meta name="robots" content="'+robots+'"><link rel="canonical" href="'+url+'"><script type="application/ld+json">'+json.dumps(dict({'@context':'https://schema.org','@type':schema,'url':url},**({'author':{'@id':PUB.ORIGIN+'/#nick'},'publisher':{'@id':PUB.ORIGIN+'/#organisation'},'datePublished':'2026-01-01','dateModified':'2026-01-01'}if schema=='Article'else{})))+'</script></head><body><main id="main"><h1>'+title+'</h1>'+body+'</main></body></html>'
         (self.root/'index.html').write_text(page('/','Home','<a href="/guide">Read guide</a>'))
         (self.root/'guide.html').write_text(page('/guide','Guide','<a href="/">Home</a>','Article'))
         (self.root/'buy-business-premises.html').write_text(page('/buy-business-premises','Campaign','','WebPage','noindex, nofollow'))
@@ -96,6 +96,12 @@ class NegativeFixtures(unittest.TestCase):
         address='enquiries@represent.au';encoded=bytes([23]+[ord(c)^23 for c in address]).hex()
         source='<a href="/cdn-cgi/l/email-protection#'+encoded+'"><span class="__cf_email__" data-cfemail="'+encoded+'">[email protected]</span></a>'
         self.assertEqual(PUB.Page(PUB.cloudflare_html(source)).links[0]['href'],'mailto:'+address)
+    def test_article_author(self):
+        self.mutate('guide.html',PUB.ORIGIN+'/#nick',PUB.ORIGIN+'/#unverified');self.assertIn('ARTICLE_IDENTITY',self.codes())
+    def test_article_date(self):
+        self.mutate('guide.html','"datePublished": "2026-01-01"','"datePublished": ""');self.assertIn('ARTICLE_DATES',self.codes())
+    def test_new_calculator_requires_application_schema(self):
+        self.mutate('guide.html','<title>Guide</title>','<title>New Calculator</title>');self.assertIn('CALCULATOR_SCHEMA',self.codes())
     def test_noindex_campaign_not_silently_indexed(self):
         self.mutate('buy-business-premises.html','noindex, nofollow','index, follow');self.assertIn('EXCLUDED_INDEXING_CHANGED',self.codes())
     def test_legacy_exception_does_not_hide_new_link(self):
