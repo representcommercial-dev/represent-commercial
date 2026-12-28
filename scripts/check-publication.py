@@ -25,7 +25,7 @@ ORIGIN = 'https://represent.au'
 SEARCH = ('OAI-SearchBot','ChatGPT-User','Claude-SearchBot','Claude-User','PerplexityBot','Perplexity-User')
 BOTS = ('Googlebot','Bingbot',*SEARCH,'Google-Extended','GPTBot','ClaudeBot')
 PRIVATE = ('api','functions','_routing','admin','private','internal','app','portal','account','dashboard','auth','login','oauth','.git','.env')
-CALCULATORS = ('wale-calculator','calculator','cgt-calculator','smsf-commercial-property-calculator','yield-value','rental-reversion','acquisition-yield','vacancy-vs-rent-reduction')
+CALCULATORS = ('wale-calculator','calculator','smsf-commercial-property-calculator','yield-value','rental-reversion','acquisition-yield','vacancy-vs-rent-reduction','lease-vs-buy','rent-review','occupancy-cost','renewal-vs-relocation','effective-rent')
 
 
 class Page(HTMLParser):

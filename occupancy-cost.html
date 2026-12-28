@@ -258,6 +258,68 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
 </style>
 <link rel="stylesheet" href="/discovery-booking.v2.css" />
 <link rel="stylesheet" href="/calculator-booking.v1.css" />
+<!-- Calculator page and application metadata -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://represent.au/occupancy-cost#webpage",
+      "url": "https://represent.au/occupancy-cost",
+      "name": "How to Calculate Commercial Rent and Lease Costs | Represent Commercial",
+      "description": "Calculate annual and monthly commercial rent, compare net and gross quotes, outgoings and incentives, then test total occupancy costs with the existing calculator.",
+      "inLanguage": "en-AU",
+      "isPartOf": {
+        "@id": "https://represent.au/#website"
+      },
+      "publisher": {
+        "@id": "https://represent.au/#organisation"
+      },
+      "mainEntity": {
+        "@id": "https://represent.au/occupancy-cost#application"
+      },
+      "breadcrumb": {
+        "@id": "https://represent.au/occupancy-cost#breadcrumb"
+      }
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://represent.au/occupancy-cost#application",
+      "url": "https://represent.au/occupancy-cost",
+      "name": "Occupancy Cost Comparison Calculator",
+      "description": "Calculate annual and monthly commercial rent, compare net and gross quotes, outgoings and incentives, then test total occupancy costs with the existing calculator.",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web browser",
+      "inLanguage": "en-AU",
+      "publisher": {
+        "@id": "https://represent.au/#organisation"
+      },
+      "isPartOf": {
+        "@id": "https://represent.au/occupancy-cost#webpage"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://represent.au/occupancy-cost#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://represent.au/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Occupancy Cost Comparison Calculator",
+          "item": "https://represent.au/occupancy-cost"
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body class="calc-page">
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1090298970505526&amp;ev=PageView&amp;noscript=1" alt="" /></noscript>

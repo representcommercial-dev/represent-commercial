@@ -1,0 +1,10 @@
+{
+  "baseline_commit": "66c8a9cdf32bece7030f00eee517b69165185dd8",
+  "authorisation": "Nick O’Toole requested deletion of the CGT calculator while approving a separate PR for the five calculator schema updates. No merge or production deployment until separately approved.",
+  "retired_canonical_paths": [
+    "/cgt-calculator"
+  ],
+  "response": "Native Cloudflare Pages 404 after source deletion; no replacement or redirect.",
+  "scope": "Only the calculator is retired. The 2027 CGT article and its enquiry routing remain unchanged.",
+  "historical_approval": "releases/google-extended-approval/approval.json remains unchanged; subtract the explicitly retired path from current coverage. No new crawler permissions."
+}

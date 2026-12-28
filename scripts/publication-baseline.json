@@ -1,7 +1,7 @@
 {
   "baseline_commit": "d8c04726ea2ed080efdbf4f4dcd1008f25e1ae75",
   "reviewed": "2026-12-28",
-  "policy_note": "Google-Extended is an individually approved snapshot: original 0be89d4 inventory plus Nick O’Toole’s explicit approval of the 29-path proposal prepared with PR #145 (release merge 965b38a8fa88cadb17e1eb962bb6a92a6d18189b), including associated model training and grounding. See releases/google-extended-approval/approval.json. No automatic future enrolment; search/user fetchers remain separate. Further changes require explicit approval and evidence.",
+  "policy_note": "Google-Extended is an individually approved snapshot: original 0be89d4 inventory plus Nick O’Toole’s explicit approval of the 29-path proposal prepared with PR #145 (release merge 965b38a8fa88cadb17e1eb962bb6a92a6d18189b), including associated model training and grounding. See releases/google-extended-approval/approval.json. No automatic future enrolment; search/user fetchers remain separate. Further changes require explicit approval and evidence. The subsequently authorised deletion of /cgt-calculator removes its three exact exceptions; see releases/calculator-schema-retirement/retired-paths.json. The original approval record remains historical and unchanged.",
   "google_extended_allows": [
     "/$",
     "/2027-cgt-changes-commercial-property$",
@@ -85,9 +85,6 @@
     "/case-studies$",
     "/case-studies.html$",
     "/case-studies/$",
-    "/cgt-calculator$",
-    "/cgt-calculator.html$",
-    "/cgt-calculator/$",
     "/changing-commercial-property-managers-brisbane$",
     "/changing-commercial-property-managers-brisbane.html$",
     "/changing-commercial-property-managers-brisbane/$",
@@ -323,11 +320,6 @@
     "EDITORIAL_NOINDEX /commercial-property-management-fees-reddit | /management-estimator": "Intentional owner conversion/estimate tool; retain its approved noindex and operational pathway.",
     "EDITORIAL_NOINDEX /commercial-property-management-fees-reddit | /changing-commercial-property-managers-brisbane": "Existing noindex owner management-switch guide; indexing decision outside this remediation.",
     "EDITORIAL_NOINDEX /commercial-property-management-fees-reddit | /commercial-property-performance-review": "Intentional noindex owner performance-review conversion pathway; preserve.",
-    "ORPHAN /cgt-calculator | Unreachable from homepage HTML links": "CGT model remains unpromoted pending qualified review of simplified assumptions and treatment; user explicitly requires visibility and indexing unchanged if accuracy is uncertain.",
-    "CALCULATOR_SCHEMA /lease-vs-buy | Require visible-content-supported WebPage, WebApplication and BreadcrumbList": "Existing non-target calculator already has identity JSON-LD but lacks application/page/breadcrumb markup. Optional follow-up metadata enrichment; the audit scope fixes the eight pages with no JSON-LD. New calculator pages must use the full supported schema.",
-    "CALCULATOR_SCHEMA /rent-review | Require visible-content-supported WebPage, WebApplication and BreadcrumbList": "Existing non-target calculator already has identity JSON-LD but lacks application/page/breadcrumb markup. Optional follow-up metadata enrichment; the audit scope fixes the eight pages with no JSON-LD. New calculator pages must use the full supported schema.",
-    "CALCULATOR_SCHEMA /renewal-vs-relocation | Require visible-content-supported WebPage, WebApplication and BreadcrumbList": "Existing non-target calculator already has identity JSON-LD but lacks application/page/breadcrumb markup. Optional follow-up metadata enrichment; the audit scope fixes the eight pages with no JSON-LD. New calculator pages must use the full supported schema.",
-    "CALCULATOR_SCHEMA /effective-rent | Require visible-content-supported WebPage, WebApplication and BreadcrumbList": "Existing non-target calculator already has identity JSON-LD but lacks application/page/breadcrumb markup. Optional follow-up metadata enrichment; the audit scope fixes the eight pages with no JSON-LD. New calculator pages must use the full supported schema.",
     "ARTICLE_DATES /guide-lease-vs-buy | Missing datePublished; verify genuine dates, never invent them": "Legacy article lacks one or both verified historical dates. Preserve existing attribution and metadata; confirm original publication/material modification records before adding dates. New guides must supply genuine dates.",
     "ARTICLE_DATES /how-to-avoid-buying-the-wrong-commercial-property | Missing datePublished; verify genuine dates, never invent them": "Legacy article lacks one or both verified historical dates. Preserve existing attribution and metadata; confirm original publication/material modification records before adding dates. New guides must supply genuine dates.",
     "ARTICLE_DATES /commercial-lease-make-good-negotiation-brisbane | Missing datePublished; verify genuine dates, never invent them": "Legacy article lacks one or both verified historical dates. Preserve existing attribution and metadata; confirm original publication/material modification records before adding dates. New guides must supply genuine dates.",
@@ -341,7 +333,6 @@
     "ARTICLE_DATES /how-much-does-a-commercial-buyers-agent-cost-brisbane | Missing datePublished; verify genuine dates, never invent them": "Legacy article lacks one or both verified historical dates. Preserve existing attribution and metadata; confirm original publication/material modification records before adding dates. New guides must supply genuine dates.",
     "ARTICLE_DATES /who-can-negotiate-a-commercial-lease-on-my-behalf | Missing datePublished; verify genuine dates, never invent them": "Legacy article lacks one or both verified historical dates. Preserve existing attribution and metadata; confirm original publication/material modification records before adding dates. New guides must supply genuine dates.",
     "ARTICLE_DATES /how-to-expand-your-restaurant-brand-brisbane-south-east-queensland | Missing datePublished, dateModified; verify genuine dates, never invent them": "Legacy article lacks one or both verified historical dates. Preserve existing attribution and metadata; confirm original publication/material modification records before adding dates. New guides must supply genuine dates.",
-    "ARTICLE_DATES /buy-warehouse-trade-business-brisbane | Missing datePublished, dateModified; verify genuine dates, never invent them": "Legacy article lacks one or both verified historical dates. Preserve existing attribution and metadata; confirm original publication/material modification records before adding dates. New guides must supply genuine dates.",
-    "CALCULATOR_SCHEMA /occupancy-cost | Require visible-content-supported WebPage, WebApplication and BreadcrumbList": "Existing non-target calculator has identity-only JSON-LD. Optional page/application/breadcrumb enrichment outside the eight missing-schema calculators; future tools require complete supported markup."
+    "ARTICLE_DATES /buy-warehouse-trade-business-brisbane | Missing datePublished, dateModified; verify genuine dates, never invent them": "Legacy article lacks one or both verified historical dates. Preserve existing attribution and metadata; confirm original publication/material modification records before adding dates. New guides must supply genuine dates."
   }
 }

@@ -217,6 +217,68 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
 .rc-ai-notice a:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:2px}
 .submit-row .privacy.rc-ai-notice{white-space:normal;flex:1 1 240px;max-width:40ch}
 </style>
+<!-- Calculator page and application metadata -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://represent.au/rent-review#webpage",
+      "url": "https://represent.au/rent-review",
+      "name": "Commercial Rent Review Calculator | Represent Commercial",
+      "description": "Project commercial rent year by year across a lease term under fixed percentage, CPI or greater-of-CPI-or-fixed reviews. Represent Commercial, Brisbane and Queensland.",
+      "inLanguage": "en-AU",
+      "isPartOf": {
+        "@id": "https://represent.au/#website"
+      },
+      "publisher": {
+        "@id": "https://represent.au/#organisation"
+      },
+      "mainEntity": {
+        "@id": "https://represent.au/rent-review#application"
+      },
+      "breadcrumb": {
+        "@id": "https://represent.au/rent-review#breadcrumb"
+      }
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://represent.au/rent-review#application",
+      "url": "https://represent.au/rent-review",
+      "name": "Commercial Rent Review Calculator",
+      "description": "Project commercial rent year by year across a lease term under fixed percentage, CPI or greater-of-CPI-or-fixed reviews. Represent Commercial, Brisbane and Queensland.",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web browser",
+      "inLanguage": "en-AU",
+      "publisher": {
+        "@id": "https://represent.au/#organisation"
+      },
+      "isPartOf": {
+        "@id": "https://represent.au/rent-review#webpage"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://represent.au/rent-review#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://represent.au/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Commercial Rent Review Calculator",
+          "item": "https://represent.au/rent-review"
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body class="calc-page">
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1090298970505526&amp;ev=PageView&amp;noscript=1" alt="" /></noscript>
