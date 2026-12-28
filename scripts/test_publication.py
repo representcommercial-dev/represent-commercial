@@ -92,6 +92,10 @@ class NegativeFixtures(unittest.TestCase):
         self.mutate('guide.html','<h1>Guide</h1>','');self.assertIn('H1',self.codes())
     def test_relative_campaign_link(self):
         self.mutate('guide.html','href="/"','href="buy-business-premises#main"');self.assertIn('EDITORIAL_CAMPAIGN',self.codes())
+    def test_cloudflare_email_wrapper(self):
+        address='enquiries@represent.au';encoded=bytes([23]+[ord(c)^23 for c in address]).hex()
+        source='<a href="/cdn-cgi/l/email-protection#'+encoded+'"><span class="__cf_email__" data-cfemail="'+encoded+'">[email protected]</span></a>'
+        self.assertEqual(PUB.Page(PUB.cloudflare_html(source)).links[0]['href'],'mailto:'+address)
     def test_noindex_campaign_not_silently_indexed(self):
         self.mutate('buy-business-premises.html','noindex, nofollow','index, follow');self.assertIn('EXCLUDED_INDEXING_CHANGED',self.codes())
     def test_legacy_exception_does_not_hide_new_link(self):

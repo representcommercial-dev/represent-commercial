@@ -35,7 +35,10 @@ class Page(HTMLParser):
         self.feed(source);self.close()
         for raw in re.findall(r'<script\b[^>]*type=["\']application/ld\+json["\'][^>]*>(.*?)</script>',source,re.S|re.I):
             try:
-                obj=json.loads(raw);self.nodes.extend(obj.get('@graph',[obj]) if isinstance(obj,dict) else obj if isinstance(obj,list) else [])
+                obj=json.loads(raw)
+                nodes=obj.get('@graph',[obj]) if isinstance(obj,dict) else obj
+                if not isinstance(nodes,list)or not all(isinstance(n,dict)for n in nodes):raise ValueError('JSON-LD nodes must be objects')
+                self.nodes.extend(nodes)
             except (ValueError,TypeError) as e:self.json_errors.append(str(e))
     def handle_starttag(self,tag,attrs):
         a=dict(attrs)
@@ -71,6 +74,18 @@ class Page(HTMLParser):
     def val(self,key):return self.meta.get(key,[''])[0]
     @property
     def noindex(self):return any(x.strip().lower()in('noindex','none')for s in self.meta['robots']for x in s.split(','))
+
+
+def cloudflare_html(source):
+    """Decode the documented public email-obfuscation wrapper for graph checks."""
+    def email(match):
+        try:
+            data=bytes.fromhex(match[1])
+            value=bytes(v ^ data[0] for v in data[1:]).decode('utf-8')
+            return '<a href="mailto:'+value+'">'+value+'</a>'
+        except (ValueError,IndexError,UnicodeError):
+            return match[0]
+    return re.sub(r'<a href="/cdn-cgi/l/email-protection#[^"]+"><span class="__cf_email__" data-cfemail="([^"]+)">.*?</span></a>',email,source)
 
 
 def clean_path(path):
@@ -112,7 +127,7 @@ def check(root, host=None):
         for path,r in live.items():
             if r['status']!=200:finding('HTTP_STATUS',path,str(r['status']))
             if path in pages and r['status']==200:
-                pages[path]=Page(r['body'])
+                pages[path]=Page(cloudflare_html(r['body']))
                 if 'noindex'in r['headers'].get('x-robots-tag','').lower()and host==ORIGIN:finding('HEADER_NOINDEX',path,'Production header noindex')
                 expected=host.rstrip('/')+path
                 if r['url']!=expected:finding('HTTP_REDIRECT',path,'Unexpected redirect to '+r['url'])
@@ -171,6 +186,8 @@ def check(root, host=None):
         for asset in p.resources:
             t=urlsplit(urljoin(u,asset))
             if t.netloc!='represent.au':continue
+            if re.fullmatch(r'/cdn-cgi/scripts/[0-9a-f]+/cloudflare-static/email-decode\.min\.js',t.path):
+                finding('PLATFORM_EMAIL_ASSET',path,t.path+' is Cloudflare-injected; source asset inventory is unchanged','INFORMATION');continue
             if not(root/unquote(t.path).lstrip('/')).exists():finding('ASSET_MISSING',path,t.path)
             if not all(allowed(rules_for(groups,b),t.path)for b in SEARCH):finding('SEARCH_ASSET',path,t.path,'WARNING')
         for n in p.nodes:
@@ -222,7 +239,7 @@ def check(root, host=None):
         path=q.popleft()
         if path in reached:continue
         reached.add(path);q.extend(graph[path]-reached)
-    js_candidates=sorted(p for p in approved-reached if any(p in raw for x in pages.values()for raw in re.findall(r'<script\b[^>]*>(.*?)</script>',x.source,re.S)))
+    js_candidates=sorted(p for p in approved-reached if any(p in raw for x in pages.values()for attrs,raw in re.findall(r'<script\b([^>]*)>(.*?)</script>',x.source,re.S)if 'application/ld+json'not in attrs))
     orphans=sorted(approved-reached);zero=sorted(p for p in approved if p!='/'and not incoming[p])
     for path in orphans:finding('ORPHAN',path,'Unreachable from homepage HTML links')
     for bot in BOTS:
