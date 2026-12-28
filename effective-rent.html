@@ -221,6 +221,68 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
 </style>
 <link rel="stylesheet" href="/discovery-booking.v2.css" />
 <link rel="stylesheet" href="/calculator-booking.v1.css" />
+<!-- Calculator page and application metadata -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://represent.au/effective-rent#webpage",
+      "url": "https://represent.au/effective-rent",
+      "name": "Effective Rent & Incentive Calculator | Represent Commercial",
+      "description": "Convert face rent and incentives into net or gross effective rent, with year-by-year cash flow and a discounted view. Represent Commercial, Brisbane.",
+      "inLanguage": "en-AU",
+      "isPartOf": {
+        "@id": "https://represent.au/#website"
+      },
+      "publisher": {
+        "@id": "https://represent.au/#organisation"
+      },
+      "mainEntity": {
+        "@id": "https://represent.au/effective-rent#application"
+      },
+      "breadcrumb": {
+        "@id": "https://represent.au/effective-rent#breadcrumb"
+      }
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://represent.au/effective-rent#application",
+      "url": "https://represent.au/effective-rent",
+      "name": "Effective Rent & Incentive Calculator",
+      "description": "Convert face rent and incentives into net or gross effective rent, with year-by-year cash flow and a discounted view. Represent Commercial, Brisbane.",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web browser",
+      "inLanguage": "en-AU",
+      "publisher": {
+        "@id": "https://represent.au/#organisation"
+      },
+      "isPartOf": {
+        "@id": "https://represent.au/effective-rent#webpage"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://represent.au/effective-rent#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://represent.au/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Effective Rent & Incentive Calculator",
+          "item": "https://represent.au/effective-rent"
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body class="calc-page">
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1090298970505526&amp;ev=PageView&amp;noscript=1" alt="" /></noscript>

@@ -72,39 +72,8 @@ class Page(HTMLParser):
             self.card = None
 
 
-def parse_robots(text):
-    groups = []
-    agents, rules = [], []
-    for line in text.splitlines():
-        line = line.split("#", 1)[0].strip()
-        if ":" not in line:
-            continue
-        key, value = (part.strip() for part in line.split(":", 1))
-        key = key.lower()
-        if key == "user-agent":
-            if rules:
-                groups.append((agents, rules))
-                agents, rules = [], []
-            agents.append(value.lower())
-        elif agents:
-            rules.append((key, value))
-    if agents:
-        groups.append((agents, rules))
-    return groups
-
-
-def allowed(rules, path):
-    """Longest matching origin rule; Allow wins ties. Used for ASCII paths."""
-    matches = []
-    for key, value in rules:
-        if key not in {"allow", "disallow"} or not value:
-            continue
-        exact = value.endswith("$")
-        raw = value[:-1] if exact else value
-        pattern = re.escape(raw).replace(r"\*", ".*")
-        if re.match(pattern + ("$" if exact else ""), path):
-            matches.append((len(raw.replace("*", "")), key == "allow"))
-    return max(matches, default=(0, True))[1]
+# Shared, tested matcher handles encoding and repeated managed/origin groups.
+from robots_policy import parse_robots, allowed
 
 
 def main():
