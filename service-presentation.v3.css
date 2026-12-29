@@ -430,3 +430,22 @@
   color: #806318;
   margin-bottom: 10px;
 }
+
+/* One smooth hero scale also removes the legacy tablet-size jump. */
+.rc-service-format .so-hero h1,
+.rc-service-hub main .h-1 {
+  font-size: clamp(40px, 5vw, 68px) !important;
+}
+.rc-service-format .service-faq .so-acc summary h3 {
+  font-family: var(--f-body);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.5;
+  text-transform: none;
+  letter-spacing: 0;
+}
+@media (max-width: 600px) {
+  .rc-service-format .so-hero h1,
+  .rc-service-hub main .h-1 { font-size: 40px !important; }
+  .rc-service-format .service-faq .so-acc summary h3 { font-size: 17px; }
+}
