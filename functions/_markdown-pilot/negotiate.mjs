@@ -1,8 +1,10 @@
-// Preview-only; never derive a permission from a hostname suffix or a user agent.
+// Approved two-guide pilot; never derive a permission from a hostname suffix or a user agent.
 import { PILOT_PAGES } from './generated.mjs';
 
 // Cloudflare Pages deployment bacc3859-f5bd-4791-a796-4f6fcbdb5bc3 confirmed this alias.
 export const VERIFIED_PREVIEW_HOST = 'pilot-markdown-for-agents-pr.represent-commercial.pages.dev';
+// Nick approved production for the exact canonical host and the two manifest paths.
+export const PRODUCTION_HOST = 'represent.au';
 const LOOPBACK = new Set(['localhost', '127.0.0.1', '[::1]']);
 const SIGNAL = 'search=yes,ai-input=yes,ai-train=no,use=full';
 const TOKEN = "[!#$%&'*+.^_`|~0-9a-z-]+";
@@ -54,15 +56,15 @@ function signalsCompatible(headers) {
 function pageFor(request, response) {
   const url = new URL(request.url);
   const host = url.hostname.toLowerCase();
-  // Independent production deny guard, even if the configuration is changed in error.
-  if (host === 'represent.au' || host === 'www.represent.au' ||
-      host === 'represent-commercial.pages.dev') return null;
-  if (!LOOPBACK.has(host) && (!VERIFIED_PREVIEW_HOST || host !== VERIFIED_PREVIEW_HOST)) return null;
+  // All other hosts, including www, project/hash aliases and other previews, deny.
+  if (!LOOPBACK.has(host) && host !== PRODUCTION_HOST && host !== VERIFIED_PREVIEW_HOST) return null;
   if (!LOOPBACK.has(host) && (url.protocol !== 'https:' || url.port)) return null;
   if (request.url.includes('?') || !['GET', 'HEAD'].includes(request.method) ||
       response.status !== 200 || !/^text\/html(?:\s*;|$)/i.test(response.headers.get('content-type') || '') ||
-      response.headers.has('content-range') || response.headers.has('www-authenticate') ||
-      response.headers.has('set-cookie')) return null;
+      request.headers.has('authorization') || request.headers.has('proxy-authorization') ||
+      request.headers.has('range') || response.headers.has('content-range') ||
+      response.headers.has('www-authenticate') || response.headers.has('set-cookie') ||
+      /(?:^|,)\s*private(?:\s*(?:=|,|$))/i.test(response.headers.get('cache-control') || '')) return null;
   if (!Object.hasOwn(PILOT_PAGES, url.pathname)) return null;
   const page = PILOT_PAGES[url.pathname];
   if (!page || page.source !== url.pathname.slice(1) + '.html' ||
@@ -78,25 +80,28 @@ async function sha256(text) {
   return Array.from(new Uint8Array(bytes), b => b.toString(16).padStart(2, '0')).join('');
 }
 
-// Called only after the original middleware's production bypass and HTML check.
-// The original upstream source is compared before Clarity is stripped, so a 200
-// fallback, rewritten body or stale generated representation cannot be substituted.
+// Production supplies the original upstream response as its baseline; preview
+// supplies the original text before its existing Clarity removal. Hash before
+// serving Markdown, so a fallback or stale generated representation fails closed.
 export async function negotiateMarkdown(request, response, source, baseline) {
   const page = pageFor(request, response);
   if (!page) return baseline;
-  if (request.method === 'GET') {
-    try {
-      if (await sha256(source) !== page.sha256) return baseline;
-    } catch {
-      return baseline;
-    }
-  }
   const headers = new Headers(baseline.headers);
   mergeVary(headers);
   if (!acceptsMarkdown(request.headers.get('accept')) || !signalsCompatible(headers)) {
     return new Response(request.method === 'HEAD' ? null : baseline.body, {
       status: baseline.status, statusText: baseline.statusText, headers
     });
+  }
+  if (request.method === 'GET') {
+    try {
+      // Read only selected Markdown GETs on production; leave ordinary browser
+      // response bodies and all fallback bytes untouched, including Clarity.
+      const original = source === undefined ? await response.clone().text() : source;
+      if (await sha256(original) !== page.sha256) return baseline;
+    } catch {
+      return baseline;
+    }
   }
   // Keep upstream security and robots rules, remove only entity-body metadata.
   for (const name of ['content-length', 'content-encoding', 'etag', 'content-range',
@@ -106,7 +111,11 @@ export async function negotiateMarkdown(request, response, source, baseline) {
   headers.set('Content-Type', 'text/markdown; charset=utf-8');
   headers.set('Cache-Control', 'no-store');
   const robots = headers.get('x-robots-tag');
-  if (!robots || robots.split(',')[0].trim().toLowerCase() !== 'noindex') {
+  // Production shares the existing canonical and indexing policy; adding a
+  // preview noindex to that representation could suppress the approved guide.
+  // Never remove/relax a restrictive upstream robots directive.
+  if (new URL(request.url).hostname.toLowerCase() !== PRODUCTION_HOST &&
+      (!robots || robots.split(',')[0].trim().toLowerCase() !== 'noindex')) {
     headers.set('X-Robots-Tag', robots ? 'noindex, ' + robots : 'noindex');
   }
   headers.set('Content-Signal', SIGNAL);

@@ -1,7 +1,7 @@
-# Markdown for Agents pilot (preview only)
+# Markdown for Agents pilot (preview validation and approved production release)
 
-29 December 2026. Base: `fa1e03630b8dee36a67764456ccd95e2ac92495d`.
-Branch: `pilot/markdown-for-agents-preview`. This is a draft and is **not production approval**. PR #64 remains held.
+29 December 2026. Original preview base: `fa1e03630b8dee36a67764456ccd95e2ac92495d`.
+Branch: `pilot/markdown-for-agents-preview`. The sections below through the original release gate record the historical preview-only validation. Nick subsequently explicitly approved enabling the same two-guide pilot on represent.au; see the production release section. PR #64 remains held.
 
 ## Scope and implementation
 
@@ -74,3 +74,16 @@ Existing guide publishing workflow passed on GitHub. First Markdown CI run rejec
 Keep the PR draft; never merge or publish without separate explicit approval. Do not change PR #64, crawler permissions, security, analytics, discovery or production. Any unverified runtime results are not a pass.
 
 Rollback: remove the pilot changes or disable the verified hostname allowlist and close the draft PR; no account, zone or billing changes needed. Each converted GET uses one SHA-256 over existing HTML plus a stored string response, with no external inference costs. Actual future free-tier capacity, traffic and crawler usage remain unmeasured.
+
+
+## Separately approved production release (29 December 2026)
+
+Nick explicitly approved the next stage after reviewing PR #156 and the completed 32/32 responsive matrix. Release authorisation is strictly limited to serving Markdown at the two manifest canonical paths on exact HTTPS `represent.au`; the verified existing branch preview and loopback remain eligible. No other hostname, aliases, path variants, queries, private routes, or methods are authorised. No account/zone/project configuration, subscription, crawler policy, discovery file, Google-Extended approval, guide HTML, CRM, form, booking, consent or analytics file changes. PR #64 is held. No expansion by this release.
+
+The main head at approval was `c0c625a9d946d82fad438a83639ab063f49a4df6`, already deployed in production, with only the unrelated approved buyer service-page and sitemap date changes since the original preview base. Both exact updated main blobs were incorporated intact, with main recorded as a parent. The release diff contains the original nine pilot paths only. Both guide source hashes and generated Markdown remain unchanged.
+
+Production ordinary HTML retains the original response stream, headers and all instrumentation including Clarity; only eligible HTML responses acquire merged Vary: Accept. SHA-256 validation reads an upstream clone only when Markdown GET is selected. Production HEAD uses the same manifest eligibility and negotiation headers with no entity (the existing HEAD limitation: no source body to hash). Auth, range, private upstream responses and non-eligible requests retain the original response. Markdown removes only changed-entity metadata, is no-store, and sends the approved no-training Content-Signal. Preview preserves noindex; production preserves the actual upstream X-Robots-Tag without adding preview-only noindex to the shared canonical article URL or relaxing any existing restrictive policy. Robots preferences do not authenticate access; existing approved/blocked crawler inventories and Cloudflare enforcement are unchanged.
+
+Local exact-current-main publishing checks: 43 indexable guides, 97 sharing-image pages, 82 sitemap pages and 80 Google-Extended approved pages, 38 Python tests, zero publishing errors, 18 existing warnings. Expanded actual-middleware fixture matrix: 245 Node tests, all passing, including full GET/HEAD Accept preferences on both preview/loopback and production, original HTML and metadata, alternate requests, invalid host/paths/queries/methods, auth, private/partial/error/stale responses, restrictive signals, and preservation of upstream robots and security headers. The release must pass both existing GitHub workflows, responsive checks and the isolated hosted preview before merge. Verify actual production after the Git-integrated deployment succeeds, including normal HTML parity (only the previously documented Cloudflare platform transforms are allowed), exact Markdown, header/cache behaviour, public discovery files and hosted publishing audit. Record deployed commit and measured responses in the PR verification record. No real booking or form submission; no private live probes.
+
+Rollback for a failed smoke check: revert this isolated release, preserving unrelated main changes; an existing previous successful production deployment can be restored if there is no concurrent deployment and the rollback scope is verified. No account settings or paid feature required. Actual future crawler uptake, ranking and production resource usage have not been established by this pilot.

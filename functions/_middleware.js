@@ -8,7 +8,11 @@ export async function onRequest(context) {
   const hostname = new URL(context.request.url).hostname.toLowerCase();
   const response = await context.next();
 
-  if (hostname === 'represent.au') return response;
+  // Production's HTML remains the original, unfiltered stream; only the two
+  // approved clean paths can negotiate, and ordinary HTML keeps its metadata.
+  if (hostname === 'represent.au') {
+    return negotiateMarkdown(context.request, response, undefined, response);
+  }
 
   const contentType = response.headers.get('content-type') || '';
   if (!contentType.toLowerCase().includes('text/html')) return response;
