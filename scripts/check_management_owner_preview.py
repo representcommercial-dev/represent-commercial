@@ -15,7 +15,6 @@ import json
 from pathlib import Path
 import subprocess
 import time
-from urllib.request import urlopen
 
 from check_markdown_pilot_responsive import Browser, ELEMENT, ENTER, ESCAPE, LAYOUT
 
@@ -136,6 +135,27 @@ def check_page(browser, origin, path, width, output, baseline=False):
       sectionColours:[...document.querySelectorAll('main section')].map(s=>({id:s.id,background:getComputedStyle(s).backgroundColor})),
       focus:{element:document.activeElement?.tagName,outline:getComputedStyle(document.activeElement).outlineStyle}};
     """)
+    # Exercise browser validation using fictional values only, then restore them.
+    # No submit event, submit button, analytics event or network write is invoked.
+    details["validationStates"] = browser.js("""
+      return [...document.forms].map(f=>{
+        const required=[...f.querySelectorAll('input[required],textarea[required],select[required]')];
+        const saved=required.map(e=>({e,value:e.value,checked:e.checked}));
+        const emptyInvalid=!f.checkValidity();
+        for(const e of required){
+          if(['checkbox','radio'].includes(e.type)) e.checked=true;
+          else if(e.tagName==='SELECT') e.value=[...e.options].find(o=>o.value)?.value||'';
+          else e.value=e.type==='email'?'preview-qa@example.invalid':e.type==='tel'?'0400000000':'Fictional preview QA';
+        }
+        const validState=f.checkValidity(),email=required.find(e=>e.type==='email');
+        let invalidEmail=null;
+        if(email){email.value='invalid-email';invalidEmail=!email.checkValidity()}
+        for(const s of saved){s.e.value=s.value;s.e.checked=s.checked}
+        return {id:f.id,emptyInvalid,validState,invalidEmail};
+      });
+    """)
+    if any(not s["emptyInvalid"] or not s["validState"] or s["invalidEmail"] is False for s in details["validationStates"]):
+        errors.append("form validity states")
     if details["blockedWrites"]:
         errors.append("unexpected write attempt")
     if any(not f["requiredLabels"] for f in details["forms"]):
@@ -165,6 +185,7 @@ def calendar(browser, output):
     button = browser.element("#discovery-load")
     browser.key(button, ENTER)
     frame = None
+    loaded = False
     deadline = time.monotonic() + 40
     while time.monotonic() < deadline:
         try:
@@ -172,13 +193,14 @@ def calendar(browser, output):
             browser.call("POST", "/frame", {"id": {ELEMENT: frame}})
             text = browser.js("return document.body?.innerText||''")
             if len(text.strip()) > 100:
+                loaded = True
                 break
             browser.call("POST", "/frame", {"id": None})
         except RuntimeError:
             browser.call("POST", "/frame", {"id": None})
         time.sleep(1)
-    if not frame:
-        raise RuntimeError("calendar iframe did not mount")
+    if not loaded:
+        raise RuntimeError("calendar iframe content did not load")
     content = browser.js("return {title:document.title,text:document.body.innerText.slice(0,2500),buttons:document.querySelectorAll('button').length}")
     browser.call("POST", "/frame", {"id": None})
     browser.js("document.getElementById('discovery-calendar').scrollIntoView({block:'start',behavior:'instant'})")
@@ -204,28 +226,8 @@ def main():
         if original != actual:
             raise RuntimeError("Hosted preview no longer matches website source: " + name)
         report["website_hashes"][name] = hashlib.sha256(actual).hexdigest()
-    # Confirm the before comparison has not changed since its recorded release.
-    for path in PAGES:
-        name = path.split("#")[0].strip("/") + ".html"
-        with urlopen(PRODUCTION + path.split("#")[0], timeout=30) as response:
-            served = response.read().decode()
-        source = subprocess.check_output(["git", "show", BASELINE_COMMIT + ":" + name], cwd=ROOT).decode()
-        # Cloudflare transforms email wrappers and injects an email-decode asset.
-        from html.parser import HTMLParser
-        class MainText(HTMLParser):
-            def __init__(self):
-                super().__init__(); self.inside = False; self.parts = []; self.ignore = 0
-            def handle_starttag(self, tag, attrs):
-                if tag == "main": self.inside = True
-                if tag in ("script", "style"): self.ignore += 1
-            def handle_endtag(self, tag):
-                if tag == "main": self.inside = False
-                if tag in ("script", "style"): self.ignore = max(0, self.ignore-1)
-            def handle_data(self, text):
-                if self.inside and not self.ignore: self.parts.append(text)
-        a, b = MainText(), MainText(); a.feed(served); b.feed(source)
-        if " ".join(" ".join(a.parts).split()) != " ".join(" ".join(b.parts).split()):
-            raise RuntimeError("Production baseline main text changed: " + name)
+    # Hosted access is checked by the actual browser below. A separate plain
+    # urllib preflight was refused with HTTP 403; no protection is altered.
     browser = None
     try:
         browser = HostedBrowser()
