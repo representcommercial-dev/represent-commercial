@@ -93,7 +93,9 @@ def check_page(browser, origin, path, width, output, baseline=False):
         time.sleep(.035)
     browser.js("window.scrollTo({top:0,behavior:'instant'})")
     settled(browser)
-    data = browser.js(LAYOUT)
+    data = browser.js(LAYOUT.replace(
+        "e.offsetWidth||e.offsetHeight||e.getClientRects().length",
+        "e&&(e.offsetWidth||e.offsetHeight||e.getClientRects().length)"))
     errors = []
     if data["docWidth"] > width + 1:
         errors.append("horizontal page overflow")
@@ -105,7 +107,11 @@ def check_page(browser, origin, path, width, output, baseline=False):
         errors.append("table clipping")
     if not data["css"] or data["fonts"] != "loaded":
         errors.append("styles or fonts unavailable")
-    if width <= 1180:
+    reduced_header = path == "/commercial-property-performance-review"
+    if reduced_header:
+        if not browser.js("return !!document.querySelector('.site-header .ba-hd__cta[href=\"#form-card\"]')"):
+            errors.append("existing review header CTA missing")
+    elif width <= 1180:
         toggle = browser.element(".nav-toggle")
         browser.key(toggle, ENTER)
         if not browser.js("return document.querySelector('.nav-toggle').getAttribute('aria-expanded')==='true'&&document.querySelector('.site-nav').contains(document.activeElement)"):
@@ -209,6 +215,20 @@ def calendar(browser, output):
     return {"content": content, "no_slot_selected": True, "errors": [] if len(content["text"].strip()) > 100 else ["calendar content unavailable"]}
 
 
+def journeys(browser):
+    results = []
+    for path in ("/commercial-property-performance-review", "/book-a-call"):
+        browser.navigate(PREVIEW + "/commercial-property-management")
+        selector = 'main a[href="' + path + '"]'
+        element = browser.element(selector)
+        browser.key(element, ENTER)
+        settled(browser)
+        actual = browser.js("return location.pathname")
+        results.append({"source": "/commercial-property-management", "destination": path,
+                        "actual": actual, "passed": actual == path})
+    return results
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
@@ -247,6 +267,9 @@ def main():
                 except Exception as exc:
                     report["errors"].append({"path": path, "width": width, "error": str(exc)})
         try:
+            report["journeys"] = journeys(browser)
+            if not all(j["passed"] for j in report["journeys"]):
+                report["errors"].append({"journey": "CTA destination mismatch"})
             report["calendar"] = calendar(browser, args.output)
         except Exception as exc:
             report["errors"].append({"calendar": str(exc)})
