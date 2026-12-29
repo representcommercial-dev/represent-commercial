@@ -764,9 +764,9 @@ a{color:var(--gold-ink)}a:hover{color:var(--green)}
 }
 </script>
 <link rel="stylesheet" href="/accessibility.v1.css" />
-<link rel="stylesheet" href="/service-presentation.v3.css" />
+<link rel="stylesheet" href="/service-presentation.v4.css" />
 </head>
-<body class="rc-service-format rc-service-detail">
+<body class="rc-service-format rc-service-detail service-framework service-framework--owner">
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1090298970505526&amp;ev=PageView&amp;noscript=1" alt="" /></noscript>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 
@@ -790,7 +790,7 @@ a{color:var(--gold-ink)}a:hover{color:var(--green)}
 
 <main id="main-content" tabindex="-1">
 
-  <section class="so-hero" data-screen-label="01 Hero">
+  <section class="so-hero service-hero" data-screen-label="01 Hero">
     <div class="so-hero__img">
       <picture>
         <source media="(max-width:900px)" srcset="assets/nick-otoole-client-meeting-800.webp" type="image/webp" />
@@ -801,16 +801,13 @@ a{color:var(--gold-ink)}a:hover{color:var(--green)}
     <div class="so-hero__fade" aria-hidden="true"></div>
     <div class="container">
       <div class="so-hero__copy">
-        <h1 class="svc-h1">Commercial Property Management Brisbane</h1>
-        <div class="brandline h-1">20 YEARS OF JUDGEMENT. EVERY DECISION <span class="italic" style="color: var(--gold); white-space: nowrap;">principal-led.</span></div>
-        <hr class="gold-rule" style="margin-bottom: 28px;" />
-        <p class="pr-offer">Know what your property earns, what needs attention and what happens next. Property management delivered with an asset-management mindset. The property is administered properly and managed against what the owner needs it to do. Scope and fee follow an asset-by-asset review.</p>
-        <div class="pr-acts" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); max-width: 640px;">
-          <a href="/commercial-property-performance-review" class="btn btn--lg btn--gold" data-cta="services:hero" style="display: flex; align-items: center; justify-content: center; text-align: center; padding-left: 20px; padding-right: 20px;">Request My Free Property Review</a>
-          <a href="/contact?service=management#form-card" class="btn btn--lg btn--outline" data-cta="services:hero-contact" style="display: flex; align-items: center; justify-content: center; text-align: center; padding-left: 20px; padding-right: 20px;">Discuss My Property’s Management</a>
-        </div>
-        <p class="service-hero-booking"><a href="/book-a-call" data-discovery-call="contact">Book a Call</a><span>Complimentary 20-minute phone discussion. Nick will call you at your selected time.</span></p>
-      </div>
+<p class="service-hero-eyebrow">Property owners</p>
+<h1 class="svc-h1">Commercial Property Management <span class="italic" style="color:var(--gold)">Brisbane</span></h1>
+<hr class="gold-rule" />
+<p class="pr-offer service-hero-lead">Nick O’Toole leads commercial property management for Brisbane owners, covering rent, outgoings, maintenance, lease events and reporting. The appointment is scoped to your property, tenancy profile and priorities.</p>
+<div class="pr-acts service-hero-actions"><a href="/commercial-property-performance-review" class="btn btn--lg btn--gold" data-cta="services:hero" style="display: flex; align-items: center; justify-content: center; text-align: center; padding-left: 20px; padding-right: 20px;">Request My Free Property Review</a><a href="/book-a-call" class="btn btn--lg btn--outline" data-discovery-call="contact">Book a Call</a></div>
+<p class="service-hero-note">Book a Call: complimentary 20-minute phone discussion. Nick will call you at your selected time.</p>
+</div>
     </div>
   </section>
 
@@ -823,23 +820,7 @@ a{color:var(--gold-ink)}a:hover{color:var(--green)}
     </ul>
   </section>
 
-  <section class="section section--light" data-screen-label="03 Owner problems">
-    <div class="container">
-      <div class="svc-lead reveal" style="margin-bottom: 40px; max-width: 820px;">
-        <p class="so-k">Where owners come to us</p>
-        <h2 class="so-h2">The situation is usually one of these</h2>
-        <p class="pr-p">Most owners do not start by looking for a property manager. They start with a problem the current arrangement is not solving.</p>
-      </div>
-      <div class="prob-grid prob-grid--3 reveal">
-        <article class="prob"><div class="prob__n">01</div><h3>You can't get a straight answer</h3><p>Calls go unreturned, questions get deferred and you find out about problems after they have cost money.</p></article>
-        <article class="prob"><div class="prob__n">02</div><h3>Managing it yourself has stopped being viable</h3><p>It worked when the lease was quiet. Invoicing, outgoings, compliance and maintenance now take time the property does not pay you for.</p></article>
-        <article class="prob"><div class="prob__n">03</div><h3>A lease expires soon and there is no position</h3><p>No view on whether the tenant is staying, what market rent is, or what should be put to them first.</p></article>
-        <article class="prob"><div class="prob__n">04</div><h3>The space is vacant and nothing is happening</h3><p>A listing exists, enquiry is thin and no one has told you whether the price, the presentation or the process is the problem.</p></article>
-        <article class="prob"><div class="prob__n">05</div><h3>Lease administration has drifted</h3><p>Critical dates missed, reviews not actioned on time, options lapsing, documents you cannot locate.</p></article>
-        <article class="prob"><div class="prob__n">06</div><h3>Reporting arrives, insight doesn't</h3><p>A statement each month that tells you what happened, and nothing about what is coming or what to do about it.</p></article>
-      </div>
-    </div>
-  </section>
+  <section class="section section--light service-fit" data-screen-label="03 Owner problems"><div class="container"><div class="service-answer-layout"><div><p class="so-k">Who the service helps</p><h2 class="so-h2" id="management-service-fit-title">Who can manage my commercial property in Brisbane?</h2></div><div class="service-answer-scope"><p class="pr-p">Represent Commercial manages office, retail and industrial property for Brisbane owners. Nick leads the agreed administration, lease-event planning and reporting, with the scope set to the asset.</p></div></div><div class="service-fit-grid"><article class="service-fit-card"><h3>Changing managers</h3><p>Review the current scope, reporting and handover requirements before appointing a new manager.</p></article><article class="service-fit-card"><h3>Managing the property yourself</h3><p>Bring rent, outgoings, maintenance and critical dates into an agreed management arrangement.</p></article><article class="service-fit-card"><h3>A lease event needs attention</h3><p>Plan for a renewal, rent review or vacancy alongside the property’s ongoing management.</p></article></div></div></section>
 
   <section class="section section--light service-process" data-screen-label="04 Process">
     <div class="circle" style="width: 900px; height: 900px; right: -300px;"></div>
@@ -848,7 +829,7 @@ a{color:var(--gold-ink)}a:hover{color:var(--green)}
       <h2 class="so-h2">Grade · Manage · Improve · Report</h2>
       <ol class="so-scope so-scope--4 reveal rc-adv-grid">
         <li><p class="so-scope__n service-step-index">01 · GRADE</p><h3>Grade</h3><p>Every asset and tenancy assessed for risk, performance, and opportunity, before anything is touched.</p></li>
-        <li><p class="so-scope__n service-step-index">02 · MANAGE</p><h3>Manage</h3><p>Administration handled precisely. Critical dates tracked, outgoings reconciled, compliance closed. Nothing slips.</p></li>
+        <li><p class="so-scope__n service-step-index">02 · MANAGE</p><h3>Manage</h3><p>Track rent, arrears, outgoings, critical dates, compliance and maintenance within the agreed management scope.</p></li>
         <li><p class="so-scope__n service-step-index">03 · IMPROVE</p><h3>Improve</h3><p>A standing strategy for income, retention, and value. Reviews, renewals, and capex sequenced to the asset's purpose.</p></li>
         <li><p class="so-scope__n service-step-index">04 · REPORT</p><h3>Report</h3><p>Clear, consistent reporting so you always know where the asset stands, financially and operationally.</p></li>
       </ol>
@@ -860,7 +841,8 @@ a{color:var(--gold-ink)}a:hover{color:var(--green)}
     </div>
   </section>
 
-  <section class="section pr-adv-s service-adviser" data-screen-label="06 Adviser">
+  <section class="section section--light service-engagement" id="management-appointment" aria-labelledby="management-appointment-title"><div class="container"><div class="service-answer-layout"><div><p class="so-k">The appointment</p><h2 class="so-h2" id="management-appointment-title">How is the management appointment scoped?</h2></div><div class="service-answer-scope"><p class="pr-p">Scope and fees are set after reviewing the property, tenancy profile and current arrangements. Nick recommends the management work and reporting the asset needs before an appointment is agreed.</p></div></div></div></section>
+<section class="section pr-adv-s service-adviser" data-screen-label="06 Adviser">
     <div class="container">
       <div class="pr-adv reveal service-adviser-grid">
         <picture><source srcset="nick-otoole-headshot.webp" type="image/webp" /><img src="nick-otoole-headshot.jpg" alt="Nick O'Toole, Founder and Director, Represent Commercial" width="200" height="250" loading="lazy" /></picture>
@@ -868,7 +850,7 @@ a{color:var(--gold-ink)}a:hover{color:var(--green)}
           <p class="pr-h">Principal-led</p>
           <h2 class="so-h2">The person advising you is the person accountable</h2>
           <p class="pr-adv__role">Nick O’Toole, Founder &amp; Director, Represent Commercial</p>
-          <p class="pr-p">Nick O'Toole has more than 20 years in commercial property, most of it owner-side: asset management, leasing, acquisitions and development for property owners rather than for sales campaigns. Your property is not handed to a junior manager after the appointment.</p>
+          <p class="pr-p">Nick brings more than 20 years of owner-side experience across asset management, leasing, acquisitions and development. He leads the agreed management work and connects day-to-day reporting with the lease and expenditure decisions facing the owner.</p>
           <div class="pr-adv__links">
             <a href="/case-studies">Owner-side project experience</a>
             <a href="/insights">Business premises guides and tools</a>
@@ -900,7 +882,7 @@ a{color:var(--gold-ink)}a:hover{color:var(--green)}
     </div>
   </section>
 
-<section class="section section--green" data-screen-label="08 Final CTA">
+<section class="section section--green service-close" data-screen-label="08 Final CTA">
     <div class="circle" style="width: 900px; height: 900px; right: -300px;"></div>
     <div class="container svc-close pr-close" style="position: relative; z-index: 1;">
       <div class="reveal">
