@@ -1,0 +1,29 @@
+name: Management owner preview QA
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  responsive-review:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'seo/commercial-property-management-owner-cluster'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Read-only hosted browser review
+        run: python3 scripts/check_management_owner_preview.py --output /tmp/management-owner-qa
+      - name: Save screenshots and browser observations
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: management-owner-qa-${{ github.event.pull_request.head.sha }}
+          path: /tmp/management-owner-qa
+          retention-days: 14
+          if-no-files-found: error

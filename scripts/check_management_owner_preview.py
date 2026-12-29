@@ -1,0 +1,262 @@
+#!/usr/bin/env python3
+"""Branch-scoped, read-only V2 browser evidence; never submits or books.
+
+Uses the existing ChromeDriver client and the runner's installed browser.
+The immutable hosted preview must match every tracked website file at checkout.
+Only public documents, their assets and the existing calendar are opened.
+Screenshots require human review; automated layout checks do not replace it.
+"""
+from __future__ import annotations
+
+import argparse
+import base64
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+import time
+from urllib.request import urlopen
+
+from check_markdown_pilot_responsive import Browser, ELEMENT, ENTER, ESCAPE, LAYOUT
+
+ROOT = Path(__file__).resolve().parents[1]
+PREVIEW = "https://42059db7.represent-commercial.pages.dev"
+PRODUCTION = "https://represent.au"
+CONTENT_COMMIT = "9be5c4dcb597467d5869541f9fac8229c4ff115b"
+BASELINE_COMMIT = "eab4d83213d7d5882d04f6bc327ba201caf01681"
+WIDTHS = (320, 375, 390, 430, 768, 1024, 1440)
+PAGES = (
+    "/commercial-property-management", "/property-owners-investors",
+    "/commercial-property-management-fees-reddit",
+    "/changing-commercial-property-managers-brisbane",
+    "/commercial-property-faqs#management-tiers",
+)
+BLOCKED = [
+    "*://*.googletagmanager.com/*", "*://*.google-analytics.com/*",
+    "*://*.googleadservices.com/*", "*://*.doubleclick.net/*",
+    "*://*.facebook.net/*", "*://*.facebook.com/*", "*://*.clarity.ms/*",
+    "*://*.cloudflareinsights.com/*", "*://*.web3forms.com/*",
+]
+GUARD = """
+if(window===window.top){
+ window.__qaBlockedWrites=[];
+ const stop=()=>{window.__qaBlockedWrites.push('form submission');throw Error('QA submission blocked')};
+ document.addEventListener('submit',e=>{e.preventDefault();e.stopImmediatePropagation();stop()},true);
+ HTMLFormElement.prototype.submit=stop; HTMLFormElement.prototype.requestSubmit=stop;
+ const oldFetch=window.fetch;
+ window.fetch=function(input,init){
+   const method=(init?.method||input?.method||'GET').toUpperCase();
+   if(!['GET','HEAD','OPTIONS'].includes(method)){window.__qaBlockedWrites.push(method);return Promise.reject(Error('QA write blocked'))}
+   return oldFetch.apply(this,arguments);
+ };
+ const open=XMLHttpRequest.prototype.open;
+ XMLHttpRequest.prototype.open=function(method){
+   if(!['GET','HEAD','OPTIONS'].includes(String(method).toUpperCase()))stop();
+   return open.apply(this,arguments);
+ };
+ navigator.sendBeacon=()=>false;
+}
+"""
+
+
+class HostedBrowser(Browser):
+    def call(self, method, path, data=None, session=True):
+        if path == "/session" and data:
+            options = data["capabilities"]["alwaysMatch"]["goog:chromeOptions"]
+            # Use normal DNS for public hosted QA; no browser security is disabled.
+            options["args"] = [a for a in options["args"] if not a.startswith("--host-resolver-rules=")]
+        return super().call(method, path, data, session)
+
+
+def shot(browser, output, name, full=False):
+    params = {"format": "png", "captureBeyondViewport": full}
+    if full:
+        size = browser.cdp("Page.getLayoutMetrics", {})["cssContentSize"]
+        params["clip"] = {"x": 0, "y": 0, "width": size["width"], "height": size["height"], "scale": 1}
+    data = browser.cdp("Page.captureScreenshot", params)["data"]
+    (output / (name + ".png")).write_bytes(base64.b64decode(data))
+
+
+def settled(browser):
+    browser.call("POST", "/execute/async", {"script": """
+      const done=arguments[arguments.length-1];
+      setTimeout(()=>done(true),900);
+    """, "args": []})
+
+
+def check_page(browser, origin, path, width, output, baseline=False):
+    height = 900 if width >= 1024 else 844
+    browser.viewport(width, height)
+    browser.navigate(origin + path)
+    # Trigger the site's normal intersection animations throughout the document.
+    for y in range(0, int(browser.js("return document.documentElement.scrollHeight")), 650):
+        browser.js("window.scrollTo({top:arguments[0],behavior:'instant'})", y)
+        time.sleep(.035)
+    browser.js("window.scrollTo({top:0,behavior:'instant'})")
+    settled(browser)
+    data = browser.js(LAYOUT)
+    errors = []
+    if data["docWidth"] > width + 1:
+        errors.append("horizontal page overflow")
+    if data["h1Count"] != 1 or not data["h1"]:
+        errors.append("single H1 missing")
+    if data["brokenImages"]:
+        errors.append("broken images")
+    if not all(t["accessibleOverflow"] for t in data["tables"]):
+        errors.append("table clipping")
+    if not data["css"] or data["fonts"] != "loaded":
+        errors.append("styles or fonts unavailable")
+    if width <= 1180:
+        toggle = browser.element(".nav-toggle")
+        browser.key(toggle, ENTER)
+        if not browser.js("return document.querySelector('.nav-toggle').getAttribute('aria-expanded')==='true'&&document.querySelector('.site-nav').contains(document.activeElement)"):
+            errors.append("menu open/focus")
+        active = browser.call("GET", "/element/active")[ELEMENT]
+        browser.key(active, ESCAPE)
+        if not browser.js("return document.querySelector('.nav-toggle').getAttribute('aria-expanded')==='false'&&document.activeElement===document.querySelector('.nav-toggle')"):
+            errors.append("menu close/focus")
+    if data["faqs"]:
+        selector = "#management-tiers summary" if "#management-tiers" in path else "main details summary"
+        browser.js("document.querySelector(arguments[0]).scrollIntoView({block:'center',behavior:'instant'})", selector)
+        summary = browser.element(selector)
+        initial = browser.js("return document.querySelector(arguments[0]).parentElement.open", selector)
+        browser.key(summary, ENTER)
+        if browser.js("return document.querySelector(arguments[0]).parentElement.open", selector) == initial:
+            errors.append("FAQ Enter")
+        browser.key(summary, " ")
+        if browser.js("return document.querySelector(arguments[0]).parentElement.open", selector) != initial:
+            errors.append("FAQ Space")
+    details = browser.js("""
+      return {canonical:document.querySelector('link[rel=canonical]')?.href,
+      ctas:[...document.querySelectorAll('main a[href]')].filter(a=>/book-a-call|performance-review/.test(a.pathname)).map(a=>({text:a.innerText,href:a.getAttribute('href'),placement:a.dataset.discoveryCall})),
+      forms:[...document.forms].map(f=>({id:f.id,action:f.action,method:f.method,
+        fields:[...f.elements].map(e=>({id:e.id,name:e.name,type:e.type,required:e.required})),
+        requiredLabels:[...f.querySelectorAll('[required]')].every(e=>e.labels?.length>0),
+        emptyInvalid:!f.checkValidity()})),blockedWrites:window.__qaBlockedWrites,
+      sectionColours:[...document.querySelectorAll('main section')].map(s=>({id:s.id,background:getComputedStyle(s).backgroundColor})),
+      focus:{element:document.activeElement?.tagName,outline:getComputedStyle(document.activeElement).outlineStyle}};
+    """)
+    if details["blockedWrites"]:
+        errors.append("unexpected write attempt")
+    if any(not f["requiredLabels"] for f in details["forms"]):
+        errors.append("required field labels")
+    logs = browser.call("POST", "/se/log", {"type": "browser"})
+    exceptions = [l["message"] for l in logs if l["level"] == "SEVERE" and "Uncaught" in l["message"] and origin in l["message"]]
+    if exceptions:
+        errors.append("site JS exception")
+    name = ("before" if baseline else "after") + "-" + path.split("#")[0].strip("/") + "-" + str(width)
+    if width in (375, 1440):
+        if "#management-tiers" in path:
+            browser.js("document.getElementById('management-tiers').open=true;document.getElementById('management-tiers').scrollIntoView({block:'center',behavior:'instant'})")
+            settled(browser)
+            shot(browser, output, name)
+        else:
+            browser.js("window.scrollTo({top:0,behavior:'instant'})")
+            settled(browser)
+            shot(browser, output, name, full=True)
+    result = {"origin": origin, "path": path, "width": width, "layout": data, "details": details, "exceptions": exceptions, "errors": errors}
+    print(json.dumps({"page": path, "width": width, "baseline": baseline, "errors": errors}), flush=True)
+    return result
+
+
+def calendar(browser, output):
+    browser.viewport(390, 844)
+    browser.navigate(PREVIEW + "/book-a-call")
+    button = browser.element("#discovery-load")
+    browser.key(button, ENTER)
+    frame = None
+    deadline = time.monotonic() + 40
+    while time.monotonic() < deadline:
+        try:
+            frame = browser.element("#discovery-calendar iframe")
+            browser.call("POST", "/frame", {"id": {ELEMENT: frame}})
+            text = browser.js("return document.body?.innerText||''")
+            if len(text.strip()) > 100:
+                break
+            browser.call("POST", "/frame", {"id": None})
+        except RuntimeError:
+            browser.call("POST", "/frame", {"id": None})
+        time.sleep(1)
+    if not frame:
+        raise RuntimeError("calendar iframe did not mount")
+    content = browser.js("return {title:document.title,text:document.body.innerText.slice(0,2500),buttons:document.querySelectorAll('button').length}")
+    browser.call("POST", "/frame", {"id": None})
+    browser.js("document.getElementById('discovery-calendar').scrollIntoView({block:'start',behavior:'instant'})")
+    settled(browser)
+    shot(browser, output, "calendar-390")
+    return {"content": content, "no_slot_selected": True, "errors": [] if len(content["text"].strip()) > 100 else ["calendar content unavailable"]}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    args.output.mkdir(parents=True, exist_ok=True)
+    report = {"preview": PREVIEW, "baseline": PRODUCTION, "content_commit": CONTENT_COMMIT,
+              "baseline_commit": BASELINE_COMMIT, "pages": [], "errors": [], "website_hashes": {}}
+    # The two new QA files may differ; deployed website bytes must remain exact.
+    files = subprocess.check_output(["git", "ls-tree", "-r", "--name-only", CONTENT_COMMIT], cwd=ROOT, text=True).splitlines()
+    for name in files:
+        if name.startswith((".github/", "scripts/", "releases/")):
+            continue
+        original = subprocess.check_output(["git", "show", CONTENT_COMMIT + ":" + name], cwd=ROOT)
+        actual = (ROOT / name).read_bytes()
+        if original != actual:
+            raise RuntimeError("Hosted preview no longer matches website source: " + name)
+        report["website_hashes"][name] = hashlib.sha256(actual).hexdigest()
+    # Confirm the before comparison has not changed since its recorded release.
+    for path in PAGES:
+        name = path.split("#")[0].strip("/") + ".html"
+        with urlopen(PRODUCTION + path.split("#")[0], timeout=30) as response:
+            served = response.read().decode()
+        source = subprocess.check_output(["git", "show", BASELINE_COMMIT + ":" + name], cwd=ROOT).decode()
+        # Cloudflare transforms email wrappers and injects an email-decode asset.
+        from html.parser import HTMLParser
+        class MainText(HTMLParser):
+            def __init__(self):
+                super().__init__(); self.inside = False; self.parts = []; self.ignore = 0
+            def handle_starttag(self, tag, attrs):
+                if tag == "main": self.inside = True
+                if tag in ("script", "style"): self.ignore += 1
+            def handle_endtag(self, tag):
+                if tag == "main": self.inside = False
+                if tag in ("script", "style"): self.ignore = max(0, self.ignore-1)
+            def handle_data(self, text):
+                if self.inside and not self.ignore: self.parts.append(text)
+        a, b = MainText(), MainText(); a.feed(served); b.feed(source)
+        if " ".join(" ".join(a.parts).split()) != " ".join(" ".join(b.parts).split()):
+            raise RuntimeError("Production baseline main text changed: " + name)
+    browser = None
+    try:
+        browser = HostedBrowser()
+        browser.cdp("Network.setBlockedURLs", {"urls": BLOCKED})
+        browser.cdp("Page.addScriptToEvaluateOnNewDocument", {"source": GUARD})
+        for origin, widths, baseline in ((PRODUCTION, (375, 1440), True), (PREVIEW, WIDTHS, False)):
+            for path in PAGES:
+                for width in widths:
+                    try:
+                        report["pages"].append(check_page(browser, origin, path, width, args.output, baseline))
+                    except Exception as exc:
+                        report["errors"].append({"origin": origin, "path": path, "width": width, "error": str(exc)})
+        for path in ("/commercial-property-performance-review", "/book-a-call", "/", "/buyers-agency-owner-occupiers", "/lease-vs-buy", "/contact"):
+            for width in (375, 390, 768, 1440):
+                try:
+                    report["pages"].append(check_page(browser, PREVIEW, path, width, args.output))
+                except Exception as exc:
+                    report["errors"].append({"path": path, "width": width, "error": str(exc)})
+        try:
+            report["calendar"] = calendar(browser, args.output)
+        except Exception as exc:
+            report["errors"].append({"calendar": str(exc)})
+    finally:
+        if browser:
+            browser.close()
+        report["failures"] = len(report["errors"]) + sum(bool(p["errors"]) for p in report["pages"]) + bool(report.get("calendar", {}).get("errors"))
+        (args.output / "report.json").write_text(json.dumps(report, indent=2))
+        print("SUMMARY", json.dumps({"checks": len(report["pages"]), "failures": report["failures"], "errors": report["errors"]}), flush=True)
+    if report["failures"]:
+        raise SystemExit(1)
+
+
+if __name__ == "__main__":
+    main()
