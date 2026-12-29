@@ -366,12 +366,12 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
       </div>
       <div class="assumptions-grid">
       <div class="field-row">
-        <div class="field"><label for="term">Lease term</label><div class="input-shell"><input id="term" type="text" inputmode="numeric" autocomplete="off" value="5" /><span class="affix affix--suf">yrs</span></div><p class="hint">The comparison period. Each option is costed over the same term.</p></div>
-        <div class="field"><label for="rev">Annual review</label><div class="input-shell"><input id="rev" type="text" inputmode="decimal" autocomplete="off" value="3.5" /><span class="affix affix--suf">% p.a.</span></div><p class="hint">Applied to rent and outgoings in every option.</p></div>
+        <div class="field"><label for="term">Lease term</label><div class="input-shell"><input id="term" aria-label="Lease term (years)" type="text" inputmode="numeric" autocomplete="off" value="5" /><span class="affix affix--suf">yrs</span></div><p class="hint">The comparison period. Each option is costed over the same term.</p></div>
+        <div class="field"><label for="rev">Annual review</label><div class="input-shell"><input id="rev" aria-label="Annual review (% per year)" type="text" inputmode="decimal" autocomplete="off" value="3.5" /><span class="affix affix--suf">% p.a.</span></div><p class="hint">Applied to rent and outgoings in every option.</p></div>
       </div>
       <div class="field-row">
-        <div class="field"><label for="staff">Headcount</label><div class="input-shell"><input id="staff" type="text" inputmode="numeric" autocomplete="off" value="42" /><span class="affix affix--suf">people</span></div><p class="hint">Drives the cost per person. Leave blank to ignore.</p></div>
-        <div class="field"><label for="amort">Fitout treated as</label><div class="seg seg--full" id="amort-seg"><button type="button" data-amort="spread" class="is-on">Spread over term</button><button type="button" data-amort="upfront">Upfront cost</button></div><p class="hint">Both are included in the total either way; this changes how the annual figure reads.</p></div>
+        <div class="field"><label for="staff">Headcount</label><div class="input-shell"><input id="staff" aria-label="Headcount (people)" type="text" inputmode="numeric" autocomplete="off" value="42" /><span class="affix affix--suf">people</span></div><p class="hint">Drives the cost per person. Leave blank to ignore.</p></div>
+        <div class="field"><label>Fitout treated as</label><div class="seg seg--full" id="amort-seg" role="group" aria-label="Fitout treated as"><button type="button" data-amort="spread" class="is-on" aria-pressed="true">Spread over term</button><button type="button" data-amort="upfront" aria-pressed="false">Upfront cost</button></div><p class="hint">Both are included in the total either way; this changes how the annual figure reads.</p></div>
       </div>
     </div>
     </div>
@@ -379,35 +379,35 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
     <div class="card" style="margin-top:28px;">
       <p class="card-label">The premises</p>
       <div class="opt-grid">
-        <div class="opt-col">
+        <div class="opt-col" role="group" aria-label="Option A premises inputs">
           <div class="field"><label for="a-name">Option A</label><div class="input-shell"><input id="a-name" type="text" autocomplete="off" value="Premises A" /></div></div>
-          <div class="field"><label for="a-area">Area</label><div class="input-shell"><input id="a-area" type="text" inputmode="numeric" autocomplete="off" value="1,200" /><span class="affix affix--suf">m&sup2;</span></div></div>
-          <div class="field"><label for="a-rent">Net rent</label><div class="input-shell"><span class="affix affix--pre">$</span><input id="a-rent" type="text" inputmode="decimal" autocomplete="off" value="185" /><span class="affix affix--suf">/m&sup2;</span></div></div>
-          <div class="field"><label for="a-og">Outgoings</label><div class="input-shell"><span class="affix affix--pre">$</span><input id="a-og" type="text" inputmode="decimal" autocomplete="off" value="48" /><span class="affix affix--suf">/m&sup2;</span></div></div>
-          <div class="field"><label for="a-inc">Rent free</label><div class="input-shell"><input id="a-inc" type="text" inputmode="decimal" autocomplete="off" value="3" /><span class="affix affix--suf">mths</span></div></div>
-          <div class="field"><label for="a-fit">Fitout cost to you</label><div class="input-shell"><span class="affix affix--pre">$</span><input id="a-fit" type="text" inputmode="numeric" autocomplete="off" value="120,000" /></div></div>
-          <div class="field"><label for="a-bays">Car bays</label><div class="input-shell"><input id="a-bays" type="text" inputmode="numeric" autocomplete="off" value="12" /><span class="affix affix--suf">bays</span></div></div>
-          <div class="field"><label for="a-bayrate">Per bay</label><div class="input-shell"><span class="affix affix--pre">$</span><input id="a-bayrate" type="text" inputmode="numeric" autocomplete="off" value="0" /><span class="affix affix--suf">/mth</span></div></div>
+          <div class="field"><label for="a-area">Area</label><div class="input-shell"><input id="a-area" aria-label="Option A Area (m²)" type="text" inputmode="numeric" autocomplete="off" value="1,200" /><span class="affix affix--suf">m&sup2;</span></div></div>
+          <div class="field"><label for="a-rent">Net rent</label><div class="input-shell"><span class="affix affix--pre">$</span><input id="a-rent" aria-label="Option A Net rent (AUD per m² per year)" type="text" inputmode="decimal" autocomplete="off" value="185" /><span class="affix affix--suf">/m&sup2;</span></div></div>
+          <div class="field"><label for="a-og">Outgoings</label><div class="input-shell"><span class="affix affix--pre">$</span><input id="a-og" aria-label="Option A Outgoings (AUD per m² per year)" type="text" inputmode="decimal" autocomplete="off" value="48" /><span class="affix affix--suf">/m&sup2;</span></div></div>
+          <div class="field"><label for="a-inc">Rent free</label><div class="input-shell"><input id="a-inc" aria-label="Option A Rent free (months)" type="text" inputmode="decimal" autocomplete="off" value="3" /><span class="affix affix--suf">mths</span></div></div>
+          <div class="field"><label for="a-fit">Fitout cost to you</label><div class="input-shell"><span class="affix affix--pre">$</span><input id="a-fit" aria-label="Option A Fitout cost to you (AUD)" type="text" inputmode="numeric" autocomplete="off" value="120,000" /></div></div>
+          <div class="field"><label for="a-bays">Car bays</label><div class="input-shell"><input id="a-bays" aria-label="Option A Car bays (number)" type="text" inputmode="numeric" autocomplete="off" value="12" /><span class="affix affix--suf">bays</span></div></div>
+          <div class="field"><label for="a-bayrate">Per bay</label><div class="input-shell"><span class="affix affix--pre">$</span><input id="a-bayrate" aria-label="Option A Per bay (AUD per month)" type="text" inputmode="numeric" autocomplete="off" value="0" /><span class="affix affix--suf">/mth</span></div></div>
         </div>
-        <div class="opt-col">
+        <div class="opt-col" role="group" aria-label="Option B premises inputs">
           <div class="field"><label for="b-name">Option B</label><div class="input-shell"><input id="b-name" type="text" autocomplete="off" value="Premises B" /></div></div>
-          <div class="field"><label for="b-area">Area</label><div class="input-shell"><input id="b-area" type="text" inputmode="numeric" autocomplete="off" value="1,450" /><span class="affix affix--suf">m&sup2;</span></div></div>
-          <div class="field"><label for="b-rent">Net rent</label><div class="input-shell"><span class="affix affix--pre">$</span><input id="b-rent" type="text" inputmode="decimal" autocomplete="off" value="165" /><span class="affix affix--suf">/m&sup2;</span></div></div>
-          <div class="field"><label for="b-og">Outgoings</label><div class="input-shell"><span class="affix affix--pre">$</span><input id="b-og" type="text" inputmode="decimal" autocomplete="off" value="42" /><span class="affix affix--suf">/m&sup2;</span></div></div>
-          <div class="field"><label for="b-inc">Rent free</label><div class="input-shell"><input id="b-inc" type="text" inputmode="decimal" autocomplete="off" value="6" /><span class="affix affix--suf">mths</span></div></div>
-          <div class="field"><label for="b-fit">Fitout cost to you</label><div class="input-shell"><span class="affix affix--pre">$</span><input id="b-fit" type="text" inputmode="numeric" autocomplete="off" value="220,000" /></div></div>
-          <div class="field"><label for="b-bays">Car bays</label><div class="input-shell"><input id="b-bays" type="text" inputmode="numeric" autocomplete="off" value="18" /><span class="affix affix--suf">bays</span></div></div>
-          <div class="field"><label for="b-bayrate">Per bay</label><div class="input-shell"><span class="affix affix--pre">$</span><input id="b-bayrate" type="text" inputmode="numeric" autocomplete="off" value="0" /><span class="affix affix--suf">/mth</span></div></div>
+          <div class="field"><label for="b-area">Area</label><div class="input-shell"><input id="b-area" aria-label="Option B Area (m²)" type="text" inputmode="numeric" autocomplete="off" value="1,450" /><span class="affix affix--suf">m&sup2;</span></div></div>
+          <div class="field"><label for="b-rent">Net rent</label><div class="input-shell"><span class="affix affix--pre">$</span><input id="b-rent" aria-label="Option B Net rent (AUD per m² per year)" type="text" inputmode="decimal" autocomplete="off" value="165" /><span class="affix affix--suf">/m&sup2;</span></div></div>
+          <div class="field"><label for="b-og">Outgoings</label><div class="input-shell"><span class="affix affix--pre">$</span><input id="b-og" aria-label="Option B Outgoings (AUD per m² per year)" type="text" inputmode="decimal" autocomplete="off" value="42" /><span class="affix affix--suf">/m&sup2;</span></div></div>
+          <div class="field"><label for="b-inc">Rent free</label><div class="input-shell"><input id="b-inc" aria-label="Option B Rent free (months)" type="text" inputmode="decimal" autocomplete="off" value="6" /><span class="affix affix--suf">mths</span></div></div>
+          <div class="field"><label for="b-fit">Fitout cost to you</label><div class="input-shell"><span class="affix affix--pre">$</span><input id="b-fit" aria-label="Option B Fitout cost to you (AUD)" type="text" inputmode="numeric" autocomplete="off" value="220,000" /></div></div>
+          <div class="field"><label for="b-bays">Car bays</label><div class="input-shell"><input id="b-bays" aria-label="Option B Car bays (number)" type="text" inputmode="numeric" autocomplete="off" value="18" /><span class="affix affix--suf">bays</span></div></div>
+          <div class="field"><label for="b-bayrate">Per bay</label><div class="input-shell"><span class="affix affix--pre">$</span><input id="b-bayrate" aria-label="Option B Per bay (AUD per month)" type="text" inputmode="numeric" autocomplete="off" value="0" /><span class="affix affix--suf">/mth</span></div></div>
         </div>
-        <div class="opt-col">
+        <div class="opt-col" role="group" aria-label="Option C premises inputs">
           <div class="field"><label for="c-name">Option C</label><div class="input-shell"><input id="c-name" type="text" autocomplete="off" value="Premises C" /></div></div>
-          <div class="field"><label for="c-area">Area</label><div class="input-shell"><input id="c-area" type="text" inputmode="numeric" autocomplete="off" value="980" /><span class="affix affix--suf">m&sup2;</span></div></div>
-          <div class="field"><label for="c-rent">Net rent</label><div class="input-shell"><span class="affix affix--pre">$</span><input id="c-rent" type="text" inputmode="decimal" autocomplete="off" value="210" /><span class="affix affix--suf">/m&sup2;</span></div></div>
-          <div class="field"><label for="c-og">Outgoings</label><div class="input-shell"><span class="affix affix--pre">$</span><input id="c-og" type="text" inputmode="decimal" autocomplete="off" value="55" /><span class="affix affix--suf">/m&sup2;</span></div></div>
-          <div class="field"><label for="c-inc">Rent free</label><div class="input-shell"><input id="c-inc" type="text" inputmode="decimal" autocomplete="off" value="2" /><span class="affix affix--suf">mths</span></div></div>
-          <div class="field"><label for="c-fit">Fitout cost to you</label><div class="input-shell"><span class="affix affix--pre">$</span><input id="c-fit" type="text" inputmode="numeric" autocomplete="off" value="60,000" /></div></div>
-          <div class="field"><label for="c-bays">Car bays</label><div class="input-shell"><input id="c-bays" type="text" inputmode="numeric" autocomplete="off" value="8" /><span class="affix affix--suf">bays</span></div></div>
-          <div class="field"><label for="c-bayrate">Per bay</label><div class="input-shell"><span class="affix affix--pre">$</span><input id="c-bayrate" type="text" inputmode="numeric" autocomplete="off" value="0" /><span class="affix affix--suf">/mth</span></div></div>
+          <div class="field"><label for="c-area">Area</label><div class="input-shell"><input id="c-area" aria-label="Option C Area (m²)" type="text" inputmode="numeric" autocomplete="off" value="980" /><span class="affix affix--suf">m&sup2;</span></div></div>
+          <div class="field"><label for="c-rent">Net rent</label><div class="input-shell"><span class="affix affix--pre">$</span><input id="c-rent" aria-label="Option C Net rent (AUD per m² per year)" type="text" inputmode="decimal" autocomplete="off" value="210" /><span class="affix affix--suf">/m&sup2;</span></div></div>
+          <div class="field"><label for="c-og">Outgoings</label><div class="input-shell"><span class="affix affix--pre">$</span><input id="c-og" aria-label="Option C Outgoings (AUD per m² per year)" type="text" inputmode="decimal" autocomplete="off" value="55" /><span class="affix affix--suf">/m&sup2;</span></div></div>
+          <div class="field"><label for="c-inc">Rent free</label><div class="input-shell"><input id="c-inc" aria-label="Option C Rent free (months)" type="text" inputmode="decimal" autocomplete="off" value="2" /><span class="affix affix--suf">mths</span></div></div>
+          <div class="field"><label for="c-fit">Fitout cost to you</label><div class="input-shell"><span class="affix affix--pre">$</span><input id="c-fit" aria-label="Option C Fitout cost to you (AUD)" type="text" inputmode="numeric" autocomplete="off" value="60,000" /></div></div>
+          <div class="field"><label for="c-bays">Car bays</label><div class="input-shell"><input id="c-bays" aria-label="Option C Car bays (number)" type="text" inputmode="numeric" autocomplete="off" value="8" /><span class="affix affix--suf">bays</span></div></div>
+          <div class="field"><label for="c-bayrate">Per bay</label><div class="input-shell"><span class="affix affix--pre">$</span><input id="c-bayrate" aria-label="Option C Per bay (AUD per month)" type="text" inputmode="numeric" autocomplete="off" value="0" /><span class="affix affix--suf">/mth</span></div></div>
         </div>
       </div>
       <p class="hint" style="margin-top:4px;">Rent and outgoings are entered per square metre per annum. Set an area to zero to leave an option out of the comparison.</p>
@@ -418,7 +418,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
       <div class="adv-block" style="border-top:0;margin-top:0;padding-top:0;">
         <p class="adv-label" id="r-label">Effective annual cost</p>
         <p class="adv-value"><em id="r-main">$0</em></p>
-        <p class="adv-note" id="r-interp"></p>
+        <p class="adv-note" id="r-interp" role="status" aria-live="polite" aria-atomic="true"></p>
         <p class="adv-cross" id="r-cross"></p>
       </div>
       <div class="result-stats">
@@ -768,8 +768,8 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
     txt('r-head', best.name + ' is the lowest cost over ' + m.N + ' years');
     txt('r-main', moneyShort(best.eff));
     var saving = worst.eff - best.eff;
-    txt('r-interp', best.name + ' costs ' + money(best.eff) + ' a year on an effective basis, or ' + money2(best.perM2) +
-      ' per square metre' + (m.staff > 0 ? ' and ' + money(best.perPerson) + ' per person' : '') + '.' +
+    txt('r-interp', best.name + (opts.length > 1 ? (ranked[1].eff === best.eff ? ' shares the lowest' : ' has the lowest') : ' has an') + ' effective annual occupancy cost of ' + money(best.eff) + ' over ' + m.N + ' years, or ' + money2(best.perM2) +
+      ' per square metre per year' + (m.staff > 0 ? ' and ' + money(best.perPerson) + ' per person per year' : '') + '.' +
       (opts.length > 1 && saving > 0 ? ' That is ' + money(saving * m.N) + ' less than ' + worst.name + ' across the term.' : ''));
     txt('r-cross', 'Year one gross ' + money(best.gross1) + ' \u00b7 Incentive ' + money(best.incVal) + ' \u00b7 Fitout ' + money(best.fit));
     txt('s-best', best.name);
@@ -818,13 +818,13 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
   amortSeg.addEventListener('click', function (e) {
     var b = e.target.closest('button[data-amort]'); if (!b) return;
     amort = b.getAttribute('data-amort');
-    amortSeg.querySelectorAll('button').forEach(function (x) { x.classList.toggle('is-on', x === b); });
+    amortSeg.querySelectorAll('button').forEach(function (x) { x.classList.toggle('is-on', x === b); x.setAttribute('aria-pressed', String(x === b)); });
     calc();
   });
 
   resetAll(DEFAULTS, function () {
     amort = 'spread';
-    amortSeg.querySelectorAll('button').forEach(function (x) { x.classList.toggle('is-on', x.getAttribute('data-amort') === 'spread'); });
+    amortSeg.querySelectorAll('button').forEach(function (x) { x.classList.toggle('is-on', x.getAttribute('data-amort') === 'spread'); x.setAttribute('aria-pressed', String(x.getAttribute('data-amort') === 'spread')); });
     calc();
   });
 

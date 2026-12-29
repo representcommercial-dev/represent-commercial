@@ -335,7 +335,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
               <label for="rent">Current annual net rent</label>
               <div class="input-shell">
                 <span class="affix affix--pre">$</span>
-                <input id="rent" type="text" inputmode="numeric" autocomplete="off" value="245,000" />
+                <input id="rent" aria-label="Current annual net rent (AUD per year)" type="text" inputmode="numeric" autocomplete="off" value="245,000" />
                 <span class="affix affix--suf">p.a.</span>
               </div>
               <p class="hint">Rent payable at commencement, excluding outgoings and GST.</p>
@@ -344,7 +344,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
               <div class="field">
                 <label for="area">Lettable area</label>
                 <div class="input-shell">
-                  <input id="area" type="text" inputmode="numeric" autocomplete="off" value="1,850" />
+                  <input id="area" aria-label="Lettable area (m²)" type="text" inputmode="numeric" autocomplete="off" value="1,850" />
                   <span class="affix affix--suf">m&sup2;</span>
                 </div>
                 <p class="hint">Optional. Drives the rate per m&sup2;.</p>
@@ -352,7 +352,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
               <div class="field">
                 <label for="term">Lease term</label>
                 <div class="input-shell">
-                  <input id="term" type="text" inputmode="numeric" autocomplete="off" value="5" />
+                  <input id="term" aria-label="Lease term (years)" type="text" inputmode="numeric" autocomplete="off" value="5" />
                   <span class="affix affix--suf">yrs</span>
                 </div>
                 <p class="hint">Years modelled, to a maximum of 25.</p>
@@ -374,10 +374,10 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
           <div class="grp-body">
             <div class="field">
               <label>Review basis</label>
-              <div class="seg seg--full" id="basis-seg">
-                <button type="button" data-basis="fixed" class="is-on">Fixed %</button>
-                <button type="button" data-basis="cpi">CPI</button>
-                <button type="button" data-basis="greater">Greater of</button>
+              <div class="seg seg--full" id="basis-seg" role="group" aria-label="Review basis">
+                <button type="button" data-basis="fixed" class="is-on" aria-pressed="true">Fixed %</button>
+                <button type="button" data-basis="cpi" aria-pressed="false">CPI</button>
+                <button type="button" data-basis="greater" aria-pressed="false">Greater of</button>
               </div>
               <p class="hint" id="basis-hint">A fixed percentage increase applied at each review, regardless of inflation.</p>
             </div>
@@ -385,24 +385,24 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
               <div class="field">
                 <label for="fixedpc">Fixed review</label>
                 <div class="input-shell">
-                  <input id="fixedpc" type="text" inputmode="decimal" autocomplete="off" value="3.5" />
+                  <input id="fixedpc" aria-label="Fixed review (% per year)" type="text" inputmode="decimal" autocomplete="off" value="3.5" />
                   <span class="affix affix--suf">% p.a.</span>
                 </div>
               </div>
               <div class="field">
                 <label for="cpipc">Assumed CPI</label>
                 <div class="input-shell">
-                  <input id="cpipc" type="text" inputmode="decimal" autocomplete="off" value="3" />
+                  <input id="cpipc" aria-label="Assumed CPI (% per year)" type="text" inputmode="decimal" autocomplete="off" value="3" />
                   <span class="affix affix--suf">% p.a.</span>
                 </div>
               </div>
             </div>
             <div class="field">
               <label>Review frequency</label>
-              <div class="seg seg--full" id="freq-seg">
-                <button type="button" data-freq="1" class="is-on">Annual</button>
-                <button type="button" data-freq="2">Every 2 yrs</button>
-                <button type="button" data-freq="3">Every 3 yrs</button>
+              <div class="seg seg--full" id="freq-seg" role="group" aria-label="Review frequency">
+                <button type="button" data-freq="1" class="is-on" aria-pressed="true">Annual</button>
+                <button type="button" data-freq="2" aria-pressed="false">Every 2 yrs</button>
+                <button type="button" data-freq="3" aria-pressed="false">Every 3 yrs</button>
               </div>
               <p class="hint" id="freq-hint">A review is applied on each anniversary. Year one is the rent as entered.</p>
             </div>
@@ -427,7 +427,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
           <div class="adv-block">
             <p class="adv-label">Total rent over the term</p>
             <p class="adv-value"><em id="r-total">$0</em></p>
-            <p class="adv-note" id="r-interp"></p>
+            <p class="adv-note" id="r-interp" role="status" aria-live="polite" aria-atomic="true"></p>
             <p class="adv-cross" id="r-eff"></p>
           </div>
 
@@ -746,8 +746,8 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
     document.getElementById('r-final').textContent = money(final);
     document.getElementById('r-total').textContent = money(tot);
     document.getElementById('r-interp').textContent = 'At ' + pc(r * 100) + ' per annum reviewed ' +
-      (freq === 1 ? 'annually' : 'every ' + freq + ' years') + ', the rent rises from ' + money(rent0) +
-      ' to ' + money(final) + ' by year ' + N + ', ' + money(tot - rent0 * N) + ' more than holding the commencing rent for the term.';
+      (freq === 1 ? 'annually' : 'every ' + freq + ' years') + ', annual net rent is ' + money(rent0) + ' in year one and ' + money(final) + ' in year ' + N +
+      '. Total net rent over the term is ' + money(tot) + ', ' + money(tot - rent0 * N) + ' more than the year one rent held constant over the term.';
     document.getElementById('r-eff').textContent = 'Effective growth ' + pc(eff * 100) + ' p.a.';
 
     document.getElementById('s-final').textContent = moneyShort(final);
@@ -872,7 +872,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
   basisSeg.addEventListener('click', function (e) {
     var b = e.target.closest('button[data-basis]'); if (!b) return;
     basis = b.getAttribute('data-basis');
-    basisSeg.querySelectorAll('button').forEach(function (x) { x.classList.toggle('is-on', x === b); });
+    basisSeg.querySelectorAll('button').forEach(function (x) { x.classList.toggle('is-on', x === b); x.setAttribute('aria-pressed', String(x === b)); });
     document.getElementById('basis-hint').textContent = BASIS_HINT[basis];
     calc();
   });
@@ -881,7 +881,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
   freqSeg.addEventListener('click', function (e) {
     var b = e.target.closest('button[data-freq]'); if (!b) return;
     freq = parseInt(b.getAttribute('data-freq'), 10);
-    freqSeg.querySelectorAll('button').forEach(function (x) { x.classList.toggle('is-on', x === b); });
+    freqSeg.querySelectorAll('button').forEach(function (x) { x.classList.toggle('is-on', x === b); x.setAttribute('aria-pressed', String(x === b)); });
     document.getElementById('freq-hint').textContent = freq === 1
       ? 'A review is applied on each anniversary. Year one is the rent as entered.'
       : 'The rent holds for ' + freq + ' years and then steps, compounding the per annum rate across the interval.';
@@ -891,8 +891,8 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
   document.getElementById('reset-btn').addEventListener('click', function () {
     Object.keys(DEFAULTS).forEach(function (id) { el[id].value = DEFAULTS[id]; });
     basis = 'fixed'; freq = 1;
-    basisSeg.querySelectorAll('button').forEach(function (x) { x.classList.toggle('is-on', x.getAttribute('data-basis') === 'fixed'); });
-    freqSeg.querySelectorAll('button').forEach(function (x) { x.classList.toggle('is-on', x.getAttribute('data-freq') === '1'); });
+    basisSeg.querySelectorAll('button').forEach(function (x) { x.classList.toggle('is-on', x.getAttribute('data-basis') === 'fixed'); x.setAttribute('aria-pressed', String(x.getAttribute('data-basis') === 'fixed')); });
+    freqSeg.querySelectorAll('button').forEach(function (x) { x.classList.toggle('is-on', x.getAttribute('data-freq') === '1'); x.setAttribute('aria-pressed', String(x.getAttribute('data-freq') === '1')); });
     document.getElementById('basis-hint').textContent = BASIS_HINT.fixed;
     document.getElementById('freq-hint').textContent = 'A review is applied on each anniversary. Year one is the rent as entered.';
     calc();

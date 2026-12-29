@@ -336,15 +336,15 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
           <summary><span>The deal</span><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
           <div class="grp-body">
             <div class="field-row">
-            <div class="field"><label for="area">Lettable area</label><div class="input-shell"><input id="area" type="text" inputmode="numeric" autocomplete="off" value="1,200" /><span class="affix affix--suf">m&sup2;</span></div></div>
-            <div class="field"><label for="term">Lease term</label><div class="input-shell"><input id="term" type="text" inputmode="decimal" autocomplete="off" value="5" /><span class="affix affix--suf">yrs</span></div></div>
+            <div class="field"><label for="area">Lettable area</label><div class="input-shell"><input id="area" aria-label="Lettable area (m²)" type="text" inputmode="numeric" autocomplete="off" value="1,200" /><span class="affix affix--suf">m&sup2;</span></div></div>
+            <div class="field"><label for="term">Lease term</label><div class="input-shell"><input id="term" aria-label="Lease term (years)" type="text" inputmode="decimal" autocomplete="off" value="5" /><span class="affix affix--suf">yrs</span></div></div>
             </div>
-            <div class="field"><label>Rent quoted as</label><div class="seg seg--full" id="rent-seg"><button type="button" data-rent="net" class="is-on">Net + outgoings</button><button type="button" data-rent="gross">Gross rent</button></div><p class="hint" id="rent-hint">Enter the net rent and outgoings separately. The gross rent is the sum of the two.</p></div>
+            <div class="field"><label>Rent quoted as</label><div class="seg seg--full" id="rent-seg" role="group" aria-label="Rent quoted as"><button type="button" data-rent="net" class="is-on" aria-pressed="true">Net + outgoings</button><button type="button" data-rent="gross" aria-pressed="false">Gross rent</button></div><p class="hint" id="rent-hint">Enter the net rent and outgoings separately. The gross rent is the sum of the two.</p></div>
             <div class="field-row">
-            <div class="field"><label for="face" id="lab-face">Face net rent</label><div class="input-shell"><span class="affix affix--pre">$</span><input id="face" type="text" inputmode="decimal" autocomplete="off" value="185" /><span class="affix affix--suf">/m&sup2; p.a.</span></div><p class="hint">The rent stated in the lease.</p></div>
-            <div class="field"><label for="rev">Annual review</label><div class="input-shell"><input id="rev" type="text" inputmode="decimal" autocomplete="off" value="3.5" /><span class="affix affix--suf">% p.a.</span></div></div>
+            <div class="field"><label for="face" id="lab-face">Face net rent</label><div class="input-shell"><span class="affix affix--pre">$</span><input id="face" aria-labelledby="lab-face face-unit" type="text" inputmode="decimal" autocomplete="off" value="185" /><span class="affix affix--suf" id="face-unit">/m&sup2; p.a.</span></div><p class="hint">The rent stated in the lease.</p></div>
+            <div class="field"><label for="rev">Annual review</label><div class="input-shell"><input id="rev" aria-label="Annual review (% per year)" type="text" inputmode="decimal" autocomplete="off" value="3.5" /><span class="affix affix--suf">% p.a.</span></div></div>
             </div>
-            <div id="f-og" class="field-row"><div class="field"><label for="og">Outgoings</label><div class="input-shell"><span class="affix affix--pre">$</span><input id="og" type="text" inputmode="decimal" autocomplete="off" value="48" /><span class="affix affix--suf">/m&sup2; p.a.</span></div><p class="hint">Recoverable outgoings, for the gross comparison only.</p></div><div></div></div>
+            <div id="f-og" class="field-row"><div class="field"><label for="og">Outgoings</label><div class="input-shell"><span class="affix affix--pre">$</span><input id="og" aria-label="Outgoings (AUD per m² per year)" type="text" inputmode="decimal" autocomplete="off" value="48" /><span class="affix affix--suf">/m&sup2; p.a.</span></div><p class="hint">Recoverable outgoings at the entered annual rate, for the gross comparison only.</p></div><div></div></div>
             <div class="grp-total"><span>Face rent, year one</span><b id="g-face">$0</b></div>
           </div>
         </details>
@@ -353,14 +353,14 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
           <summary><span>Incentives offered</span><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
           <div class="grp-body">
             <div class="field-row">
-            <div class="field"><label for="free">Rent free</label><div class="input-shell"><input id="free" type="text" inputmode="decimal" autocomplete="off" value="8" /><span class="affix affix--suf">mths</span></div><p class="hint">Months at the start of the term with no net rent payable.</p></div>
-            <div class="field"><label for="abate">Fixed annual abatement</label><div class="input-shell"><input id="abate" type="text" inputmode="decimal" autocomplete="off" value="0" /><span class="affix affix--suf">% of yr 1 rent</span></div><p class="hint">A fixed reduction set on the year one rent and repeated each year. It does not grow with the reviews.</p></div>
+            <div class="field"><label for="free">Rent free</label><div class="input-shell"><input id="free" aria-label="Rent free (months)" type="text" inputmode="decimal" autocomplete="off" value="8" /><span class="affix affix--suf">mths</span></div><p class="hint">Months at the start of the term with no net rent payable.</p></div>
+            <div class="field"><label for="abate">Fixed annual abatement</label><div class="input-shell"><input id="abate" aria-label="Fixed annual abatement (% of year one rent)" type="text" inputmode="decimal" autocomplete="off" value="0" /><span class="affix affix--suf">% of yr 1 rent</span></div><p class="hint">A fixed reduction set on the year one rent and repeated each year. It does not grow with the reviews.</p></div>
             </div>
             <div class="field-row">
-            <div class="field"><label for="contrib">Fitout contribution</label><div class="input-shell"><span class="affix affix--pre">$</span><input id="contrib" type="text" inputmode="numeric" autocomplete="off" value="180,000" /></div><p class="hint">A capital contribution paid to the tenant.</p></div>
-            <div class="field"><label for="other">Other incentive</label><div class="input-shell"><span class="affix affix--pre">$</span><input id="other" type="text" inputmode="numeric" autocomplete="off" value="0" /></div><p class="hint">Cash, plant, relocation assistance or similar.</p></div>
+            <div class="field"><label for="contrib">Fitout contribution</label><div class="input-shell"><span class="affix affix--pre">$</span><input id="contrib" aria-label="Fitout contribution (AUD)" type="text" inputmode="numeric" autocomplete="off" value="180,000" /></div><p class="hint">A capital contribution paid to the tenant.</p></div>
+            <div class="field"><label for="other">Other incentive</label><div class="input-shell"><span class="affix affix--pre">$</span><input id="other" aria-label="Other incentive (AUD)" type="text" inputmode="numeric" autocomplete="off" value="0" /></div><p class="hint">Cash, plant, relocation assistance or similar.</p></div>
             </div>
-            <div class="field-row"><div class="field"><label for="disc">Discount rate</label><div class="input-shell"><input id="disc" type="text" inputmode="decimal" autocomplete="off" value="7" /><span class="affix affix--suf">% p.a.</span></div><p class="hint">Used for the present-value view of the incentive and the rents. Set to zero for a cash comparison.</p></div><div></div></div>
+            <div class="field-row"><div class="field"><label for="disc">Discount rate</label><div class="input-shell"><input id="disc" aria-label="Discount rate (% per year)" type="text" inputmode="decimal" autocomplete="off" value="7" /><span class="affix affix--suf">% p.a.</span></div><p class="hint">Used for the present-value view of the incentive and the rents. Set to zero for a cash comparison.</p></div><div></div></div>
             <p class="hint" style="margin-top:2px;">Rent free, abatement, a fitout contribution and any other incentive are treated as separate, cumulative incentives. Only enter more than one where they genuinely apply together.</p>
             <div class="grp-total"><span>Total incentive value</span><b id="g-inc">$0</b></div>
           </div>
@@ -374,7 +374,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
           <div class="adv-block" style="border-top:0;margin-top:0;padding-top:0;">
             <p class="adv-label" id="lab-main">Effective net rent</p>
             <p class="adv-value"><em id="r-main">$0</em><span style="font-size:0.24em;color:#7C776C;letter-spacing:0.12em;margin-top:6px;">PER M&sup2; PER ANNUM</span></p>
-            <p class="adv-note" id="r-interp"></p>
+            <p class="adv-note" id="r-interp" role="status" aria-live="polite" aria-atomic="true"></p>
             <p class="adv-cross" id="r-cross"></p>
           </div>
           <div class="pos-row" style="border-top:1px solid #E6E1D6;margin-top:26px;padding-top:20px;">
@@ -409,7 +409,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
             <div class="kv-row"><span id="lab-x-gross">Face gross</span><b id="k-x-gross">$0</b></div>
             <div class="kv-row"><span id="lab-x-eff">Effective net</span><b id="k-x-eff">$0</b></div>
             <div class="kv-row kv-row--total"><span id="lab-x-effgross">Effective gross</span><b id="k-x-effgross">$0</b></div>
-            <div class="kv-row kv-row--foot"><span>Discount to face</span><b id="k-x-gap">0%</b></div>
+            <div class="kv-row kv-row--foot"><span>Incentive % of term face rent</span><b id="k-x-gap">0%</b></div>
           </div>
         </div>
       </div>
@@ -696,9 +696,9 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
     txt('lab-main', rentBasis === 'gross' ? 'Effective gross rent' : 'Effective net rent');
     txt('lab-term', rentBasis === 'gross' ? 'Gross effective rent over the term' : 'Net effective rent over the term');
     txt('r-main', money2(m.effM2));
-    txt('r-interp', 'A face rent of ' + money2(m.face) + '/m\u00b2 with ' + money(m.incTotal) + ' of incentives over ' + m.N +
-      ' years is an effective ' + bLabel + ' rent of ' + money2(m.effM2) + '/m\u00b2, a discount of ' + pc1(m.incPc * 100) +
-      ' to face. The incentive equates to ' + fmt1.format(m.annual1 > 0 ? m.incTotal / (m.annual1 / 12) : 0) + ' months of year one rent.');
+    txt('r-interp', 'Year one face ' + bLabel + ' rent of ' + money2(m.face) + '/m\u00b2 p.a., with ' + money(m.incTotal) + ' of incentives over ' + m.N +
+      ' years, gives an average effective ' + bLabel + ' rent of ' + money2(m.effM2) + '/m\u00b2 p.a. Incentives represent ' + pc1(m.incPc * 100) +
+      ' of total face rent over the term, including rent reviews. The incentive equates to ' + fmt1.format(m.annual1 > 0 ? m.incTotal / (m.annual1 / 12) : 0) + ' months of year one rent.');
     txt('r-cross', 'Discounted at ' + fmt1.format(m.d * 100) + '% the effective rent is ' + money2(m.pvEffM2) + '/m\u00b2 p.a.' +
       (m.unapplied > 1 ? ' \u00b7 ' + money(m.unapplied) + ' of rent free exceeds the rent payable over the term' : ''));
     txt('r-face', moneyShort(m.faceTotal));
@@ -765,14 +765,14 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
   rentSegEl.addEventListener('click', function (e) {
     var b = e.target.closest('button[data-rent]'); if (!b) return;
     rentBasis = b.getAttribute('data-rent');
-    rentSegEl.querySelectorAll('button').forEach(function (x) { x.classList.toggle('is-on', x === b); });
+    rentSegEl.querySelectorAll('button').forEach(function (x) { x.classList.toggle('is-on', x === b); x.setAttribute('aria-pressed', String(x === b)); });
     applyRentBasis();
     calc();
   });
 
   resetAll(DEFAULTS, function () {
     rentBasis = 'net';
-    rentSegEl.querySelectorAll('button').forEach(function (x) { x.classList.toggle('is-on', x.getAttribute('data-rent') === 'net'); });
+    rentSegEl.querySelectorAll('button').forEach(function (x) { x.classList.toggle('is-on', x.getAttribute('data-rent') === 'net'); x.setAttribute('aria-pressed', String(x.getAttribute('data-rent') === 'net')); });
     applyRentBasis();
     calc();
   });
