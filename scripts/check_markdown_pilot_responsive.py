@@ -244,6 +244,20 @@ return {viewport:innerWidth, height:innerHeight, docWidth:document.documentEleme
 def check_page(browser, origin, path, width, height):
     browser.viewport(width, height)
     browser.navigate(origin + path)
+    # Wait for the original reveal-on-scroll transition, without overriding site CSS.
+    # A snapshot taken while the heading is fading in is not a valid visual reference.
+    visible_heading = browser.call("POST", "/execute/async", {"script": """
+        const done=arguments[arguments.length-1], start=performance.now();
+        function check() {
+          const heading=document.querySelector('main h1');
+          let opacity=1;
+          for(let el=heading;el;el=el.parentElement) opacity*=Number(getComputedStyle(el).opacity);
+          if(heading && opacity>=0.99) done(true);
+          else if(performance.now()-start>=5500) done(false);
+          else setTimeout(check,100);
+        }
+        check();
+        """, "args": []})
     data = browser.js(LAYOUT)
     failures = []
     def require(condition, reason):
@@ -252,6 +266,7 @@ def check_page(browser, origin, path, width, height):
     require(data["viewport"] == width and data["height"] == height, "viewport mismatch")
     require(data["docWidth"] <= width + 1, "document horizontal overflow")
     require(bool(data["h1"]) and data["h1Count"] == 1, "main heading missing or ambiguous")
+    require(visible_heading, "main heading did not finish reveal transition")
     require(data["css"] > 0, "local CSS not loaded")
     require(not data["brokenImages"], "broken main images")
     require(all(t["accessibleOverflow"] for t in data["tables"]), "clipped table wrapper")
