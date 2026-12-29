@@ -300,26 +300,15 @@
     "/brisbane-tenant-representation",
     "/buy-business-premises",
     "/buy-business-premises-brisbane",
-    "/changing-commercial-property-managers-brisbane",
     "/commercial-property-buyers-agent",
-    "/commercial-property-investor-school",
     "/commercial-property-leasing-vacancy",
-    "/commercial-property-performance-review",
-    "/cost-to-lease-commercial-property-brisbane",
     "/enquiry-received",
     "/fractional-asset-management",
     "/industrial-shed-buyers-agent",
-    "/management-estimator",
-    "/refer-a-client",
     "/referrals-agents",
-    "/smsf-owner-occupier-buyers-agent",
-    "/why-commercial-property-not-leasing"
+    "/smsf-owner-occupier-buyers-agent"
   ],
   "legacy": {
-    "EDITORIAL_NOINDEX /commercial-property-management-fees-reddit | /cost-to-lease-commercial-property-brisbane": "Existing owner leasing-cost guide remains noindex pending editorial overlap review; do not index, redirect or rewrite in this change.",
-    "EDITORIAL_NOINDEX /commercial-property-management-fees-reddit | /management-estimator": "Intentional owner conversion/estimate tool; retain its approved noindex and operational pathway.",
-    "EDITORIAL_NOINDEX /commercial-property-management-fees-reddit | /changing-commercial-property-managers-brisbane": "Existing noindex owner management-switch guide; indexing decision outside this remediation.",
-    "EDITORIAL_NOINDEX /commercial-property-management-fees-reddit | /commercial-property-performance-review": "Intentional noindex owner performance-review conversion pathway; preserve.",
     "ARTICLE_DATES /guide-lease-vs-buy | Missing datePublished; verify genuine dates, never invent them": "Legacy article lacks one or both verified historical dates. Preserve existing attribution and metadata; confirm original publication/material modification records before adding dates. New guides must supply genuine dates.",
     "ARTICLE_DATES /how-to-avoid-buying-the-wrong-commercial-property | Missing datePublished; verify genuine dates, never invent them": "Legacy article lacks one or both verified historical dates. Preserve existing attribution and metadata; confirm original publication/material modification records before adding dates. New guides must supply genuine dates.",
     "ARTICLE_DATES /commercial-lease-make-good-negotiation-brisbane | Missing datePublished; verify genuine dates, never invent them": "Legacy article lacks one or both verified historical dates. Preserve existing attribution and metadata; confirm original publication/material modification records before adding dates. New guides must supply genuine dates.",
@@ -333,6 +322,7 @@
     "ARTICLE_DATES /how-much-does-a-commercial-buyers-agent-cost-brisbane | Missing datePublished; verify genuine dates, never invent them": "Legacy article lacks one or both verified historical dates. Preserve existing attribution and metadata; confirm original publication/material modification records before adding dates. New guides must supply genuine dates.",
     "ARTICLE_DATES /who-can-negotiate-a-commercial-lease-on-my-behalf | Missing datePublished; verify genuine dates, never invent them": "Legacy article lacks one or both verified historical dates. Preserve existing attribution and metadata; confirm original publication/material modification records before adding dates. New guides must supply genuine dates.",
     "ARTICLE_DATES /how-to-expand-your-restaurant-brand-brisbane-south-east-queensland | Missing datePublished, dateModified; verify genuine dates, never invent them": "Legacy article lacks one or both verified historical dates. Preserve existing attribution and metadata; confirm original publication/material modification records before adding dates. New guides must supply genuine dates.",
-    "ARTICLE_DATES /buy-warehouse-trade-business-brisbane | Missing datePublished, dateModified; verify genuine dates, never invent them": "Legacy article lacks one or both verified historical dates. Preserve existing attribution and metadata; confirm original publication/material modification records before adding dates. New guides must supply genuine dates."
+    "ARTICLE_DATES /buy-warehouse-trade-business-brisbane | Missing datePublished, dateModified; verify genuine dates, never invent them": "Legacy article lacks one or both verified historical dates. Preserve existing attribution and metadata; confirm original publication/material modification records before adding dates. New guides must supply genuine dates.",
+    "ARTICLE_DATES /cost-to-lease-commercial-property-brisbane | Missing datePublished; verify genuine dates, never invent them": "Existing legacy article, present in September 2026 staging and subsequent production release history; exact original public publication date not verified. The 2026-12-29 editorial change supplies dateModified; retain visible date warning until publication date is verified."
   }
 }
