@@ -1,0 +1,34 @@
+name: Management evidence preview QA
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  evidence-preview:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'seo/property-management-evidence-authority'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check hosted publication inventory
+        run: |
+          mkdir -p /tmp/management-evidence-qa
+          python3 scripts/check-publication.py --host https://4f4d3543.represent-commercial.pages.dev --json /tmp/management-evidence-qa/publication.json
+      - name: Read-only browser review
+        if: always()
+        run: python3 scripts/check_management_evidence_preview.py --output /tmp/management-evidence-qa
+      - name: Save browser observations and screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: management-evidence-qa-${{ github.event.pull_request.head.sha }}
+          path: /tmp/management-evidence-qa
+          retention-days: 14
+          if-no-files-found: error

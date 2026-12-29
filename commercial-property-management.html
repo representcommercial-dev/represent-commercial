@@ -657,6 +657,30 @@ a{color:var(--gold-ink)}a:hover{color:var(--green)}
 .ba-path p{font-family:var(--f-body);font-size:15px;line-height:1.65;color:#3E4A44;margin:0 0 20px}
 .ba-path__go{margin-top:auto;font-family:var(--f-body);font-size:14px;font-weight:600;color:var(--green)}
 @media (max-width:760px){.ba-paths{grid-template-columns:minmax(0,1fr)}.ba-path{padding:24px}}
+
+/* Property management evidence pilot: local to this page only. */
+.pm-evidence{margin-top:48px}
+.pm-evidence .service-fit-grid{margin-top:24px}
+.pm-evidence .service-fit-card{min-width:0}
+.service-framework .pm-evidence .service-fit-card .pm-role{font-family:var(--f-body);font-size:13px;line-height:1.5;font-weight:700;color:var(--green);margin:0 0 10px}
+.service-framework .pm-evidence .service-fit-card p:last-child{margin-top:12px}
+.pm-evidence .service-fit-card p a{color:var(--green);text-decoration:underline;text-underline-offset:3px}
+.pm-report-panel{min-width:0;border:1px solid rgba(0,66,37,.18);border-radius:6px;background:#fff;padding:clamp(18px,3vw,30px)}
+.pm-report-panel h3{font-family:var(--f-display);font-size:clamp(23px,2.6vw,32px);line-height:1.1;color:var(--green);margin:0 0 12px}
+.pm-report-note{font-family:var(--f-body);font-size:14px;line-height:1.6;color:var(--text-dark);margin:0 0 18px}
+.pm-report-table{width:100%;table-layout:fixed;border-collapse:collapse;font-family:var(--f-body);font-size:15px;line-height:1.45;color:var(--text-dark)}
+.pm-report-table caption{text-align:left;color:var(--green);font-weight:700;padding:0 0 10px}
+.pm-report-table th,.pm-report-table td{text-align:left;vertical-align:top;padding:10px 0;border-bottom:1px solid rgba(0,66,37,.15);overflow-wrap:break-word}
+.pm-report-table th:first-child{width:70%;padding-right:8px}
+.pm-report-table th:last-child:not(:first-child),.pm-report-table td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pm-report-table thead th{font-size:13px;color:var(--green)}
+.pm-report-table tbody th{font-weight:400}
+.pm-report-table tbody tr:last-child th,.pm-report-table tbody tr:last-child td{font-weight:700;color:var(--green)}
+.pm-report-expense{font-family:var(--f-body);font-size:14px;line-height:1.6;margin:12px 0 20px;color:var(--text-dark)}
+.pm-report-actions{margin:12px 0 0;padding:0;list-style:none;font-family:var(--f-body);font-size:15px;line-height:1.6;color:var(--text-dark)}
+.pm-report-actions li+li{border-top:1px solid rgba(0,66,37,.15);margin-top:10px;padding-top:10px}
+.pm-report-actions strong{color:var(--green)}
+@media(max-width:600px){.pm-evidence{margin-top:32px}.pm-report-table{font-size:14px}.pm-report-panel{padding:16px}.pm-report-table th:first-child{width:68%}}
 </style>
 <style>
 .cpm-tiers .so-pillar ul{list-style:none;margin:20px 0 0;padding:18px 0 0;border-top:1px solid var(--border-light);display:grid;gap:9px}
@@ -845,6 +869,43 @@ a{color:var(--gold-ink)}a:hover{color:var(--green)}
     </div>
   </section>
 
+  <section class="section section--light service-surface--white" id="example-owner-report" aria-labelledby="example-owner-report-title" data-screen-label="Owner report example">
+    <div class="container">
+      <div class="service-answer-layout">
+        <div>
+          <p class="so-k">Owner reporting</p>
+          <h2 class="so-h2" id="example-owner-report-title">What does commercial property management reporting look like?</h2>
+          <p class="pr-p">Owner reporting should show what has happened at the property and what needs your decision next. The agreed report can bring together rent and arrears, outgoings, maintenance, lease events and the owner's priorities.</p>
+          <p class="pr-p">Arrears need follow-up, an approaching rent review needs preparation, and expenditure may require authorisation. Reporting is useful when those responsibilities and next steps are clear.</p>
+          <p class="pr-p">The free <a href="/commercial-property-performance-review">Commercial Property Performance Review</a> is a one-off assessment of your property's starting position. Ongoing management reporting is separately agreed as part of the appointment.</p>
+        </div>
+        <div class="pm-report-panel">
+          <h3>Example owner management report</h3>
+          <p class="pm-report-note" id="example-owner-report-disclaimer"><strong>Illustrative example only.</strong> All figures, dates and property details are fictional. This is not a client report, fee quote, trust-account statement, financial forecast or promise of reporting frequency. Actual reporting scope, format and frequency are agreed for each property.</p>
+          <table class="pm-report-table" aria-describedby="example-owner-report-disclaimer">
+            <caption>Commercial industrial property · Example month · AUD excluding GST</caption>
+            <thead><tr><th scope="col">Tenant ledger</th><th scope="col">Amount</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Opening tenant arrears</th><td>$1,000</td></tr>
+              <tr><th scope="row">Rent billed for the period</th><td>$12,000</td></tr>
+              <tr><th scope="row">Outgoings billed for the period</th><td>$2,000</td></tr>
+              <tr><th scope="row">Receipts allocated to tenant ledger</th><td>$14,300</td></tr>
+              <tr><th scope="row">Closing tenant arrears</th><td>$700</td></tr>
+            </tbody>
+          </table>
+          <p class="pm-report-expense">Property expenditure paid during the example period: <strong>$2,450</strong>, separate from the tenant ledger and not necessarily recoverable from the tenant.</p>
+          <p class="pm-report-note">Amounts billed are not guaranteed recoveries. Outgoings are reconciled against the relevant leases and expenditure.</p>
+          <h3>Upcoming decisions and open items</h3>
+          <ul class="pm-report-actions">
+            <li><strong>Rent review due in 60 days:</strong> confirm lease provisions and market evidence. Manager to prepare a recommendation.</li>
+            <li><strong>Outstanding $700 arrears:</strong> confirm allocation and follow-up. Manager to update status.</li>
+            <li><strong>Planned maintenance:</strong> review the quote and approval threshold. Owner decision if approval is required.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="section section--light service-engagement service-surface--white" id="management-appointment" aria-labelledby="management-appointment-title"><div class="container"><div class="service-answer-layout"><div><p class="so-k">The appointment</p><h2 class="so-h2" id="management-appointment-title">How is the management appointment scoped?</h2></div><div class="service-answer-scope"><p class="pr-p">The scope and fee structure are agreed before appointment, after reviewing the property, its leases, operating arrangements and the owner’s priorities. Compare what is included in ongoing management, how fees are calculated, and which lease events or other services attract separate charges. See <a href="/commercial-property-management-fees-reddit">commercial property management fees and inclusions</a>.</p></div></div></div></section>
 <section class="section pr-adv-s service-adviser service-surface--tint" data-screen-label="06 Adviser">
     <div class="container">
@@ -862,6 +923,31 @@ a{color:var(--gold-ink)}a:hover{color:var(--green)}
           </div>
         </div>
       </div>
+
+      <section class="pm-evidence" id="management-owner-side-experience" aria-labelledby="management-owner-side-experience-title">
+        <h2 class="so-h2" id="management-owner-side-experience-title">Owner-side experience behind our management approach</h2>
+        <p class="pr-p">Commercial property management is more than collecting rent. It is also about understanding what lease events, expenditure and vacancy mean for the owner's plans. These previously published projects illustrate how Nick's owner-side experience informs those decisions. They are not current Represent Commercial property management client outcomes.</p>
+        <div class="service-fit-grid">
+          <article class="service-fit-card">
+            <p class="pm-role">Owner-side project personally led by Nick</p>
+            <h3>Stafford · Industrial strata</h3>
+            <p>Under-market rent and an approaching lease expiry were central to the strategy. The strategy held the asset through expiry rather than locking in that rent, illustrating why lease events should inform asset decisions.</p>
+            <p><a href="/case-studies#stafford">Read the Stafford project</a></p>
+          </article>
+          <article class="service-fit-card">
+            <p class="pm-role">Prior owner-side role</p>
+            <h3>West End · Mixed-use property</h3>
+            <p>Nick coordinated acquisition, refurbishment and leasing within the owner's hold strategy. The experience illustrates the importance of coordinating property expenditure and leasing decisions.</p>
+            <p><a href="/case-studies#west-end">Read the West End project</a></p>
+          </article>
+          <article class="service-fit-card">
+            <p class="pm-role">Prior owner-side role</p>
+            <h3>Spring Hill · Building repositioning</h3>
+            <p>A former government building required refurbishment and a leasing campaign as part of its repositioning. This illustrates why vacancy planning and property works are considered together.</p>
+            <p><a href="/case-studies#spring-hill">Read the Spring Hill project</a></p>
+          </article>
+        </div>
+      </section>
     </div>
   </section>
 
