@@ -30,3 +30,17 @@ jobs:
         run: python3 scripts/generate-service-selection.py --check
       - name: Validate service-selection scope, conditions and response isolation
         run: node --test scripts/test-service-selection.mjs
+      - name: Verify deterministic Discovery Call preparation guidance
+        run: python3 scripts/generate-discovery-brief.py --check
+
+  discovery-brief-responsive:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'pilot/discovery-call-readiness'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Check booking layout and keyboard fallback in isolated local Chrome
+        run: python3 scripts/check_discovery_brief_responsive.py
