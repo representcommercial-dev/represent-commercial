@@ -249,22 +249,6 @@
     },
     {
       "@type": "Question",
-      "name": "Who can help me buy commercial property in Brisbane?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Represent Commercial is a Brisbane-based commercial buyer’s agency led by Nick O’Toole. We help established businesses and selected investors compare opportunities and negotiate purchases across Brisbane and South East Queensland."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Can you help my business buy a warehouse in Brisbane?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. We assess warehouses against your operating requirements, including vehicle access, loading facilities, power, clearance, office accommodation, parking and future expansion. We also consider price, ownership costs and leasing options."
-      }
-    },
-    {
-      "@type": "Question",
       "name": "Should I use a commercial buyer’s agent or deal directly with the selling agent?",
       "acceptedAnswer": {
         "@type": "Answer",
@@ -289,14 +273,6 @@
     },
     {
       "@type": "Question",
-      "name": "Can you help me decide whether to lease or buy commercial premises?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. We compare renewing your lease, relocating and purchasing premises, taking account of operating requirements, future flexibility and the capital required."
-      }
-    },
-    {
-      "@type": "Question",
       "name": "Do you find off-market commercial property?",
       "acceptedAnswer": {
         "@type": "Answer",
@@ -313,26 +289,10 @@
     },
     {
       "@type": "Question",
-      "name": "Do you represent both owner-occupiers and investors?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. Our primary focus is established businesses purchasing premises for their own occupation. We also undertake selected investment acquisitions under a separate brief focused on income, lease quality and ownership considerations."
-      }
-    },
-    {
-      "@type": "Question",
       "name": "When should I engage a commercial buyer’s agent?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Ideally, involve a buyer’s agent before committing to a property or submitting an offer. Early involvement allows time to define the brief, compare alternatives and establish a negotiation strategy. We can also discuss an appointment once you have identified a property."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Which areas of Brisbane do you cover?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Represent Commercial is based in Brisbane and works across Greater Brisbane and South East Queensland. The search area depends on your preferred locations, transport requirements and operating needs."
       }
     },
     {
@@ -904,8 +864,9 @@ a{color:var(--gold-ink)}a:hover{color:var(--green)}
 .ba-guide:focus-visible{outline:3px solid var(--green);outline-offset:5px}
 @media(max-width:640px){.ba-guides{grid-template-columns:1fr;gap:20px}.ba-guide{padding:24px}.ba-guide h3{font-size:26px}}
 </style>
+<link rel="stylesheet" href="/service-presentation.v4.css" />
 </head>
-<body>
+<body class="rc-service-format rc-service-detail service-framework service-framework--hub">
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1090298970505526&amp;ev=PageView&amp;noscript=1" alt="" /></noscript>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 
@@ -929,7 +890,7 @@ a{color:var(--gold-ink)}a:hover{color:var(--green)}
 
 <main id="main-content" tabindex="-1">
 
-  <section class="so-hero" data-screen-label="01 Hero">
+  <section class="so-hero service-hero" data-screen-label="01 Hero">
     <div class="so-hero__img">
       <picture>
         <source media="(max-width:900px)" srcset="assets/nick-otoole-client-meeting-800.webp" type="image/webp" />
@@ -940,16 +901,13 @@ a{color:var(--gold-ink)}a:hover{color:var(--green)}
     <div class="so-hero__fade" aria-hidden="true"></div>
     <div class="container">
       <div class="so-hero__copy">
-        <h1 class="svc-h1">Commercial buyer’s agent in Brisbane</h1>
-        <div class="brandline h-1">Buying premises <span class="italic" style="color: var(--gold);">for your business?</span></div>
-        <hr class="gold-rule" style="margin-bottom: 28px;" />
-        <p class="pr-offer">Represent Commercial is a Brisbane-based commercial buyer’s agent specialising in established businesses purchasing their own premises across Brisbane and South East Queensland.</p><p class="pr-offer">Led by Nick O’Toole, we help business owners identify suitable properties, assess commercial risks and negotiate purchase terms. We also consider whether buying is the right decision compared with renewing your lease or relocating.</p><p class="pr-offer">We provide separate acquisition advice for commercial property investors, with a focus on income, lease quality and long-term ownership considerations.</p>
-        <div class="pr-acts">
-          <a href="/buyers-agency-owner-occupiers" class="btn btn--lg btn--gold" data-cta="buyers-agency-hero-occupier">Buying Premises for My Business</a>
-          <a href="/buyers-agency-investors" class="btn btn--lg btn--outline" data-cta="buyers-agency-hero-investor">Buying an Investment Property</a>
-        </div>
-        <p class="so-micro">Start with a complimentary initial discussion. Any subsequent advice or buyer’s agency appointment is separately scoped and agreed. We act for the buyer, never the vendor.</p>
-      </div>
+<p class="service-hero-eyebrow">Commercial buyer’s agency</p>
+<h1 class="svc-h1">Commercial buyer’s agent <span class="italic" style="color:var(--gold)">in Brisbane</span></h1>
+<hr class="gold-rule" />
+<p class="pr-offer service-hero-lead">Represent Commercial helps established businesses buy premises in Brisbane and South East Queensland, with selected investment acquisitions under a separate brief. Nick O’Toole leads the search, assessment and negotiation within your agreed appointment.</p>
+<div class="pr-acts service-hero-actions"><a href="/buyers-agency-owner-occupiers" class="btn btn--lg btn--gold" data-cta="buyers-agency-hero-occupier">Buying Premises for My Business</a><a href="/book-a-call" class="btn btn--lg btn--outline" data-discovery-call="buy-hero">Book a Call</a></div>
+<p class="service-hero-note">Complimentary 20-minute phone discussion. Nick will call you at your selected time.</p>
+</div>
     </div>
   </section>
 
@@ -989,31 +947,32 @@ a{color:var(--gold-ink)}a:hover{color:var(--green)}
     </div>
   </section>
 
-  <section class="section section--deep so-dk" data-screen-label="05 Process">
+  <section class="section section--light service-process" data-screen-label="05 Process">
     <div class="circle" style="width: 900px; height: 900px; right: -300px;"></div>
     <div class="container" style="position: relative; z-index: 1;">
       <p class="so-k">Brief · Search · Analyse · Acquire</p>
       <h2 class="so-h2">How a commercial buyer’s agent helps you buy</h2>
-      <p class="so-p">The work can begin with an initial property brief or with a property you have already identified. The scope depends on what you need assessed and where you are in the purchase process.</p><ol class="so-scope so-scope--4 reveal"><li><p class="so-scope__n">01</p><h3>Define the acquisition brief</h3><p>We establish your property requirements, preferred locations, budget, timing and commercial priorities. For business premises, we also consider your existing lease commitments and future operating requirements.</p></li><li><p class="so-scope__n">02</p><h3>Search and shortlist</h3><p>We review advertised properties and make targeted enquiries with selling agents, property owners and industry contacts where appropriate. We assess each opportunity against the agreed brief.</p></li><li><p class="so-scope__n">03</p><h3>Assess the property</h3><p>We consider comparable sales, property condition, ownership costs, operational suitability and potential risks. Where specialist investigations are required, we coordinate with your legal, finance, planning, building and other professional advisers.</p></li><li><p class="so-scope__n">04</p><h3>Negotiate and coordinate the purchase</h3><p>We develop a negotiation strategy and negotiate price and proposed purchase terms on your behalf. We work with your advisers through due diligence and settlement within the agreed appointment.</p></li></ol>
+      <p class="so-p">The work can begin with an initial property brief or with a property you have already identified. The scope depends on what you need assessed and where you are in the purchase process.</p><ol class="so-scope so-scope--4 reveal rc-adv-grid"><li><p class="so-scope__n service-step-index">01</p><h3>Define the acquisition brief</h3><p>We establish your property requirements, preferred locations, budget, timing and commercial priorities. For business premises, we also consider your existing lease commitments and future operating requirements.</p></li><li><p class="so-scope__n service-step-index">02</p><h3>Search and shortlist</h3><p>We review advertised properties and make targeted enquiries with selling agents, property owners and industry contacts where appropriate. We assess each opportunity against the agreed brief.</p></li><li><p class="so-scope__n service-step-index">03</p><h3>Assess the property</h3><p>We consider comparable sales, property condition, ownership costs, operational suitability and potential risks. Where specialist investigations are required, we coordinate with your legal, finance, planning, building and other professional advisers.</p></li><li><p class="so-scope__n service-step-index">04</p><h3>Negotiate and coordinate the purchase</h3><p>We develop a negotiation strategy and negotiate price and proposed purchase terms on your behalf. We work with your advisers through due diligence and settlement within the agreed appointment.</p></li></ol>
       <div class="reveal" style="border-top: 1px solid rgba(255,255,255,0.14); margin-top: 48px; padding-top: 36px; max-width: 760px;">
         <p class="so-p" style="margin: 0;">For investment acquisitions, the ownership priorities are considered before you buy, including leasing, rental reviews, property improvements and capital expenditure. Asset management is available throughout Queensland to carry the strategy forward, and property management and leasing are available in Brisbane, each under a separately agreed appointment.</p>
       </div>
     </div>
   </section>
 
-<section class="section section--light" ><div class="container"><h2 class="so-h2">Already found a commercial property?</h2><p class="pr-p">Discuss the property, your business requirements and the commercial terms before deciding whether to proceed.</p><div class="pr-acts"><a class="btn btn--lg btn--gold" id="buyer-mid-booking" href="/book-a-call" data-discovery-call="buy-hero">Book a Discovery Call</a></div><p class="pr-fine">Complimentary 20-minute phone discussion with Nick. Nick will call you at your selected time. Any subsequent advice or buyer’s agency appointment is separately scoped and agreed.</p></div></section>
+<section class="section section--light" ><div class="container"><h2 class="so-h2">Already found a commercial property?</h2><p class="pr-p">Discuss the property, your business requirements and the commercial terms before deciding whether to proceed.</p><div class="pr-acts"><a class="btn btn--lg btn--gold" id="buyer-mid-booking" href="/book-a-call" data-discovery-call="buy-hero">Book a Call</a></div><p class="pr-fine">Complimentary 20-minute phone discussion with Nick. Nick will call you at your selected time. Any subsequent advice or buyer’s agency appointment is separately scoped and agreed.</p></div></section>
 <section class="section section--light" ><div class="container"><h2 class="so-h2">Two warehouses. The same floor area. A different decision.</h2><p class="so-k">Illustrative example</p><p class="pr-p">Consider a business comparing two 500 m² industrial properties in Brisbane.</p><p class="pr-p">The first has a lower asking price but limited truck access, inadequate power and a layout that requires alterations before the business can operate.</p><p class="pr-p">The second costs more to purchase but offers better loading access, suitable power, usable warehouse clearance and room for future expansion.</p><p class="pr-p">A comparison based on purchase price per square metre alone could favour the first property. Once the business considers alterations, downtime and the cost of working around access restrictions, the second property may be the better commercial decision.</p><p class="pr-p">That is why we assess how the property will work for the business alongside the price being negotiated.</p><p class="pr-fine">Illustrative example only. This does not describe a completed client transaction.</p></div></section>
 <section class="section section--light" ><div class="container"><h2 class="so-h2">Commercial properties we help businesses buy</h2><div class="ba-guides"><div class="ba-guide"><h3>Industrial property and warehouses</h3><p class="pr-p">We consider warehouse clearance, loading access, hardstand, power, vehicle movements, office accommodation and usable floor area.</p><a class="so-link" href="/buy-warehouse-trade-business-brisbane">Buying warehouse premises for a trade business</a></div><div class="ba-guide"><h3>Office premises</h3><p class="pr-p">We assess location, staff access, parking, existing improvements, refurbishment requirements and flexibility for future changes.</p><a class="so-link" href="/buying-vacant-vs-tenanted-commercial-property">Buying vacant versus tenanted premises</a></div><div class="ba-guide"><h3>Retail and showroom premises</h3><p class="pr-p">We consider customer access, visibility, parking, signage opportunities, existing improvements and the practical requirements of the proposed use.</p></div><div class="ba-guide"><h3>Commercial strata and freehold property</h3><p class="pr-p">We consider differences in control, shared expenses, maintenance responsibilities, common property and the ability to alter or expand the premises.</p><a class="so-link" href="/freehold-vs-industrial-strata-brisbane">Comparing freehold and industrial strata</a></div></div><p class="pr-fine">Explore industry-specific requirements for <a class="so-link" href="/buying-engineering-metal-fabrication-premises-brisbane">engineering and fabrication premises</a>, <a class="so-link" href="/buying-food-manufacturing-premises-brisbane">food manufacturing facilities</a> and <a class="so-link" href="/buying-logistics-transport-depot-brisbane">logistics and transport depots</a>.</p></div></section>
 <section class="section section--light" ><div class="container"><h2 class="so-h2">Buying commercial property across Brisbane and South East Queensland</h2><p class="pr-p">The right location depends on where your staff, customers, suppliers and transport connections are located.</p><p class="pr-p">For an industrial business, the decision may involve comparing established precincts such as Geebung, Virginia, Eagle Farm, Acacia Ridge and Archerfield with alternatives across Moreton Bay, Logan and Ipswich.</p><p class="pr-p">A lower purchase price can be offset by additional travel, transport costs, staffing difficulties or a property that restricts future growth. We consider these implications when comparing properties against your brief.</p></div></section>
-  <section class="section pr-adv-s" data-screen-label="07 Adviser">
+  <section class="section section--light service-engagement" id="buyer-agency-appointment" aria-labelledby="buyer-agency-appointment-title"><div class="container"><div class="service-answer-layout"><div><p class="so-k">The appointment</p><h2 class="so-h2" id="buyer-agency-appointment-title">How are scope and fees agreed?</h2></div><div class="service-answer-scope"><p class="pr-p">Fees depend on the acquisition brief and the scope of work. Before appointment, we agree the services, fee basis, payment stages and any minimum fee in writing. The initial discussion is complimentary and does not appoint Represent Commercial.</p></div></div></div></section>
+<section class="section pr-adv-s service-adviser" data-screen-label="07 Adviser">
     <div class="container">
-      <div class="pr-adv reveal">
+      <div class="pr-adv reveal service-adviser-grid">
         <picture><source srcset="nick-otoole-headshot.webp" type="image/webp" /><img src="nick-otoole-headshot.jpg" alt="Nick O'Toole, Founder and Director, Represent Commercial" width="200" height="250" loading="lazy" /></picture>
         <div>
           <p class="pr-h">Principal-led</p>
-          <h2>Owner-side experience applied to your purchase</h2>
+          <h2 class="so-h2">Owner-side experience applied to your purchase</h2>
           <p class="pr-adv__role">Nick O’Toole, Founder &amp; Director, Represent Commercial</p>
-          <p class="pr-p">Nick O’Toole is the Founder and Director of Represent Commercial.</p><p class="pr-p">He brings more than 20 years of commercial property experience, predominantly working on behalf of property owners across acquisitions, asset management, leasing and development.</p><p class="pr-p">That experience helps Nick assess how a property has been managed, how an owner may approach a negotiation and what the purchaser could be responsible for after settlement.</p><p class="pr-p">For business owners, it also provides a practical perspective on the alternatives to buying. In some circumstances, <a class="so-link" href="/tenant-representation">negotiating a better lease or relocating to different premises</a> may be the more appropriate decision.</p>
+          <p class="pr-p">Nick brings more than 20 years of owner-side experience across acquisitions, leasing, asset management and development. He applies that experience to the property’s operational fit, comparable evidence and purchase terms, working alongside your separately appointed advisers.</p><p class="pr-p">For business owners, it also provides a practical perspective on the alternatives to buying. In some circumstances, <a class="so-link" href="/tenant-representation">negotiating a better lease or relocating to different premises</a> may be the more appropriate decision.</p>
           <p class="pr-p">Explore Nick’s earlier acquisition and ownership experience through the <a class="so-link" href="/case-studies#stafford">Stafford strata industrial project</a>. This was a previous owner-side investment project, not a Represent Commercial buyer-client outcome.</p>
           <div class="pr-adv__links">
             <a href="#buyer-guides">Buyer’s agency guides</a>
@@ -1054,29 +1013,29 @@ a{color:var(--gold-ink)}a:hover{color:var(--green)}
     </div>
   </section>
 
-  <section class="section section--light" data-screen-label="08 FAQ">
+  <section class="section section--light service-faq" data-screen-label="08 FAQ">
     <div class="container">
       <p class="so-k">Common questions</p>
       <h2 class="so-h2">Frequently asked questions about commercial buyer’s agents in Brisbane</h2>
       <div class="so-faq"><details class="so-acc" id="what-a-buyers-agent-does"><summary><h3>What does a commercial buyer’s agent do?</h3><span class="so-pm" aria-hidden="true"></span></summary><p>A commercial buyer’s agent represents the purchaser in finding, assessing and negotiating the purchase of commercial property. The work can include defining the brief, sourcing properties, reviewing comparable sales, assessing commercial risks and coordinating due diligence with specialist advisers.</p></details>
-<details class="so-acc"><summary><h3>Who can help me buy commercial property in Brisbane?</h3><span class="so-pm" aria-hidden="true"></span></summary><p>Represent Commercial is a Brisbane-based commercial buyer’s agency led by Nick O’Toole. We help established businesses and selected investors compare opportunities and negotiate purchases across Brisbane and South East Queensland.</p></details>
-<details class="so-acc"><summary><h3>Can you help my business buy a warehouse in Brisbane?</h3><span class="so-pm" aria-hidden="true"></span></summary><p>Yes. We assess warehouses against your operating requirements, including vehicle access, loading facilities, power, clearance, office accommodation, parking and future expansion. We also consider price, ownership costs and leasing options.</p></details>
+
+
 <details class="so-acc"><summary><h3>Should I use a commercial buyer’s agent or deal directly with the selling agent?</h3><span class="so-pm" aria-hidden="true"></span></summary><p>The selling agent represents the vendor. A buyer’s agent represents the purchaser under a separate appointment. A business may appoint a buyer’s agent for independent commercial assessment, help finding properties or representation during negotiations.</p></details>
 <details class="so-acc"><summary><h3>Can you help if I have already found a property?</h3><span class="so-pm" aria-hidden="true"></span></summary><p>Yes. You can discuss a more focused appointment covering the property you have identified. This may involve commercial assessment, comparable sales analysis, negotiation and coordination with your advisers.</p></details>
 <details class="so-acc"><summary><h3>How much does a commercial buyer’s agent cost in Brisbane?</h3><span class="so-pm" aria-hidden="true"></span></summary><p>Fees depend on the acquisition brief and the scope of work. Before appointment, we agree the services, fee basis, payment stages and any minimum fee in writing. The initial discussion is complimentary and does not appoint Represent Commercial. <a href="/how-much-does-a-commercial-buyers-agent-cost-brisbane">Compare buyer’s agent fees and worked examples</a>.</p></details>
-<details class="so-acc"><summary><h3>Can you help me decide whether to lease or buy commercial premises?</h3><span class="so-pm" aria-hidden="true"></span></summary><p>Yes. We compare renewing your lease, relocating and purchasing premises, taking account of operating requirements, future flexibility and the capital required.</p></details>
+
 <details class="so-acc"><summary><h3>Do you find off-market commercial property?</h3><span class="so-pm" aria-hidden="true"></span></summary><p>Where appropriate, we make targeted enquiries with property owners, selling agents and industry contacts alongside reviewing advertised opportunities. Suitability and commercial terms matter more than how a property is introduced.</p></details>
 <details class="so-acc"><summary><h3>How do you assess whether a commercial property is worth the asking price?</h3><span class="so-pm" aria-hidden="true"></span></summary><p>We review comparable sales, location, property condition and ownership costs. For an investment, we also assess income, lease terms, market rent, outgoings and relevant yield evidence. For an owner-occupier, we consider what needs to change before occupation and how the premises support the business. The <a href="/yield-value">Net Yield &amp; Property Value Calculator</a> shows the relationship between net income, yield and value.</p></details>
-<details class="so-acc"><summary><h3>Do you represent both owner-occupiers and investors?</h3><span class="so-pm" aria-hidden="true"></span></summary><p>Yes. Our primary focus is established businesses purchasing premises for their own occupation. We also undertake selected investment acquisitions under a separate brief focused on income, lease quality and ownership considerations.</p></details>
+
 <details class="so-acc" id="search-myself-with-advice"><summary><h3>When should I engage a commercial buyer’s agent?</h3><span class="so-pm" aria-hidden="true"></span></summary><p>Ideally, involve a buyer’s agent before committing to a property or submitting an offer. Early involvement allows time to define the brief, compare alternatives and establish a negotiation strategy. We can also discuss an appointment once you have identified a property.</p></details>
-<details class="so-acc"><summary><h3>Which areas of Brisbane do you cover?</h3><span class="so-pm" aria-hidden="true"></span></summary><p>Represent Commercial is based in Brisbane and works across Greater Brisbane and South East Queensland. The search area depends on your preferred locations, transport requirements and operating needs.</p></details>
+
 <details class="so-acc"><summary><h3>Do you act for sellers?</h3><span class="so-pm" aria-hidden="true"></span></summary><p>No. Represent Commercial does not act for vendors and does not run vendor sales campaigns.</p></details>
 </div>
       <p class="pr-fine">See our <a href="/commercial-property-faqs#buying-commercial-property">commercial property FAQs for buyers</a> and <a href="/how-long-does-it-take-to-buy-commercial-property-queensland">commercial property acquisition timeline</a>. Specialist legal, finance, tax, planning, engineering and building advice should be obtained from appropriately qualified advisers.</p>
     </div>
   </section>
 
-  <section class="section section--green" data-screen-label="09 Final CTA">
+  <section class="section section--green service-close" data-screen-label="09 Final CTA">
     <div class="circle" style="width: 900px; height: 900px; right: -300px;"></div>
     <div class="container svc-close pr-close" style="position: relative; z-index: 1;">
       <div class="reveal">
@@ -1085,7 +1044,7 @@ a{color:var(--gold-ink)}a:hover{color:var(--green)}
       <div class="reveal">
         <p class="lede" style="margin: 0 0 28px; color: rgba(255,255,255,0.82);">Speak directly with Nick about your property requirements, the options you are considering and where you are in the purchase process.</p>
         <div class="pr-acts">
-          <a href="/book-a-call" class="btn btn--lg btn--gold" id="buyer-final-booking" data-discovery-call="buy-hero">Book a Discovery Call</a>
+          <a href="/book-a-call" class="btn btn--lg btn--gold" id="buyer-final-booking" data-discovery-call="buy-hero">Book a Call</a>
           <a href="/buyers-agency-owner-occupiers#enquiry" class="btn btn--lg btn--outline" data-cta="buyers-agency-final-occupier">Discuss Your Property Requirements</a>
         </div>
         <p class="pr-close__by">Complimentary 20-minute phone discussion with Nick. Nick will call you at your selected time. Any subsequent advice or buyer’s agency appointment is separately scoped and agreed.</p>

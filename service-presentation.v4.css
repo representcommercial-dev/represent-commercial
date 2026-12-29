@@ -1,0 +1,621 @@
+/* Presentation-only consistency for the three occupier service pages.
+   Shared service sections; preserve heroes, forms, navigation and tracking. */
+.rc-service-format .section:not(#enquiry):not(#lease-enquiry) .so-h2 {
+  max-width: 32ch;
+}
+
+.rc-service-format :is(#independent-tenant-advisory, #direct-answer, #buyer-acquisition-process) {
+  scroll-margin-top: 72px;
+}
+
+.rc-service-format main .section .pr-p,
+.rc-service-format .rc-adv-intro,
+.rc-service-format .rc-adv-grid p,
+.rc-service-format .rc-adv-close,
+.rc-service-format .tr-process-grid p {
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.rc-service-format .tr-process-grid h3 {
+  font-size: 19px;
+  line-height: 1.4;
+}
+
+.rc-service-format .service-answer-layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 32px 48px;
+}
+
+.rc-service-format .service-answer-layout > div {
+  min-width: 0;
+}
+
+.rc-service-format .service-answer-layout .pr-p {
+  max-width: none;
+}
+
+.rc-service-format .service-answer-scope {
+  border-top: 2px solid var(--gold, #c9a84c);
+  padding-top: 20px;
+}
+
+.rc-service-format .service-answer-scope li + li {
+  margin-top: 8px;
+}
+
+.rc-service-format .service-answer-layout .pr-p:last-child {
+  margin-bottom: 0;
+}
+
+.rc-service-format .service-answer-close {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px 40px;
+  margin-top: 32px;
+}
+
+.rc-service-format .service-answer-close > .pr-p {
+  min-width: 0;
+  margin-bottom: 0;
+}
+
+
+
+@media (max-width: 900px) {
+  .rc-service-format .service-answer-layout,
+  .rc-service-format .service-answer-close {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+}
+
+@media (max-width: 600px) {
+  .rc-service-format :is(#independent-tenant-advisory, #direct-answer, #buyer-acquisition-process) {
+    scroll-margin-top: 64px;
+  }
+
+  .rc-service-format main .section .pr-p,
+  .rc-service-format .rc-adv-intro,
+  .rc-service-format .rc-adv-grid p,
+  .rc-service-format .rc-adv-close,
+  .rc-service-format .tr-process-grid p {
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+
+}
+
+/* A common rhythm for the existing service components. */
+.rc-service-format .service-process .rc-adv-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 40px;
+  margin-top: 28px;
+}
+
+.rc-service-format .service-step-index {
+  display: block;
+  font-family: var(--f-body);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #806318;
+  margin-bottom: 10px;
+}
+
+.rc-service-format .service-adviser .service-adviser-grid {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 48px;
+  align-items: start;
+  max-width: none;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+
+.rc-service-format .service-adviser picture {
+  display: block;
+  width: 100%;
+  max-width: 220px;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.rc-service-format .service-adviser img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.rc-service-format .service-adviser h2 {
+  font-size: clamp(32px, 3.4vw, 44px);
+  line-height: 1.08;
+  max-width: 25ch;
+  margin: 0 0 20px;
+}
+
+.rc-service-format .service-adviser p {
+  font-family: var(--f-body);
+  font-size: 17px;
+  line-height: 1.7;
+  margin: 0 0 20px;
+  color: #34473d;
+}
+
+.rc-service-format .service-adviser :is(.so-k, .pr-h) {
+  font-size: 12px;
+  line-height: 1.5;
+  font-weight: 700;
+  color: #665018;
+  margin-bottom: 12px;
+}
+
+.rc-service-format .service-adviser .pr-adv__role {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.rc-service-format .service-adviser a {
+  font-size: 16px;
+  text-underline-offset: 4px;
+}
+
+.rc-service-format .service-independence .so-pillars {
+  gap: 24px 40px;
+  margin-top: 28px;
+}
+
+.rc-service-format .service-independence .so-pillar {
+  height: auto;
+  padding: 16px 0 0;
+  background: transparent;
+  border: 0;
+  border-top: 2px solid var(--gold, #c9a84c);
+  border-radius: 0;
+}
+
+.rc-service-format .service-independence .so-pillar h3 {
+  font-family: var(--f-body);
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0;
+  text-transform: none;
+  margin-bottom: 8px;
+}
+
+.rc-service-format .service-independence .so-pillar p {
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.rc-service-format .service-resources {
+  max-width: 1000px;
+  margin-top: 28px;
+}
+
+@media (max-width: 900px) {
+  .rc-service-format .service-process .rc-adv-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+}
+
+@media (max-width: 600px) {
+  .rc-service-format .service-adviser .service-adviser-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .rc-service-format .service-adviser picture {
+    max-width: 160px;
+  }
+
+  .rc-service-format .service-adviser h2 {
+    font-size: 32px;
+  }
+
+  .rc-service-format .service-adviser p,
+  .rc-service-format .service-independence .so-pillar p {
+    font-size: 16px;
+  }
+}
+
+/* Extend the approved presentation to organic service pages and service hubs.
+   These scoped rules do not touch campaign templates or shared navigation. */
+.rc-service-detail .section,
+.rc-service-hub main > .section:not(.section--hero) {
+  padding-top: 64px;
+  padding-bottom: 64px;
+}
+.rc-service-detail .section > .container,
+.rc-service-hub main > .section > .container {
+  width: min(1240px, calc(100% - 80px));
+  margin-inline: auto;
+}
+.rc-service-detail .so-hero { padding-top: 60px; padding-bottom: 48px; }
+.rc-service-detail .so-hero .so-hero__copy { max-width: 640px; }
+.rc-service-detail .so-hero h1 {
+  font-family: var(--f-display);
+  font-size: clamp(40px, 5vw, 68px);
+  font-weight: 700;
+  line-height: .95;
+  letter-spacing: .02em;
+  color: #fff;
+  max-width: 18ch;
+  margin: 0 0 24px;
+}
+.rc-service-detail .so-hero h1 span { display: inline; white-space: normal; }
+.rc-service-detail .so-hero .brandline:not(h1) {
+  font-size: 24px;
+  line-height: 1.25;
+  max-width: 30ch;
+  margin: 0 0 24px;
+}
+.rc-service-detail .so-hero .brandline:not(h1) span { white-space: normal !important; }
+.rc-service-detail .so-hero .pr-offer {
+  font-size: 18px;
+  line-height: 1.65;
+  max-width: 54ch;
+}
+.rc-service-detail .so-proof-s { padding: 0 40px; }
+.rc-service-detail .so-proof { padding-block: 24px; gap: 16px; }
+.rc-service-detail .so-proof__k { font-size: 15px; line-height: 1.5; }
+.rc-service-detail .section .so-h2 {
+  font-size: clamp(32px, 3.4vw, 44px);
+  line-height: 1.08;
+  letter-spacing: .015em;
+  max-width: 32ch;
+  margin-bottom: 20px;
+}
+.rc-service-detail .section .so-p,
+.rc-service-detail .section .ba-scope > div {
+  font-size: 17px;
+  line-height: 1.7;
+}
+.rc-service-detail .service-process > .circle { display: none; }
+.rc-service-detail .service-process .rc-adv-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  list-style: none;
+  padding: 0;
+  margin: 28px 0;
+  gap: 28px 40px;
+}
+.rc-service-detail .service-process .rc-adv-grid > li {
+  display: block;
+  min-width: 0;
+  border-top: 2px solid var(--gold);
+  padding-top: 16px;
+}
+.rc-service-detail .service-process .rc-adv-grid h3 {
+  font-family: var(--f-body);
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--green);
+  margin: 0 0 8px;
+}
+.rc-service-detail .service-process .rc-adv-grid p {
+  font-size: 17px;
+  line-height: 1.7;
+  color: #3e4a44;
+  margin: 0;
+}
+.rc-service-detail .service-process .service-step-index {
+  display: block;
+  font-family: var(--f-body);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #806318;
+  margin-bottom: 10px;
+}
+.rc-service-detail .service-process .cba-wk {
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+.rc-service-detail .section :is(.ba-path, .bsl__card, .so-pillar, .prob) {
+  min-width: 0;
+  padding: 30px;
+  border-radius: 12px;
+  border-top: 3px solid var(--gold);
+}
+.rc-service-detail .section :is(.ba-path, .bsl__card, .so-pillar, .prob) h3 {
+  font-family: var(--f-display);
+  font-size: 32px;
+  line-height: 1.12;
+  letter-spacing: .015em;
+  margin-bottom: 16px;
+}
+.rc-service-detail .section :is(.ba-path, .bsl__card, .so-pillar, .prob) p {
+  font-size: 17px;
+  line-height: 1.7;
+}
+.rc-service-detail .section .so-pillar .so-pillar__k,
+.rc-service-detail .section .prob .prob__n {
+  font-size: 12px;
+  line-height: 1.5;
+}
+.rc-service-detail .service-faq .so-acc summary { padding: 20px 0; gap: 20px; }
+.rc-service-detail .service-faq .so-acc summary h3 {
+  font-family: var(--f-body);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.5;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.rc-service-detail .service-faq .so-acc p { font-size: 17px; line-height: 1.7; max-width: 76ch; }
+.rc-service-detail .service-faq .so-pm { flex-shrink: 0; }
+.rc-service-detail .service-adviser .service-adviser-grid h2 { max-width: 25ch; }
+.rc-service-hub main > .section--hero { padding-top: 60px; padding-bottom: 48px; }
+.rc-service-hub main .h-1 {
+  font-size: clamp(40px, 5vw, 68px) !important;
+  line-height: .95;
+  max-width: 20ch !important;
+}
+.rc-service-hub main h2.h-3 {
+  font-size: clamp(32px, 3.4vw, 44px) !important;
+  line-height: 1.08;
+  max-width: 32ch !important;
+}
+.rc-service-hub main > .section--hero .lede { font-size: 18px; line-height: 1.65; }
+.rc-service-hub main :is(p.body, .path p, .bp-trig li) { font-size: 17px !important; line-height: 1.7 !important; }
+.rc-service-hub main .path-grid { grid-template-columns: repeat(2, minmax(0,1fr)) !important; gap: 24px; }
+.rc-service-hub main .path { padding: 30px; border-radius: 12px; border-top: 3px solid var(--gold); }
+.rc-service-hub main .path h2 { font-size: 32px !important; line-height: 1.12; }
+
+@media (max-width: 900px) {
+  .rc-service-detail .service-process .rc-adv-grid { grid-template-columns: minmax(0,1fr); gap: 24px; }
+}
+@media (max-width: 800px) {
+  .rc-service-detail .section,
+  .rc-service-hub main > .section:not(.section--hero) { padding-top: 44px; padding-bottom: 44px; }
+  .rc-service-detail .section > .container,
+  .rc-service-hub main > .section > .container { width: calc(100% - 40px); }
+  .rc-service-detail .so-hero,
+  .rc-service-hub main > .section--hero { padding: 48px 20px 36px; }
+  .rc-service-detail .so-proof-s { padding: 0 20px; }
+  .rc-service-detail .so-proof { grid-template-columns: repeat(2,minmax(0,1fr)); padding: 20px; }
+  .rc-service-detail .so-proof__k { font-size: 14px; }
+  .rc-service-detail .section :is(.ba-path, .bsl__card, .so-pillar, .prob),
+  .rc-service-hub main .path { padding: 24px; }
+  .rc-service-detail .section :is(.ba-path, .bsl__card, .so-pillar, .prob) h3,
+  .rc-service-hub main .path h2 { font-size: 30px !important; }
+  .rc-service-hub main .path-grid { grid-template-columns: minmax(0,1fr) !important; }
+}
+@media (max-width: 600px) {
+  .rc-service-detail .so-hero h1,
+  .rc-service-hub main .h-1 { font-size: 40px !important; }
+  .rc-service-detail .so-hero .brandline:not(h1) { font-size: 21px !important; }
+  .rc-service-detail .so-hero .pr-offer,
+  .rc-service-hub main > .section--hero .lede { font-size: 17px; }
+  .rc-service-detail .section .so-p,
+  .rc-service-detail .section .ba-scope > div,
+  .rc-service-detail .service-process .rc-adv-grid p,
+  .rc-service-detail .section :is(.ba-path, .bsl__card, .so-pillar, .prob) p,
+  .rc-service-detail .service-faq .so-acc p { font-size: 16px; }
+  .rc-service-detail .service-process .service-step-index { font-size: 15px; }
+  .rc-service-detail .service-faq .so-acc summary h3 { font-size: 17px; }
+  .rc-service-detail .section .so-h2 { font-size: 32px; }
+  .rc-service-detail .service-adviser .service-adviser-grid h2 { font-size: 32px; }
+  .rc-service-hub main :is(p.body, .path p, .bp-trig li) { font-size: 16px !important; }
+}
+
+/* Existing process callouts carried inline white heading colours. */
+.rc-service-detail .service-process h3[style] {
+  color: var(--green) !important;
+  font-family: var(--f-body) !important;
+  font-size: 19px !important;
+  line-height: 1.4 !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+}
+.rc-service-detail .service-process .rc-adv-grid .service-step-index {
+  font-family: var(--f-body);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #806318;
+  margin-bottom: 10px;
+}
+
+/* One smooth hero scale also removes the legacy tablet-size jump. */
+.rc-service-format .so-hero h1,
+.rc-service-hub main .h-1 {
+  font-size: clamp(40px, 5vw, 68px) !important;
+}
+.rc-service-format .service-faq .so-acc summary h3 {
+  font-family: var(--f-body);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.5;
+  text-transform: none;
+  letter-spacing: 0;
+}
+@media (max-width: 600px) {
+  .rc-service-format .so-hero h1,
+  .rc-service-hub main .h-1 { font-size: 40px !important; }
+  .rc-service-format .service-faq .so-acc summary h3 { font-size: 17px; }
+}
+
+/* Existing Discovery Call journey, alongside the page's service enquiry. */
+.service-hero-booking {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+  margin: 20px 0 0;
+  max-width: 100%;
+  font-family: var(--f-body);
+}
+.service-hero-booking > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.service-hero-booking > span { font-size: 14px; line-height: 1.6; color: rgba(255,255,255,.82); }
+.service-booking-block { min-width: 0; max-width: 100%; }
+.service-booking-actions { display: flex; flex-wrap: wrap; align-items: stretch; gap: 12px; }
+.service-booking-actions .btn {
+  min-height: 48px;
+  max-width: 100%;
+  padding: 14px 22px;
+  font-size: 16px;
+  line-height: 1.4;
+  white-space: normal;
+  text-align: center;
+}
+.service-booking-note { font-family: var(--f-body); font-size: 14px; line-height: 1.6; color: rgba(255,255,255,.82); margin: 12px 0 0; max-width: 60ch; }
+.service-hero-booking > a:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+@media (max-width: 600px) {
+  .service-hero-booking { display: block; }
+  .service-hero-booking > span { display: block; }
+  .service-booking-actions { flex-direction: column; }
+  .service-booking-actions .btn { width: 100%; }
+}
+
+/* Shared service framework: page purpose varies; component roles stay stable. */
+.service-framework .service-hero .service-hero-eyebrow {
+  font-family: var(--f-body);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin: 0 0 16px;
+}
+.service-framework .service-hero h1 {
+  font-family: var(--f-display);
+  max-width: 18ch !important;
+  margin: 0 0 24px !important;
+}
+.service-framework .service-hero .gold-rule { margin: 0 0 22px; }
+.service-framework .service-hero .service-hero-lead {
+  font-family: var(--f-body);
+  font-size: 18px;
+  line-height: 1.65;
+  color: rgba(255,255,255,.88);
+  max-width: 54ch;
+  margin: 0 0 24px;
+}
+.service-framework .service-hero .service-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 12px;
+  max-width: 640px;
+  margin: 0;
+}
+.service-framework .service-hero-actions .btn {
+  min-height: 48px;
+  max-width: 100%;
+  padding: 14px 22px !important;
+  font-size: 16px;
+  line-height: 1.4;
+  text-align: center;
+  white-space: normal;
+  box-sizing: border-box;
+}
+.service-framework .service-hero .service-hero-note {
+  font-family: var(--f-body);
+  font-size: 14px;
+  line-height: 1.6;
+  color: rgba(255,255,255,.85);
+  max-width: 62ch;
+  margin: 14px 0 0;
+}
+.service-framework .service-fit-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 24px 32px;
+  margin-top: 28px;
+}
+.service-framework .service-fit-card {
+  min-width: 0;
+  border-top: 2px solid var(--gold);
+  padding-top: 16px;
+}
+.service-framework .service-fit-card h3,
+.service-framework .service-project-details .so-pillar h3 {
+  font-family: var(--f-body);
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--green);
+  margin: 0 0 8px;
+}
+.service-framework .service-fit-card p {
+  font-family: var(--f-body);
+  font-size: 17px;
+  line-height: 1.7;
+  color: #3e4a44;
+  margin: 0;
+}
+.service-framework .service-engagement .pr-p:last-child { margin-bottom: 0; }
+.service-framework .service-project-details { margin-top: 28px; }
+.service-framework .service-project-details > summary h3 {
+  font-family: var(--f-body);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.5;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.service-framework .service-project-details .so-pillar {
+  background: transparent;
+  border: 0;
+  border-top: 2px solid var(--gold);
+  border-radius: 0;
+  padding: 16px 0;
+}
+.service-framework .service-project-details .so-pillar p { padding: 0; margin: 0 0 16px; }
+.service-framework .service-project-details .so-pillar li { font-size: 16px; line-height: 1.6; }
+@media (max-width: 900px) {
+  .service-framework .service-fit-grid { grid-template-columns: minmax(0,1fr); gap: 24px; }
+}
+@media (max-width: 600px) {
+  .service-framework .service-hero .service-hero-lead { font-size: 17px; }
+  .service-framework .service-hero .service-hero-actions { display: grid; grid-template-columns: minmax(0,1fr); }
+  .service-framework .service-hero-actions .btn { width: 100%; }
+  .service-framework .service-fit-card p { font-size: 16px; }
+  .service-framework .service-project-details > summary h3 { font-size: 17px; }
+}
+
+.service-framework .service-close h2 {
+  font-size: clamp(32px,3.4vw,44px);
+  line-height: 1.08;
+  max-width: 24ch;
+  color: #fff;
+}
+.service-framework .service-close :is(.pr-p,.lede) { font-size: 17px; line-height: 1.7; color: rgba(255,255,255,.85); }
+.service-framework .service-close-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 32px 48px; align-items: start; }
+.service-framework .service-close-actions { display: flex; flex-wrap: wrap; align-items: stretch; gap: 12px; }
+.service-framework .service-close-actions .btn { min-height: 48px; padding: 14px 22px; font-size: 16px; line-height: 1.4; max-width: 100%; white-space: normal; text-align: center; }
+.service-framework .service-close-note { font-family: var(--f-body); font-size: 14px; line-height: 1.6; color: rgba(255,255,255,.85); margin: 14px 0 0; max-width: 62ch; }
+@media (max-width: 900px) { .service-framework .service-close-grid { grid-template-columns: minmax(0,1fr); gap: 24px; } }
+@media (max-width: 600px) {
+  .service-framework .service-close :is(.pr-p,.lede) { font-size: 16px; }
+  .service-framework .service-close-actions { display: grid; grid-template-columns: minmax(0,1fr); }
+  .service-framework .service-close-actions .btn { width: 100%; }
+}
