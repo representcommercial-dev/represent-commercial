@@ -102,7 +102,7 @@ export const schema = Object.freeze({
     url_path: PATH, method: 'POST', headers: { Accept: MEDIA_TYPE, 'Content-Type': 'application/json' },
     body: 'JSON object of all 15 numeric inputs; no personal information, additional fields or assumptions omitted.',
     discovery: { method: 'GET', headers: { Accept: MEDIA_TYPE } },
-    preview_only: true, request_body_limit_bytes: 4096,
+    preview_only: false, request_body_limit_bytes: 4096,
   },
   input_schema: { ...obj(fields), examples: [example, publishedExample] },
   output_schema: outputSchema,

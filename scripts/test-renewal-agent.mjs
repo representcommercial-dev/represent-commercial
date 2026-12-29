@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import { runInNewContext } from 'node:vm';
 import { onRequest } from '../functions/_middleware.js';
 import { MEDIA_TYPE, PATH, SOURCE, fields, example, publishedExample, schema } from '../functions/_renewal-agent/contract.mjs';
-import { PREVIEW_HOST, calculate, validate } from '../functions/_renewal-agent/handler.mjs';
+import { PREVIEW_HOST, PRODUCTION_HOST, calculate, validate } from '../functions/_renewal-agent/handler.mjs';
 import { model } from '../functions/_renewal-agent/model.generated.mjs';
 
 const html = readFileSync(new URL('../renewal-vs-relocation.html', import.meta.url), 'utf8');
@@ -24,6 +24,8 @@ const baseline = { 'content-type': 'text/html; charset=utf-8', 'cache-control': 
   'x-frame-options':'SAMEORIGIN', 'x-robots-tag':'noindex', 'vary':'Accept-Encoding, Origin',
 };
 const host = 'https://' + PREVIEW_HOST;
+const production = 'https://' + PRODUCTION_HOST;
+const productionBaseline = Object.fromEntries(Object.entries(baseline).filter(([key]) => key !== 'x-robots-tag'));
 const clarity = /<!-- Microsoft Clarity -->\s*<script\b[^>]*>[\s\S]*?<\/script>/i;
 const previewHtml = html.replace(clarity, '');
 const cents = n => Math.round(n * 100) / 100;
@@ -61,14 +63,14 @@ async function invoke({method='GET',url=host+PATH,accept=MEDIA_TYPE,body,headers
   return {response,calls};
 }
 const post = (body,options={}) => invoke({method:'POST',body:typeof body==='string'||body instanceof ReadableStream?body:JSON.stringify(body),headers:{'Content-Type':'application/json',...options.headers},...Object.fromEntries(Object.entries(options).filter(([k])=>k!=='headers'))});
-async function checkJSON({response,calls},status=200) {
+async function checkJSON({response,calls},status=200,preview=true) {
   assert.equal(calls,0);
   assert.equal(response.status,status);
   assert.equal(response.headers.get('content-type'),MEDIA_TYPE+'; charset=utf-8');
   assert.equal(response.headers.get('cache-control'),'no-store');
   assert.equal(response.headers.get('vary'),'Accept');
   assert.equal(response.headers.get('x-content-type-options'),'nosniff');
-  assert.equal(response.headers.get('x-robots-tag'),'noindex, nofollow');
+  assert.equal(response.headers.get('x-robots-tag'),preview?'noindex, nofollow':null);
   assert.match(response.headers.get('content-signal'),/ai-train=no/);
   assert.equal(response.headers.get('x-frame-options'),'DENY');
   assert.equal(response.headers.get('cross-origin-resource-policy'),'same-origin');
@@ -85,6 +87,7 @@ test('schema inventory maps every actual browser input; browser defaults exact',
   assert.deepEqual(schema.input_schema.required,Object.keys(fields));
   assert.equal(schema.input_schema.additionalProperties,false);
   assert.equal(schema.source_url,SOURCE);
+  assert.equal(schema.invocation.preview_only,false);
 });
 test('actual default browser calculation parity and measured rounded screen values',()=>{
   const r=assertParity(example);
@@ -183,7 +186,21 @@ for(const method of ['PUT','PATCH','DELETE','OPTIONS']){
   test('reject '+method,async()=>{const x=await invoke({method});assert.equal(x.response.headers.get('allow'),'GET, HEAD, POST');await checkJSON(x,405);});
 }
 for(const [label,url,accept] of [
-  ['production','https://represent.au'+PATH,MEDIA_TYPE],
+  ['production query',production+PATH+'?x=1',MEDIA_TYPE],
+  ['production empty query',production+PATH+'?',MEDIA_TYPE],
+  ['production slash',production+PATH+'/',MEDIA_TYPE],
+  ['production html suffix',production+PATH+'.html',MEDIA_TYPE],
+  ['production encoded path',production+'/renewal%2Dvs-relocation',MEDIA_TYPE],
+  ['production different calculator',production+'/effective-rent',MEDIA_TYPE],
+  ['production booking',production+'/book-a-call',MEDIA_TYPE],
+  ['production HTTP','http://'+PRODUCTION_HOST+PATH,MEDIA_TYPE],
+  ['production explicit port',production+':8443'+PATH,MEDIA_TYPE],
+  ['production wildcard',production+PATH,'*/*'],
+  ['production generic JSON',production+PATH,'application/json'],
+  ['production HTML',production+PATH,'text/html'],
+  ['production Markdown',production+PATH,'text/markdown'],
+  ['production quality zero',production+PATH,MEDIA_TYPE+';q=0'],
+  ['production multiple',production+PATH,MEDIA_TYPE+', text/html'],
   ['www','https://www.represent.au'+PATH,MEDIA_TYPE],
   ['project','https://represent-commercial.pages.dev'+PATH,MEDIA_TYPE],
   ['hash','https://cbc84fab.represent-commercial.pages.dev'+PATH,MEDIA_TYPE],
@@ -206,19 +223,54 @@ for(const [label,url,accept] of [
     const x=await invoke({url,accept});assert.equal(x.calls,1);assert.equal(x.response.status,200);
     assert.equal(x.response.headers.get('content-type'),baseline['content-type']);
     for(const [key,value] of Object.entries(baseline))if(key!=='vary')assert.equal(x.response.headers.get(key),value,key);
-    assert.equal(await x.response.text(),url.startsWith('https://represent.au/')?html:previewHtml);
+    assert.equal(await x.response.text(),new URL(url).hostname===PRODUCTION_HOST?html:previewHtml);
   });
 }
-test('normal preview HTML precisely preserves upstream body (existing Clarity filtering only), Vary merged; production byte and headers unchanged',async()=>{
+test('normal preview and production HTML preserve original bodies, Vary merged, no new production noindex',async()=>{
   const p=await invoke({accept:'text/html'});assert.equal(p.response.headers.get('vary'),'Accept-Encoding, Origin, Accept');
   assert.equal(await p.response.text(),previewHtml);
-  const x=await invoke({url:'https://represent.au'+PATH,accept:'text/html'});assert.equal(x.response.headers.get('vary'),baseline.vary);assert.equal(await x.response.text(),html);
+  const x=await invoke({url:production+PATH,accept:'text/html',upstreamHeaders:productionBaseline});assert.equal(x.response.headers.get('vary'),'Accept-Encoding, Origin, Accept');assert.equal(await x.response.text(),html);
+  for(const [k,v] of Object.entries(productionBaseline)) if(k!=='vary')assert.equal(x.response.headers.get(k),v,k);
+  assert.equal(x.response.headers.has('x-robots-tag'),false);
+  const restricted=await invoke({url:production+PATH,accept:'text/html'});assert.equal(restricted.response.headers.get('x-robots-tag'),baseline['x-robots-tag']);
 });
 test('non-opt-in POST still runs original downstream chain, unrelated requests preserved',async()=>{
-  for(const opts of [{accept:'application/json'},{url:'https://represent.au'+PATH},{url:host+'/contact'},{url:host+PATH+'?q=1'}]){
+  for(const opts of [{accept:'application/json'},{url:production+PATH,accept:'application/json'},{url:production+PATH+'?q=1'},{url:host+'/contact'},{url:host+PATH+'?q=1'}]){
     const x=await post(example,opts);assert.equal(x.calls,1);assert.equal(x.response.headers.get('content-type'),baseline['content-type']);
   }
 });
 test('ordinary HTML retains status, upstream security and fallback behaviour',async()=>{
   const x=await invoke({accept:'text/html',upstreamStatus:404});assert.equal(x.calls,1);assert.equal(x.response.status,404);assert.equal(x.response.headers.get('content-security-policy'),baseline['content-security-policy']);
+});
+
+test('approved canonical production GET/HEAD schema preserves indexing policy; same JSON contract',async()=>{
+  const x=await invoke({url:production+PATH});
+  assert.deepEqual(await checkJSON(x,200,false),schema);
+  const head=await invoke({url:production+PATH,method:'HEAD'});
+  assert.equal(head.calls,0);assert.equal(head.response.status,200);assert.equal(await head.response.text(),'');
+  assert.equal(head.response.headers.get('content-type'),MEDIA_TYPE+'; charset=utf-8');
+  assert.equal(head.response.headers.has('x-robots-tag'),false);
+  assert.equal(head.response.headers.get('vary'),'Accept');assert.equal(head.response.headers.get('cache-control'),'no-store');
+});
+test('production opt-in POST matches existing preview result, and invalid or cross-origin requests reject',async()=>{
+  for(const x of [example,publishedExample,{...example,relocation_fitout_aud:280000}]){
+    const out=await checkJSON(await post(x,{url:production+PATH}),200,false);
+    assert.deepEqual(out,calculate(x));
+    assert.deepEqual(out,await checkJSON(await post(x)));
+  }
+  await checkJSON(await post({},{url:production+PATH}),422,false);
+  await checkJSON(await post(example,{url:production+PATH,headers:{Origin:'https://example.invalid'}}),403,false);
+  await checkJSON(await post('x'.repeat(4097),{url:production+PATH}),413,false);
+  const wrong=await invoke({url:production+PATH,method:'DELETE'});await checkJSON(wrong,405,false);
+});
+test('canonical production ordinary HEAD, error and restrictive upstream policies are preserved',async()=>{
+  const h=await invoke({url:production+PATH,method:'HEAD',accept:'text/html',upstreamHeaders:productionBaseline});
+  assert.equal(h.calls,1);assert.equal(h.response.status,200);assert.equal(await h.response.text(),'');
+  assert.equal(h.response.headers.get('vary'),'Accept-Encoding, Origin, Accept');assert.equal(h.response.headers.has('x-robots-tag'),false);
+  const notFound=await invoke({url:production+PATH,accept:'text/html',upstreamStatus:404,upstreamHeaders:baseline});
+  assert.equal(notFound.response.status,404);assert.equal(notFound.response.headers.get('content-security-policy'),baseline['content-security-policy']);
+  assert.equal(notFound.response.headers.get('x-robots-tag'),'noindex');
+  const other=await invoke({url:production+'/effective-rent',accept:'text/html',upstreamHeaders:productionBaseline});
+  assert.equal(other.response.headers.get('vary'),productionBaseline.vary);
+  assert.equal(await other.response.text(),html);
 });

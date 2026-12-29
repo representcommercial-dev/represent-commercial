@@ -11,10 +11,12 @@ export async function onRequest(context) {
   const hostname = new URL(context.request.url).hostname.toLowerCase();
   const response = await context.next();
 
-  // Production's HTML remains the original, unfiltered stream; only the two
-  // approved clean paths can negotiate, and ordinary HTML keeps its metadata.
+  // Production's HTML remains the original, unfiltered stream. Only the two
+  // approved guides and the one approved calculator can negotiate; ordinary HTML
+  // keeps its metadata except representation Vary on those exact paths.
   if (hostname === 'represent.au') {
-    return negotiateMarkdown(context.request, response, undefined, response);
+    const negotiated = await negotiateMarkdown(context.request, response, undefined, response);
+    return varyForRenewalAgent(context.request, negotiated);
   }
 
   const contentType = response.headers.get('content-type') || '';

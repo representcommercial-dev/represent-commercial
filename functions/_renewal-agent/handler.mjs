@@ -2,15 +2,17 @@ import { MEDIA_TYPE, VERSION, PATH, SOURCE, DISCOVERY_CALL, fields, basis, schem
 import { model } from './model.generated.mjs';
 
 // Exact preview alias verified by Cloudflare deployment cbc84fab-ccbd-4f4c-8de6-2b7d0395f4b7.
-// Production and all other Pages aliases are deliberately disabled. Release requires separate approval.
+// Nick approved production activation on 29 December 2026. The exact preview alias and
+// canonical production host alone are eligible; www, project/hash aliases and other previews remain disabled.
 export const PREVIEW_HOST = 'pilot-renewal-agent.represent-commercial.pages.dev';
+export const PRODUCTION_HOST = 'represent.au';
 const MAX_BODY = 4096;
 const LOOPBACK = new Set(['localhost', '127.0.0.1', '[::1]']);
 
 function eligible(request) {
   const url = new URL(request.url);
   const local = LOOPBACK.has(url.hostname);
-  return (local || (url.hostname === PREVIEW_HOST && url.protocol === 'https:' && !url.port)) &&
+  return (local || ([PREVIEW_HOST, PRODUCTION_HOST].includes(url.hostname) && url.protocol === 'https:' && !url.port)) &&
     url.pathname === PATH && !request.url.includes('?');
 }
 function accepted(request) {
@@ -22,7 +24,8 @@ function json(request, data, status = 200, extra = {}) {
     'Cache-Control': 'no-store',
     'Vary': 'Accept',
     'X-Content-Type-Options': 'nosniff',
-    'X-Robots-Tag': 'noindex, nofollow',
+    // Never add preview noindex to an existing canonical production URL.
+    ...(new URL(request.url).hostname === PRODUCTION_HOST ? {} : { 'X-Robots-Tag': 'noindex, nofollow' }),
     'Content-Signal': 'search=yes,ai-input=yes,ai-train=no,use=full',
     'Content-Security-Policy': "default-src 'none'; frame-ancestors 'none'; sandbox",
     'X-Frame-Options': 'DENY',
@@ -36,7 +39,7 @@ function error(request, status, code, message, details, headers) {
   return json(request, { schema_version: VERSION, error: { code, message, ...(details ? { details } : {}) } }, status, headers);
 }
 
-// Apply representation separation to clean preview HTML only, leaving its
+// Apply representation separation to the exact clean calculator HTML on eligible hosts, leaving its
 // body/status/security/cache metadata otherwise unchanged.
 export function varyForRenewalAgent(request, response) {
   if (!eligible(request) || !['GET','HEAD'].includes(request.method) || !/^text\/html(?:\s*;|$)/i.test(response.headers.get('content-type') || '')) return response;
