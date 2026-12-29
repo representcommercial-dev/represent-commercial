@@ -1,0 +1,229 @@
+/* Presentation-only consistency for the three occupier service pages.
+   Shared service sections; preserve heroes, forms, navigation and tracking. */
+.rc-service-format .section:not(#enquiry):not(#lease-enquiry) .so-h2 {
+  max-width: 32ch;
+}
+
+.rc-service-format :is(#independent-tenant-advisory, #direct-answer, #buyer-acquisition-process) {
+  scroll-margin-top: 72px;
+}
+
+.rc-service-format main .section .pr-p,
+.rc-service-format .rc-adv-intro,
+.rc-service-format .rc-adv-grid p,
+.rc-service-format .rc-adv-close,
+.rc-service-format .tr-process-grid p {
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.rc-service-format .tr-process-grid h3 {
+  font-size: 19px;
+  line-height: 1.4;
+}
+
+.rc-service-format .service-answer-layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 32px 48px;
+}
+
+.rc-service-format .service-answer-layout > div {
+  min-width: 0;
+}
+
+.rc-service-format .service-answer-layout .pr-p {
+  max-width: none;
+}
+
+.rc-service-format .service-answer-scope {
+  border-top: 2px solid var(--gold, #c9a84c);
+  padding-top: 20px;
+}
+
+.rc-service-format .service-answer-scope li + li {
+  margin-top: 8px;
+}
+
+.rc-service-format .service-answer-layout .pr-p:last-child {
+  margin-bottom: 0;
+}
+
+.rc-service-format .service-answer-close {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px 40px;
+  margin-top: 32px;
+}
+
+.rc-service-format .service-answer-close > .pr-p {
+  min-width: 0;
+  margin-bottom: 0;
+}
+
+
+
+@media (max-width: 900px) {
+  .rc-service-format .service-answer-layout,
+  .rc-service-format .service-answer-close {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+}
+
+@media (max-width: 600px) {
+  .rc-service-format :is(#independent-tenant-advisory, #direct-answer, #buyer-acquisition-process) {
+    scroll-margin-top: 64px;
+  }
+
+  .rc-service-format main .section .pr-p,
+  .rc-service-format .rc-adv-intro,
+  .rc-service-format .rc-adv-grid p,
+  .rc-service-format .rc-adv-close,
+  .rc-service-format .tr-process-grid p {
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+
+}
+
+/* A common rhythm for the existing service components. */
+.rc-service-format .service-process .rc-adv-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 40px;
+  margin-top: 28px;
+}
+
+.rc-service-format .service-step-index {
+  display: block;
+  font-family: var(--f-body);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #806318;
+  margin-bottom: 10px;
+}
+
+.rc-service-format .service-adviser .service-adviser-grid {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 48px;
+  align-items: start;
+  max-width: none;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+
+.rc-service-format .service-adviser picture {
+  display: block;
+  width: 100%;
+  max-width: 220px;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.rc-service-format .service-adviser img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.rc-service-format .service-adviser h2 {
+  font-size: clamp(32px, 3.4vw, 44px);
+  line-height: 1.08;
+  max-width: 25ch;
+  margin: 0 0 20px;
+}
+
+.rc-service-format .service-adviser p {
+  font-family: var(--f-body);
+  font-size: 17px;
+  line-height: 1.7;
+  margin: 0 0 20px;
+  color: #34473d;
+}
+
+.rc-service-format .service-adviser :is(.so-k, .pr-h) {
+  font-size: 12px;
+  line-height: 1.5;
+  font-weight: 700;
+  color: #665018;
+  margin-bottom: 12px;
+}
+
+.rc-service-format .service-adviser .pr-adv__role {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.rc-service-format .service-adviser a {
+  font-size: 16px;
+  text-underline-offset: 4px;
+}
+
+.rc-service-format .service-independence .so-pillars {
+  gap: 24px 40px;
+  margin-top: 28px;
+}
+
+.rc-service-format .service-independence .so-pillar {
+  height: auto;
+  padding: 16px 0 0;
+  background: transparent;
+  border: 0;
+  border-top: 2px solid var(--gold, #c9a84c);
+  border-radius: 0;
+}
+
+.rc-service-format .service-independence .so-pillar h3 {
+  font-family: var(--f-body);
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0;
+  text-transform: none;
+  margin-bottom: 8px;
+}
+
+.rc-service-format .service-independence .so-pillar p {
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.rc-service-format .service-resources {
+  max-width: 1000px;
+  margin-top: 28px;
+}
+
+@media (max-width: 900px) {
+  .rc-service-format .service-process .rc-adv-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+}
+
+@media (max-width: 600px) {
+  .rc-service-format .service-adviser .service-adviser-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .rc-service-format .service-adviser picture {
+    max-width: 160px;
+  }
+
+  .rc-service-format .service-adviser h2 {
+    font-size: 32px;
+  }
+
+  .rc-service-format .service-adviser p,
+  .rc-service-format .service-independence .so-pillar p {
+    font-size: 16px;
+  }
+}
