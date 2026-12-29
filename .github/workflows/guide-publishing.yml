@@ -24,3 +24,5 @@ jobs:
         run: python3 scripts/check-publication.py
       - name: Exercise negative publishing fixtures and robots matching
         run: python3 -m unittest discover -s scripts -p 'test_*.py' -v
+      - name: Verify retired CGT route in isolation
+        run: node --test scripts/test-retired-cgt.mjs

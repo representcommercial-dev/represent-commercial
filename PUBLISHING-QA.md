@@ -50,3 +50,6 @@ Inspect changed pages and representative homepage, services, collections, calcul
 Hosted graph checks decode the existing public Cloudflare email wrapper before resolving links. The known injected email-decode script is labelled INFORMATION as a platform asset, rather than incorrectly reported as a missing repository file or used to broaden AI permissions. JSON-LD URLs are excluded from JavaScript-only link candidates. Full served-content comparison in release QA must account only for documented Cloudflare transformations, not arbitrary differences.
 
 Primary protocol references: [RFC 9309](https://www.rfc-editor.org/info/rfc9309/), [Google robots interpretation](https://developers.google.com/crawling/docs/robots-txt/robots-txt-spec) and [Google-Extended scope](https://developers.google.com/crawling/docs/google-extended).
+
+
+The explicit retired CGT route also has an isolated standard-library Node check: `node --test scripts/test-retired-cgt.mjs`. CI runs it alongside the Python checks. Test the exact public clean URL after deployment, in addition to inventory removal and URL variants; a deletion can leave a retained asset response. The route must return 410 Gone with no-store/noindex, reuse the existing error page and never forward request data. No sensitive endpoint or live form submission is needed.
