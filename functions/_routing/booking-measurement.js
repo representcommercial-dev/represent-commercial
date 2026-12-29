@@ -13,24 +13,32 @@ export function ga4BookingPayload(context,confirmedAt,now){
 export async function dispatchBooking({ledger,lifecycle,reader,sender,enabled=false,consentCheck}){
  ensure(enabled===true,'BOOKING_MEASUREMENT_ON_HOLD');ensure(reader?.verified&&typeof sender==='function'&&typeof consentCheck==='function','DELIVERY_DEPENDENCIES_REQUIRED');
  const claim=await ledger.claim(lifecycle);if(!claim)return {state:(await ledger.delivery(lifecycle))?.state||'missing'};
- let dispatched=false;
+ let dispatched=false,retryable=false;
  try{
-  const row=await ledger.get(lifecycle),a=await reader.get(row.appointment);
+  const row=await ledger.get(lifecycle);let a;
+  // Only a failed read before dispatch is recoverable. Invalid readback data and
+  // eligibility failures still fail closed; no sender outcome is retried here.
+  try{a=await reader.get(row.appointment);}catch(e){retryable=true;throw e;}
   ensure(a.id===row.appointment&&a.locationId===ledger.location&&a.calendarId===ledger.calendar&&a.contactId===row.contact,'READBACK_IDENTITY_CONFLICT');
   const fresh=await ledger.record({locationId:ledger.location},a,{digest:'readback:'+lifecycle+':'+String(a.dateUpdated),verified:true});
+  retryable=fresh.status==='new'&&a.appointmentStatus==='new'&&!a.deleted;
   ensure(fresh.status==='confirmed'&&a.appointmentStatus==='confirmed'&&!a.deleted,'BOOKING_NOT_CONFIRMED');
   const context=await ledger.context(row.context_ref,lifecycle,row.contact);
   ensure(context&&context.transportVerified===true&&context.websiteOriginVerified===true&&context.providerCreatedAtVerified===true,'WEBSITE_CORRELATION_UNAVAILABLE');
   ensure(await consentCheck(row.context_ref)===true,'CONSENT_WITHDRAWN');
   // A later status update must never be relabelled as the initial confirmation.
-  ensure(Number.isSafeInteger(context.confirmedAt)&&context.confirmedAt===fresh.confirmed,'CONFIRMATION_TIMESTAMP_UNVERIFIED');
-  const payload=ga4BookingPayload(context,context.confirmedAt,ledger.clock());
+  // record() binds the first verified confirmed version durably to this exact
+  // lifecycle/contact. Later updates cannot replace it; context input is ignored.
+  ensure(Number.isSafeInteger(fresh.confirmed),'CONFIRMATION_TIMESTAMP_UNVERIFIED');
+  const payload=ga4BookingPayload(context,fresh.confirmed,ledger.clock());
+  const owned=await ledger.delivery(lifecycle);
+  ensure(owned?.state==='processing'&&owned.owner===claim.owner&&owned.lease_until>ledger.clock(),'DISPATCH_LEASE_LOST');
   dispatched=true;const result=await sender(payload);
   // GA4 collection returns no positive per-event receipt. HTTP 2xx is deliberately
   // left unknown rather than declared delivered or retried. Validation is not collection.
   if(result?.nonCollecting===true){await ledger.finish(claim,'suppressed','VALIDATION_ONLY');return {state:'suppressed',reason:'VALIDATION_ONLY'};}
   await ledger.finish(claim,'unknown','GA4_REPORT_VERIFICATION_REQUIRED');return {state:'unknown'};
- }catch(e){const state=dispatched?'unknown':'suppressed';await ledger.finish(claim,state,dispatched?'DISPATCH_OUTCOME_UNKNOWN':String(e.message).slice(0,80));return {state};}
+ }catch(e){const state=dispatched?'unknown':retryable?'pending':'suppressed';await ledger.finish(claim,state,dispatched?'DISPATCH_OUTCOME_UNKNOWN':String(e.message).slice(0,80));return {state};}
 }
 export function ga4Sender({fetch,secret,enabled=false,mode='validate',collectApproved=false}){
  return async payload=>{

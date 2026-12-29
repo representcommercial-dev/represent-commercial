@@ -15,7 +15,9 @@ export class BookingLedger {
   ensure(Number.isSafeInteger(ttl)&&ttl>0&&ttl<=30*60000,'CONTEXT_TTL');
   // Opaque reference only. This is not appended to widget URLs until carriage is verified.
   const ref=crypto.randomUUID().replaceAll('-','')+crypto.randomUUID().replaceAll('-',''),now=this.clock();
-  await this.stmt('INSERT INTO booking_contexts VALUES(?,?,?,?,?,?,NULL,NULL,?,?)',ref,this.location,this.calendar,now,now+ttl,canonical(payload),payload.consent,0).run();return ref;
+  // A context predates confirmation. Never trust a caller-supplied confirmation time.
+  const context={...payload};delete context.confirmedAt;
+  await this.stmt('INSERT INTO booking_contexts VALUES(?,?,?,?,?,?,NULL,NULL,?,?)',ref,this.location,this.calendar,now,now+ttl,canonical(context),payload.consent,0).run();return ref;
  }
  async bindContext(ref,{lifecycle,contact,transportEvidence=false}){
   ensure(transportEvidence===true&&id(lifecycle)&&id(contact),'CORRELATION_EVIDENCE_REQUIRED');
@@ -53,7 +55,7 @@ export class BookingLedger {
   await this.stmt("UPDATE booking_deliveries SET state='unknown',reason='EXPIRED_DISPATCH_LEASE' WHERE lifecycle=? AND state='processing' AND lease_until<=?",lifecycle,now).run();
   return this.stmt("UPDATE booking_deliveries SET state='processing',owner=?,lease_until=? WHERE lifecycle=? AND destination='ga4' AND state='pending' RETURNING *",owner,now+60000,lifecycle).first();
  }
- async finish(claim,state,reason=null){ensure(['delivered','unknown','suppressed'].includes(state),'DELIVERY_STATE');return this.stmt("UPDATE booking_deliveries SET state=?,reason=?,completed=?,owner=NULL,lease_until=NULL WHERE lifecycle=? AND destination='ga4' AND state='processing' AND owner=? AND lease_until>? RETURNING lifecycle",state,reason,this.clock(),claim.lifecycle,claim.owner,this.clock()).first();}
+ async finish(claim,state,reason=null){ensure(['pending','delivered','unknown','suppressed'].includes(state),'DELIVERY_STATE');return this.stmt("UPDATE booking_deliveries SET state=?,reason=?,completed=?,owner=NULL,lease_until=NULL WHERE lifecycle=? AND destination='ga4' AND state='processing' AND owner=? AND lease_until>? RETURNING lifecycle",state,reason,state==='pending'?null:this.clock(),claim.lifecycle,claim.owner,this.clock()).first();}
  async revoke(ref){await this.stmt("UPDATE booking_contexts SET consent='withdrawn' WHERE ref=?",ref).run();}
 }
 export async function reconcileBooking({ledger,event,reader,verified=false,contextRef=null}){

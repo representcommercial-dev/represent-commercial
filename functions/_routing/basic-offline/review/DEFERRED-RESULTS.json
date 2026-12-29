@@ -1,0 +1,79 @@
+{
+  "base": "9407bd623959e958986da166f934f721a525cb48",
+  "held_pr": 64,
+  "status": "offline-only; not release ready",
+  "node": "24.24.0",
+  "before": {
+    "original_defects": {
+      "pass": 0,
+      "fail": 4
+    }
+  },
+  "after": {
+    "focused": {
+      "pass": 43,
+      "fail": 0,
+      "skip": 0
+    },
+    "mutation_detection": {
+      "detected": 4,
+      "missed": 0
+    },
+    "retained_local": {
+      "pass": 174,
+      "fail": 0,
+      "skip": 0
+    },
+    "basic_node": {
+      "pass": 475,
+      "fail": 0,
+      "skip": 0
+    },
+    "basic_workers": {
+      "pass": 54,
+      "fail": 0,
+      "skip": 0
+    },
+    "syntax": {
+      "checked": 127,
+      "failures": []
+    }
+  },
+  "preservation": {
+    "base": "9407bd623959e958986da166f934f721a525cb48",
+    "unchanged_inherited_files": 320,
+    "unchanged_html": 74,
+    "v2_loaded_by_html": false,
+    "only_existing_changes": [
+      "functions/_routing/attribution-browser.js",
+      "functions/_routing/basic-offline/review/known-defects.test.mjs",
+      "functions/_routing/booking-measurement.js",
+      "functions/_routing/booking.js",
+      "rc-attribution.v2.js"
+    ]
+  },
+  "source_sha256": {
+    "functions/_routing/booking.js": "c9fc046569c9add6860e1e930b104ac1dadf4113d63c8a2fb2532c4cdd9fd049",
+    "functions/_routing/booking-measurement.js": "ff7f81fc68b0aa8c4e409319ab38b3a719f8a1fe6c33a3600cf75c26f749a46f",
+    "functions/_routing/attribution-browser.js": "5f4338c2ce9208dfbb03269649eb93be7b55f4884abdac578f657cebbb236266",
+    "rc-attribution.v2.js": "7c285719c1684cb8793f4e549d187c8050f78e28d744ca02c09aeebc2f3f6bdc",
+    "functions/_routing/basic-offline/review/known-defects.test.mjs": "8de830500f0eef52b6b1e455ba2d822389fd8a5147cf966ff55fb68a769ed1dd",
+    "functions/_routing/basic-offline/review/deferred-fixtures.mjs": "cb5aea90dfbd8a2f1f9239048ce8fc607f478469e616a8105f528c070575a6ec",
+    "functions/_routing/basic-offline/review/deferred-regressions.test.mjs": "05914cb1868cf277b8a78bc7d0e6b14abbf91ba6af326abe438e99c34d586d06",
+    "functions/_routing/basic-offline/review/no-network.mjs": "f404244de52a5565a88ecc170fa719ba681cefc71837fc1bad0bd74a958fda21",
+    "functions/_routing/basic-offline/review/run-deferred-review.mjs": "b544dcc7c2597fa6d825ca0ca18498325519179082541f8d71539c29d9e4723c"
+  },
+  "live_provider_calls": 0,
+  "live_enquiries": 0,
+  "live_bookings": 0,
+  "deployment_authorized": false,
+  "remaining_gates": [
+    "HighLevel API eligibility and isolation",
+    "Provider appointment/signature/timestamp contract",
+    "Workflow cutover and side effects",
+    "Privacy/specialist review",
+    "Installed policy/ownership reconciliation",
+    "Isolated provider acceptance",
+    "Explicit release approval"
+  ]
+}
