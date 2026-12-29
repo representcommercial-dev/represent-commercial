@@ -162,6 +162,17 @@ def check_page(browser, origin, path, width, output, baseline=False):
     """)
     if any(not s["emptyInvalid"] or not s["validState"] or s["invalidEmail"] is False for s in details["validationStates"]):
         errors.append("form validity states")
+    details["resourceFailures"] = browser.js("""
+      return performance.getEntriesByType('resource')
+        .filter(r=>r.name.startsWith(location.origin)&&r.responseStatus>=400)
+        .map(r=>({url:r.name,status:r.responseStatus}));
+    """)
+    if details["resourceFailures"]:
+        errors.append("first-party resource HTTP failure")
+    if path == "/lease-vs-buy":
+        details["calculatorResults"] = browser.js("return ['r-atyear','r-ownpos','r-leasepos','r-advval'].map(id=>document.getElementById(id).textContent.trim())")
+        if details["calculatorResults"] != ["At year 15", "$4,950,485", "$1,130,768", "+$3,819,717"]:
+            errors.append("existing default calculator results changed")
     if details["blockedWrites"]:
         errors.append("unexpected write attempt")
     if any(not f["requiredLabels"] for f in details["forms"]):
@@ -180,7 +191,7 @@ def check_page(browser, origin, path, width, output, baseline=False):
             browser.js("window.scrollTo({top:0,behavior:'instant'})")
             settled(browser)
             shot(browser, output, name, full=True)
-    result = {"origin": origin, "path": path, "width": width, "layout": data, "details": details, "exceptions": exceptions, "errors": errors}
+    result = {"origin": origin, "path": path, "width": width, "layout": data, "details": details, "console": logs, "exceptions": exceptions, "errors": errors}
     print(json.dumps({"page": path, "width": width, "baseline": baseline, "errors": errors}), flush=True)
     return result
 
