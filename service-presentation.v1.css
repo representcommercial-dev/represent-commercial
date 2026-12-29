@@ -4,6 +4,10 @@
   max-width: 32ch;
 }
 
+.rc-service-format :is(#independent-tenant-advisory, #direct-answer, #buyer-acquisition-process) {
+  scroll-margin-top: 72px;
+}
+
 .rc-service-format main .section .pr-p,
 .rc-service-format .rc-adv-intro,
 .rc-service-format .rc-adv-grid p,
@@ -75,6 +79,10 @@
 }
 
 @media (max-width: 600px) {
+  .rc-service-format :is(#independent-tenant-advisory, #direct-answer, #buyer-acquisition-process) {
+    scroll-margin-top: 64px;
+  }
+
   .rc-service-format main .section .pr-p,
   .rc-service-format .rc-adv-intro,
   .rc-service-format .rc-adv-grid p,
