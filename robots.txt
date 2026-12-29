@@ -526,6 +526,7 @@ Allow: /south-brisbane.webp$
 Allow: /styles.css$
 Allow: /styles.v3.css$
 Allow: /service-presentation.v1.css$
+Allow: /service-presentation.v2.css$
 Allow: /commercial-lease-negotiation-brisbane$
 Allow: /commercial-lease-negotiation-brisbane.html$
 Allow: /commercial-lease-negotiation-brisbane/$
