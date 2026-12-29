@@ -39,18 +39,25 @@ BLOCKED = [
 GUARD = """
 if(window===window.top){
  window.__qaBlockedWrites=[];
- const stop=()=>{window.__qaBlockedWrites.push('form submission');throw Error('QA submission blocked')};
+ const record=(kind,url)=>{
+   let target;try{target=new URL(url||location.href,location.href)}catch(_){target=new URL(location.href)}
+   const telemetry=(target.origin===location.origin&&target.pathname==='/cdn-cgi/rum')||
+      (['clarity.ms','www.clarity.ms','static.cloudflareinsights.com','cloudflareinsights.com'].includes(target.hostname))||
+      (['www.google.com','google.com'].includes(target.hostname)&&target.pathname.startsWith('/ccm/collect'));
+   window.__qaBlockedWrites.push({kind,target:target.origin+target.pathname,expectedTelemetry:telemetry});
+ };
+ const stop=()=>{record('form submission');throw Error('QA submission blocked')};
  document.addEventListener('submit',e=>{e.preventDefault();e.stopImmediatePropagation();stop()},true);
  HTMLFormElement.prototype.submit=stop; HTMLFormElement.prototype.requestSubmit=stop;
  const oldFetch=window.fetch;
  window.fetch=function(input,init){
    const method=(init?.method||input?.method||'GET').toUpperCase();
-   if(!['GET','HEAD','OPTIONS'].includes(method)){window.__qaBlockedWrites.push(method);return Promise.reject(Error('QA write blocked'))}
+   if(!['GET','HEAD','OPTIONS'].includes(method)){record(method,typeof input==='string'?input:input?.url);return Promise.reject(Error('QA write blocked'))}
    return oldFetch.apply(this,arguments);
  };
  const open=XMLHttpRequest.prototype.open;
  XMLHttpRequest.prototype.open=function(method){
-   if(!['GET','HEAD','OPTIONS'].includes(String(method).toUpperCase()))stop();
+   if(!['GET','HEAD','OPTIONS'].includes(String(method).toUpperCase())){record('XHR '+method,arguments[1]);throw Error('QA write blocked')}
    return open.apply(this,arguments);
  };
  navigator.sendBeacon=()=>false;
@@ -173,8 +180,8 @@ def check_page(browser, origin, path, width, output, baseline=False):
         details["calculatorResults"] = browser.js("return ['r-atyear','r-ownpos','r-leasepos','r-advval'].map(id=>document.getElementById(id).textContent.trim())")
         if details["calculatorResults"] != ["At year 15", "$4,950,485", "$1,130,768", "+$3,819,717"]:
             errors.append("existing default calculator results changed")
-    if details["blockedWrites"]:
-        errors.append("unexpected write attempt")
+    if any(not w.get("expectedTelemetry",False) for w in details["blockedWrites"]):
+        errors.append("unexpected non-telemetry write attempt")
     if any(not f["requiredLabels"] for f in details["forms"]):
         errors.append("required field labels")
     logs = browser.call("POST", "/se/log", {"type": "browser"})
