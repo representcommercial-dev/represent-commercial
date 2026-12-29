@@ -3,7 +3,8 @@ import {advance,legacyFirst,legacyFields,freezeAttribution,isDiagnostic,FIRST_TT
 export function createAttributionClient({local,session,context,consent,clock=Date.now}){
  let state=null,blocked=false;const read=(s,k)=>{try{return JSON.parse(s.getItem(k)||'null');}catch{return null;}};
  const write=(s,k,v)=>{try{s.setItem(k,JSON.stringify(v));}catch{}};
- const clear=()=>{state=null;for(const [s,k] of [[local,'rc_ft'],[session,'rc_attr'],[session,'rc_attr_v2']])try{s.removeItem(k);}catch{}};
+ const clearSession=()=>{state=null;for(const k of ['rc_attr','rc_attr_v2'])try{session.removeItem(k);}catch{}};
+ const clear=()=>{clearSession();try{local.removeItem('rc_ft');}catch{}};
  function permitted(){return !blocked&&consent()===true;}
  function start({continuity=false}={}){
   const c=context();if(isDiagnostic({query:new URL(c.url).search,environment:c.environment||'production'}))blocked=true;
@@ -14,7 +15,16 @@ export function createAttributionClient({local,session,context,consent,clock=Dat
   write(local,'rc_ft',{...legacyFields(state.first),ts:state.first.at,direct:state.first.reporting.channel==='direct_unknown'});
   write(session,'rc_attr',legacyFields(state.current));write(session,'rc_attr_v2',state);return structuredClone(state);
  }
- function active(){const now=clock();if(!permitted()||!state||now<state.lastActivity||now-state.first.at>=FIRST_TTL||now-state.lastActivity>=SESSION_TTL){clear();return null;}return state;}
+ function active(){
+  const now=clock();
+  if(!permitted()){clear();return null;}
+  // Session expiry must not erase a still-valid 90-day first touch. Repeated
+  // reads after expiry also leave it intact; explicit withdrawal/QA clears both.
+  if(!state){const first=read(local,'rc_ft');if(first&&!legacyFirst(first,now))clear();else clearSession();return null;}
+  if(now<state.first.at||now-state.first.at>=FIRST_TTL){clear();return null;}
+  if(now<state.lastActivity||now-state.lastActivity>=SESSION_TTL){clearSession();return null;}
+  return state;
+ }
  return Object.freeze({start,withdraw:clear,markQA(){blocked=true;clear();},
   firstTouch(){return active()?{...legacyFields(state.first),ts:state.first.at}:null;},
   lastTouch(){return active()?legacyFields(state.current):{};},

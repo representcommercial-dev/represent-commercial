@@ -1,5 +1,5 @@
 (() => {
-  // outputs/pr64-consolidated-20261220/site/functions/_routing/attribution.js
+  // functions/_routing/attribution.js
   var TOUCH_KEYS = Object.freeze(["utm_source", "utm_medium", "utm_campaign", "utm_id", "utm_content", "utm_term", "utm_adgroup", "gclid", "gbraid", "wbraid", "msclkid", "fbclid"]);
   var FIRST_TTL = 90 * 864e5;
   var SESSION_TTL = 30 * 6e4;
@@ -101,7 +101,7 @@
     return { version: 2, first: clone(state.first), current: clone(state.current), conversion: { at: now, page: safePath(page), source: typeof source === "string" ? source.slice(0, 200) : "", placement: allowed.includes(placement) ? placement : "unknown" }, selfReported: typeof selfReported === "string" && text(selfReported) ? selfReported : "", consent: "granted", qa: false };
   }
 
-  // outputs/pr64-consolidated-20261220/site/functions/_routing/attribution-browser.js
+  // functions/_routing/attribution-browser.js
   function createAttributionClient({ local, session, context, consent, clock = Date.now }) {
     let state = null, blocked = false;
     const read = (s, k) => {
@@ -117,10 +117,17 @@
       } catch {
       }
     };
-    const clear = () => {
+    const clearSession = () => {
       state = null;
-      for (const [s, k] of [[local, "rc_ft"], [session, "rc_attr"], [session, "rc_attr_v2"]]) try {
-        s.removeItem(k);
+      for (const k of ["rc_attr", "rc_attr_v2"]) try {
+        session.removeItem(k);
+      } catch {
+      }
+    };
+    const clear = () => {
+      clearSession();
+      try {
+        local.removeItem("rc_ft");
       } catch {
       }
     };
@@ -149,8 +156,22 @@
     }
     function active() {
       const now = clock();
-      if (!permitted() || !state || now < state.lastActivity || now - state.first.at >= FIRST_TTL || now - state.lastActivity >= SESSION_TTL) {
+      if (!permitted()) {
         clear();
+        return null;
+      }
+      if (!state) {
+        const first = read(local, "rc_ft");
+        if (first && !legacyFirst(first, now)) clear();
+        else clearSession();
+        return null;
+      }
+      if (now < state.first.at || now - state.first.at >= FIRST_TTL) {
+        clear();
+        return null;
+      }
+      if (now < state.lastActivity || now - state.lastActivity >= SESSION_TTL) {
+        clearSession();
         return null;
       }
       return state;

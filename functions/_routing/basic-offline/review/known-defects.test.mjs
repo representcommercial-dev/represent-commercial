@@ -1,4 +1,4 @@
-// Intentionally failing regression specifications for the DEFERRED booking/attribution draft.
+// Regression specifications for the DEFERRED booking/attribution draft. Remains held.
 // No provider calls, browser traffic, calendar or production database.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -33,7 +33,7 @@ test('DEFERRED DEFECT 2: temporary read failure permits a later verified convers
 });
 test('DEFERRED DEFECT 3: pre-confirmation context supports subsequent authoritative confirmation time',async()=>{
  const f=await fixture({includeConfirmation:false});let sent=0;
- try{const result=await dispatchBooking({ledger:f.ledger,lifecycle:f.a.id,reader:{verified:true,get:async()=>f.a},sender:async()=>{sent++;return {nonCollecting:true};},enabled:true,consentCheck:async()=>true});assert.equal((await f.ledger.delivery(f.a.id)).reason,'CONFIRMATION_TIMESTAMP_UNVERIFIED');assert.equal(sent,1,'Context issued before confirmation must bind the authoritative later timestamp: '+JSON.stringify(result));}finally{f.db.db.close();}
+ try{const result=await dispatchBooking({ledger:f.ledger,lifecycle:f.a.id,reader:{verified:true,get:async()=>f.a},sender:async payload=>{sent++;assert.equal(payload.timestamp_micros,confirmed*1000);return {nonCollecting:true};},enabled:true,consentCheck:async()=>true});assert.equal(result.reason,'VALIDATION_ONLY');assert.equal(sent,1,'Context issued before confirmation must bind the authoritative later timestamp: '+JSON.stringify(result));}finally{f.db.db.close();}
 });
 test('DEFERRED DEFECT 4: session expiry retains unexpired 90-day original first touch',()=>{
  const storage=()=>{const m=new Map();return {getItem:k=>m.get(k)||null,setItem:(k,v)=>m.set(k,v),removeItem:k=>m.delete(k)};};
