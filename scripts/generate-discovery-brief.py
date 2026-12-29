@@ -11,7 +11,7 @@ URL = "https://represent.au/book-a-call"
 FIELDS = ("business_activity", "pathway", "preferred_locations", "property_type_size",
           "timing", "indicative_budget", "operational_requirements")
 BLOCK = re.compile(r'(<script type="application/json" id="rc-discovery-brief">)([\s\S]*?)(</script>)')
-SECTION = re.compile(r'<section id="discovery-brief" aria-labelledby="discovery-brief-heading">([\s\S]*?)</section>')
+SECTION = re.compile(r'<section id="discovery-brief" class="booking-aside" aria-labelledby="discovery-brief-heading" style="grid-column:1/-1;max-width:760px;scroll-margin-top:120px">([\s\S]*?)</section>')
 ITEM = re.compile(r'<li data-brief-field="([a-z_]+)"><strong>([^<>]+)</strong> ([^<>]+)</li>')
 TEXT_IDS = ("discovery-brief-intro", "discovery-brief-privacy", "discovery-brief-handoff")
 

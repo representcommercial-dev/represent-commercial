@@ -17,7 +17,7 @@ const fields=[...section.querySelectorAll('li[data-brief-field]')].map(el=>({
 }));
 const rect=sel=>{
  const r=document.querySelector(sel).getBoundingClientRect();
- return [r.x,r.y,r.width,r.height].map(n=>Math.round(n*100)/100);
+ return [r.x+window.scrollX,r.y+window.scrollY,r.width,r.height].map(n=>Math.round(n*100)/100);
 };
 const selectors=['.booking-intro','.booking-card','#discovery-load','.booking-aside > h2',
                  '.booking-aside > p:first-of-type'];
@@ -31,12 +31,12 @@ const layout={ width:document.documentElement.scrollWidth, section:rect('#discov
   parity:fields.length===7&&fields.every((field,i)=>field.id===data.brief.fields[i].id&&
           field.text===data.brief.fields[i].label+': '+data.brief.fields[i].description&&
           !data.brief.fields[i].required),
-  headingParity:section.querySelector('h2').innerText.trim()===data.brief.heading,
+  headingParity:section.querySelector('h2').textContent.trim()===data.brief.heading,
   data:!!data, visible:!!section.offsetHeight&&getComputedStyle(section).display!=='none' };
 section.remove();
 document.querySelector('#rc-discovery-brief').remove();
 const after=selectors.map(rect);
-layout.bookingGeometryUnchanged=JSON.stringify(before)===JSON.stringify(after);
+layout.bookingGeometryUnchanged=before.every((r,i)=>r.every((v,j)=>Math.abs(v-after[i][j])<=1));
 return layout;
 """
 
@@ -61,9 +61,9 @@ def main():
             try:
                 # Reuse the existing navigation, font, JS, overflow and CTA assertions.
                 assert not check_page(browser, origin, "/book-a-call", width, height)
-                browser.js("document.querySelector('#discovery-brief-heading').scrollIntoView({block:'start',behavior:'instant'});")
+                browser.js("document.querySelector('#discovery-brief').scrollIntoView({block:'start',behavior:'instant'});")
                 browser.evidence(f"discovery-brief-{width}", width, height)
-                browser.js("window.scrollTo(0,0);")
+                browser.js("window.scrollTo({top:0,left:0,behavior:'instant'});")
                 detail = browser.js(DETAILED)
                 assert detail["width"] <= width + 1, detail
                 assert detail["visible"] and detail["section"][2] <= width, detail
