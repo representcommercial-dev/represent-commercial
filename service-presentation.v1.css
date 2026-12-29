@@ -1,0 +1,102 @@
+/* Presentation-only consistency for the three occupier service pages.
+   Keep guide, hero, form, navigation and tracking components unchanged. */
+.rc-service-format .section:not(#enquiry):not(#lease-enquiry) .so-h2 {
+  max-width: 32ch;
+}
+
+.rc-service-format :is(#independent-tenant-advisory, #direct-answer, #buyer-acquisition-process) {
+  scroll-margin-top: 72px;
+}
+
+.rc-service-format main .section .pr-p,
+.rc-service-format .rc-adv-intro,
+.rc-service-format .rc-adv-grid p,
+.rc-service-format .rc-adv-close,
+.rc-service-format .tr-process-grid p {
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.rc-service-format .tr-process-grid h3 {
+  font-size: 19px;
+  line-height: 1.4;
+}
+
+.rc-service-format .service-answer-layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 32px 48px;
+}
+
+.rc-service-format .service-answer-layout > div {
+  min-width: 0;
+}
+
+.rc-service-format .service-answer-layout .pr-p {
+  max-width: none;
+}
+
+.rc-service-format .service-answer-scope {
+  border-top: 2px solid var(--gold, #c9a84c);
+  padding-top: 20px;
+}
+
+.rc-service-format .service-answer-scope li + li {
+  margin-top: 8px;
+}
+
+.rc-service-format .service-answer-layout .pr-p:last-child {
+  margin-bottom: 0;
+}
+
+.rc-service-format .service-answer-close {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px 40px;
+  margin-top: 32px;
+}
+
+.rc-service-format .service-answer-close > .pr-p {
+  min-width: 0;
+  margin-bottom: 0;
+}
+
+.rc-service-format #buyer-acquisition-process {
+  padding-bottom: 32px;
+}
+
+.rc-service-format #buyer-acquisition-process + #what-nick-assesses {
+  padding-top: 32px;
+}
+
+@media (max-width: 900px) {
+  .rc-service-format .service-answer-layout,
+  .rc-service-format .service-answer-close {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+}
+
+@media (max-width: 600px) {
+  .rc-service-format :is(#independent-tenant-advisory, #direct-answer, #buyer-acquisition-process) {
+    scroll-margin-top: 64px;
+  }
+
+  .rc-service-format main .section .pr-p,
+  .rc-service-format .rc-adv-intro,
+  .rc-service-format .rc-adv-grid p,
+  .rc-service-format .rc-adv-close,
+  .rc-service-format .tr-process-grid p {
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  .rc-service-format #buyer-acquisition-process {
+    padding-bottom: 24px;
+  }
+
+  .rc-service-format #buyer-acquisition-process + #what-nick-assesses {
+    padding-top: 24px;
+  }
+}
