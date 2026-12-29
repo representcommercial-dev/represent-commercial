@@ -21,3 +21,14 @@ jobs:
         run: |
           node --version
           node --test scripts/test-markdown-pilot.mjs
+  responsive-pilot:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'pilot/markdown-for-agents-preview'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Check responsive layout in isolated local Chrome
+        run: python3 scripts/check_markdown_pilot_responsive.py
