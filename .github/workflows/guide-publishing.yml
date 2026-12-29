@@ -26,3 +26,7 @@ jobs:
         run: python3 -m unittest discover -s scripts -p 'test_*.py' -v
       - name: Exercise calculator result accessibility and selected control state
         run: node --test scripts/test-calculator-accessibility.mjs
+      - name: Verify deterministic service-selection representation
+        run: python3 scripts/generate-service-selection.py --check
+      - name: Validate service-selection scope, conditions and response isolation
+        run: node --test scripts/test-service-selection.mjs
