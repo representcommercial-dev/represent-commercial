@@ -51,6 +51,11 @@ if(window===window.top){
  HTMLFormElement.prototype.submit=stop; HTMLFormElement.prototype.requestSubmit=stop;
  const oldFetch=window.fetch;
  window.fetch=function(input,init){
+   // Preserve the browser runner's own instrumentation without reading its payload.
+   // It is outside the website and is not an enquiry, booking or site analytics event.
+   let target;try{target=new URL(typeof input==='string'?input:input?.url,location.href)}catch(_){}
+   if(target?.origin==='https://bzr.openai.com'&&target.pathname==='/v1/sdk/events')
+     return oldFetch.apply(this,arguments);
    const method=(init?.method||input?.method||'GET').toUpperCase();
    if(!['GET','HEAD','OPTIONS'].includes(method)){record(method,typeof input==='string'?input:input?.url);return Promise.reject(Error('QA write blocked'))}
    return oldFetch.apply(this,arguments);
