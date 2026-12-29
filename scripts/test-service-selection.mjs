@@ -2,16 +2,18 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {onRequest} from '../functions/_middleware.js';
-import {MEDIA_TYPE, PREVIEW_HOST,negotiateServiceSelection} from '../functions/_service-selection/negotiate.mjs';
+import {MEDIA_TYPE, PREVIEW_HOST,PRODUCTION_HOST,negotiateServiceSelection} from '../functions/_service-selection/negotiate.mjs';
 import {PAYLOAD} from '../functions/_service-selection/generated.mjs';
 const source=fs.readFileSync(new URL('../business-premises.html',import.meta.url),'utf8');
 const data=JSON.parse(PAYLOAD);
 const preview='https://'+PREVIEW_HOST;
 const path='/business-premises';
+const production='https://'+PRODUCTION_HOST;
 const upstreamHeaders={'content-type':'text/html; charset=utf-8','cache-control':'public, max-age=0, must-revalidate','x-content-type-options':'nosniff','referrer-policy':'strict-origin-when-cross-origin','x-robots-tag':'noindex','etag':'"source-html"','vary':'Accept-Encoding'};
 async function call({url=preview+path,method='GET',accept=MEDIA_TYPE,headers={},body=source,status=200,responseHeaders={}}={}){
   let n=0;const request=new Request(url,{method,headers:{accept,...headers}});
-  const response=await onRequest({request,next:async()=>{n++;return new Response(method==='HEAD'?null:body,{status,headers:{...upstreamHeaders,...responseHeaders}})}});
+  const combined={...upstreamHeaders};if(new URL(url).hostname===PRODUCTION_HOST)delete combined['x-robots-tag'];
+  const response=await onRequest({request,next:async()=>{n++;return new Response(method==='HEAD'?null:body,{status,headers:{...combined,...responseHeaders}})}});
   return {response,n,body:await response.text()};
 }
 test('exact JSON parity with inert source data block; no query, secrets, form action, or wider endpoint',()=>{
@@ -59,7 +61,7 @@ for(const accept of ['text/html','*/*','application/json','text/markdown',MEDIA_
  const {response:r,body}=await call({accept});assert.match(r.headers.get('content-type'),/^text\/html/);assert.match(r.headers.get('vary'),/Accept-Encoding, Accept/i);
  assert.equal(body,source.replace(/<!-- Microsoft Clarity -->\s*<script\b[^>]*>[\s\S]*?<\/script>/i,''));
 });
-for(const url of ['https://represent.au'+path,'https://www.represent.au'+path,'https://random.represent-commercial.pages.dev'+path,'https://pilot-service-selection.represent-commercial.pages.dev.evil.test'+path,preview+path+'?x=1',preview+path+'/',preview+path+'.html',preview+'/tenant-representation',preview+'/renewal-vs-relocation','http://'+PREVIEW_HOST+path,'https://'+PREVIEW_HOST+':8443'+path])test('scope excluded '+url,async()=>{
+for(const url of ['https://www.represent.au'+path,production+path+'?x=1',production+path+'/',production+path+'.html',production+'/tenant-representation',production+'/renewal-vs-relocation','http://represent.au'+path,'https://represent.au:8443'+path,'https://random.represent-commercial.pages.dev'+path,'https://pilot-service-selection.represent-commercial.pages.dev.evil.test'+path,preview+path+'?x=1',preview+path+'/',preview+path+'.html',preview+'/tenant-representation',preview+'/renewal-vs-relocation','http://'+PREVIEW_HOST+path,'https://'+PREVIEW_HOST+':8443'+path])test('scope excluded '+url,async()=>{
  const {response:r}=await call({url});assert.match(r.headers.get('content-type'),/^text\/html/);
 });
 for(const [label,opts] of [
@@ -70,10 +72,34 @@ for(const [label,opts] of [
 test('restrictive existing robots directives retained',async()=>{
  const {response:r}=await call({responseHeaders:{'x-robots-tag':'nofollow'}});assert.equal(r.headers.get('x-robots-tag'),'noindex, nofollow');
 });
-test('production service-selection middleware remains disabled; canonical HTML not rewritten or varied',async()=>{
- const req=new Request('https://represent.au'+path,{headers:{accept:MEDIA_TYPE}});
- const upstream=new Response(source,{headers:upstreamHeaders});const r=await negotiateServiceSelection(req,upstream,undefined,upstream);
- assert.equal(r,upstream);assert.equal(await r.text(),source);
+test('production GET and HEAD return exact opt-in JSON with no added noindex',async()=>{
+ for(const method of ['GET','HEAD']){
+  const {response:r,body,n}=await call({url:production+path,method});
+  assert.equal(n,1);assert.equal(r.status,200);assert.equal(body,method==='GET'?PAYLOAD:'');
+  assert.equal(r.headers.get('content-type'),MEDIA_TYPE+'; charset=utf-8');
+  assert.equal(r.headers.get('x-robots-tag'),null);assert.equal(r.headers.get('cache-control'),'no-store');
+  assert.match(r.headers.get('vary'),/Accept-Encoding, Accept/i);
+  assert.equal(r.headers.get('x-content-type-options'),'nosniff');assert.match(r.headers.get('content-signal'),/ai-train=no/);
+ }
+});
+test('production browser and generic Accept receive exact original HTML incl Clarity, only Vary added',async()=>{
+ for(const accept of ['text/html','*/*','application/json','text/markdown',MEDIA_TYPE+';q=0',MEDIA_TYPE+', text/html','']){
+  const {response:r,body}=await call({url:production+path,accept});
+  assert.equal(body,source);assert.equal(r.headers.get('x-robots-tag'),null);
+  assert.equal(r.headers.get('content-type'),upstreamHeaders['content-type']);
+  assert.equal(r.headers.get('cache-control'),upstreamHeaders['cache-control']);
+  assert.equal(r.headers.get('etag'),upstreamHeaders['etag']);assert.match(r.headers.get('vary'),/Accept-Encoding, Accept/i);
+ }
+});
+test('production never weakens upstream robots policy',async()=>{
+ const {response:r}=await call({url:production+path,responseHeaders:{'x-robots-tag':'noindex, nofollow'}});
+ assert.equal(r.headers.get('x-robots-tag'),'noindex, nofollow');
+});
+test('production stale source, authorization, restrictive signal, private, and failure paths never negotiate',async()=>{
+ for(const opts of [{body:source+'\n'},{headers:{authorization:'test'}},{headers:{range:'bytes=0-7'}},{responseHeaders:{'content-signal':'ai-input=no'}},{responseHeaders:{'cache-control':'private'}},{responseHeaders:{'set-cookie':'synthetic=1'}},{status:404},{method:'POST'},{method:'OPTIONS'}]){
+  const {response:r}=await call({url:production+path,...opts});
+  assert.ok(!(r.headers.get('content-type')||'').includes(MEDIA_TYPE));
+ }
 });
 test('llms discovery advertises the exact existing canonical and opt-in media type once',()=>{
  const s=fs.readFileSync(new URL('../llms.txt',import.meta.url),'utf8');

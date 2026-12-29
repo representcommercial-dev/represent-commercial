@@ -1,8 +1,9 @@
-// Read-only preview: scoped to one already-approved clean public page.
-// Production is deliberately disabled until Nick separately approves activation.
+// Read-only service selection: scoped to one already-approved clean public page.
+// Nick approved production activation; only the exact canonical host and verified preview alias.
 import { SOURCE_SHA256, PAYLOAD } from './generated.mjs';
 export const MEDIA_TYPE = 'application/vnd.represent.service-selection.v1+json';
 export const PREVIEW_HOST = 'pilot-service-selection.represent-commercial.pages.dev';
+export const PRODUCTION_HOST = 'represent.au';
 const PATH = '/business-premises';
 const LOCAL = new Set(['localhost','127.0.0.1','[::1]']);
 const SIGNAL = 'search=yes,ai-input=yes,ai-train=no,use=full';
@@ -10,7 +11,7 @@ const SIGNAL = 'search=yes,ai-input=yes,ai-train=no,use=full';
 function eligible(request, upstream) {
   const url = new URL(request.url);
   const local = LOCAL.has(url.hostname);
-  return (local || (url.hostname === PREVIEW_HOST && url.protocol === 'https:' && !url.port)) &&
+  return (local || ([PREVIEW_HOST, PRODUCTION_HOST].includes(url.hostname) && url.protocol === 'https:' && !url.port)) &&
     url.pathname === PATH && !request.url.includes('?') && ['GET','HEAD'].includes(request.method) &&
     upstream.status === 200 && /^text\/html(?:\s*;|$)/i.test(upstream.headers.get('content-type') || '') &&
     !['authorization','proxy-authorization','range'].some(h=>request.headers.has(h)) &&
@@ -56,7 +57,10 @@ export async function negotiateServiceSelection(request, upstream, source, basel
   headers.set('X-Content-Type-Options','nosniff');
   headers.set('Content-Signal',SIGNAL);
   const robots=headers.get('x-robots-tag');
-  if (!robots || !robots.toLowerCase().split(',').some(v=>v.trim()==='noindex'))
+  // A production noindex would risk suppressing the existing canonical HTML page.
+  // Never remove an upstream restrictive directive; add noindex only on preview/localhost.
+  if (new URL(request.url).hostname !== PRODUCTION_HOST &&
+    (!robots || !robots.toLowerCase().split(',').some(v=>v.trim()==='noindex')))
     headers.set('X-Robots-Tag',robots?'noindex, '+robots:'noindex');
   return new Response(request.method==='HEAD'?null:PAYLOAD,{status:200,headers});
 }

@@ -13,8 +13,8 @@ export async function onRequest(context) {
   const response = await context.next();
 
   // Production's HTML remains the original, unfiltered stream. Only the two
-  // approved guides and the one approved calculator can negotiate; ordinary HTML
-  // keeps its metadata except representation Vary on those exact paths.
+  // approved guides, the approved calculator and the service-selection page can
+  // negotiate; ordinary HTML keeps its metadata except Vary on those exact paths.
   if (hostname === 'represent.au') {
     const negotiated = await negotiateMarkdown(context.request, response, undefined, response);
     return negotiateServiceSelection(context.request, response, undefined, varyForRenewalAgent(context.request, negotiated));
