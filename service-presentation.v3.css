@@ -449,3 +449,45 @@
   .rc-service-hub main .h-1 { font-size: 40px !important; }
   .rc-service-format .service-faq .so-acc summary h3 { font-size: 17px; }
 }
+
+/* Existing Discovery Call journey, alongside the page's service enquiry. */
+.service-hero-booking {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+  margin: 20px 0 0;
+  max-width: 100%;
+  font-family: var(--f-body);
+}
+.service-hero-booking > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.service-hero-booking > span { font-size: 14px; line-height: 1.6; color: rgba(255,255,255,.82); }
+.service-booking-block { min-width: 0; max-width: 100%; }
+.service-booking-actions { display: flex; flex-wrap: wrap; align-items: stretch; gap: 12px; }
+.service-booking-actions .btn {
+  min-height: 48px;
+  max-width: 100%;
+  padding: 14px 22px;
+  font-size: 16px;
+  line-height: 1.4;
+  white-space: normal;
+  text-align: center;
+}
+.service-booking-note { font-family: var(--f-body); font-size: 14px; line-height: 1.6; color: rgba(255,255,255,.82); margin: 12px 0 0; max-width: 60ch; }
+.service-hero-booking > a:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+@media (max-width: 600px) {
+  .service-hero-booking { display: block; }
+  .service-hero-booking > span { display: block; }
+  .service-booking-actions { flex-direction: column; }
+  .service-booking-actions .btn { width: 100%; }
+}
