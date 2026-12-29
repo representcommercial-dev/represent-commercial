@@ -1,10 +1,13 @@
 import { negotiateMarkdown } from './_markdown-pilot/negotiate.mjs';
+import { maybeRenewalAgent, varyForRenewalAgent } from './_renewal-agent/handler.mjs';
 
 // Keep Microsoft Clarity recordings limited to the canonical production host.
 // Preview and staging responses retain all other scripts and functionality.
 const CLARITY_BLOCK = /<!-- Microsoft Clarity -->\s*<script\b[^>]*>[\s\S]*?<\/script>/i;
 
 export async function onRequest(context) {
+  const agent = await maybeRenewalAgent(context.request);
+  if (agent) return agent;
   const hostname = new URL(context.request.url).hostname.toLowerCase();
   const response = await context.next();
 
@@ -26,5 +29,6 @@ export async function onRequest(context) {
     statusText: response.statusText,
     headers
   });
-  return negotiateMarkdown(context.request, response, source, baseline);
+  const negotiated = await negotiateMarkdown(context.request, response, source, baseline);
+  return varyForRenewalAgent(context.request, negotiated);
 }

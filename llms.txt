@@ -127,7 +127,7 @@ Additional services for investors and property owners:
 - [Tools & Calculators](https://represent.au/tools)
 - [Lease vs Buy Calculator](https://represent.au/lease-vs-buy)
 - [Occupancy Cost Comparison](https://represent.au/occupancy-cost)
-- [Lease Renewal vs Relocation Calculator](https://represent.au/renewal-vs-relocation)
+- [Lease Renewal vs Relocation Calculator](https://represent.au/renewal-vs-relocation): Compare indicative nominal renewal and relocation costs, incentives, tenant-funded fit-out, moving, make-good, overlap and break-even rent. Agent-operated JSON pilot is preview-only: on the approved preview copy of this same clean path send GET with the exact Accept media type application/vnd.represent.renewal-relocation.v1+json for the schema, then POST the 15 explicit numeric inputs as application/json with that same Accept header. No enquiry or booking is created. The public canonical site retains the existing HTML calculator pending separate approval.
 - [Lease Incentive & Effective Rent Calculator](https://represent.au/effective-rent)
 - [Rent Review Calculator](https://represent.au/rent-review)
 - [SMSF Business Premises Calculator](https://represent.au/smsf-commercial-property-calculator)

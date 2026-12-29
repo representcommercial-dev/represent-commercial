@@ -1,0 +1,19 @@
+name: Renewal agent pilot checks
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  renewal-agent:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify shared source calculation generation
+        run: python3 scripts/generate_renewal_agent_model.py --check
+      - name: Verify calculator, HTTP contract, and scoped middleware
+        run: node --test scripts/test-renewal-agent.mjs
