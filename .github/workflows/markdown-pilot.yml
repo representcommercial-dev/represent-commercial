@@ -1,0 +1,21 @@
+name: Markdown pilot checks
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  offline-pilot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify deterministic generated source manifest
+        run: python3 scripts/generate_markdown_pilot.py --check
+      - name: Check content parity and unchanged permissions
+        run: python3 -m unittest discover -s scripts -p 'test_markdown_pilot.py' -v
+      - name: Check the actual middleware using isolated Web API fixtures
+        run: node --experimental-default-type=module --test scripts/test-markdown-pilot.mjs

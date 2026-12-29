@@ -1,3 +1,5 @@
+import { negotiateMarkdown } from './_markdown-pilot/negotiate.mjs';
+
 // Keep Microsoft Clarity recordings limited to the canonical production host.
 // Preview and staging responses retain all other scripts and functionality.
 const CLARITY_BLOCK = /<!-- Microsoft Clarity -->\s*<script\b[^>]*>[\s\S]*?<\/script>/i;
@@ -14,9 +16,11 @@ export async function onRequest(context) {
   const headers = new Headers(response.headers);
   headers.delete('content-length');
 
-  return new Response((await response.text()).replace(CLARITY_BLOCK, ''), {
+  const source = await response.text();
+  const baseline = new Response(source.replace(CLARITY_BLOCK, ''), {
     status: response.status,
     statusText: response.statusText,
     headers
   });
+  return negotiateMarkdown(context.request, response, source, baseline);
 }
