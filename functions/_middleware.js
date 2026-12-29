@@ -1,5 +1,6 @@
 import { negotiateMarkdown } from './_markdown-pilot/negotiate.mjs';
 import { maybeRenewalAgent, varyForRenewalAgent } from './_renewal-agent/handler.mjs';
+import { negotiateServiceSelection } from './_service-selection/negotiate.mjs';
 
 // Keep Microsoft Clarity recordings limited to the canonical production host.
 // Preview and staging responses retain all other scripts and functionality.
@@ -12,11 +13,11 @@ export async function onRequest(context) {
   const response = await context.next();
 
   // Production's HTML remains the original, unfiltered stream. Only the two
-  // approved guides and the one approved calculator can negotiate; ordinary HTML
-  // keeps its metadata except representation Vary on those exact paths.
+  // approved guides, the approved calculator and the service-selection page can
+  // negotiate; ordinary HTML keeps its metadata except Vary on those exact paths.
   if (hostname === 'represent.au') {
     const negotiated = await negotiateMarkdown(context.request, response, undefined, response);
-    return varyForRenewalAgent(context.request, negotiated);
+    return negotiateServiceSelection(context.request, response, undefined, varyForRenewalAgent(context.request, negotiated));
   }
 
   const contentType = response.headers.get('content-type') || '';
@@ -32,5 +33,5 @@ export async function onRequest(context) {
     headers
   });
   const negotiated = await negotiateMarkdown(context.request, response, source, baseline);
-  return varyForRenewalAgent(context.request, negotiated);
+  return negotiateServiceSelection(context.request, response, source, varyForRenewalAgent(context.request, negotiated));
 }
