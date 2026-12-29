@@ -1,0 +1,30 @@
+name: Management V2 production verification
+
+on:
+  push:
+    branches: [qa/management-v2-production-ec8b1eb]
+
+permissions:
+  contents: read
+
+jobs:
+  production-browser:
+    if: github.ref == 'refs/heads/qa/management-v2-production-ec8b1eb'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify public production pages without submissions
+        run: python3 scripts/check_management_owner_production.py --output /tmp/management-v2-production
+      - name: Save production screenshots and observations
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: management-v2-production-${{ github.sha }}
+          path: /tmp/management-v2-production
+          retention-days: 14
+          if-no-files-found: error
