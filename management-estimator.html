@@ -52,7 +52,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Management Value Estimator | Represent Commercial</title>
 <meta name="description" content="See what active commercial management could recover on your portfolio, against the fee to do it. An owner tool from Represent Commercial." />
-<meta name="robots" content="noindex, follow" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
 <link rel="canonical" href="https://represent.au/management-estimator" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://represent.au/management-estimator" />
@@ -176,6 +176,68 @@
 #main-content > section:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1){color:#526057 !important;}
 .input-shell:not(:focus-within):not(.is-invalid){border-color:#718173 !important;}
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://represent.au/management-estimator#webpage",
+      "url": "https://represent.au/management-estimator",
+      "name": "Management Value Estimator",
+      "inLanguage": "en-AU",
+      "isPartOf": {
+        "@id": "https://represent.au/#website"
+      },
+      "mainEntity": {
+        "@id": "https://represent.au/management-estimator#application"
+      },
+      "publisher": {
+        "@id": "https://represent.au/#organisation"
+      },
+      "breadcrumb": {
+        "@id": "https://represent.au/management-estimator#breadcrumb"
+      }
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://represent.au/management-estimator#application",
+      "url": "https://represent.au/management-estimator",
+      "name": "Management Value Estimator",
+      "description": "An illustrative comparison of commercial property management fees and hypothetical recovery scenarios.",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web browser",
+      "publisher": {
+        "@id": "https://represent.au/#organisation"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://represent.au/management-estimator#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://represent.au/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Tools",
+          "item": "https://represent.au/tools"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Management Value Estimator",
+          "item": "https://represent.au/management-estimator"
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body class="calc-page">
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1090298970505526&amp;ev=PageView&amp;noscript=1" alt="" /></noscript>
@@ -208,12 +270,13 @@
   <div class="circle" style="top: -76px; right: -76px; transform: none; width: 380px; height: 380px;"></div>
   <div class="circle" style="top: -44px; right: -44px; transform: none; width: 220px; height: 220px;"></div>
   <div class="container" style="position: relative; z-index: 1;">
+    <nav aria-label="Breadcrumb" style="color:#fff;margin-bottom:16px"><a href="/" style="color:inherit">Home</a> / <a href="/tools" style="color:inherit">Tools</a> / Management Value Estimator</nav>
     <h1 class="h-1" style="color: #fff; margin-bottom: 32px; max-width: 980px;">
       WHAT IS PASSIVE MANAGEMENT <span class="italic" style="color: var(--gold);">costing you?</span>
     </h1>
     <hr class="gold-rule" style="margin-bottom: 28px;" />
     <p class="lede" style="max-width: 640px;">
-      The cheapest managing agent is rarely the cheapest outcome. See what active management could recover on your portfolio, against the fee to do it.
+      Compare illustrative management fee differences and possible recoveries for a commercial property. Actual results depend on your lease records, current management and agreed fees.
     </p>
   </div>
 </section>
@@ -237,7 +300,7 @@
           <span class="affix affix--pre">$</span>
           <input id="outgoings" type="text" inputmode="numeric" autocomplete="off" value="140,000" aria-describedby="out-hint" />
         </div>
-        <p class="hint" id="out-hint">Rates, land tax, insurance, common-area costs.</p>
+        <p class="hint" id="out-hint">Enter only outgoings recoverable under your leases and applicable law; use the same GST basis for all inputs.</p>
       </div>
       <div class="field-row">
         <div class="field" style="margin-bottom:0;">
@@ -248,7 +311,7 @@
           </div>
         </div>
         <div class="field" style="margin-bottom:0;">
-          <label for="ourfee">Represent fee</label>
+          <label for="ourfee">Alternative fee (illustrative)</label>
           <div class="input-shell">
             <input id="ourfee" type="text" inputmode="decimal" autocomplete="off" value="5.0" />
             <span class="affix affix--suf">%</span>
@@ -258,17 +321,17 @@
 
       <div style="margin-top:22px;">
         <div class="leak-head">Where's the leak?</div>
-        <p class="leak-sub">Tick what sounds familiar. Estimates are deliberately conservative.</p>
+        <p class="leak-sub">Select illustrative scenarios. The default 4.5% and 5% fee inputs are editable examples, not quoted fees. Recovery percentages are hypothetical, not measured or expected results.</p>
         <div class="toggle">
-          <div><div class="toggle__t">Outgoings under-recovered</div><div class="toggle__h">Costs that should be passed through but aren't</div></div>
+          <div><div class="toggle__t">Outgoings under-recovered</div><div class="toggle__h">Illustrative scenario: 8% of entered recoverable outgoings</div></div>
           <button class="switch" id="t-leaky" aria-pressed="true" aria-label="Outgoings under-recovered"><span></span></button>
         </div>
         <div class="toggle">
-          <div><div class="toggle__t">Arrears not actively chased</div><div class="toggle__h">Rent owed but sitting uncollected</div></div>
+          <div><div class="toggle__t">Arrears not actively chased</div><div class="toggle__h">Illustrative scenario: 1.5% of entered annual rent</div></div>
           <button class="switch" id="t-arrears" aria-pressed="false" aria-label="Arrears not actively chased"><span></span></button>
         </div>
         <div class="toggle">
-          <div><div class="toggle__t">Rent reviews missed or late</div><div class="toggle__h">Reviews not actioned on the due date</div></div>
+          <div><div class="toggle__t">Rent reviews missed or late</div><div class="toggle__h">Illustrative scenario: 2% of entered annual rent</div></div>
           <button class="switch" id="t-reviews" aria-pressed="true" aria-label="Rent reviews missed or late"><span></span></button>
         </div>
       </div>
@@ -277,7 +340,7 @@
     <!-- Result -->
     <div class="card result-card" id="result-card">
       <div class="result-head">
-        <p class="result-label">Estimated net benefit per year</p>
+        <p class="result-label">Illustrative annual net difference</p>
         <div class="result-number" id="r-net">$0</div>
         <p class="result-explain" id="r-explain"></p>
       </div>
@@ -289,6 +352,21 @@
       </div>
     </div>
 
+    <section class="card" aria-labelledby="worked-example">
+      <h2 class="lead-h" id="worked-example">How the estimate works</h2>
+      <p class="lead-p">Illustrative example in AUD: $500,000 annual rent, $140,000 recoverable outgoings, current fee 4.5%, alternative fee 5%. The default example selects outgoings and missed reviews only.</p>
+      <table style="width:100%;border-collapse:collapse;text-align:left">
+        <caption>Illustrative annual comparison, not a fee quote</caption>
+        <thead><tr><th scope="col">Calculation</th><th scope="col">Amount</th></tr></thead>
+        <tbody><tr><th scope="row">8% × $140,000 outgoings</th><td>$11,200</td></tr>
+        <tr><th scope="row">2% × $500,000 rent</th><td>$10,000</td></tr>
+        <tr><th scope="row">Arrears (not selected)</th><td>$0</td></tr>
+        <tr><th scope="row">Less fee difference (0.5% × $500,000)</th><td>$2,500</td></tr>
+        <tr><th scope="row">Illustrative net difference</th><td>$18,700</td></tr></tbody>
+      </table>
+      <p class="lead-p">Net difference = selected hypothetical recoveries − (alternative annual fee − current annual fee). Both fees are calculated on entered annual rent. Compare on the same GST and fee basis. Negative results indicate the assumed fee difference exceeds assumed recoveries.</p>
+      <p><a href="/commercial-property-management">Commercial property management</a> · <a href="/tools">All tools</a></p>
+    </section>
     <!-- Performance Review pathway -->
     <div class="card" id="lead-card">
       <h2 class="lead-h">Want this checked against your actual leases?</h2>
@@ -296,7 +374,7 @@
       <a href="/commercial-property-performance-review" class="lead-btn" data-cta="management-estimator-ppr">Request My Free Property Review</a>
     </div>
 
-    <p class="calc-disclaimer">Indicative only and not personal financial, investment, or taxation advice. Recovery estimates are conservative illustrations based on the inputs you select and will not match any specific portfolio. Actual recoverable value depends entirely on your leases, outgoings structure, and current management. Represent Commercial. Real Estate Agent Licence 4949809.</p>
+    <p class="calc-disclaimer">Indicative only and not personal financial, investment, or taxation advice. Recovery percentages are fixed hypothetical scenarios, not verified average recovery rates. Arrears may be one-off, unrecoverable or already included in other figures; the model does not adjust for overlap, taxes, other costs or timing. Actual recoverable value depends entirely on your leases, outgoings structure, and current management. Represent Commercial. Real Estate Agent Licence 4949809.</p>
 
   </div>
 </section>
@@ -408,15 +486,15 @@
     var netBenefit = grossRecovered - feeDelta;
     var positive = netBenefit > 0;
 
-    document.getElementById('r-net').textContent = money(Math.max(netBenefit, 0));
+    document.getElementById('r-net').textContent = money(netBenefit);
     document.getElementById('r-explain').textContent = positive
-      ? "That's the recoverable value active management could capture, after allowing for any difference in fee. It compounds every year it isn't."
-      : "On these inputs there's little to recover, which is exactly what good management should look like. Worth a second opinion to be sure.";
+      ? "The selected hypothetical recoveries exceed the fee difference. This is an illustration, not a forecast."
+      : "On these inputs the fee difference meets or exceeds the hypothetical recoveries. Review actual lease records before deciding.";
     document.getElementById('r-out').textContent = money(outgoingsRecovery);
     document.getElementById('r-arr').textContent = money(arrearsRecovery);
     document.getElementById('r-rev').textContent = money(reviewRecovery);
     document.getElementById('r-fee').textContent = (feeDelta >= 0 ? '+' : '') + money(feeDelta);
-    document.getElementById('r-fee-sub').textContent = feeDelta > 0 ? 'We cost a little more' : 'We cost the same or less';
+    document.getElementById('r-fee-sub').textContent = feeDelta > 0 ? 'Alternative fee is higher' : 'Alternative fee is the same or lower';
     document.getElementById('result-card').classList.toggle('is-neg', !positive);
 
     // stash for lead payload
@@ -448,7 +526,7 @@
 
   <script src="rc-attribution.v1.js"></script>
 <script src="rc-events.v3.js"></script>
-<script src="nav.v25.js" defer></script>
+<script src="nav.v26.js" defer></script>
 <script>
 /* Live thousand separators for decimal inputs (integer part only; decimals kept) */
 (function(){function rcCaret(el,f,keepCls){var p=el.selectionStart==null?el.value.length:el.selectionStart,b=el.value.slice(0,p).replace(keepCls,'').length,v=f(el.value);if(v===el.value)return;el.value=v;var i=0,c=0;while(i<v.length&&c<b){if(!keepCls.test(v[i]))c++;i++}try{el.setSelectionRange(i,i)}catch(e){}}
