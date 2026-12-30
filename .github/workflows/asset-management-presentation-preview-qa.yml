@@ -21,7 +21,7 @@ jobs:
           python3 - <<'PY'
           import pathlib, subprocess, re
           base = 'b4651808ae9f53cdd850992d64cb684b14f57792'
-          content = '07f269f125c5a9eef10c6858c43b7234b1fd85f3'
+          content = '3eeeff1edeb272d876a76a1ad6df7c58eac2450c'
           target = 'commercial-asset-management.html'
           qa = '.github/workflows/asset-management-presentation-preview-qa.yml'
           def git(*args): return subprocess.check_output(['git', *args], text=True)
@@ -49,7 +49,7 @@ jobs:
           import check_management_owner_preview as qa
           target = '/commercial-asset-management'
           reference = '/commercial-property-management'
-          preview = 'https://4c7f00ca.represent-commercial.pages.dev'
+          preview = 'https://77268bb6.represent-commercial.pages.dev'
           output = Path('/tmp/asset-management-presentation-qa')
           report = {'preview':preview,'baseline':qa.PRODUCTION,'checks':[],'errors':[]}
           browser = None
@@ -71,12 +71,12 @@ jobs:
                               const bounds=e=>{if(!e)return false;let r=rect(e);return r.width>0&&r.height>0&&r.left>=-1&&r.right<=width+1};
                               let visible=[...document.querySelectorAll('#asset-service-fit .service-fit-card,#asset-scope li,#asset-management-comparison .asset-comparison-card,#asset-report-example .asset-report-panel,#asset-appointment .service-fit-card,#asset-owner-side-experience .service-fit-card,#asset-representation .service-answer-scope')];
                               const report=qs('#asset-report-example'), table=qs('#asset-report-table'), fee=qs('#asset-appointment');
-                              return {sections:sections.every(e=>e&&bounds(e)&&e.scrollWidth<=e.clientWidth+1),allCardsWithin:visible.every(bounds),fit:document.querySelectorAll('#asset-service-fit .service-fit-card').length,scope:document.querySelectorAll('#asset-scope li').length,comparison:document.querySelectorAll('#asset-management-comparison .asset-comparison-card').length,reportTable:bounds(table)&&table.scrollWidth<=table.clientWidth+1,reportCells:[...table.querySelectorAll('th,td')].every(c=>c.scrollWidth<=c.clientWidth+1),reportRows:table.querySelectorAll('tbody tr').length,disclaimer:report.textContent.includes('Illustrative example only')&&report.textContent.includes('not actual client data'),fee:fee.textContent.includes('project-by-project basis')&&document.querySelectorAll('#asset-appointment .service-fit-card').length===3,projects:document.querySelectorAll('#asset-owner-side-experience .service-fit-card').length,images:[...document.querySelectorAll('#asset-owner-side-experience img')].every(i=>i.complete&&i.naturalWidth>0),policy:!!qs('a[href="/commercial-property-management#representation-and-conflicts"]'),review:document.querySelectorAll('main a[href="/commercial-property-performance-review"]').length,faq:document.querySelectorAll('main details').length,ownerCta:document.querySelectorAll('main a[href="/contact?service=management#form-card"]').length,bookingCta:document.querySelectorAll('main a[href="/book-a-call"]').length,writes:window.__qaBlockedWrites};
+                              return {sections:sections.every(e=>e&&bounds(e)&&e.scrollWidth<=e.clientWidth+1),allCardsWithin:visible.every(bounds),fit:document.querySelectorAll('#asset-service-fit .service-fit-card').length,scope:document.querySelectorAll('#asset-scope li').length,comparison:document.querySelectorAll('#asset-management-comparison .asset-comparison-card').length,reportTable:bounds(table)&&table.scrollWidth<=table.clientWidth+1,reportCells:[...table.querySelectorAll('th,td')].every(c=>c.scrollWidth<=c.clientWidth+1),reportCellIssues:[...table.querySelectorAll('th,td')].filter(c=>c.scrollWidth>c.clientWidth+1).map(c=>({text:c.textContent,client:c.clientWidth,scroll:c.scrollWidth})),reportRows:table.querySelectorAll('tbody tr').length,disclaimer:report.textContent.includes('Illustrative example only')&&report.textContent.includes('not actual client data'),fee:fee.textContent.includes('project-by-project basis')&&document.querySelectorAll('#asset-appointment .service-fit-card').length===3,projects:document.querySelectorAll('#asset-owner-side-experience .service-fit-card').length,images:[...document.querySelectorAll('#asset-owner-side-experience img')].every(i=>i.complete&&i.naturalWidth>0),policy:!!qs('a[href="/commercial-property-management#representation-and-conflicts"]'),review:document.querySelectorAll('main a[href="/commercial-property-performance-review"]').length,faq:document.querySelectorAll('main details').length,ownerCta:document.querySelectorAll('main a[href="/contact?service=management#form-card"]').length,bookingCta:document.querySelectorAll('main a[href="/book-a-call"]').length,writes:window.__qaBlockedWrites};
                               """)
                               result['asset']=checks
                               if not (checks['sections'] and checks['allCardsWithin'] and checks['fit']==3 and checks['scope']==4 and checks['comparison']==2 and checks['reportTable'] and checks['reportCells'] and checks['reportRows']==4 and checks['disclaimer'] and checks['fee'] and checks['projects']==3 and checks['images'] and checks['policy'] and checks['review']==2 and checks['faq']==5 and checks['ownerCta']==2 and checks['bookingCta']==2 and not checks['writes']):
                                   result['errors'].append('asset management layout or protected content')
-                              if width in (375,390,1440):
+                              if width in (320,375,390,1440):
                                   for id in ('asset-service-fit','asset-management-comparison','asset-report-example','asset-appointment','asset-owner-side-experience','asset-representation'):
                                       browser.js("window.scrollTo({top:document.getElementById(arguments[0]).getBoundingClientRect().top+window.scrollY-80,behavior:'instant'})",id)
                                       qa.settled(browser)
@@ -100,7 +100,7 @@ jobs:
         if: always()
         run: |
           mkdir -p /tmp/asset-management-presentation-qa
-          python3 scripts/check-publication.py --host https://4c7f00ca.represent-commercial.pages.dev --json /tmp/asset-management-presentation-qa/publication.json
+          python3 scripts/check-publication.py --host https://77268bb6.represent-commercial.pages.dev --json /tmp/asset-management-presentation-qa/publication.json
       - name: Save preview screenshots and audit
         if: always()
         uses: actions/upload-artifact@v4
