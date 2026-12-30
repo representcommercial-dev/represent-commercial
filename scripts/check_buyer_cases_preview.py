@@ -6,6 +6,7 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import runpy
 import subprocess
 import sys
 import time
@@ -18,6 +19,7 @@ import check_management_owner_preview as qa
 import check_management_v3_preview as management
 
 ROOT = Path(__file__).resolve().parents[1]
+CLOUDFLARE_HTML = runpy.run_path(str(ROOT/'scripts/check-publication.py'))['cloudflare_html']
 BASELINE = '2b8cae3058c229fd813be9d95f86da3048c635cf'
 BUYER = '/buyers-agency-owner-occupiers'
 PM = '/commercial-property-management'
@@ -105,7 +107,7 @@ def ready(host, production):
                     assert r.status == 200
                     assert ('noindex' in r.headers.get('X-Robots-Tag', '').lower()) != production
                 local = (ROOT/(path[1:]+'.html')).read_text()
-                assert management.main_html(text) == management.main_html(local)
+                assert management.main_html(CLOUDFLARE_HTML(text)) == management.main_html(local)
                 assert management.structured(text) == management.structured(local)
             return {'served_main_and_schema_match_checkout': True, 'production': production}
         except Exception:
