@@ -146,28 +146,28 @@ new PerformanceObserver(l=>{for(const e of l.getEntries())window.rcLabMetrics.lo
  // Native keyboard/menu/FAQ controls and guide -> service -> booking, without submitting.
  await nav('/how-to-negotiate-a-warehouse-lease-in-brisbane');
  const service=await evaluate(`(()=>{const a=document.querySelector('main a[href="/tenant-representation"]');a.focus();return {href:a.getAttribute('href'),focused:document.activeElement===a};})()`);
- await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});await delay(400);
+ await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Enter',code:'Enter',windowsVirtualKeyCode:13,text:'\r',unmodifiedText:'\r'});await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});await delay(400);
  if(await evaluate('location.pathname')!=='/tenant-representation')throw Error('Guide -> tenant service did not navigate');
  await evaluate(`document.querySelector('main a[href="/book-a-call"]').focus()`);
- await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});await delay(400);
+ await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Enter',code:'Enter',windowsVirtualKeyCode:13,text:'\r',unmodifiedText:'\r'});await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});await delay(400);
  if(await evaluate('location.pathname')!=='/book-a-call')throw Error('Service -> booking did not navigate');
  report.interactions.push({guideToServiceToBooking:true,keyboard:true,service});
  mockCalendar=true;await nav('/book-a-call');
  await evaluate(`document.querySelector('#discovery-load').focus()`);
- await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});await delay(600);
+ await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Enter',code:'Enter',windowsVirtualKeyCode:13,text:'\r',unmodifiedText:'\r'});await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});await delay(600);
  const booking=await evaluate(`({iframe:document.querySelector('#discovery-calendar iframe')?.getAttribute('src'),status:document.querySelector('#discovery-status').textContent,focus:document.activeElement.id,gtagEvents:(window.dataLayer||[]).filter(e=>e[0]==='event').map(e=>e[1])})`);
  if(!booking.iframe||booking.gtagEvents.some(e=>/booked|Lead/.test(e)))throw Error('Booking fixture failed '+JSON.stringify(booking));
  report.interactions.push({mockedCalendar:booking,liveCalendarRequested:false});
  await nav('/commercial-lease-negotiation-brisbane');
  await evaluate("document.querySelector('.nav-toggle').focus()");
- await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});
+ await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Enter',code:'Enter',windowsVirtualKeyCode:13,text:'\r',unmodifiedText:'\r'});await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});
  const menuOpened=await evaluate("document.querySelector('.nav-toggle').getAttribute('aria-expanded')==='true'");
  await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});
  const menuClosed=await evaluate("document.querySelector('.nav-toggle').getAttribute('aria-expanded')==='false' && document.activeElement.classList.contains('nav-toggle')");
  if(!menuOpened||!menuClosed)throw Error('Keyboard mobile menu failed');
  report.interactions.push({mobileMenuKeyboard:true});
  const summary=await evaluate(`(()=>{const s=document.querySelector('main details summary');s.focus();return s.parentElement.open;})()`);
- await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});
+ await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Enter',code:'Enter',windowsVirtualKeyCode:13,text:'\r',unmodifiedText:'\r'});await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});
  report.interactions.push({nativeDisclosureKeyboard:await evaluate('document.activeElement.parentElement.open')!==summary});
  report.chrome=await send('Browser.getVersion');
  report.writes=writes;report.missing=[...new Set(missing)];report.blockedOrigins=[...new Set(blocked)];
@@ -176,6 +176,9 @@ new PerformanceObserver(l=>{for(const e of l.getEntries())window.rcLabMetrics.lo
  if(writes.length)throw Error('Unexpected write request blocked');
  if(report.handlerError)throw Error('Browser harness failure '+report.handlerError);
  if(report.interactions.some(r=>r.nativeDisclosureKeyboard===false))throw Error('Keyboard disclosure failed');
+} catch(error){
+ report.error=String(error);report.writes=writes;report.missing=[...new Set(missing)];
+ fs.writeFileSync(path.join(destination,'report.json'),JSON.stringify(report,null,2));throw error;
 } finally{
  ws?.close();for(const p of pending.values())clearTimeout(p.timer);pending.clear();chrome.kill('SIGTERM');server.closeAllConnections();await new Promise(resolve=>server.close(resolve));
 }
