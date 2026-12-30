@@ -11,8 +11,6 @@ jobs:
     if: github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'qa/google-sdk-isolation'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
-    env:
-      SDK_QA_OUTPUT: ${{ runner.temp }}/google-sdk-isolation-results
     steps:
       - uses: actions/checkout@v4
         with:
@@ -22,6 +20,8 @@ jobs:
         with:
           node-version: '24'
       - name: Verify the default-deny policy and transport overrides without a browser
+        env:
+          SDK_QA_OUTPUT: ${{ runner.temp }}/google-sdk-isolation-results
         run: node scripts/qa/google-sdk-isolation/check-boundary.mjs
       - name: Install test tooling into runner temporary storage only
         run: npm install --prefix "$RUNNER_TEMP/sdk-isolation-tools" --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright-core@1.66.1
