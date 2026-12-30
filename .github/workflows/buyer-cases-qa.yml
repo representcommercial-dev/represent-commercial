@@ -37,8 +37,8 @@ jobs:
             python3 -c "import sys; sys.path.insert(0, 'scripts'); import check_buyer_cases_preview as qa; qa.ready('https://represent.au', True)"
             python3 scripts/check-publication.py --host https://represent.au --json /tmp/buyer-cases-qa/publication.json
           else
-            python3 -c "import sys; sys.path.insert(0, 'scripts'); import check_buyer_cases_preview as qa; qa.ready('https://fix-case-study-project-labels.represent-commercial.pages.dev', False)"
-            python3 scripts/check-publication.py --host https://fix-case-study-project-labels.represent-commercial.pages.dev --json /tmp/buyer-cases-qa/publication.json
+            python3 -c "import sys; sys.path.insert(0, 'scripts'); import check_buyer_cases_preview as qa; qa.ready('https://fix-case-study-project-label.represent-commercial.pages.dev', False)"
+            python3 scripts/check-publication.py --host https://fix-case-study-project-label.represent-commercial.pages.dev --json /tmp/buyer-cases-qa/publication.json
           fi
       - name: Save reports and screenshots
         if: always()
