@@ -111,7 +111,12 @@ def verify_source():
     result['graph'] = verify_graph(current)
     for identifier in ('example-owner-report', 'management-owner-side-experience'):
         pattern = r'<section\b[^>]*id="'+identifier+r'"[\s\S]*?</section>'
-        assert re.search(pattern, old).group() == re.search(pattern, current).group(), identifier+' altered'
+        expected = re.search(pattern, old).group()
+        if identifier == 'example-owner-report':
+            # Nick's colour review authorises only this wrapper surface change.
+            expected = expected.replace('class="section section--light service-surface--white"',
+                                        'class="section section--light service-surface--tint"', 1)
+        assert expected == re.search(pattern, current).group(), identifier+' content or unapproved markup altered'
     old_core = [x for x in structured(old) if '@graph' in x]
     new_core = [x for x in structured(current) if '@graph' in x]
     assert old_core == new_core, 'existing organisation/person/website graph changed'
@@ -195,6 +200,10 @@ def main():
                             if not baseline and width in (375, 1440):
                                 focus_shots(browser, args.output, path, width)
                             if not baseline and path == '/commercial-property-management':
+                                surfaces = browser.js("return Array.from(document.querySelectorAll('main > section.service-surface--white, main > section.service-surface--tint')).map(s=>({id:s.id||s.dataset.screenLabel,colour:getComputedStyle(s).backgroundColor}))")
+                                assert len(surfaces) == 8, 'management light-section inventory changed'
+                                assert all(a['colour'] != b['colour'] for a, b in zip(surfaces, surfaces[1:])), 'adjacent management sections lack colour separation'
+                                report['pages'][-1]['section_surfaces'] = surfaces
                                 report['evidence'].append(evidence.check_evidence(browser, width, args.output))
                         except Exception as exc:
                             report['errors'].append({'path': path, 'width': width, 'baseline': baseline, 'error': str(exc)})
