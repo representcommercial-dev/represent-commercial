@@ -1,0 +1,83 @@
+name: Commercial property report responsive QA
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  responsive:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'guide/commercial-property-management-report'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Test guarded hosted preview at mobile, tablet and desktop widths
+        run: |
+          mkdir -p /tmp/pm-report-qa
+          PYTHONPATH=scripts python3 - <<'PY'
+          import json
+          from pathlib import Path
+          import check_management_owner_preview as qa
+          preview='https://d0985f0b.represent-commercial.pages.dev'
+          path='/commercial-property-management-report'
+          output=Path('/tmp/pm-report-qa')
+          report=[]
+          browser=qa.HostedBrowser()
+          try:
+              browser.cdp('Network.setBlockedURLs',{'urls':qa.BLOCKED})
+              browser.cdp('Page.addScriptToEvaluateOnNewDocument',{'source':qa.GUARD})
+              for origin, target, widths, base in ((qa.PRODUCTION,'/what-does-a-commercial-property-manager-do',(375,1440),True),(qa.PRODUCTION,'/how-do-i-find-commercial-premises-for-my-business-in-brisbane',(375,1440),True),(qa.PRODUCTION,'/renew-or-relocate-commercial-premises-brisbane',(375,1440),True),(preview,path,(320,375,390,768,1440),False),(preview,'/what-does-a-commercial-property-manager-do',(375,1440),False),(preview,'/commercial-property-management',(375,1440),False)):
+                  for width in widths:
+                      page=qa.check_page(browser,origin,target,width,output,base)
+                      if target==path:
+                          info=browser.js("""
+                          const q=s=>document.querySelector(s), w=document.documentElement.clientWidth, r=e=>e.getBoundingClientRect();
+                          const within=e=>{const b=r(e);return b.left>=-1&&b.right<=w+1&&b.width>0&&b.height>0};
+                          const main=q('main'), wraps=[...main.querySelectorAll('.tr-table-wrap')], tables=wraps.map(w=>w.querySelector('table'));
+                          const close=q('#guide-enquiry');
+                          return {heading:main.querySelectorAll('h1').length, pageWidth:document.documentElement.scrollWidth, rows:tables.map(t=>t.querySelectorAll('tbody tr').length), emphasis:main.querySelector('h1 .italic').innerText.trim(), tableWithin:wraps.every(within), tableAccessible:wraps.every((wrap,i)=>wrap.scrollWidth<=wrap.clientWidth+1&&tables[i].scrollWidth<=wrap.clientWidth+1&&[...tables[i].querySelectorAll('td,th')].every(e=>e.scrollWidth<=e.clientWidth+1)), ctas:[...close.querySelectorAll('a.btn')].every(within), noForms:!main.querySelector('form'), formLink:!!close.querySelector('a[href="/commercial-property-performance-review#pr-form"]'), booking:!!close.querySelector('a[href="/book-a-call"][data-discovery-call="guide"]'), faq:main.querySelectorAll('details').length, writes:window.__qaBlockedWrites};
+                          """)
+                          page['selection']=info
+                          assert info['heading']==1 and info['emphasis']=='property management report' and info['pageWidth']<=width+1 and info['rows']==[4,7] and info['tableWithin'] and info['tableAccessible'] and info['ctas'] and info['noForms'] and info['formLink'] and info['booking'] and info['faq']==5 and not info['writes'],info
+                          for section in ('report-components','worked-statement','guide-enquiry'):
+                              browser.js("window.scrollTo({top:document.getElementById(arguments[0]).getBoundingClientRect().top+window.scrollY-80,behavior:'instant'})",section)
+                              qa.settled(browser)
+                              qa.shot(browser,output,section+'-'+str(width))
+                      if target!=path and not base:
+                          assert browser.js("return !!document.querySelector('main a[href=\"/commercial-property-management-report\"]')")
+                      report.append({'path':target,'width':width,'errors':page['errors'],'selection':page.get('selection')})
+                      print(json.dumps(report[-1]),flush=True)
+              for width in (375,1440):
+                  browser.viewport(width,844 if width==375 else 900)
+                  browser.navigate(preview+'/guides')
+                  qa.settled(browser)
+                  info=browser.js("""
+                  const visible=()=>[...document.querySelectorAll('#guide-results>.kc-card:not([hidden])')];
+                  const all=visible().length;
+                  const filter=document.querySelector('[data-guide-filter="property-ownership"]');
+                  filter.click();
+                  const owners=visible().length, pressed=filter.getAttribute('aria-pressed');
+                  const input=document.getElementById('guide-search');
+                  input.value='How to read a commercial property management report';input.dispatchEvent(new Event('input',{bubbles:true}));
+                  const search=visible().map(a=>a.getAttribute('href'));
+                  document.getElementById('guide-reset').click();
+                  return {all,owners,pressed,search,reset:visible().length,width:document.documentElement.scrollWidth,writes:window.__qaBlockedWrites};
+                  """)
+                  assert info['all']==54 and info['owners']==13 and info['pressed']=='true' and info['search']==[path] and info['reset']==54 and info['width']<=width+1 and not info['writes'],info
+                  report.append({'path':'/guides','width':width,'errors':[],'directory':info})
+                  print(json.dumps(report[-1]),flush=True)
+          finally:
+              browser.close()
+              (output/'report.json').write_text(json.dumps(report,indent=2))
+          assert len(report)==17 and not any(x['errors'] for x in report), report
+          print('PASS: 17 responsive reference/guide/service/directory checks; no submissions, writes or bookings.',flush=True)
+          PY
+      - name: Save responsive evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pm-report-responsive-qa
+          path: /tmp/pm-report-qa
+          retention-days: 7
