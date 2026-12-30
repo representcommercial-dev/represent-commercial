@@ -1,0 +1,106 @@
+name: Property management conflict policy preview QA
+
+on:
+  pull_request:
+permissions:
+  contents: read
+
+jobs:
+  conflict-preview:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'seo/property-management-conflict-policy'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Validate narrowly scoped source and immutable content preview
+        run: |
+          python3 - <<'PY'
+          import pathlib, subprocess, re, json
+          base = 'e733ec9903157a92c8fd062e9b647672735732ed'
+          content = 'c51599e989ab91dfbc24fd7c6509e492136156ea'
+          target = 'commercial-property-management.html'
+          qa = '.github/workflows/management-conflict-policy-preview-qa.yml'
+          def git(*args):
+              return subprocess.check_output(['git', *args], text=True)
+          assert set(git('diff','--name-only',base,'HEAD').splitlines()) == {target,qa}
+          assert git('diff','--name-only',content,'HEAD').splitlines() == [qa]
+          old = git('show',base+':'+target)
+          new = pathlib.Path(target).read_text()
+          for pattern in [r'<head\b[\s\S]*?</head>',r'<script\b[\s\S]*?</script>',r'<header\b[\s\S]*?</header>',r'<footer\b[\s\S]*?</footer>',r'<form\b[\s\S]*?</form>',r'<details\b[\s\S]*?</details>']:
+              assert re.findall(pattern,old) == re.findall(pattern,new), pattern
+          assert new.count('id="representation-and-conflicts"') == 1
+          assert new.count('href="#representation-and-conflicts"') == 1
+          subprocess.check_call(['git','diff','--check',base,'HEAD'])
+          print('PASS: only the approved HTML and validation-only workflow differ; head, schema, scripts, forms, FAQ, header/footer and all other website files unchanged.')
+          PY
+      - name: Guarded responsive hosted policy and anchor checks
+        run: |
+          mkdir -p /tmp/conflict-policy-qa
+          PYTHONPATH=scripts python3 - <<'PY'
+          import json
+          from pathlib import Path
+          import check_management_owner_preview as qa
+          target = '/commercial-property-management'
+          preview = 'https://9f287b31.represent-commercial.pages.dev'
+          output = Path('/tmp/conflict-policy-qa')
+          report = {'preview':preview,'baseline':qa.PRODUCTION,'checks':[],'errors':[]}
+          browser = None
+          try:
+              browser = qa.HostedBrowser()
+              browser.cdp('Network.setBlockedURLs',{'urls':qa.BLOCKED})
+              browser.cdp('Page.addScriptToEvaluateOnNewDocument',{'source':qa.GUARD})
+              for origin,widths,is_base in ((qa.PRODUCTION,(375,1440),True),(preview,qa.WIDTHS,False)):
+                  for width in widths:
+                      try:
+                          page = qa.check_page(browser,origin,target,width,output,is_base)
+                          result = {'origin':origin,'width':width,'errors':page['errors'],'canonical':page['details']['canonical']}
+                          if result['canonical'] != 'https://represent.au'+target:
+                              result['errors'].append('canonical mismatch')
+                          if not is_base:
+                              browser.js("document.querySelector('a[href=\"#representation-and-conflicts\"]').scrollIntoView({block:'center',behavior:'instant'})")
+                              browser.key(browser.element('a[href="#representation-and-conflicts"]'),qa.ENTER)
+                              qa.settled(browser)
+                              policy = browser.js("""
+                              const s=document.getElementById('representation-and-conflicts'), h=s.querySelector('h2'), p=[...s.querySelectorAll('.pr-p')], width=document.documentElement.clientWidth, r=e=>e.getBoundingClientRect();
+                              return {count:document.querySelectorAll('#representation-and-conflicts').length,paras:p.length,heading:h.textContent.trim(),hash:location.hash,
+                              titleTop:r(h).top,headerBottom:r(document.querySelector('header')).bottom,
+                              within:[h,...p,s.querySelector('a')].every(e=>{const a=r(e);return a.width>0&&a.height>0&&a.left>=-1&&a.right<=width+1}),
+                              noOverlap:p.every((e,i)=>i===0||r(e).top>=r(p[i-1]).bottom-1),
+                              layout:getComputedStyle(s.querySelector('.service-answer-layout')).gridTemplateColumns,
+                              noPolicyOverflow:s.scrollWidth<=s.clientWidth+1,writes:window.__qaBlockedWrites};
+                              """)
+                              result['policy']=policy
+                              if not (policy['count']==1 and policy['paras']==4 and policy['heading']=='Representation and conflicts of interest' and policy['hash']=='#representation-and-conflicts' and policy['titleTop']>=policy['headerBottom']-1 and policy['within'] and policy['noOverlap'] and policy['noPolicyOverflow'] and not policy['writes']):
+                                  result['errors'].append('policy or keyboard anchor layout failed')
+                              if width in (375,390,1440):
+                                  qa.shot(browser,output,'policy-anchor-'+str(width))
+                          report['checks'].append(result)
+                          print(json.dumps(result),flush=True)
+                      except Exception as exc:
+                          report['errors'].append({'origin':origin,'width':width,'error':str(exc)})
+          finally:
+              if browser:
+                  browser.close()
+              report['failures']=len(report['errors'])+sum(bool(r['errors']) for r in report['checks'])
+              (output/'report.json').write_text(json.dumps(report,indent=2))
+              print('SUMMARY',json.dumps({'checks':len(report['checks']),'failures':report['failures'],'errors':report['errors']}),flush=True)
+          if report['failures'] or len(report['checks'])!=9:
+              raise SystemExit(1)
+          PY
+      - name: Read-only hosted publication inventory
+        if: always()
+        run: |
+          mkdir -p /tmp/conflict-policy-qa
+          python3 scripts/check-publication.py --host https://9f287b31.represent-commercial.pages.dev --json /tmp/conflict-policy-qa/publication.json
+      - name: Save preview screenshots and audit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: conflict-policy-qa-${{ github.event.pull_request.head.sha }}
+          path: /tmp/conflict-policy-qa
+          retention-days: 14
+          if-no-files-found: error
