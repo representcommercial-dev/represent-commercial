@@ -454,6 +454,16 @@
 #guide-enquiry .ge-card .guide-booking-option{margin-top:20px}
 #guide-enquiry .ge-card .guide-booking-option__note{margin-top:10px}
 @media print{.tenant-selection-guide .ar-toc,.tenant-selection-guide .guide-enquiry,.tenant-selection-guide .guide-enquiry-invite{display:none!important}}
+/* Property management guide conversion placements: scoped to the approved owner-guide template. */
+.guide-owner-hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin:0 0 24px}
+.guide-owner-hero-cta .btn{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:54px;max-width:100%;white-space:normal;text-align:center}
+.guide-owner-hero-cta p{font:400 15px/1.5 var(--f-body);color:rgba(255,255,255,.84);max-width:32ch;margin:0}
+.guide-owner-hero-cta .btn:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.guide-owner-review-invite h3{margin:0 0 12px}
+.guide-owner-review-invite .btn{margin-top:20px;padding:16px 26px;min-height:54px;max-width:100%;box-sizing:border-box;white-space:normal;text-align:center;text-decoration:none}
+.guide-owner-review-invite .btn:focus-visible{outline:3px solid #004225;outline-offset:4px}
+@media(max-width:480px){.guide-owner-hero-cta{gap:12px;align-items:flex-start;flex-direction:column}.guide-owner-hero-cta .btn,.guide-owner-review-invite .btn{width:100%}}
+@media print{.guide-owner-hero-cta{display:none!important}}
 </style>
 
 <style id="rc-enquiry-privacy-notice">
@@ -493,6 +503,7 @@
 <nav class="rn-crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true"> / </span><a href="/guides">Guides</a><span aria-hidden="true"> / </span><span aria-current="page">Commercial rent arrears</span></nav>
 <div class="svc-h1">Commercial property management guide</div><h1 class="brandline h-1" style="max-width:1040px">Commercial rent <span class="italic" style="color:var(--gold)">arrears in Queensland</span></h1><hr class="gold-rule" style="margin-bottom:28px" />
 <p class="ar-stand">A practical guide for Brisbane commercial property owners to verify overdue rent, reconcile the ledger, follow up missed payments and escalate unresolved issues.</p>
+<div class="guide-owner-hero-cta" data-screen-label="Guide hero booking"><a href="/book-a-call" class="btn btn--lg btn--gold" data-discovery-call="guide">Book a Discovery Call</a><p>Complimentary 20-minute phone call. Nick will call you at your selected time.</p></div>
 <div class="ar-by"><picture><source srcset="nick-otoole-headshot.webp" type="image/webp" /><img src="nick-otoole-headshot.jpg" alt="" width="44" height="44" /></picture><span><b><a href="/about" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Nick O’Toole</a></b>Founder &amp; Director, Represent Commercial</span></div>
 </div></section>
 <section class="section section--light" data-screen-label="Direct answer"><div class="container"><div class="dq-answer"><div><span class="dq-tag">Direct answer</span><h2>What should an owner do when commercial rent is overdue?</h2></div><div><p>Check the signed lease, rent due date, invoices, credits and cleared receipts before treating an amount as arrears. Separate overdue rent from disputed charges or payments that have not been allocated.</p><p>Contact the tenant promptly once the balance is verified, document the response and report the next action to the owner. Where a payment arrangement is proposed, confirm the owner’s authority and obtain appropriate advice before agreeing.</p><p>Formal notices, security enforcement and lease termination require careful consideration of the specific lease and Queensland law. Seek legal advice before enforcement rather than assuming that a particular number of overdue days gives an automatic right to act.</p></div></div></div></section>
@@ -524,6 +535,7 @@
 <p>Once the amount and due date are confirmed, contact the tenant within the agreed management process. Give them an accurate account of the balance and ask them to confirm any missing payment, dispute or difficulty. Record the contact, response, supporting documents, next agreed action and the date for follow-up.</p>
 <p>A late payment may be a short-term administrative error, but repeated missed payments, a broken commitment or a material business difficulty may require a different commercial response. Report those changes to the owner promptly rather than waiting until the next routine statement.</p>
 <p>Lease obligations apply to both parties. If the tenant raises a maintenance, rent review or other lease issue, investigate it rather than treating it as irrelevant. The <a href="https://www.qsbc.qld.gov.au/small-business-help/dispute-insights-case-examples/struggling-to-pay-rent-on-your-commercial-lease">Queensland Small Business Commissioner's guidance for tenants struggling with rent</a> explains the importance of communicating early and obtaining advice.</p></section>
+<aside class="guide-enquiry-invite guide-owner-review-invite" data-screen-label="Mid-guide property review" aria-label="Property performance review"><h3>Are overdue balances becoming a recurring issue?</h3><p>If rent balances are difficult to explain or follow-up is inconsistent, review the management arrangements and identify what needs attention.</p><a href="/commercial-property-performance-review" class="btn btn--gold" data-cta="commercial-rent-arrears-queensland:middle">Request a Property Performance Review</a></aside>
 <section class="ar-sec" id="payment-arrangement"><h2>5. Assess a payment arrangement separately</h2>
 <p>A tenant may ask to catch up over time, defer a payment or negotiate another arrangement. The owner needs to understand what is being proposed, how current rent will be paid, the timing of catch-up payments and what happens if the proposal is not maintained. The manager should not agree to changes outside their authority.</p>
 <p>Using the fictional $3,300 balance above, a proposal to pay an additional $1,100 in each of the next three months would clear that balance if the tenant also paid the regular $6,600 rent in full and on time, with no other arrears or adjustments. The total proposed monthly rent-related payment would be $7,700 during that period. This is arithmetic, not a recommendation that the owner accept the proposal.</p>

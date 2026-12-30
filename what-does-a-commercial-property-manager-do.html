@@ -455,6 +455,16 @@
 #guide-enquiry .ge-card .guide-booking-option{margin-top:20px}
 #guide-enquiry .ge-card .guide-booking-option__note{margin-top:10px}
 @media print{.tenant-selection-guide .ar-toc,.tenant-selection-guide .guide-enquiry,.tenant-selection-guide .guide-enquiry-invite{display:none!important}}
+/* Property management guide conversion placements: scoped to the approved owner-guide template. */
+.guide-owner-hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin:0 0 24px}
+.guide-owner-hero-cta .btn{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:54px;max-width:100%;white-space:normal;text-align:center}
+.guide-owner-hero-cta p{font:400 15px/1.5 var(--f-body);color:rgba(255,255,255,.84);max-width:32ch;margin:0}
+.guide-owner-hero-cta .btn:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.guide-owner-review-invite h3{margin:0 0 12px}
+.guide-owner-review-invite .btn{margin-top:20px;padding:16px 26px;min-height:54px;max-width:100%;box-sizing:border-box;white-space:normal;text-align:center;text-decoration:none}
+.guide-owner-review-invite .btn:focus-visible{outline:3px solid #004225;outline-offset:4px}
+@media(max-width:480px){.guide-owner-hero-cta{gap:12px;align-items:flex-start;flex-direction:column}.guide-owner-hero-cta .btn,.guide-owner-review-invite .btn{width:100%}}
+@media print{.guide-owner-hero-cta{display:none!important}}
 </style>
 
 <style id="rc-enquiry-privacy-notice">
@@ -494,6 +504,7 @@
 <nav class="rn-crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true"> / </span><a href="/guides">Guides</a><span aria-hidden="true"> / </span><span aria-current="page">Commercial property manager responsibilities</span></nav>
 <div class="svc-h1">Commercial property management guide</div><h1 class="brandline h-1" style="max-width:1040px">What does a commercial <span class="italic" style="color:var(--gold)">property manager do?</span></h1><hr class="gold-rule" style="margin-bottom:28px" />
 <p class="ar-stand">A practical guide for Brisbane commercial property owners to what should happen between rent collection, lease events, outgoings reconciliation and your next ownership decision.</p>
+<div class="guide-owner-hero-cta" data-screen-label="Guide hero booking"><a href="/book-a-call" class="btn btn--lg btn--gold" data-discovery-call="guide">Book a Discovery Call</a><p>Complimentary 20-minute phone call. Nick will call you at your selected time.</p></div>
 <div class="ar-by"><picture><source srcset="nick-otoole-headshot.webp" type="image/webp" /><img src="nick-otoole-headshot.jpg" alt="" width="44" height="44" /></picture><span><b><a href="/about" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Nick O’Toole</a></b>Founder &amp; Director, Represent Commercial</span></div>
 </div></section>
 <section class="section section--light" data-screen-label="Direct answer"><div class="container"><div class="dq-answer"><div><span class="dq-tag">Direct answer</span><h2>What does a commercial property manager do?</h2></div><div><p>A commercial property manager administers the owner’s property and leases within the agreed appointment. Typical responsibilities include collecting rent, monitoring arrears, maintaining lease records, administering recoverable outgoings, coordinating maintenance and reporting to the owner.</p><p>A good management process also identifies upcoming lease events, unresolved issues and decisions before they become urgent.</p><p>The manager coordinates the day-to-day work. The owner retains decisions outside the manager’s authority, while leasing campaigns and strategic asset management may be separately appointed.</p></div></div></div></section>
@@ -512,7 +523,7 @@
 <p>At the end of a reporting period, the manager should be able to explain what was expected, what occurred and what still needs action. A financial statement alone does not tell the owner whether a lease event is at risk or a repair is awaiting approval.</p>
 <p>Useful monthly outputs may include:</p>
 <ul class="ar-ul"><li>Rent and other receipts against the tenancy records, including arrears and their follow-up status.</li><li>Property expenditure, approvals and material variations from the outgoings budget.</li><li>Open maintenance requests and contractor progress.</li><li>Upcoming lease dates and any outstanding tenant or landlord obligations.</li><li>A short list of decisions required from the owner, with the next action and responsible person.</li></ul>
-<p>See our <a href="/commercial-property-management#example-owner-report">illustrative owner report</a> for an example of the information that can be included. The reporting content and timing should reflect the agreed management scope.</p></section>
+<p>See our <a href="/commercial-property-management#example-owner-report">illustrative owner report</a> for an example of the information that can be included. The reporting content and timing should reflect the agreed management scope. Learn how to <a href="/commercial-property-management-report">read a commercial property management report</a> and reconcile owner payments.</p></section>
 <section class="ar-sec" id="outgoings-and-budget"><h2>4. Budget and reconcile property outgoings</h2>
 <p>Outgoings are property operating expenses such as council rates, building insurance, common-area cleaning and other relevant costs. Not every owner expense can be recovered from a tenant. The lease and applicable requirements determine what can be charged and how it is allocated.</p>
 <p>The manager can prepare an operating budget, administer the relevant recovery method, keep track of invoices and compare actual expenditure with the budget. Where the lease provides for a reconciliation, they can calculate and explain the resulting adjustments and arrange any specialist accounting or audit work required.</p>
@@ -522,6 +533,7 @@
 <p>A commercial property manager should keep the lease register current and work ahead of important dates. This includes scheduled rent reviews, option notice windows, lease expiries, security renewal dates and any other commitments under the lease.</p>
 <p>For each upcoming event, the manager checks the relevant documents, identifies what needs to happen, alerts the owner and coordinates the agreed next steps. A rent review may require market evidence; an approaching expiry may require a decision on renewal, a leasing campaign or works. Our <a href="/commercial-lease-expiry-management-queensland">commercial lease expiry and options guide</a> explains the owner-side process. Legal interpretation, notices and documents should be referred to the solicitor where appropriate. Our <a href="/commercial-rent-reviews-queensland">commercial rent reviews guide</a> explains how owners can prepare and track reviews.</p>
 <p>If a new tenant is needed, a separately appointed <a href="/commercial-property-leasing">commercial leasing agent</a> can market the vacancy, qualify prospective tenants and negotiate the proposed terms. Management and leasing responsibilities should be clear before the work begins.</p></section>
+<aside class="guide-enquiry-invite guide-owner-review-invite" data-screen-label="Mid-guide property review" aria-label="Property performance review"><h3>Is your management arrangement covering the essentials?</h3><p>If you are unsure whether rent, outgoings, reporting and critical dates are being managed together, start with a review of your property’s current position.</p><a href="/commercial-property-performance-review" class="btn btn--gold" data-cta="what-does-a-commercial-property-manager-do:middle">Request a Property Performance Review</a></aside>
 <section class="ar-sec" id="management-calendar"><h2>6. What should happen over the management year?</h2>
 <p>The following is an illustrative management calendar, not a prescribed timetable. Agree the actual frequency, responsibilities and deliverables for your property.</p>
 <div class="tr-table-wrap" tabindex="0" role="region" aria-label="Illustrative commercial property management calendar"><table class="ar-cmp"><caption>Typical activities and information the owner receives</caption><thead><tr><th scope="col">Timing</th><th scope="col">Management activity and deliverable</th></tr></thead><tbody>

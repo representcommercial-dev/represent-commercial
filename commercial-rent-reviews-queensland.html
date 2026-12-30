@@ -454,6 +454,16 @@
 #guide-enquiry .ge-card .guide-booking-option{margin-top:20px}
 #guide-enquiry .ge-card .guide-booking-option__note{margin-top:10px}
 @media print{.tenant-selection-guide .ar-toc,.tenant-selection-guide .guide-enquiry,.tenant-selection-guide .guide-enquiry-invite{display:none!important}}
+/* Property management guide conversion placements: scoped to the approved owner-guide template. */
+.guide-owner-hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin:0 0 24px}
+.guide-owner-hero-cta .btn{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:54px;max-width:100%;white-space:normal;text-align:center}
+.guide-owner-hero-cta p{font:400 15px/1.5 var(--f-body);color:rgba(255,255,255,.84);max-width:32ch;margin:0}
+.guide-owner-hero-cta .btn:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.guide-owner-review-invite h3{margin:0 0 12px}
+.guide-owner-review-invite .btn{margin-top:20px;padding:16px 26px;min-height:54px;max-width:100%;box-sizing:border-box;white-space:normal;text-align:center;text-decoration:none}
+.guide-owner-review-invite .btn:focus-visible{outline:3px solid #004225;outline-offset:4px}
+@media(max-width:480px){.guide-owner-hero-cta{gap:12px;align-items:flex-start;flex-direction:column}.guide-owner-hero-cta .btn,.guide-owner-review-invite .btn{width:100%}}
+@media print{.guide-owner-hero-cta{display:none!important}}
 </style>
 
 <style id="rc-enquiry-privacy-notice">
@@ -493,6 +503,7 @@
 <nav class="rn-crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true"> / </span><a href="/guides">Guides</a><span aria-hidden="true"> / </span><span aria-current="page">Commercial rent reviews</span></nav>
 <div class="svc-h1">Commercial property management guide</div><h1 class="brandline h-1" style="max-width:1040px">Commercial rent <span class="italic" style="color:var(--gold)">reviews in Queensland</span></h1><hr class="gold-rule" style="margin-bottom:28px" />
 <p class="ar-stand">A practical guide for Brisbane commercial property owners to rent review methods, critical dates, evidence and the actions needed to implement a review.</p>
+<div class="guide-owner-hero-cta" data-screen-label="Guide hero booking"><a href="/book-a-call" class="btn btn--lg btn--gold" data-discovery-call="guide">Book a Discovery Call</a><p>Complimentary 20-minute phone call. Nick will call you at your selected time.</p></div>
 <div class="ar-by"><picture><source srcset="nick-otoole-headshot.webp" type="image/webp" /><img src="nick-otoole-headshot.jpg" alt="" width="44" height="44" /></picture><span><b><a href="/about" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Nick O’Toole</a></b>Founder &amp; Director, Represent Commercial</span></div>
 </div></section>
 <section class="section section--light" data-screen-label="Direct answer"><div class="container"><div class="dq-answer"><div><span class="dq-tag">Direct answer</span><h2>How do commercial rent reviews work?</h2></div><div><p>A commercial rent review adjusts the rent under a lease according to its agreed method and applicable law. Common methods include fixed percentage increases, CPI adjustments and market rent reviews.</p><p>Owners should check the signed lease and upcoming review date, confirm the calculation or obtain appropriate market evidence, complete the required steps and reconcile the new rent against the tenant ledger. Queensland retail shop leases have additional statutory rules.</p><p>A rent review is not always an increase. It is also distinct from negotiating a new lease. Where a review has been missed or the process is uncertain, verify the position before adjusting the tenant account.</p></div></div></div></section>
@@ -532,6 +543,7 @@
 <p>Record the evidence source, date and limitations. Do not equate an asking rent, a rental reversion forecast or an agent's opinion with the formal determination required by the lease. If a valuer is needed, organise the appropriate independent specialist and agree the process with legal advice where necessary. The <a href="/rental-reversion">Rental Reversion Calculator</a> models the difference between passing rent and an assumed market rent for investment analysis; it is not a rent determination.</p>
 <p>It is equally important to understand the tenant's circumstances and maintain clear communication. The right rent under the review clause is not the same question as the commercial decision to negotiate different terms, agree a renewal or plan for a future vacancy.</p>
 </section>
+<aside class="guide-enquiry-invite guide-owner-review-invite" data-screen-label="Mid-guide property review" aria-label="Property performance review"><h3>Is your next rent review under control?</h3><p>If review dates, evidence or implementation are unclear, consider reviewing your property’s current position before the next lease event.</p><a href="/commercial-property-performance-review" class="btn btn--gold" data-cta="commercial-rent-reviews-queensland:middle">Request a Property Performance Review</a></aside>
 <section class="ar-sec" id="retail-and-options"><h2>6. Queensland retail leases, options and new lease negotiations</h2>
 <p>Establish whether the <em>Retail Shop Leases Act 1994</em> applies. The <a href="https://www.qsbc.qld.gov.au/small-business-help/factsheets/annual-rent-increases-and-market-reviews">Queensland Small Business Commissioner's annual rent increases and market reviews guidance</a> explains the distinct retail shop lease rules, including restrictions on ratchet and dual-method clauses and the specialist retail valuer process if market rent cannot be agreed. For other commercial leases, the contractual process and applicable law need to be considered. Seek legal advice on classification and any uncertainty before proceeding.</p>
 <p>A rent review during the existing term, a review at the commencement of a validly exercised option and negotiating a new lease at expiry are separate situations. Do not assume the same review method or notice obligations apply to each. The <a href="https://www.qsbc.qld.gov.au/small-business-help/factsheets/options-to-renew">QSBC options to renew guidance</a> is a useful starting point; have a solicitor confirm the specific rights, deadlines and requirements.</p>

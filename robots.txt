@@ -309,6 +309,9 @@ Allow: /commercial-property-maintenance-queensland/$
 Allow: /commercial-lease-expiry-management-queensland$
 Allow: /commercial-lease-expiry-management-queensland.html$
 Allow: /commercial-lease-expiry-management-queensland/$
+Allow: /commercial-property-management-report$
+Allow: /commercial-property-management-report.html$
+Allow: /commercial-property-management-report/$
 Allow: /commercial-asset-management$
 Allow: /commercial-asset-management.html$
 Allow: /commercial-asset-management/$

@@ -42,11 +42,22 @@ On a title-only revision, preserve visible content, author identity, Article dat
 | --- | --- | --- |
 | Pricing, adviser selection or a live property decision | One direct booking CTA at the relevant decision point, reusing an existing callout where practical. Consolidate nearby duplicate prompts. | Booking is primary; retain the topic-specific written enquiry form. |
 | Educational/reference material | Keep worked examples, tools and calculators prominent. Helpful internal links and an enquiry-section jump can remain. | One contextual direct booking CTA where a real decision follows from the material. |
-| Property owners | Lead with the relevant property strategy, review, management or leasing enquiry. | Relevant owner service/enquiry is primary; booking is secondary where useful. Do not route every owner to buyer representation. |
+| Property owners (other than the commercial property management guide series below) | Lead with the relevant property strategy, review, management or leasing enquiry. | Relevant owner service/enquiry is primary; booking is secondary where useful. Do not route every owner to buyer representation. |
+| Commercial property management guides | One hero booking button below the standfirst; one contextual mid-article Property Performance Review callout at a natural decision point. | Property Performance Review is primary; Book a Discovery Call and written-enquiry alternative remain secondary. |
 
 Guide-content links to `/book-a-call` must say **Book a Discovery Call** and explain that this is a complimentary 20-minute phone call with Nick. Tailor supporting copy to the guide's decision, for example a lease offer, renewal date, identified purchase or landlord's scope of works. Nick calls the reader. Do not promise free specialist advice, an assessment deliverable or a response deadline without approval. Shared navigation retains its separate approved Book a Call label.
 
 Where a written form follows a booking choice, introduce it with **Prefer to send your details?**. Preserve topic-specific submit labels, service routing, field IDs/names, validation, accessible labels, success/error handling and privacy/AI notices. Keep owner strategy distinct from legal/tax advice. Never alter approved fees, worked figures, article facts, metadata, schema or URLs as incidental CTA work.
+
+### Commercial property management guide conversion standard
+
+Apply all three placements to every guide in the Commercial property management guide series, including adviser selection, responsibilities, outgoings, rent reviews, arrears, maintenance, lease expiry and management reporting:
+
+1. **Hero:** Add one gold **Book a Discovery Call** button immediately after the standfirst and before the byline, using the approved .guide-owner-hero-cta component in the management reporting guide. Include the complimentary 20-minute phone call explanation and that Nick calls at the selected time. Keep the shared header, H1, existing author attribution and one principal hero action; the mobile menu does not replace this visible article CTA.
+2. **Mid-article:** Add one .guide-enquiry-invite.guide-owner-review-invite callout between completed article sections, after a relevant practical example, evidence or decision point. Tailor the heading and short copy to the guide's actual owner decision. Use a gold **Request a Property Performance Review** button with the plain /commercial-property-performance-review destination and data-cta="GUIDE-SLUG:middle" (replace GUIDE-SLUG with the clean guide slug). Do not insert it within a worked example, table or FAQ. Do not add a competing booking button to this callout.
+3. **Close:** Retain the existing owner-specific #guide-enquiry section, with **Request a Property Performance Review** as the primary action, **Book a Discovery Call** as the secondary action and the written-enquiry link to /commercial-property-performance-review#pr-form. Keep the approved copy on what the review includes. Do not route owners to tenant or buyer representation.
+
+Reuse the established gold buttons, existing guide CTA styles and the scoped owner-guide layout from /commercial-property-management-report; preserve the other guide intents and the occupier-first service positioning. At 320, 375, 390, 768 and 1440px verify that all three placements are visible, legible, non-overlapping and keyboard accessible, with wrapping labels, correct unmodified destinations and no new tracking events, calendar changes, form submissions or CRM writes. Retain the booking engagement-only data-discovery-call="guide" for both booking links; PR #64 remains separate and held until authorised. No standalone review placeholder or new service offer is implied.
 
 ## Reuse and attribution
 

@@ -454,6 +454,16 @@
 #guide-enquiry .ge-card .guide-booking-option{margin-top:20px}
 #guide-enquiry .ge-card .guide-booking-option__note{margin-top:10px}
 @media print{.tenant-selection-guide .ar-toc,.tenant-selection-guide .guide-enquiry,.tenant-selection-guide .guide-enquiry-invite{display:none!important}}
+/* Property management guide conversion placements: scoped to the approved owner-guide template. */
+.guide-owner-hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin:0 0 24px}
+.guide-owner-hero-cta .btn{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:54px;max-width:100%;white-space:normal;text-align:center}
+.guide-owner-hero-cta p{font:400 15px/1.5 var(--f-body);color:rgba(255,255,255,.84);max-width:32ch;margin:0}
+.guide-owner-hero-cta .btn:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.guide-owner-review-invite h3{margin:0 0 12px}
+.guide-owner-review-invite .btn{margin-top:20px;padding:16px 26px;min-height:54px;max-width:100%;box-sizing:border-box;white-space:normal;text-align:center;text-decoration:none}
+.guide-owner-review-invite .btn:focus-visible{outline:3px solid #004225;outline-offset:4px}
+@media(max-width:480px){.guide-owner-hero-cta{gap:12px;align-items:flex-start;flex-direction:column}.guide-owner-hero-cta .btn,.guide-owner-review-invite .btn{width:100%}}
+@media print{.guide-owner-hero-cta{display:none!important}}
 </style>
 
 <style id="rc-enquiry-privacy-notice">
@@ -493,6 +503,7 @@
 <nav class="rn-crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true"> / </span><a href="/guides">Guides</a><span aria-hidden="true"> / </span><span aria-current="page">Commercial property maintenance</span></nav>
 <div class="svc-h1">Commercial property management guide</div><h1 class="brandline h-1" style="max-width:1040px">Commercial property <span class="italic" style="color:var(--gold)">maintenance in Queensland</span></h1><hr class="gold-rule" style="margin-bottom:28px" />
 <p class="ar-stand">A practical guide for Brisbane commercial property owners to maintenance responsibilities, repair approvals, cost allocation and keeping the property operating.</p>
+<div class="guide-owner-hero-cta" data-screen-label="Guide hero booking"><a href="/book-a-call" class="btn btn--lg btn--gold" data-discovery-call="guide">Book a Discovery Call</a><p>Complimentary 20-minute phone call. Nick will call you at your selected time.</p></div>
 <div class="ar-by"><picture><source srcset="nick-otoole-headshot.webp" type="image/webp" /><img src="nick-otoole-headshot.jpg" alt="" width="44" height="44" /></picture><span><b><a href="/about" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Nick O’Toole</a></b>Founder &amp; Director, Represent Commercial</span></div>
 </div></section>
 <section class="section section--light" data-screen-label="Direct answer"><div class="container"><div class="dq-answer"><div><span class="dq-tag">Direct answer</span><h2>Who is responsible for commercial property maintenance?</h2></div><div><p>In Queensland, the signed lease, nature of the work and applicable law determine responsibility. Owners commonly look after the building structure and shared areas, while tenants often maintain their own equipment and carry out agreed routine servicing. Check the specific lease before deciding who must arrange or pay for repairs.</p><p>A commercial property manager coordinates work within the agreed appointment, establishes priority, checks responsibilities, obtains appropriate approval and records the contractor’s findings and completion. Urgent safety issues need prompt escalation.</p><p>Do not automatically charge maintenance to a tenant. Confirm that any recovery is permitted by the lease and applicable law, and obtain specialist advice on disputed obligations or technical and safety matters.</p></div></div></div></section>
@@ -523,6 +534,7 @@
 </tbody></table></div>
 <p>Even though both items relate to the property, this example does not produce a $2,750 outgoings charge to the tenants. Check any change in scope or additional cost against the lease and approved authority. Confirm completion and retain the invoice, service records and communications.</p>
 <p class="ar-note">Fictional amounts and assumed lease terms only. These are not actual client results, typical contractor prices or a determination of liability. GST and any recovery rights must be confirmed separately.</p></section>
+<aside class="guide-enquiry-invite guide-owner-review-invite" data-screen-label="Mid-guide property review" aria-label="Property performance review"><h3>Are maintenance responsibilities and costs clear?</h3><p>If repair approvals, recurring maintenance or cost allocation are difficult to track, start with a review of your property’s current management priorities.</p><a href="/commercial-property-performance-review" class="btn btn--gold" data-cta="commercial-property-maintenance-queensland:middle">Request a Property Performance Review</a></aside>
 <section class="ar-sec" id="outgoings-and-capital"><h2>5. Separate repairs, recoverable outgoings and capital expenditure</h2>
 <p>Maintenance coordination and paying a contractor are separate from deciding whether an amount can be recovered from a tenant. Review the lease's outgoings provisions, the nature of the work, the invoicing basis and any applicable legal restrictions before passing on a cost. A net lease does not automatically make every property expense recoverable.</p>
 <p>A major replacement or building improvement may require a separate owner investment decision, budget and specialist advice. Do not treat a capital project as routine servicing simply because a contractor has submitted an invoice. For multi-tenant assets, check the permitted apportionment and whether the work relates to one tenancy, shared areas or the property as a whole.</p>

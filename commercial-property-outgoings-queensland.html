@@ -454,6 +454,16 @@
 #guide-enquiry .ge-card .guide-booking-option{margin-top:20px}
 #guide-enquiry .ge-card .guide-booking-option__note{margin-top:10px}
 @media print{.tenant-selection-guide .ar-toc,.tenant-selection-guide .guide-enquiry,.tenant-selection-guide .guide-enquiry-invite{display:none!important}}
+/* Property management guide conversion placements: scoped to the approved owner-guide template. */
+.guide-owner-hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin:0 0 24px}
+.guide-owner-hero-cta .btn{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:54px;max-width:100%;white-space:normal;text-align:center}
+.guide-owner-hero-cta p{font:400 15px/1.5 var(--f-body);color:rgba(255,255,255,.84);max-width:32ch;margin:0}
+.guide-owner-hero-cta .btn:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.guide-owner-review-invite h3{margin:0 0 12px}
+.guide-owner-review-invite .btn{margin-top:20px;padding:16px 26px;min-height:54px;max-width:100%;box-sizing:border-box;white-space:normal;text-align:center;text-decoration:none}
+.guide-owner-review-invite .btn:focus-visible{outline:3px solid #004225;outline-offset:4px}
+@media(max-width:480px){.guide-owner-hero-cta{gap:12px;align-items:flex-start;flex-direction:column}.guide-owner-hero-cta .btn,.guide-owner-review-invite .btn{width:100%}}
+@media print{.guide-owner-hero-cta{display:none!important}}
 </style>
 
 <style id="rc-enquiry-privacy-notice">
@@ -493,6 +503,7 @@
 <nav class="rn-crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true"> / </span><a href="/guides">Guides</a><span aria-hidden="true"> / </span><span aria-current="page">Commercial property outgoings</span></nav>
 <div class="svc-h1">Commercial property management guide</div><h1 class="brandline h-1" style="max-width:1040px">Commercial property <span class="italic" style="color:var(--gold)">outgoings in Queensland</span></h1><hr class="gold-rule" style="margin-bottom:28px" />
 <p class="ar-stand">How Brisbane commercial property owners can estimate expenses, allocate recoverable costs across tenancies and reconcile the year-end position.</p>
+<div class="guide-owner-hero-cta" data-screen-label="Guide hero booking"><a href="/book-a-call" class="btn btn--lg btn--gold" data-discovery-call="guide">Book a Discovery Call</a><p>Complimentary 20-minute phone call. Nick will call you at your selected time.</p></div>
 <div class="ar-by"><picture><source srcset="nick-otoole-headshot.webp" type="image/webp" /><img src="nick-otoole-headshot.jpg" alt="" width="44" height="44" /></picture><span><b><a href="/about" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Nick O’Toole</a></b>Founder &amp; Director, Represent Commercial</span></div>
 </div></section>
 <section class="section section--light" data-screen-label="Direct answer"><div class="container"><div class="dq-answer"><div><span class="dq-tag">Direct answer</span><h2>How do commercial property outgoings work?</h2></div><div><p>Commercial property outgoings are the operating costs of a property, such as rates, building insurance and shared services. A tenant’s contribution depends on the lease and applicable law. A cost incurred by the owner is not necessarily recoverable.</p><p>Prepare an expense budget, identify the eligible cost pool and allocate the permitted share to each tenancy. Where the arrangement provides for estimated contributions and reconciliation, compare each tenancy’s actual allocated expenses with what was billed, then account separately for outstanding payments.</p><p>Owners should be able to distinguish their own costs, tenant contributions and unpaid recoveries. Queensland retail shop leases have additional requirements.</p></div></div></div></section>
@@ -545,6 +556,7 @@
 <p>Suppose Unit A has paid the full $16,000 billed, but Unit B has paid only $13,000 of the $14,000 charged. Unit B already has $1,000 of unpaid estimated contributions. Its reconciliation adjustment remains $1,400, not $2,400. After the permitted adjustment is raised, the outstanding outgoings balance is $2,400, assuming no other credits or payments.</p>
 <p>This distinction is important for owner reporting: actual allocated expense, estimated amounts billed, actual cash received, reconciliation adjustments and outstanding balances are different records. Do not count existing arrears twice by comparing actual expenses only with cash receipts and then billing the reconciliation as though the unpaid estimates had never been charged.</p>
 </section>
+<aside class="guide-enquiry-invite guide-owner-review-invite" data-screen-label="Mid-guide property review" aria-label="Property performance review"><h3>Are outgoings being recovered and reconciled correctly?</h3><p>If the budget, tenant contributions and actual expenditure are difficult to reconcile, a property performance review is a useful starting point for identifying management priorities.</p><a href="/commercial-property-performance-review" class="btn btn--gold" data-cta="commercial-property-outgoings-queensland:middle">Request a Property Performance Review</a></aside>
 <section class="ar-sec" id="retail-requirements"><h2>7. Retail and non-retail leases in Queensland</h2>
 <p>Do not apply the industrial example to a retail shop lease without assessing whether the statutory regime applies. For leases covered by the Retail Shop Leases Act, the lease must identify the payable expenses and their determination, allocation and recovery mechanism. Statutory restrictions apply to apportionment and certain categories of costs. Land tax and capital expenditure are examples of restricted retail recoveries.</p>
 <p>Retail outgoings also have requirements for annual estimates and statements, including audit requirements where applicable. Arrange the appropriate accounting or auditing work and check the required timing and any exceptions for the actual circumstances.</p>
