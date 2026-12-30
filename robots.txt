@@ -288,6 +288,9 @@ Allow: /case-studies/$
 Allow: /changing-commercial-property-managers-brisbane$
 Allow: /changing-commercial-property-managers-brisbane.html$
 Allow: /changing-commercial-property-managers-brisbane/$
+Allow: /how-to-choose-commercial-property-manager-brisbane$
+Allow: /how-to-choose-commercial-property-manager-brisbane.html$
+Allow: /how-to-choose-commercial-property-manager-brisbane/$
 Allow: /commercial-asset-management$
 Allow: /commercial-asset-management.html$
 Allow: /commercial-asset-management/$
