@@ -454,6 +454,16 @@
 #guide-enquiry .ge-card .guide-booking-option{margin-top:20px}
 #guide-enquiry .ge-card .guide-booking-option__note{margin-top:10px}
 @media print{.tenant-selection-guide .ar-toc,.tenant-selection-guide .guide-enquiry,.tenant-selection-guide .guide-enquiry-invite{display:none!important}}
+/* Property management guide conversion placements: scoped to the approved owner-guide template. */
+.guide-owner-hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin:0 0 24px}
+.guide-owner-hero-cta .btn{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:54px;max-width:100%;white-space:normal;text-align:center}
+.guide-owner-hero-cta p{font:400 15px/1.5 var(--f-body);color:rgba(255,255,255,.84);max-width:32ch;margin:0}
+.guide-owner-hero-cta .btn:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.guide-owner-review-invite h3{margin:0 0 12px}
+.guide-owner-review-invite .btn{margin-top:20px;padding:16px 26px;min-height:54px;max-width:100%;box-sizing:border-box;white-space:normal;text-align:center;text-decoration:none}
+.guide-owner-review-invite .btn:focus-visible{outline:3px solid #004225;outline-offset:4px}
+@media(max-width:480px){.guide-owner-hero-cta{gap:12px;align-items:flex-start;flex-direction:column}.guide-owner-hero-cta .btn,.guide-owner-review-invite .btn{width:100%}}
+@media print{.guide-owner-hero-cta{display:none!important}}
 </style>
 
 <style id="rc-enquiry-privacy-notice">
@@ -493,6 +503,7 @@
 <nav class="rn-crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true"> / </span><a href="/guides">Guides</a><span aria-hidden="true"> / </span><span aria-current="page">Commercial property management report</span></nav>
 <div class="svc-h1">Commercial property management guide</div><h1 class="brandline h-1" style="max-width:1040px">How to read a commercial <span class="italic" style="color:var(--gold)">property management report</span></h1><hr class="gold-rule" style="margin-bottom:28px" />
 <p class="ar-stand">A practical guide for Brisbane commercial property owners to understanding rent receipts, property expenditure, owner payments and the decisions behind the figures.</p>
+<div class="guide-owner-hero-cta" data-screen-label="Guide hero booking"><a href="/book-a-call" class="btn btn--lg btn--gold" data-discovery-call="guide">Book a Discovery Call</a><p>Complimentary 20-minute phone call. Nick will call you at your selected time.</p></div>
 <div class="ar-by"><picture><source srcset="nick-otoole-headshot.webp" type="image/webp" /><img src="nick-otoole-headshot.jpg" alt="" width="44" height="44" /></picture><span><b><a href="/about" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Nick O’Toole</a></b>Founder &amp; Director, Represent Commercial</span></div>
 </div></section>
 <section class="section section--light" data-screen-label="Direct answer"><div class="container"><div class="dq-answer"><div><span class="dq-tag">Direct answer</span><h2>What should a commercial property management report tell you?</h2></div><div><p>A useful commercial property management report explains the rent and other charges billed, receipts collected, expenses paid, owner payments and outstanding balances. It should help you reconcile the figures and understand upcoming lease events, maintenance and decisions requiring your attention.</p><p>Start by confirming the reporting period, GST basis and which transactions are included. A payment to the owner is not necessarily the rent earned or the property’s operating profit. Match the statement to the tenant ledger, invoices and payment records, and investigate material differences.</p><p>Agree the frequency, scope and format with the property manager. Ask for clear explanations, next actions and the person responsible rather than relying on a statement of transactions alone.</p></div></div></div></section>
@@ -527,6 +538,7 @@
 <p>In the same fictional month, the tenant ledger shows $1,100 of opening rent arrears and $13,200 of current rent billed. With $12,100 of cleared rent receipts and no other adjustments, closing rent arrears are $2,200 ($1,100 + $13,200 − $12,100). The $2,200 of separate outgoings receipts is not rent and does not reduce rent arrears.</p>
 <p>Ask which invoices remain overdue, whether payments have been correctly allocated and whether any charges are disputed. See our <a href="/commercial-rent-arrears-queensland">commercial rent arrears guide</a> for a more detailed tenant-ledger reconciliation.</p>
 <p>Outgoings contributions are not necessarily equal to the costs incurred that month. Review the budget, invoices, recoverability under each lease, allocation method and reconciliation status. For multi-tenanted properties, check that costs relating to a single tenancy are not confused with shared or owner-only expenses. Our <a href="/commercial-property-outgoings-queensland">commercial property outgoings guide</a> explains the budget and reconciliation process.</p></section>
+<aside class="guide-enquiry-invite guide-owner-review-invite" data-screen-label="Mid-guide property review" aria-label="Property performance review"><h3>Do the figures in your management report add up?</h3><p>If owner payments, rent balances or expenditure are difficult to reconcile, start with a review of the property’s current position and the issues requiring attention.</p><a href="/commercial-property-performance-review" class="btn btn--gold" data-cta="commercial-property-management-report:middle">Request a Property Performance Review</a></aside>
 <section class="ar-sec" id="variances"><h2>5. Compare actual results with the budget</h2>
 <p>A difference between budget and actual expenditure may reflect the timing of a bill, a higher supplier charge, an unplanned repair or changed occupancy. Ask for the dollar difference, the reason, the expected effect on the annual position and what action is required. Do not compare GST-inclusive cash movements directly with a GST-exclusive operating budget.</p>
 <p>Review year-to-date results alongside the latest month. Identify unpaid supplier invoices, expected recoveries, upcoming capital work and known costs outside the management report. A low expense month does not necessarily mean expenditure is under control if invoices have not yet arrived or planned work has been deferred.</p>
