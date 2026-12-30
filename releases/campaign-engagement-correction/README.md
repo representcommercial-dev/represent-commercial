@@ -25,4 +25,6 @@ The standard preview hostname and `rc_test=1` keep production telemetry disabled
 
 `scripts/test-campaign-engagement.mjs` tests accounting, idle/gap/focus rules, BFCache, failure handling and bridge validation. `scripts/qa/campaign-engagement-correction/run.mjs` exercises the real loaders and SDK, genuine browser focus transitions, scroll timing, QA suppression, canary exclusion and eight responsive layouts. Sanitised observations and screenshots are retained by the dedicated PR workflow. Publishing and existing regression suites must also pass. Preview noindex is intentional; campaign indexing policies remain unchanged.
 
+Playwright's [default focused-page emulation](https://playwright.dev/docs/pages) masks tab switching even when a second CDP session asks to disable it. `native-focus.mjs` changes exactly one verified override in the temporary, pinned 1.66.1 test installation, failing if its signature changes. Headed Chrome then supplies actual document focus/visibility. No page API, Google SDK or production asset is patched for testing.
+
 Actual test results, hosted preview URL and any limitations belong in the draft PR. No merge or production deployment is authorised. PRs #64, #176 and #177 remain untouched. No Search Console discrepancy, ranking, indexing or AI citation improvement follows from this measurement-only candidate.
