@@ -7,7 +7,9 @@ export class OfflineScenario {
   constructor(adapter,journal){this.adapter=adapter;this.journal=journal;}
   async run(input){
     inputCheck(input);check(this.adapter.writesEnabled,'WRITES_ON_HOLD');
-    const j=this.journal,r=j.begin(input.id,JSON.stringify({id:input.id,email:input.email,message:input.message}));
+    const j=this.journal;
+    if(j.otherUnresolved(input.id))return {state:'requires_review',reason:'PRIOR_IDENTITY_UNRESOLVED'};
+    const r=j.begin(input.id,JSON.stringify({id:input.id,email:input.email,message:input.message}));
     if(r.stage==='completed')return {state:'completed',contactId:r.contact_id,noteId:r.note_id};
     if(!['new','contact_confirmed'].includes(r.stage))return {state:'requires_review',reason:r.stage};
     if(!j.claim(input.id))return {state:'requires_review',reason:'IN_FLIGHT'};

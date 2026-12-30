@@ -8,6 +8,7 @@ export class FixtureJournal {
       CREATE TABLE IF NOT EXISTS qa_attempts(kind TEXT NOT NULL, receipt TEXT NOT NULL, PRIMARY KEY(kind,receipt));`);
   }
   get(id){return this.#db.prepare('SELECT * FROM qa_receipts WHERE id=?').get(id);}
+  otherUnresolved(id){return !!this.#db.prepare("SELECT 1 FROM qa_receipts WHERE id<>? AND stage<>'completed' LIMIT 1").get(id);}
   begin(id,payload){this.#db.prepare("INSERT OR IGNORE INTO qa_receipts(id,payload,stage) VALUES(?,?,'new')").run(id,payload);const r=this.get(id);check(r.payload===payload,'SUBMISSION_CONFLICT');return r;}
   claim(id){return this.#db.prepare('UPDATE qa_receipts SET busy=1 WHERE id=? AND busy=0').run(id).changes===1;}
   release(id){this.#db.prepare('UPDATE qa_receipts SET busy=0 WHERE id=?').run(id);}
