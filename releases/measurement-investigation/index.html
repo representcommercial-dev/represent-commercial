@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; frame-src 'self' about:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>Preview-only measurement investigation | Represent Commercial</title>
+<style>
+:root{color-scheme:light;font-family:system-ui,sans-serif;color:#22392e;background:#f3f3ec;line-height:1.6}*{box-sizing:border-box}body{margin:0}main{max-width:1120px;margin:auto;padding:32px 20px 60px}h1,h2{line-height:1.2;color:#004225}h1{font-size:clamp(28px,4vw,40px)}h2{font-size:23px}p{max-width:78ch}.badge{display:inline-block;background:#004225;color:#fff;padding:4px 12px;border-radius:5px;font-weight:700}.panel{background:white;border-top:3px solid #b89c4b;padding:22px;margin-top:24px;border-radius:6px}.notice{border-left:4px solid #9a751a;padding:12px 18px;background:#fff8df}button{font:inherit;background:#004225;color:white;border:0;border-radius:5px;padding:11px 18px;cursor:pointer}button:disabled{opacity:.65;cursor:wait}:focus-visible{outline:3px solid #9a751a;outline-offset:4px}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px}caption{text-align:left;font-weight:700;padding:0 0 14px}th,td{text-align:left;padding:12px;border-bottom:1px solid #d6ddd8;vertical-align:top}thead th{background:#e9f0eb}th[scope=row]{min-width:165px}iframe{display:block;max-width:100%;width:100%;height:110px;border:1px solid #8a9e8f;border-radius:5px}iframe[hidden]{display:none}summary{cursor:pointer;font-weight:700}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}code{overflow-wrap:anywhere}.muted{color:#536158}ul{padding-left:22px}.controls{display:flex;gap:14px;align-items:center;flex-wrap:wrap}#status{font-weight:600}[hidden]{display:none!important}@media(max-width:430px){main{padding:24px 16px}.panel{padding:18px}th,td{padding:10px}}
+</style>
+</head>
+<body><main>
+<span class="badge">Preview only · no tracking</span>
+<h1>Does hiding a measurement frame change what the browser reports?</h1>
+<p>This controlled experiment compares document visibility and focus in a form-free iframe. It helps investigate campaign reporting without loading Google Analytics, submitting an enquiry or opening a calendar.</p>
+<p class="notice"><strong>This is not a GA4 simulator.</strong> Browser focus and visibility are different signals. These observations cannot establish how Google's SDK counted a historical session or explain every zero-duration report.</p>
+<section class="panel" aria-labelledby="controls-heading">
+<h2 id="controls-heading">Run the browser-state comparison</h2>
+<p>The test uses a synthetic child document. Its button exists only to test focus. No production frame, campaign form, tracking identifier or client information is loaded.</p>
+<div class="controls"><button id="run" type="button">Run comparison</button><button id="parent-focus" type="button">Parent focus control</button><span id="status" role="status" aria-live="polite">Ready.</span></div>
+<div id="frame-slot"></div>
+</section>
+<section class="panel" aria-labelledby="results-heading">
+<h2 id="results-heading">Observed browser states</h2>
+<div class="table-wrap" role="region" aria-label="Browser state comparison, scroll horizontally" tabindex="0">
+<table><caption>One local browser run. Visibility is not a measure of time spent reading.</caption>
+<thead><tr><th scope="col">Scenario</th><th scope="col">Parent visibility</th><th scope="col">Parent focus</th><th scope="col">Child visibility</th><th scope="col">Child focus</th><th scope="col">Child layout</th><th scope="col">Child visibility events</th></tr></thead>
+<tbody id="results"><tr><td colspan="7">Run the comparison to collect browser observations.</td></tr></tbody></table></div>
+<details><summary>Raw browser results and safeguards</summary><pre id="raw">No observations yet.</pre></details>
+</section>
+<section class="panel" aria-labelledby="meaning-heading">
+<h2 id="meaning-heading">What this can tell us</h2>
+<ul><li>A hidden frame can inherit the parent document's visibility state.</li><li>The document receiving focus can differ from the document the visitor sees.</li><li>Making a frame visible does not automatically make it focused.</li><li>The production campaign's origin checks, form isolation and enquiry acceptance rules remain unchanged.</li></ul>
+<p>Do not interpret an engaged session as a qualified enquiry, or a booking click as a confirmed appointment. A production measurement change needs a separate proposal and approval.</p>
+</section>
+</main>
+<script>
+(() => {
+ 'use strict';
+ const allowed = /(^|\.)represent-commercial\.pages\.dev$/.test(location.hostname) || ['127.0.0.1','localhost'].includes(location.hostname);
+ const run = document.getElementById('run'), status = document.getElementById('status');
+ if (!allowed) { run.disabled = true; status.textContent = 'Disabled outside a controlled preview or loopback origin.'; return; }
+ let busy = false;
+ const pause = () => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+ function cell(row, tag, value) { const el=document.createElement(tag); if(tag==='th')el.scope='row'; el.textContent=String(value); row.appendChild(el); }
+ window.runFrameProbe = async () => {
+  if (busy) return;
+  busy=true;run.disabled=true;status.textContent='Comparing browser states…';
+  const frame=document.createElement('iframe');frame.title='Synthetic form-free focus control';frame.hidden=true;frame.tabIndex=-1;frame.setAttribute('aria-hidden','true');
+  const loaded=new Promise((resolve,reject)=>{frame.onload=resolve;frame.onerror=()=>reject(new Error('Synthetic frame failed to load'));});
+  frame.srcdoc='<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Synthetic focus control</title></head><body><button type="button" id="child-focus">Synthetic child focus control</button><p>No forms, network requests or analytics.</p></body></html>';
+  document.getElementById('frame-slot').replaceChildren(frame);
+  try {
+   await loaded;const child=frame.contentDocument;let events=0;child.addEventListener('visibilitychange',()=>events++);
+   const observations=[];
+   const capture=async label=>{await pause();const rect=frame.getBoundingClientRect();observations.push({scenario:label,parentVisibility:document.visibilityState,parentFocus:document.hasFocus(),childVisibility:child.visibilityState,childFocus:child.hasFocus(),childHasLayout:rect.width>0&&rect.height>0,childVisibilityEvents:events,parentForms:document.forms.length,childForms:child.forms.length});};
+   const parentFocus=()=>document.getElementById('parent-focus').focus({preventScroll:true});
+   parentFocus();await capture('Hidden frame; parent focused');
+   frame.hidden=false;frame.removeAttribute('aria-hidden');parentFocus();await capture('Visible frame; parent focused');
+   child.getElementById('child-focus').focus({preventScroll:true});await capture('Visible frame; child focused');
+   frame.hidden=true;frame.setAttribute('aria-hidden','true');parentFocus();await capture('Hidden again; parent focused');
+   const report={method:'Synthetic browser-state probe; no vendor SDK and no GA4 events',observations,safeguards:{previewOnly:allowed,noForms:observations.every(x=>x.parentForms===0&&x.childForms===0),networkDisabledByCSP:true,productionCodeChanged:false},checks:{visibilityInherited:observations.every(x=>x.parentVisibility===x.childVisibility),hiddenHasNoLayout:!observations[0].childHasLayout&&!observations[3].childHasLayout,visibleHasLayout:observations[1].childHasLayout&&observations[2].childHasLayout,hiddenChildNotFocused:!observations[0].childFocus&&!observations[3].childFocus,visibleNotAutomaticallyFocused:!observations[1].childFocus,explicitChildFocus:observations[2].childFocus,noVisibilityChangeOnCssToggle:events===0}};
+   report.passed=Object.values(report.checks).every(Boolean)&&report.safeguards.noForms;
+   window.frameProbeResult=report;document.body.dataset.probeStatus=report.passed?'passed':'review';
+   const rows=document.getElementById('results');rows.replaceChildren();for(const item of observations){const row=document.createElement('tr');cell(row,'th',item.scenario);for(const key of ['parentVisibility','parentFocus','childVisibility','childFocus','childHasLayout','childVisibilityEvents'])cell(row,'td',item[key]);rows.appendChild(row);}
+   document.getElementById('raw').textContent=JSON.stringify(report,null,2);status.textContent=report.passed?'Comparison complete. All browser-state controls passed.':'Comparison complete. Review the recorded controls.';
+   return report;
+  } catch(error) {status.textContent='Comparison did not complete: '+error.message;document.body.dataset.probeStatus='error';throw error;}
+  finally {frame.hidden=true;frame.setAttribute('aria-hidden','true');run.disabled=false;busy=false;}
+ };
+ run.addEventListener('click',()=>window.runFrameProbe().catch(()=>{}));
+})();
+</script>
+</body></html>
