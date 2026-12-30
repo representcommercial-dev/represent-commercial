@@ -121,7 +121,8 @@ def verify_source():
     cells = lambda s: [plain(v) for v in re.findall(r'<t[dh]\b[^>]*>([\s\S]*?)</t[dh]>', table(s))]
     assert cells(fees) == cells(prior), 'fee example values changed'
     assert fees.index('id="compare"') < fees.index('id="forums"')
-    assert re.search(r'<caption>Illustrative annual management cost comparison, including GST</caption>', table(fees))
+    assert '<h3 id="fee-comparison-title">Illustrative comparison</h3>' in fees
+    assert 'aria-labelledby="fee-comparison-title"' in table(fees)
     assert 'aria-describedby="fee-comparison-assumptions"' in table(fees)
     assert '<li><a href="#compare">Comparing proposals</a></li>' in fees
     assert Decimal('150000')*Decimal('.044') == 6600
@@ -155,14 +156,15 @@ def wait_for_preview(origin):
 def focus_shots(browser, output, path, width):
     selectors = {
         '/commercial-property-management': ('#management-service-fit-title', '#management-appointment', '#example-owner-report', '#management-owner-side-experience'),
-        '/commercial-property-management-fees-reddit': ('#compare', '#forums'),
-        '/why-commercial-property-not-leasing': ('#reset',),
-        '/about': ('#articles',),
+        '/commercial-property-management-fees-reddit': ('#compare', '#fee-comparison-title', '#forums'),
+        '/why-commercial-property-not-leasing': ('#reset', '#reset p:last-child'),
+        '/about': ('#articles', '#articles .ab-grp:last-child'),
     }
     for selector in selectors.get(path, ()):
         browser.js("document.querySelector(arguments[0]).scrollIntoView({block:'start',behavior:'instant'})", selector)
         qa.settled(browser)
-        qa.shot(browser, output, path.strip('/')+'-'+selector[1:]+'-'+str(width))
+        name = re.sub(r'[^a-zA-Z0-9_-]', '-', selector.lstrip('#'))
+        qa.shot(browser, output, path.strip('/')+'-'+name+'-'+str(width))
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
