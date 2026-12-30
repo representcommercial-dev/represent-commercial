@@ -1,0 +1,111 @@
+name: Commercial asset management presentation preview QA
+
+on:
+  pull_request:
+permissions:
+  contents: read
+
+jobs:
+  asset-management-preview:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'design/asset-management-owner-service-alignment'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify approved source scope and protected markup
+        run: |
+          python3 - <<'PY'
+          import pathlib, subprocess, re
+          base = 'b4651808ae9f53cdd850992d64cb684b14f57792'
+          content = '3eeeff1edeb272d876a76a1ad6df7c58eac2450c'
+          target = 'commercial-asset-management.html'
+          qa = '.github/workflows/asset-management-presentation-preview-qa.yml'
+          def git(*args): return subprocess.check_output(['git', *args], text=True)
+          assert set(git('diff','--name-only',base,'HEAD').splitlines()) == {target,'sitemap.xml',qa}
+          assert git('diff','--name-only',content,'HEAD').splitlines() == [qa]
+          old = git('show',base+':'+target)
+          new = pathlib.Path(target).read_text()
+          for pattern in [r'<head\b[\s\S]*?</head>',r'<script\b[\s\S]*?</script>',r'<header\b[\s\S]*?</header>',r'<footer\b[\s\S]*?</footer>',r'<form\b[\s\S]*?</form>',r'<a\b[^>]*\b(?:data-cta|data-discovery-call)=[^>]*>[\s\S]*?</a>']:
+              assert re.findall(pattern,old) == re.findall(pattern,new), pattern
+          def faq(s):
+              block=re.search(r'<section class="section section--light service-faq[\s\S]*?</section>',s).group()
+              return re.findall(r'<details\b[\s\S]*?</details>',block)
+          assert faq(old)==faq(new) and len(faq(new))==5
+          oldmap = git('show',base+':sitemap.xml')
+          assert pathlib.Path('sitemap.xml').read_text() == oldmap.replace('<loc>https://represent.au/commercial-asset-management</loc>\n    <lastmod>2026-12-29</lastmod>','<loc>https://represent.au/commercial-asset-management</loc>\n    <lastmod>2026-12-30</lastmod>')
+          subprocess.check_call(['git','diff','--check',base,'HEAD'])
+          print('PASS: head, schema, scripts, forms, FAQs, tracked CTAs, header/footer unchanged; sitemap lastmod only.')
+          PY
+      - name: Guarded responsive browser comparison
+        run: |
+          mkdir -p /tmp/asset-management-presentation-qa
+          PYTHONPATH=scripts python3 - <<'PY'
+          import json
+          from pathlib import Path
+          import check_management_owner_preview as qa
+          target = '/commercial-asset-management'
+          reference = '/commercial-property-management'
+          preview = 'https://77268bb6.represent-commercial.pages.dev'
+          output = Path('/tmp/asset-management-presentation-qa')
+          report = {'preview':preview,'baseline':qa.PRODUCTION,'checks':[],'errors':[]}
+          browser = None
+          try:
+              browser = qa.HostedBrowser()
+              browser.cdp('Network.setBlockedURLs',{'urls':qa.BLOCKED})
+              browser.cdp('Page.addScriptToEvaluateOnNewDocument',{'source':qa.GUARD})
+              for origin,path,widths,is_base in ((qa.PRODUCTION,target,(375,1440),True),(qa.PRODUCTION,reference,(375,1440),True),(qa.PRODUCTION,'/commercial-property-leasing',(375,1440),True),(preview,target,qa.WIDTHS,False)):
+                  for width in widths:
+                      try:
+                          page = qa.check_page(browser,origin,path,width,output,is_base)
+                          result = {'origin':origin,'path':path,'width':width,'errors':page['errors'],'canonical':page['details']['canonical']}
+                          if result['canonical'] != 'https://represent.au'+path:
+                              result['errors'].append('canonical mismatch')
+                          if not is_base:
+                              checks = browser.js("""
+                              const qs=s=>document.querySelector(s), rect=e=>e.getBoundingClientRect(), width=document.documentElement.clientWidth;
+                              const sections=['asset-service-fit','asset-scope','asset-management-comparison','asset-report-example','asset-appointment','asset-owner-side-experience','asset-representation'].map(id=>document.getElementById(id));
+                              const bounds=e=>{if(!e)return false;let r=rect(e);return r.width>0&&r.height>0&&r.left>=-1&&r.right<=width+1};
+                              let visible=[...document.querySelectorAll('#asset-service-fit .service-fit-card,#asset-scope li,#asset-management-comparison .asset-comparison-card,#asset-report-example .asset-report-panel,#asset-appointment .service-fit-card,#asset-owner-side-experience .service-fit-card,#asset-representation .service-answer-scope')];
+                              const report=qs('#asset-report-example'), table=qs('#asset-report-table'), fee=qs('#asset-appointment');
+                              return {sections:sections.every(e=>e&&bounds(e)&&e.scrollWidth<=e.clientWidth+1),allCardsWithin:visible.every(bounds),fit:document.querySelectorAll('#asset-service-fit .service-fit-card').length,scope:document.querySelectorAll('#asset-scope li').length,comparison:document.querySelectorAll('#asset-management-comparison .asset-comparison-card').length,reportTable:bounds(table)&&table.scrollWidth<=table.clientWidth+1,reportCells:[...table.querySelectorAll('th,td')].every(c=>c.scrollWidth<=c.clientWidth+1),reportCellIssues:[...table.querySelectorAll('th,td')].filter(c=>c.scrollWidth>c.clientWidth+1).map(c=>({text:c.textContent,client:c.clientWidth,scroll:c.scrollWidth})),reportRows:table.querySelectorAll('tbody tr').length,disclaimer:report.textContent.includes('Illustrative example only')&&report.textContent.includes('not actual client data'),fee:fee.textContent.includes('project-by-project basis')&&document.querySelectorAll('#asset-appointment .service-fit-card').length===3,projects:document.querySelectorAll('#asset-owner-side-experience .service-fit-card').length,images:[...document.querySelectorAll('#asset-owner-side-experience img')].every(i=>i.complete&&i.naturalWidth>0),policy:!!qs('a[href="/commercial-property-management#representation-and-conflicts"]'),review:document.querySelectorAll('main a[href="/commercial-property-performance-review"]').length,faq:document.querySelectorAll('main details').length,ownerCta:document.querySelectorAll('main a[href="/contact?service=management#form-card"]').length,bookingCta:document.querySelectorAll('main a[href="/book-a-call"]').length,writes:window.__qaBlockedWrites};
+                              """)
+                              result['asset']=checks
+                              if not (checks['sections'] and checks['allCardsWithin'] and checks['fit']==3 and checks['scope']==4 and checks['comparison']==2 and checks['reportTable'] and checks['reportCells'] and checks['reportRows']==4 and checks['disclaimer'] and checks['fee'] and checks['projects']==3 and checks['images'] and checks['policy'] and checks['review']==2 and checks['faq']==5 and checks['ownerCta']==2 and checks['bookingCta']==2 and not checks['writes']):
+                                  result['errors'].append('asset management layout or protected content')
+                              if width in (320,375,390,1440):
+                                  for id in ('asset-service-fit','asset-management-comparison','asset-report-example','asset-appointment','asset-owner-side-experience','asset-representation'):
+                                      browser.js("window.scrollTo({top:document.getElementById(arguments[0]).getBoundingClientRect().top+window.scrollY-80,behavior:'instant'})",id)
+                                      qa.settled(browser)
+                                      qa.shot(browser,output,id+'-'+str(width))
+                                  for selector,label in (('#asset-report-table','asset-report-table'),('#asset-management-comparison .asset-comparison-card:nth-child(2)','asset-comparison-strategy')):
+                                      browser.js("window.scrollTo({top:document.querySelector(arguments[0]).getBoundingClientRect().top+window.scrollY-90,behavior:'instant'})",selector)
+                                      qa.settled(browser)
+                                      qa.shot(browser,output,label+'-'+str(width))
+                          report['checks'].append(result)
+                          print(json.dumps(result),flush=True)
+                      except Exception as exc:
+                          report['errors'].append({'origin':origin,'path':path,'width':width,'error':str(exc)})
+          finally:
+              if browser: browser.close()
+              report['failures']=len(report['errors'])+sum(bool(r['errors']) for r in report['checks'])
+              (output/'report.json').write_text(json.dumps(report,indent=2))
+              print('SUMMARY',json.dumps({'checks':len(report['checks']),'failures':report['failures'],'errors':report['errors']}),flush=True)
+          if report['failures'] or len(report['checks'])!=13: raise SystemExit(1)
+          PY
+      - name: Read-only hosted publication inventory
+        if: always()
+        run: |
+          mkdir -p /tmp/asset-management-presentation-qa
+          python3 scripts/check-publication.py --host https://77268bb6.represent-commercial.pages.dev --json /tmp/asset-management-presentation-qa/publication.json
+      - name: Save preview screenshots and audit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: asset-management-presentation-qa-${{ github.event.pull_request.head.sha }}
+          path: /tmp/asset-management-presentation-qa
+          retention-days: 14
+          if-no-files-found: error
