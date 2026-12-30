@@ -27,7 +27,7 @@ jobs:
         env:
           SDK_PLAYWRIGHT_MODULE: ${{ runner.temp }}/campaign-qa-tools/node_modules/playwright-core
           SDK_QA_OUTPUT: ${{ runner.temp }}/campaign-engagement-results
-        run: SDK_CHROME_BIN="$(command -v google-chrome)" node scripts/qa/campaign-engagement-correction/run.mjs
+        run: SDK_CHROME_BIN="$(command -v google-chrome)" xvfb-run -a node scripts/qa/campaign-engagement-correction/run.mjs
       - name: Preserve sanitised observations and screenshots
         if: always()
         uses: actions/upload-artifact@v4
