@@ -1,0 +1,102 @@
+name: Commercial leasing presentation preview QA
+
+on:
+  pull_request:
+permissions:
+  contents: read
+
+jobs:
+  leasing-preview:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'design/commercial-leasing-management-style'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify approved source scope and protected markup
+        run: |
+          python3 - <<'PY'
+          import pathlib, subprocess, re
+          base = 'da82a326a87a6165b9bfd04f9d64d933329595a6'
+          content = 'bc87f418f33d0612e37f8a03859098b78b215d81'
+          target = 'commercial-property-leasing.html'
+          qa = '.github/workflows/leasing-presentation-preview-qa.yml'
+          def git(*args): return subprocess.check_output(['git', *args], text=True)
+          assert set(git('diff','--name-only',base,'HEAD').splitlines()) == {target,'sitemap.xml',qa}
+          assert git('diff','--name-only',content,'HEAD').splitlines() == [qa]
+          old = git('show',base+':'+target)
+          new = pathlib.Path(target).read_text()
+          for pattern in [r'<head\b[\s\S]*?</head>',r'<script\b[\s\S]*?</script>',r'<header\b[\s\S]*?</header>',r'<footer\b[\s\S]*?</footer>',r'<form\b[\s\S]*?</form>',r'<details\b[\s\S]*?</details>',r'<a\b[^>]*\b(?:data-cta|data-discovery-call)=[^>]*>[\s\S]*?</a>']:
+              assert re.findall(pattern,old) == re.findall(pattern,new), pattern
+          oldmap = git('show',base+':sitemap.xml')
+          assert pathlib.Path('sitemap.xml').read_text() == oldmap.replace('<loc>https://represent.au/commercial-property-leasing</loc>\n    <lastmod>2026-12-29</lastmod>','<loc>https://represent.au/commercial-property-leasing</loc>\n    <lastmod>2026-12-30</lastmod>')
+          subprocess.check_call(['git','diff','--check',base,'HEAD'])
+          print('PASS: head, schema, scripts, forms, FAQs, tracked CTAs, header/footer unchanged; sitemap lastmod only.')
+          PY
+      - name: Guarded responsive browser comparison
+        run: |
+          mkdir -p /tmp/leasing-presentation-qa
+          PYTHONPATH=scripts python3 - <<'PY'
+          import json
+          from pathlib import Path
+          import check_management_owner_preview as qa
+          target = '/commercial-property-leasing'
+          reference = '/commercial-property-management'
+          preview = 'https://04280dbc.represent-commercial.pages.dev'
+          output = Path('/tmp/leasing-presentation-qa')
+          report = {'preview':preview,'baseline':qa.PRODUCTION,'checks':[],'errors':[]}
+          browser = None
+          try:
+              browser = qa.HostedBrowser()
+              browser.cdp('Network.setBlockedURLs',{'urls':qa.BLOCKED})
+              browser.cdp('Page.addScriptToEvaluateOnNewDocument',{'source':qa.GUARD})
+              for origin,path,widths,is_base in ((qa.PRODUCTION,target,(375,1440),True),(qa.PRODUCTION,reference,(375,1440),True),(preview,target,qa.WIDTHS,False)):
+                  for width in widths:
+                      try:
+                          page = qa.check_page(browser,origin,path,width,output,is_base)
+                          result = {'origin':origin,'path':path,'width':width,'errors':page['errors'],'canonical':page['details']['canonical']}
+                          if result['canonical'] != 'https://represent.au'+path:
+                              result['errors'].append('canonical mismatch')
+                          if not is_base:
+                              checks = browser.js("""
+                              const qs=s=>document.querySelector(s), rect=e=>e.getBoundingClientRect(), width=document.documentElement.clientWidth;
+                              const sections=['leasing-service-fit','leasing-process','leasing-campaign-scope','leasing-appointment','leasing-owner-side-experience','leasing-representation'].map(id=>document.getElementById(id));
+                              const bounds=e=>{if(!e)return false;let r=rect(e);return r.width>0&&r.height>0&&r.left>=-1&&r.right<=width+1};
+                              let visible=[...document.querySelectorAll('#leasing-service-fit .service-fit-card,#leasing-process li,#leasing-campaign-scope .service-fit-card,#leasing-campaign-scope .leasing-campaign-panel,#leasing-owner-side-experience .service-fit-card,#leasing-appointment .service-answer-scope,#leasing-representation .service-answer-scope')];
+                              return {sections:sections.every(e=>e&&bounds(e)&&e.scrollWidth<=e.clientWidth+1),cards:visible.length,allCardsWithin:visible.every(bounds),fit:document.querySelectorAll('#leasing-service-fit .service-fit-card').length,steps:document.querySelectorAll('#leasing-process li').length,types:document.querySelectorAll('#leasing-campaign-scope .service-fit-card').length,projects:document.querySelectorAll('#leasing-owner-side-experience .service-fit-card').length,images:[...document.querySelectorAll('#leasing-owner-side-experience img')].every(i=>i.complete&&i.naturalWidth>0),policy:!!qs('a[href="/commercial-property-management#representation-and-conflicts"]'),faq:document.querySelectorAll('main details').length,leasingCta:document.querySelectorAll('main a[href="/contact?service=leasing#form-card"]').length,bookingCta:document.querySelectorAll('main a[href="/book-a-call"]').length,writes:window.__qaBlockedWrites};
+                              """)
+                              result['leasing']=checks
+                              if not (checks['sections'] and checks['allCardsWithin'] and checks['fit']==3 and checks['steps']==4 and checks['types']==3 and checks['projects']==3 and checks['images'] and checks['policy'] and checks['faq']==4 and checks['leasingCta']==2 and checks['bookingCta']==2 and not checks['writes']):
+                                  result['errors'].append('leasing layout or protected content')
+                              if width in (375,390,1440):
+                                  for id in ('leasing-service-fit','leasing-campaign-scope','leasing-appointment','leasing-owner-side-experience'):
+                                      browser.js("window.scrollTo({top:document.getElementById(arguments[0]).getBoundingClientRect().top+window.scrollY-80,behavior:'instant'})",id)
+                                      qa.settled(browser)
+                                      qa.shot(browser,output,id+'-'+str(width))
+                          report['checks'].append(result)
+                          print(json.dumps(result),flush=True)
+                      except Exception as exc:
+                          report['errors'].append({'origin':origin,'path':path,'width':width,'error':str(exc)})
+          finally:
+              if browser: browser.close()
+              report['failures']=len(report['errors'])+sum(bool(r['errors']) for r in report['checks'])
+              (output/'report.json').write_text(json.dumps(report,indent=2))
+              print('SUMMARY',json.dumps({'checks':len(report['checks']),'failures':report['failures'],'errors':report['errors']}),flush=True)
+          if report['failures'] or len(report['checks'])!=11: raise SystemExit(1)
+          PY
+      - name: Read-only hosted publication inventory
+        if: always()
+        run: |
+          mkdir -p /tmp/leasing-presentation-qa
+          python3 scripts/check-publication.py --host https://04280dbc.represent-commercial.pages.dev --json /tmp/leasing-presentation-qa/publication.json
+      - name: Save preview screenshots and audit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: leasing-presentation-qa-${{ github.event.pull_request.head.sha }}
+          path: /tmp/leasing-presentation-qa
+          retention-days: 14
+          if-no-files-found: error
