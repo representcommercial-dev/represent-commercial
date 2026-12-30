@@ -315,6 +315,9 @@ Allow: /commercial-property-management-report/$
 Allow: /commercial-property-inspection-checklist-queensland$
 Allow: /commercial-property-inspection-checklist-queensland.html$
 Allow: /commercial-property-inspection-checklist-queensland/$
+Allow: /managing-multi-tenanted-industrial-property-brisbane$
+Allow: /managing-multi-tenanted-industrial-property-brisbane.html$
+Allow: /managing-multi-tenanted-industrial-property-brisbane/$
 Allow: /commercial-asset-management$
 Allow: /commercial-asset-management.html$
 Allow: /commercial-asset-management/$
