@@ -21,7 +21,7 @@ import check_management_evidence_preview as evidence
 
 ROOT = Path(__file__).resolve().parents[1]
 BASELINE = '4cd7aec9dcca0e5bab7660599fa82209d3178ec2'
-ORIGIN = 'https://seo-property-management-v3-search-intent.represent-commercial.pages.dev'
+ORIGIN = 'https://seo-property-management-v3-s.represent-commercial.pages.dev'
 CHANGED = ('commercial-property-management.html',
            'commercial-property-management-fees-reddit.html',
            'why-commercial-property-not-leasing.html', 'about.html')
