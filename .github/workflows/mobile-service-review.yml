@@ -1,0 +1,48 @@
+name: Mobile service preview review
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  isolated-mobile-review:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'fix/mobile-conversion-review'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: baseline
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: candidate
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Audit baseline in isolated Chrome
+        env:
+          RC_MOBILE_QA_ROOT: ${{ github.workspace }}/baseline
+          RC_MOBILE_QA_OUTPUT_DIR: ${{ runner.temp }}/mobile-review
+        run: node candidate/scripts/check_service_mobile_preview.mjs before
+      - name: Audit candidate in isolated Chrome
+        env:
+          RC_MOBILE_QA_ROOT: ${{ github.workspace }}/candidate
+          RC_MOBILE_QA_OUTPUT_DIR: ${{ runner.temp }}/mobile-review
+        run: node candidate/scripts/check_service_mobile_preview.mjs after
+      - name: Compare source preservation, layout and requested hero images
+        env:
+          RC_MOBILE_QA_OUTPUT_DIR: ${{ runner.temp }}/mobile-review
+        run: python3 candidate/scripts/check_service_mobile_comparison.py baseline candidate
+      - name: Retain public-page screenshots, traces and reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mobile-service-review
+          path: ${{ runner.temp }}/mobile-review
+          retention-days: 14
