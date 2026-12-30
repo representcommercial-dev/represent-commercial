@@ -32,6 +32,10 @@ class Page(HTMLParser):
     def __init__(self, source):
         super().__init__(convert_charrefs=True)
         self.canonicals = []
+        self.titles = []
+        self.in_title = False
+        self.title_text = []
+        self.social_titles = {"og:title": [], "twitter:title": []}
         self.robots = []
         self.resources = set()
         self.guide_cards = []
@@ -43,6 +47,13 @@ class Page(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        if tag == "title":
+            self.in_title = True
+            self.title_text = []
+        if tag == "meta":
+            key = (a.get("property") or a.get("name") or "").lower()
+            if key in self.social_titles:
+                self.social_titles[key].append(a.get("content") or "")
         rel = (a.get("rel") or "").lower().split()
         if tag == "a" and {"kc-card", "tool-card"} & set((a.get("class") or "").split()):
             self.card = a.get("href")
@@ -60,10 +71,15 @@ class Page(HTMLParser):
         self.handle_starttag(tag, attrs)
 
     def handle_data(self, data):
+        if self.in_title:
+            self.title_text.append(data)
         if self.card is not None:
             self.card_text.append(data)
 
     def handle_endtag(self, tag):
+        if tag == "title" and self.in_title:
+            self.titles.append("".join(self.title_text).strip())
+            self.in_title = False
         if tag == "a" and self.card is not None:
             if re.search(r"\bRead\s+guide\b", " ".join(self.card_text), re.I):
                 self.guide_cards.append(self.card)
@@ -74,6 +90,20 @@ class Page(HTMLParser):
 
 # Shared, tested matcher handles encoding and repeated managed/origin groups.
 from robots_policy import parse_robots, allowed
+
+
+def title_metadata_errors(page):
+    """Public guide titles share the full brand; visible headlines stay separate."""
+    errors = []
+    if len(page.titles) != 1 or not page.titles[0].removesuffix(" | Represent Commercial").strip():
+        errors.append("expected one non-empty, topic-specific SEO title")
+    elif not page.titles[0].endswith(" | Represent Commercial"):
+        errors.append("SEO title must end with ' | Represent Commercial'")
+    if len(page.titles) == 1:
+        for key, values in page.social_titles.items():
+            if values != page.titles:
+                errors.append(f"{key} must occur once and match the decoded SEO title")
+    return errors
 
 
 def main():
@@ -202,6 +232,7 @@ def main():
                 errors.append(f"{path}: noindex guide appears in sitemap or llms.txt")
             continue
         indexed += 1
+        errors.extend(f"{path}: {message}" for message in title_metadata_errors(page))
         if cards[path] != 1:
             errors.append(f"{path}: expected one Guides directory card, found {cards[path]}")
         if not page.robots or "index" not in directives:
@@ -228,7 +259,7 @@ def main():
         print("\n".join("FAIL: " + e for e in errors), file=sys.stderr)
         return 1
     print(f"PASS: {indexed} indexable directory guides; {excluded} noindex guides correctly excluded.")
-    print("Directory, featured Insights cards, crawler paths/assets, sitemap and AI inventory checked.")
+    print("Guide title branding/alignment, directory, featured Insights cards, crawler paths/assets, sitemap and AI inventory checked.")
     return 0
 
 
