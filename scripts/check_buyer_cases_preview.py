@@ -7,9 +7,12 @@ import json
 from pathlib import Path
 import re
 import subprocess
+import sys
 import time
 from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
+
+sys.dont_write_bytecode = True
 
 import check_management_owner_preview as qa
 import check_management_v3_preview as management

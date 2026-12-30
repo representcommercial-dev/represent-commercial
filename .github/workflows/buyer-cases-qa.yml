@@ -14,6 +14,7 @@ jobs:
     timeout-minutes: 20
     env:
       QA_MODE: ${{ github.event.action == 'closed' && 'production' || 'preview' }}
+      PYTHONDONTWRITEBYTECODE: '1'
     steps:
       - uses: actions/checkout@v4
         with:
@@ -33,8 +34,10 @@ jobs:
         if: always()
         run: |
           if [ "$QA_MODE" = production ]; then
+            python3 -c "import sys; sys.path.insert(0, 'scripts'); import check_buyer_cases_preview as qa; qa.ready('https://represent.au', True)"
             python3 scripts/check-publication.py --host https://represent.au --json /tmp/buyer-cases-qa/publication.json
           else
+            python3 -c "import sys; sys.path.insert(0, 'scripts'); import check_buyer_cases_preview as qa; qa.ready('https://feat-buyer-case-studies.represent-commercial.pages.dev', False)"
             python3 scripts/check-publication.py --host https://feat-buyer-case-studies.represent-commercial.pages.dev --json /tmp/buyer-cases-qa/publication.json
           fi
       - name: Save reports and screenshots
