@@ -1,0 +1,39 @@
+name: Campaign engagement correction QA
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  campaign-measurement:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'fix/campaign-parent-engagement'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Check numeric bridge and foreground accounting contracts
+        run: node --test scripts/test-campaign-engagement.mjs
+      - name: Install pinned test-only tooling
+        run: npm install --prefix "$RUNNER_TEMP/campaign-qa-tools" --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright-core@1.66.1
+      - name: Disable the test tool's forced-focus default
+        run: node scripts/qa/campaign-engagement-correction/native-focus.mjs "$RUNNER_TEMP/campaign-qa-tools/node_modules/playwright-core"
+      - name: Validate actual candidate code and SDK with external collection blocked
+        env:
+          SDK_PLAYWRIGHT_MODULE: ${{ runner.temp }}/campaign-qa-tools/node_modules/playwright-core
+          SDK_QA_OUTPUT: ${{ runner.temp }}/campaign-engagement-results
+        run: SDK_CHROME_BIN="$(command -v google-chrome)" xvfb-run -a node scripts/qa/campaign-engagement-correction/run.mjs
+      - name: Preserve sanitised observations and screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: campaign-engagement-correction-results
+          path: ${{ runner.temp }}/campaign-engagement-results
+          retention-days: 14
