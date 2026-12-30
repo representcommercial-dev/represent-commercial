@@ -99,7 +99,7 @@ try{
  if(!devtools)throw Error('Chrome did not start '+chromeErrors.slice(-500));
  const target=await fetch('http://127.0.0.1:'+devtools[0]+'/json/new?about:blank',{method:'PUT'}).then(r=>r.json());
  ws=new WebSocket(target.webSocketDebuggerUrl);await new Promise((resolve,reject)=>{ws.onopen=resolve;ws.onerror=reject;});
- ws.onmessage=event=>{const m=JSON.parse(event.data);if(m.id){const p=pending.get(m.id);if(p){clearTimeout(p.timer);pending.delete(m.id);m.error?p.reject(Error(JSON.stringify(m.error))):p.resolve(m.result);}}else for(const fn of handlers.get(m.method)||[])Promise.resolve(fn(m.params)).catch(e=>{report.handlerError=String(e);});};
+ ws.onmessage=event=>{const m=JSON.parse(event.data);if(m.id){const p=pending.get(m.id);if(p){clearTimeout(p.timer);pending.delete(m.id);m.error?p.reject(Error(JSON.stringify(m.error))):p.resolve(m.result);}}else for(const fn of handlers.get(m.method)||[])Promise.resolve(fn(m.params)).catch(e=>{if(m.method==='Fetch.requestPaused'&&/Invalid InterceptionId/.test(String(e)))report.cancelledInterceptions=(report.cancelledInterceptions||0)+1;else report.handlerError=String(e);});};
  await send('Page.enable');await send('Runtime.enable');await send('Network.enable');
  on('Runtime.exceptionThrown',e=>report.exceptions.push(e.exceptionDetails.text+': '+(e.exceptionDetails.exception?.description||'')));
  on('Tracing.tracingComplete',result=>traceComplete?.(result));
