@@ -12,6 +12,10 @@
 
 No case-studies edit: its current main narrative serves occupiers and does not need another owner promotion. Existing contextual links in the owner hub, general FAQ, asset management, leasing, switching and performance review are retained.
 
+## Approved minimum management fee
+
+Nick approved a minimum of **$250 plus GST per property per month**, for preview in PR #168 only. The existing fees section now states: “Commercial property management fees start from $250 plus GST per property per month. Your scope and fee are confirmed after reviewing the property, its tenancies and the services required.” The cost FAQ and its matching JSON-LD carry the same minimum, scope qualification and existing estimator caveat. No new pricing entity, fee package, additional charge, form, tracking or production deployment is introduced.
+
 ## Structured data and examples
 
 Management Service: /commercial-property-management#service, with canonical URL and provider /#organisation. WebPage: #webpage, isPartOf /#website, mainEntity #service and hasPart #faq. FAQPage: #faq, isPartOf #webpage, retaining its six visible question/answer pairs. Existing Organisation/RealEstateAgent, Person and WebSite definitions remain unchanged.
