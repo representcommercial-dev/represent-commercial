@@ -155,13 +155,13 @@ def wait_for_preview(origin):
 
 def focus_shots(browser, output, path, width):
     selectors = {
-        '/commercial-property-management': ('#management-service-fit-title', '#management-appointment', '#example-owner-report', '#management-owner-side-experience'),
+        '/commercial-property-management': ('#management-service-fit-title', '#management-property-types', '#management-appointment', '#example-owner-report', '#management-owner-side-experience'),
         '/commercial-property-management-fees-reddit': ('#compare', '#fee-comparison-title', '#forums'),
         '/why-commercial-property-not-leasing': ('#reset', '#reset p:last-child'),
         '/about': ('#articles', '#articles .ab-grp:last-child'),
     }
     for selector in selectors.get(path, ()):
-        browser.js("document.querySelector(arguments[0]).scrollIntoView({block:'start',behavior:'instant'})", selector)
+        browser.js("document.querySelector(arguments[0]).scrollIntoView({block:'start',behavior:'instant'});window.scrollBy(0,-96)", selector)
         qa.settled(browser)
         name = re.sub(r'[^a-zA-Z0-9_-]', '-', selector.lstrip('#'))
         qa.shot(browser, output, path.strip('/')+'-'+name+'-'+str(width))
