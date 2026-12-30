@@ -303,6 +303,9 @@ Allow: /commercial-rent-reviews-queensland/$
 Allow: /commercial-rent-arrears-queensland$
 Allow: /commercial-rent-arrears-queensland.html$
 Allow: /commercial-rent-arrears-queensland/$
+Allow: /commercial-property-maintenance-queensland$
+Allow: /commercial-property-maintenance-queensland.html$
+Allow: /commercial-property-maintenance-queensland/$
 Allow: /commercial-asset-management$
 Allow: /commercial-asset-management.html$
 Allow: /commercial-asset-management/$
