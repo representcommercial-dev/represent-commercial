@@ -445,6 +445,15 @@
 .tenant-selection-guide .ar-note{color:#526057!important}.tenant-selection-guide .ar-by{margin-top:24px}
 .tenant-selection-guide .guide-enquiry .ge-intro>p+p{margin-top:32px}
 @media(max-width:600px){.tenant-selection-guide .tr-breakdown div{grid-template-columns:1fr;gap:4px}.tenant-selection-guide .ar-toc{position:static}.tenant-selection-guide .ar-stand{font-size:17px}}
+/* Keep the owner selection checklist readable without horizontal scrolling on phones. */
+@media(max-width:600px){
+  #selection-checklist .tr-table-wrap table{min-width:0;width:100%!important}
+  #selection-checklist .ar-cmp caption{display:block;width:100%;white-space:normal}
+  #selection-checklist .ar-cmp th,#selection-checklist .ar-cmp td{white-space:normal;overflow-wrap:anywhere}
+  #selection-checklist .ar-cmp td::before{content:none}
+}
+#guide-enquiry .ge-card .guide-booking-option{margin-top:20px}
+#guide-enquiry .ge-card .guide-booking-option__note{margin-top:10px}
 @media print{.tenant-selection-guide .ar-toc,.tenant-selection-guide .guide-enquiry,.tenant-selection-guide .guide-enquiry-invite{display:none!important}}
 </style>
 
@@ -498,7 +507,7 @@
 <section class="ar-sec" id="fees"><h2>Compare fees and the written scope, not just percentages</h2><p>Request a written proposal using the same property information for each candidate: property type, tenancy count, rent and outgoings basis, expected lease events, maintenance needs and current arrears. Confirm the amount on which the management fee is calculated, any minimum fee, GST, what is included, separate leasing or renewal commissions, marketing, other charges and approval requirements.</p><p>The lowest headline fee may not be the lowest total annual cost, particularly if important work is excluded. The higher fee is not automatically better either. Ask for an annual dollar estimate based on your actual property and the separate fees that could become payable. Our existing <a href="/commercial-property-management-fees-reddit">commercial property management fee comparison guide</a> explains fee bases and includes an illustrative cost comparison.</p><p>Read the written appointment before signing. Check services, authority limits, payment terms, duration, termination provisions and any separate appointments. Ask your solicitor about clauses or obligations you do not understand.</p></section>
 <section class="ar-sec" id="conflicts"><h2>Clarify who the agency represents and how conflicts are handled</h2><p>Ask whether the agency also acts for tenants, buyers or other owners and how competing appointments are assessed. If a tenant represented by the agency becomes interested in your vacancy, ask what happens before negotiations begin. Do not assume a disclosure alone resolves a conflict.</p><p>Represent Commercial’s core business is helping established businesses renew, relocate or buy the premises they operate from. We also accept selected owner-side management and leasing appointments. When we act as your appointed property manager, we act for you within the agreed appointment. We do not represent both sides of the same negotiation. Read our <a href="/commercial-property-management#representation-and-conflicts">representation and conflicts of interest policy</a> for the process when competing obligations arise.</p></section>
 <section class="ar-sec" id="selection-checklist"><h2>A practical checklist for comparing commercial property managers</h2><p>Send the same questions to each candidate. Record their answers and requested evidence against your priorities before deciding. The comparison should reflect the type, size and complexity of your own property.</p>
-<div class="tr-table-wrap" tabindex="0" role="region" aria-label="Manager selection checklist, horizontally scrollable"><table class="ar-cmp"><caption>Evidence to request before appointing a property manager</caption><thead><tr><th scope="col">Selection question</th><th scope="col">Evidence or answer to request</th></tr></thead><tbody>
+<div class="tr-table-wrap" tabindex="0" role="region" aria-label="Manager selection checklist"><table class="ar-cmp"><caption>Evidence to request before appointing a property manager</caption><thead><tr><th scope="col">Selection question</th><th scope="col">Evidence or answer to request</th></tr></thead><tbody>
 <tr><th scope="row">Relevant experience</th><td>Comparable commercial assets and the proposed manager’s role.</td></tr>
 <tr><th scope="row">Lease events</th><td>Sample register and the process for checking, acting on and recording deadlines.</td></tr>
 <tr><th scope="row">Outgoings and money</th><td>Sample budget, reconciliation, arrears process and owner statement.</td></tr>
