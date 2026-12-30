@@ -291,6 +291,9 @@ Allow: /changing-commercial-property-managers-brisbane/$
 Allow: /how-to-choose-commercial-property-manager-brisbane$
 Allow: /how-to-choose-commercial-property-manager-brisbane.html$
 Allow: /how-to-choose-commercial-property-manager-brisbane/$
+Allow: /what-does-a-commercial-property-manager-do$
+Allow: /what-does-a-commercial-property-manager-do.html$
+Allow: /what-does-a-commercial-property-manager-do/$
 Allow: /commercial-asset-management$
 Allow: /commercial-asset-management.html$
 Allow: /commercial-asset-management/$
