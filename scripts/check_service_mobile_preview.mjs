@@ -65,7 +65,10 @@ const nav=async p=>{
   if(await evaluate('location.pathname==='+JSON.stringify(p)+' && document.readyState==="complete"'))break;
   if(i===99)throw Error('Navigation failed '+p);await delay(50);
  }
- await evaluate('document.fonts.ready.then(()=>true)');await delay(400);
+ await evaluate('document.fonts.ready.then(()=>true)');
+ await evaluate(`window.scrollTo({top:0,left:0,behavior:'instant'});new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))`);
+ await evaluate(`Promise.race([Promise.all(document.getAnimations().filter(a=>a.effect?.getTiming().iterations!==Infinity).map(a=>a.finished.catch(()=>{}))),new Promise(resolve=>setTimeout(resolve,3000))]).then(()=>true)`);
+ await delay(100);
 };
 const viewport=async (width,dpr=1)=>send('Emulation.setDeviceMetricsOverride',{width,height:width>=1000?1000:844,deviceScaleFactor:dpr,mobile:width<768});
 const screenshot=async name=>{
@@ -84,7 +87,7 @@ const collect=`(()=>{
   forms:[...main.querySelectorAll('form')].map(f=>({id:f.id,action:f.getAttribute('action'),fields:[...f.querySelectorAll('input,select,textarea')].map(e=>({id:e.id,name:e.name,required:e.required,type:e.type}))})),
   brokenImages:[...main.querySelectorAll('img')].filter(i=>i.complete&&!i.naturalWidth&&visible(i)).map(i=>i.getAttribute('src')),
   overflows:[...main.querySelectorAll('*')].filter(e=>visible(e)&&e.getBoundingClientRect().right>innerWidth+2&&!e.closest('table')).slice(0,6).map(e=>({tag:e.tagName,class:e.className,...rect(e)})),
-  unnamedControls:[...main.querySelectorAll('button,input:not([type=hidden]),select,textarea')].filter(e=>!e.textContent.trim()&&!e.getAttribute('aria-label')&&!e.getAttribute('aria-labelledby')&&!(e.labels?.length)&&!['submit','button'].includes(e.type)).map(e=>e.id),
+  unnamedControls:[...main.querySelectorAll('button,input:not([type=hidden]),select,textarea')].filter(e=>visible(e)&&!e.textContent.trim()&&!e.getAttribute('aria-label')&&!e.getAttribute('aria-labelledby')&&!(e.labels?.length)&&!['submit','button'].includes(e.type)).map(e=>e.id),
   fonts:document.fonts.status,resources:performance.getEntriesByType('resource').filter(r=>r.name.startsWith(location.origin)).map(r=>({url:r.name.replace(location.origin,''),duration:r.duration,bytes:r.encodedBodySize})),
   paint:performance.getEntriesByType('paint').map(e=>({name:e.name,time:e.startTime})),metrics:window.rcLabMetrics||{}}
 })()`;
