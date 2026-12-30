@@ -1,0 +1,34 @@
+name: Property management V3 preview QA
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  v3-preview:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'seo/property-management-v3-search-intent'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify protected source, graph, FAQ parity and worked examples
+        run: python3 scripts/check_management_v3_preview.py --source-only --output /tmp/management-v3-qa/source
+      - name: Read-only hosted browser comparison and guarded interaction checks
+        run: python3 scripts/check_management_v3_preview.py --output /tmp/management-v3-qa/browser
+      - name: Audit hosted publication inventory
+        if: always()
+        run: python3 scripts/check-publication.py --host https://seo-property-management-v3-s.represent-commercial.pages.dev --json /tmp/management-v3-qa/publication.json
+      - name: Save browser observations, screenshots and publication evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: management-v3-qa-${{ github.event.pull_request.head.sha }}
+          path: /tmp/management-v3-qa
+          retention-days: 14
+          if-no-files-found: error
