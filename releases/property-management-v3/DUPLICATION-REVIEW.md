@@ -38,4 +38,3 @@ Search terms: commercial property management/manager/managers Brisbane; industri
 Existing canonicals, titles, descriptions, author/publication metadata, sitemap dates and llms descriptions already fit the retained intent. Material revisions occur on the same genuine 30 December date already recorded for the fees guide and main page; the vacancy/About additions are narrow contextual links. No invented date refresh or discovery/crawler-policy change is needed.
 
 Before approval handoff: refresh main/open PR state, rerun guide/site/sharing/generator/regression checks, audit the actual hosted preview and graph/FAQ parity, visually inspect all changed pages and representative protected occupier pages. Keep the PR draft; separate explicit approval is required before marking ready, merging or deploying. Recheck conflicts and approvals again before any later release.
-

@@ -35,4 +35,3 @@ Browser scope: all four changed pages against production at 375/1440px and previ
 The final draft PR supplies the actual immutable preview, exact candidate head, completed CI/browser results, screenshots and any remaining limitations. A successful preview is not production publication, Google recrawl/indexing, ranking or AI citation evidence.
 
 Existing baseline: 89 public sitemap URLs, zero publishing errors and 15 documented legacy warnings. Do not add warning exceptions to hide regressions. Source and served robots rules are evaluated locally for protected/query paths; no protected production resource is probed.
-
