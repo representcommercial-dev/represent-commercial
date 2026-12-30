@@ -6,7 +6,7 @@ const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../../..')
 const output=process.env.SDK_QA_OUTPUT;
 assert.ok(output&&path.isAbsolute(output));fs.mkdirSync(output,{recursive:true});
 const {chromium}=await import(pathToFileURL(path.join(process.env.SDK_PLAYWRIGHT_MODULE,'index.mjs')).href);
-const browser=await chromium.launch({executablePath:process.env.SDK_CHROME_BIN,headless:true,args:[
+const browser=await chromium.launch({executablePath:process.env.SDK_CHROME_BIN,headless:false,args:[
  '--disable-background-networking','--disable-component-update','--disable-sync','--no-first-run','--no-default-browser-check',
  '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE www.googletagmanager.com',
 ]});
@@ -60,7 +60,7 @@ try{
    await pause(5500);await t.page.mouse.move(100,700);await t.page.mouse.wheel(0,4000);await pause(6000);
    let collected=events(t.captures),scroll=collected.filter(e=>e.name==='scroll');assert.equal(scroll.length,1,'One real parent 90% scroll');assert.equal(scroll[0].percent,'90');assert.ok(scroll[0].ms>=9000&&scroll[0].ms<22000,'Real parent foreground time reaches SDK');
    await t.page.mouse.wheel(0,50);await pause(500);assert.equal(events(t.captures).filter(e=>e.name==='scroll').length,1);
-   const away=await t.context.newPage();await away.goto(fixtureHost+'/sdk-away');await away.bringToFront();await pause(6500);
+   const away=await t.context.newPage();const awayCdp=await t.context.newCDPSession(away);await awayCdp.send('Emulation.setFocusEmulationEnabled',{enabled:false});await away.goto(fixtureHost+'/sdk-away');await away.bringToFront();await pause(6500);
    const hidden=await t.page.evaluate(()=>({visibility:document.visibilityState,focus:document.hasFocus()}));assert.ok(hidden.visibility==='hidden'||!hidden.focus,'Real tab switch must suspend the collector');
    const beforeReturn=events(t.captures).filter(e=>e.name==='passive_engagement').length;
    await t.page.bringToFront();await t.page.locator('#canary').click();await pause(2200);
@@ -72,7 +72,7 @@ try{
    assert.equal(collected.filter(e=>/form_start|form_submit|booked|confirmed|generate_lead/.test(e.name)).length,0);
    assert.equal(t.errors.length,0);assert.ok(t.network.filter(r=>r.action==='sdk-read').every(r=>r.method==='GET'&&r.origin==='https://www.googletagmanager.com'));
    const summary={path:c.path,passed:true,shape,events:collected,backgroundState:hidden,automaticScrollBeforeParent:0,realParentScrollCount:1,fieldCanaryAbsent:true,qaStopped:true,liveCollectionRequests:0};summaries.push(summary);console.log('CORRECTION_RESULT '+JSON.stringify(summary));
-  }finally{await t.context.close();}
+  }catch(error){const diagnostic={path:c.path,passed:false,error:String(error),events:events(t.captures),liveCollectionRequests:0};fs.writeFileSync(path.join(output,c.folder+'-failure.json'),JSON.stringify(diagnostic,null,2));console.log('CORRECTION_DIAGNOSTIC '+JSON.stringify(diagnostic));throw error;}finally{await t.context.close();}
   const q=await setup(c,{sdk:true,query:'?rc_test=1'});try{await pause(500);assert.equal(await q.page.locator('#'+c.frame).count(),0);assert.equal(q.network.filter(r=>r.action==='sdk-read').length,0);}finally{await q.context.close();}
  }
  for(const width of [375,390,768,1440])for(const c of campaigns){
