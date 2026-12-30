@@ -1,0 +1,62 @@
+name: Property manager duties responsive QA
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  responsive:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'guide/commercial-property-manager-responsibilities'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Test guarded hosted preview at mobile, tablet and desktop widths
+        run: |
+          mkdir -p /tmp/pm-duties-qa
+          PYTHONPATH=scripts python3 - <<'PY'
+          import json
+          from pathlib import Path
+          import check_management_owner_preview as qa
+          preview='https://bbe806be.represent-commercial.pages.dev'
+          path='/what-does-a-commercial-property-manager-do'
+          output=Path('/tmp/pm-duties-qa')
+          report=[]
+          browser=qa.HostedBrowser()
+          try:
+              browser.cdp('Network.setBlockedURLs',{'urls':qa.BLOCKED})
+              browser.cdp('Page.addScriptToEvaluateOnNewDocument',{'source':qa.GUARD})
+              for origin, target, widths, base in ((qa.PRODUCTION,'/how-to-choose-commercial-property-manager-brisbane',(375,1440),True),(qa.PRODUCTION,'/how-do-i-find-commercial-premises-for-my-business-in-brisbane',(375,1440),True),(qa.PRODUCTION,'/renew-or-relocate-commercial-premises-brisbane',(375,1440),True),(preview,path,(320,375,390,768,1440),False)):
+                  for width in widths:
+                      page=qa.check_page(browser,origin,target,width,output,base)
+                      if not base:
+                          info=browser.js("""
+                          const q=s=>document.querySelector(s), w=document.documentElement.clientWidth, r=e=>e.getBoundingClientRect();
+                          const within=e=>{const b=r(e);return b.left>=-1&&b.right<=w+1&&b.width>0&&b.height>0};
+                          const main=q('main'), wrap=q('.tr-table-wrap'), table=q('.tr-table-wrap table');
+                          const close=q('#guide-enquiry');
+                          return {heading:main.querySelectorAll('h1').length, pageWidth:document.documentElement.scrollWidth, rows:table.querySelectorAll('tbody tr').length, emphasis:main.querySelector('h1 .italic').innerText.trim(), tableWithin:within(wrap), tableAccessible:wrap.scrollWidth<=wrap.clientWidth+1&&table.scrollWidth<=wrap.clientWidth+1&&[...table.querySelectorAll('td,th')].every(e=>e.scrollWidth<=e.clientWidth+1), ctas:[...close.querySelectorAll('a.btn')].every(within), noForms:!main.querySelector('form'), formLink:!!close.querySelector('a[href="/commercial-property-performance-review#pr-form"]'), booking:!!close.querySelector('a[href="/book-a-call"][data-discovery-call="guide"]'), faq:main.querySelectorAll('details').length, writes:window.__qaBlockedWrites};
+                          """)
+                          page['selection']=info
+                          assert info['heading']==1 and info['emphasis']=='property manager do?' and info['pageWidth']<=width+1 and info['rows']==6 and info['tableWithin'] and info['tableAccessible'] and info['ctas'] and info['noForms'] and info['formLink'] and info['booking'] and info['faq']==4 and not info['writes'],info
+                          for section in ('management-calendar','guide-enquiry'):
+                              browser.js("window.scrollTo({top:document.getElementById(arguments[0]).getBoundingClientRect().top+window.scrollY-80,behavior:'instant'})",section)
+                              qa.settled(browser)
+                              qa.shot(browser,output,section+'-'+str(width))
+                      report.append({'path':target,'width':width,'errors':page['errors'],'selection':page.get('selection')})
+                      print(json.dumps(report[-1]),flush=True)
+          finally:
+              browser.close()
+              (output/'report.json').write_text(json.dumps(report,indent=2))
+          assert len(report)==11 and not any(x['errors'] for x in report), report
+          print('PASS: 11 responsive reference/guide checks; no submissions, writes or bookings.',flush=True)
+          PY
+      - name: Save responsive evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pm-duties-responsive-qa
+          path: /tmp/pm-duties-qa
+          retention-days: 7
