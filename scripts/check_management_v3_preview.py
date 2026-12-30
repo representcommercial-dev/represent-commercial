@@ -112,11 +112,28 @@ def verify_source():
     for identifier in ('example-owner-report', 'management-owner-side-experience'):
         pattern = r'<section\b[^>]*id="'+identifier+r'"[\s\S]*?</section>'
         expected = re.search(pattern, old).group()
-        if identifier == 'example-owner-report':
-            # Nick's colour review authorises only this wrapper surface change.
-            expected = expected.replace('class="section section--light service-surface--white"',
-                                        'class="section section--light service-surface--tint"', 1)
-        assert expected == re.search(pattern, current).group(), identifier+' content or unapproved markup altered'
+        actual = re.search(pattern, current).group()
+        if identifier == 'management-owner-side-experience':
+            # Nick requested thumbnails from the same already-published projects.
+            tags = re.findall(r'<img class="pm-case-thumb"[^>]* />', actual)
+            approved = (('stafford-property-web-500.webp', '334'),
+                        ('west-end-property-500.webp', '281'),
+                        ('spring-hill-property-500.webp', '375'))
+            assert len(tags) == 3, 'three project thumbnails required'
+            case_source = (ROOT/'case-studies.html').read_text()
+            for tag, (file, height) in zip(tags, approved):
+                attrs = dict(re.findall(r'([-\w]+)="([^"]*)"', tag))
+                assert set(attrs) == {'class', 'src', 'srcset', 'sizes', 'alt', 'width', 'height', 'loading', 'decoding', 'style'}
+                assert attrs['src'] == '/assets/'+file and 'assets/'+file in case_source
+                assert attrs['width'] == '500' and attrs['height'] == height
+                assert attrs['sizes'] == '160px' and attrs['alt']
+                assert attrs['loading'] == 'lazy' and attrs['decoding'] == 'async'
+                assert attrs['style'] == 'display:block;width:160px;max-width:100%;height:100px;object-fit:contain;object-position:left center;margin-bottom:16px'
+                for resource in attrs['srcset'].split(','):
+                    path = resource.strip().split()[0].lstrip('/')
+                    assert path in case_source and (ROOT/path).is_file(), 'unapproved project image'
+            actual = re.sub(r'^[ \t]*<img class="pm-case-thumb"[^>]* />\n', '', actual, flags=re.M)
+        assert expected == actual, identifier+' content or unapproved markup altered'
     old_core = [x for x in structured(old) if '@graph' in x]
     new_core = [x for x in structured(current) if '@graph' in x]
     assert old_core == new_core, 'existing organisation/person/website graph changed'
@@ -160,7 +177,7 @@ def wait_for_preview(origin):
 
 def focus_shots(browser, output, path, width):
     selectors = {
-        '/commercial-property-management': ('#management-service-fit-title', '#management-property-types', '#management-appointment', '#example-owner-report', '#management-owner-side-experience'),
+        '/commercial-property-management': ('#management-service-fit-title', '#management-property-types', '#management-appointment', '#example-owner-report', '#management-owner-side-experience', '#management-owner-side-experience .service-fit-grid'),
         '/commercial-property-management-fees-reddit': ('#compare', '#fee-comparison-title', '#forums'),
         '/why-commercial-property-not-leasing': ('#reset', '#reset p:last-child'),
         '/about': ('#articles', '#articles .ab-grp:last-child'),
@@ -201,9 +218,14 @@ def main():
                                 focus_shots(browser, args.output, path, width)
                             if not baseline and path == '/commercial-property-management':
                                 surfaces = browser.js("return Array.from(document.querySelectorAll('main > section.service-surface--white, main > section.service-surface--tint')).map(s=>({id:s.id||s.dataset.screenLabel,colour:getComputedStyle(s).backgroundColor}))")
-                                assert len(surfaces) == 8, 'management light-section inventory changed'
+                                assert len(surfaces) == 7, 'management light-section inventory changed'
                                 assert all(a['colour'] != b['colour'] for a, b in zip(surfaces, surfaces[1:])), 'adjacent management sections lack colour separation'
                                 report['pages'][-1]['section_surfaces'] = surfaces
+                                browser.js("document.querySelector('#management-owner-side-experience .service-fit-grid').scrollIntoView({block:'start',behavior:'instant'});window.scrollBy(0,-96)")
+                                qa.settled(browser)
+                                thumbs = browser.js("return Array.from(document.querySelectorAll('#management-owner-side-experience .pm-case-thumb')).map(i=>({src:i.currentSrc,alt:i.alt,loaded:i.complete&&i.naturalWidth>0,width:i.getBoundingClientRect().width,height:i.getBoundingClientRect().height,fit:getComputedStyle(i).objectFit,lazy:i.loading}))")
+                                assert len(thumbs) == 3 and all(t['loaded'] and t['alt'] and t['width'] <= 160.5 and t['height'] <= 100.5 and t['fit'] == 'contain' and t['lazy'] == 'lazy' for t in thumbs), 'thumbnail loading, sizing or full-image preservation failed'
+                                report['pages'][-1]['case_thumbnails'] = thumbs
                                 report['evidence'].append(evidence.check_evidence(browser, width, args.output))
                         except Exception as exc:
                             report['errors'].append({'path': path, 'width': width, 'baseline': baseline, 'error': str(exc)})
