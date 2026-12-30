@@ -20,8 +20,8 @@ const summaries=[],layouts=[];
 function sdkRequest(req){try{const u=new URL(req.url());return req.method()==='GET'&&req.resourceType()==='script'&&u.origin==='https://www.googletagmanager.com'&&['/gtag/js','/gtag/destination'].includes(u.pathname)&&u.searchParams.getAll('id').length===1&&ids.has(u.searchParams.get('id'))&&!u.username&&!u.password;}catch{return false;}}
 function events(captures){const result=[];for(const c of captures){const u=new URL(c.url),base=new URLSearchParams(u.search);if(base.get('tid')!=='G-D0RB6DF7H3')continue;const parts=(c.body||'').split('\n').filter(Boolean);for(const body of parts.length?parts:['']){const q=new URLSearchParams(base);for(const [k,v]of new URLSearchParams(body))q.set(k,v);if(q.has('en'))result.push({name:q.get('en'),ms:q.has('_et')?Number(q.get('_et')):null,percent:q.get('epn.percent_scrolled'),time:c.time});}}return result;}
 const fixture=c=>`<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Isolated candidate test</title><style>body{font:16px system-ui}#space{height:2800px}</style></head><body><label for="canary">Synthetic field</label><input id="canary" type="email"><div id="space">Synthetic page, no enquiry submission.</div><p>End.</p><script src="/rc-measurement.v1.js"></script><script src="/assets/buy-business-premises/url-data.v1.js"></script><script src="/assets/campaign-engagement.v1.js"></script><script src="/assets/${c.folder}/${c.loader}"></script></body></html>`;
-async function setup(c,{sdk=false,full=false,query=''}={}){
- const context=await browser.newContext({serviceWorkers:'block',viewport:{width:1280,height:900}}),captures=[],network=[],errors=[];
+async function setup(c,{sdk=false,full=false,query='',width=1280}={}){
+ const context=await browser.newContext({serviceWorkers:'block',viewport:{width,height:900}}),captures=[],network=[],errors=[];
  await context.route('**/*',async route=>{
   const req=route.request(),u=new URL(req.url());const record={method:req.method(),type:req.resourceType(),origin:u.origin,path:u.pathname,action:'blocked'};network.push(record);
   if(sdk&&sdkRequest(req)){record.action='sdk-read';return route.continue();}
@@ -47,8 +47,8 @@ async function setup(c,{sdk=false,full=false,query=''}={}){
  return {context,page,captures,network,errors};
 }
 try{
- for(const c of campaigns){
-  const t=await setup(c,{sdk:true});
+ for(const width of [1280,390])for(const c of campaigns){
+  const t=await setup(c,{sdk:true,width});
   try{
    await t.page.locator('#canary').fill('SDK_CANARY_DO_NOT_SEND@synthetic.invalid');
    await t.page.waitForFunction(id=>{const f=document.getElementById(id);return f?.contentWindow?.rcCampaignFrameMetrics&&f.contentWindow.google_tag_manager;},c.frame);
@@ -71,14 +71,14 @@ try{
    assert.ok(!JSON.stringify(t.captures).includes('SDK_CANARY_DO_NOT_SEND'),'No field-value leakage');
    assert.equal(collected.filter(e=>/form_start|form_submit|booked|confirmed|generate_lead/.test(e.name)).length,0);
    assert.equal(t.errors.length,0);assert.ok(t.network.filter(r=>r.action==='sdk-read').every(r=>r.method==='GET'&&r.origin==='https://www.googletagmanager.com'));
-   const summary={path:c.path,passed:true,shape,events:collected,backgroundState:hidden,automaticScrollBeforeParent:0,realParentScrollCount:1,fieldCanaryAbsent:true,qaStopped:true,liveCollectionRequests:0};summaries.push(summary);console.log('CORRECTION_RESULT '+JSON.stringify(summary));
-  }catch(error){const diagnostic={path:c.path,passed:false,error:String(error),events:events(t.captures),liveCollectionRequests:0};fs.writeFileSync(path.join(output,c.folder+'-failure.json'),JSON.stringify(diagnostic,null,2));console.log('CORRECTION_DIAGNOSTIC '+JSON.stringify(diagnostic));throw error;}finally{await t.context.close();}
+   const summary={path:c.path,width,passed:true,shape,events:collected,backgroundState:hidden,automaticScrollBeforeParent:0,realParentScrollCount:1,fieldCanaryAbsent:true,qaStopped:true,liveCollectionRequests:0};summaries.push(summary);console.log('CORRECTION_RESULT '+JSON.stringify(summary));
+  }catch(error){const diagnostic={path:c.path,width,passed:false,error:String(error),events:events(t.captures),liveCollectionRequests:0};fs.writeFileSync(path.join(output,c.folder+'-'+width+'-failure.json'),JSON.stringify(diagnostic,null,2));console.log('CORRECTION_DIAGNOSTIC '+JSON.stringify(diagnostic));throw error;}finally{await t.context.close();}
   const q=await setup(c,{sdk:true,query:'?rc_test=1'});try{await pause(500);assert.equal(await q.page.locator('#'+c.frame).count(),0);assert.equal(q.network.filter(r=>r.action==='sdk-read').length,0);}finally{await q.context.close();}
  }
  for(const width of [375,390,768,1440])for(const c of campaigns){
   const t=await setup(c,{full:true});try{
    await t.page.setViewportSize({width,height:width>=1000?1000:844});await t.page.evaluate(()=>document.fonts.ready);await pause(900);
-   const r=await t.page.evaluate(()=>({width:innerWidth,pageWidth:document.documentElement.scrollWidth,h1:document.querySelectorAll('h1').length,forms:[...document.forms].map(f=>({id:f.id,action:f.getAttribute('action'),names:[...f.elements].map(x=>x.name)}))}));assert.equal(r.width,r.pageWidth,'No page overflow');assert.equal(r.h1,1);assert.equal(t.network.filter(r=>r.action==='sdk-read').length,0,'Preview gate blocks SDK');layouts.push({path:c.path,...r});
+   const r=await t.page.evaluate(()=>({width:innerWidth,pageWidth:document.documentElement.scrollWidth,h1:document.querySelectorAll('h1').length,forms:[...document.forms].map(f=>({id:f.id,action:f.getAttribute('action'),names:[...f.elements].map(x=>x.name)}))}));assert.ok(r.pageWidth<=r.width,'No page overflow');assert.equal(r.h1,1);assert.equal(t.network.filter(r=>r.action==='sdk-read').length,0,'Preview gate blocks SDK');layouts.push({path:c.path,...r});
    if([390,1440].includes(width))await t.page.screenshot({path:path.join(output,c.folder+'-'+width+'.png')});
   }finally{await t.context.close();}
  }
