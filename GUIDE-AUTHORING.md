@@ -18,6 +18,14 @@ Applies to new guides and revisions. Use the existing RC design system and this 
 - Decision and rationale, target canonical, distinct contribution and internal links
 - Pre-publication recheck and any outstanding conflicts
 
+## Guide titles and descriptions
+
+For every new or revised indexable guide, write a clear, topic-specific SEO `<title>` ending **` | Represent Commercial`**. Use the full brand rather than `Represent`, a generic `Guide` suffix or geography alone. Retain Brisbane, Queensland or other geographic scope where it helps explain the subject. Keep wording concise without imposing a fixed character or word count, adding keyword lists or changing the guide's reader decision.
+
+Set exactly one `og:title` and one `twitter:title` to the same title, allowing equivalent HTML entity encoding. The visible H1, Article headline, directory card title and llms.txt link label remain reader-facing editorial headings; do not append branding to them automatically. Review the description individually for accuracy and distinct intent. Where a numerical result describes a hypothetical example, identify it as illustrative; do not relabel verified evidence or fees as hypothetical.
+
+On a title-only revision, preserve visible content, author identity, Article dates, canonical URLs, images, forms, tracking and discovery inventories. Do not refresh publication, modification or sitemap dates for metadata-only edits. Leave compliant titles unchanged and retain intentional noindex exclusions. Run the guide publishing checker for the complete directory and each changed clean path; it enforces full-brand SEO titles and matching social titles for indexable guides. These conventions support consistent identity and accurate previews without guaranteeing search titles, indexing, rankings or AI citations.
+
 ## Site identity, sharing images and search thumbnails
 
 - Retain the homepage's single `WebSite` entity, `https://represent.au/#website`, named **Represent Commercial**, with homepage URL `https://represent.au/` and publisher `https://represent.au/#organisation`. Keep `og:site_name` consistent. Do not add another WebSite entity as part of guide work or replace the organisation logo or Nick's author portrait with an article image.
