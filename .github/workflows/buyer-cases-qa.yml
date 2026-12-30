@@ -9,11 +9,11 @@ permissions:
 
 jobs:
   public-qa:
-    if: github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'fix/buyer-production-qa' && (github.event.action != 'closed' || github.event.pull_request.merged)
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'fix/case-study-project-labels' && (github.event.action != 'closed' || github.event.pull_request.merged)
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
-      QA_MODE: production
+      QA_MODE: ${{ github.event.action == 'closed' && 'production' || 'preview' }}
       PYTHONDONTWRITEBYTECODE: '1'
     steps:
       - uses: actions/checkout@v4
@@ -37,8 +37,8 @@ jobs:
             python3 -c "import sys; sys.path.insert(0, 'scripts'); import check_buyer_cases_preview as qa; qa.ready('https://represent.au', True)"
             python3 scripts/check-publication.py --host https://represent.au --json /tmp/buyer-cases-qa/publication.json
           else
-            python3 -c "import sys; sys.path.insert(0, 'scripts'); import check_buyer_cases_preview as qa; qa.ready('https://feat-buyer-case-studies.represent-commercial.pages.dev', False)"
-            python3 scripts/check-publication.py --host https://feat-buyer-case-studies.represent-commercial.pages.dev --json /tmp/buyer-cases-qa/publication.json
+            python3 -c "import sys; sys.path.insert(0, 'scripts'); import check_buyer_cases_preview as qa; qa.ready('https://fix-case-study-project-labels.represent-commercial.pages.dev', False)"
+            python3 scripts/check-publication.py --host https://fix-case-study-project-labels.represent-commercial.pages.dev --json /tmp/buyer-cases-qa/publication.json
           fi
       - name: Save reports and screenshots
         if: always()

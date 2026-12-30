@@ -23,7 +23,7 @@ CLOUDFLARE_HTML = runpy.run_path(str(ROOT/'scripts/check-publication.py'))['clou
 BASELINE = '2b8cae3058c229fd813be9d95f86da3048c635cf'
 BUYER = '/buyers-agency-owner-occupiers'
 PM = '/commercial-property-management'
-PREVIEW = 'https://feat-buyer-case-studies.represent-commercial.pages.dev'
+PREVIEW = 'https://fix-case-study-project-labels.represent-commercial.pages.dev'
 PRODUCTION = 'https://represent.au'
 WIDTHS = (320, 375, 390, 430, 768, 1024, 1440)
 PROTECTED = ('/', '/tenant-representation', '/commercial-lease-negotiation-brisbane',
@@ -57,7 +57,7 @@ def source_checks():
     assert REMOVED not in buyer
     assert '$' not in block and not re.search(r'\bon\w+=', block), 'unapproved result/handler'
     pm = (ROOT/'commercial-property-management.html').read_text()
-    expected = old('commercial-property-management.html').replace(OLD_LINKS, NEW_LINKS).replace(OLD_STYLE, NEW_STYLE)
+    expected = old('commercial-property-management.html').replace(OLD_LINKS, NEW_LINKS).replace(OLD_STYLE, NEW_STYLE).replace('Prior owner-side role', 'Owner-side project personally led by Nick')
     assert pm == expected, 'unapproved management change'
     assert pm.count('$250 plus GST per property per month') == 3
     management.verify_graph(pm)
@@ -171,7 +171,7 @@ def main():
                 data = browser.js("return {text:document.querySelector('#buyer-case-studies').innerText,links:Array.from(document.querySelectorAll('#buyer-case-studies a')).map(a=>a.getAttribute('href')),roles:Array.from(document.querySelectorAll('.buyer-case-role')).map(p=>p.innerText)}")
                 assert 'not Represent Commercial buyer’s agency client outcomes' in data['text']
                 assert data['links'] == ['/case-studies#stafford', '/case-studies#west-end', '/case-studies#spring-hill']
-                assert data['roles'] == ['Owner-side project personally led by Nick', 'Prior owner-side role', 'Prior owner-side role']
+                assert data['roles'] == ['Owner-side project personally led by Nick'] * 3
                 report['cases'].append({'width': width, 'photos': photos, 'labels_and_links': data})
                 if width in (375, 1440):
                     focus(browser, args.output, '#buyer-case-studies', 'buyer-case-context-'+str(width))
@@ -186,10 +186,11 @@ def main():
             for host, baseline in pm_targets:
                 for width in (375, 1440):
                     report['pages'].append(qa.check_page(browser, host, PM, width, args.output, baseline))
-                    photos = cards(browser, '#management-owner-side-experience .service-fit-grid', not baseline)
+                    photos = cards(browser, '#management-owner-side-experience .service-fit-grid')
                     assert browser.js("return document.querySelector('#management-appointment').innerText.replace(/\\s+/g,' ').includes('$250 plus GST per property per month')")
                     assert not browser.js("return document.querySelector('main').innerText.includes('Grade · Manage · Improve · Report')")
                     if not baseline:
+                        assert browser.js("return Array.from(document.querySelectorAll('#management-owner-side-experience .pm-role')).map(p=>p.innerText)") == ['Owner-side project personally led by Nick'] * 3
                         assert browser.js("""const p=document.querySelector('#management-service-fit a[href="/changing-commercial-property-managers-brisbane"]').closest('p');return !!p.nextElementSibling?.querySelector('a[href="/commercial-property-leasing"]');""")
                     report['management'].append({'host': host, 'width': width, 'baseline': baseline, 'photos': photos, 'minimum': 250})
                     if not baseline:
