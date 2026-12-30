@@ -297,6 +297,9 @@ Allow: /what-does-a-commercial-property-manager-do/$
 Allow: /commercial-property-outgoings-queensland$
 Allow: /commercial-property-outgoings-queensland.html$
 Allow: /commercial-property-outgoings-queensland/$
+Allow: /commercial-rent-reviews-queensland$
+Allow: /commercial-rent-reviews-queensland.html$
+Allow: /commercial-rent-reviews-queensland/$
 Allow: /commercial-asset-management$
 Allow: /commercial-asset-management.html$
 Allow: /commercial-asset-management/$
