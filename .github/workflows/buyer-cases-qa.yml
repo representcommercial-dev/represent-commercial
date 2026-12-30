@@ -1,0 +1,50 @@
+name: Buyer case studies QA
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, closed]
+
+permissions:
+  contents: read
+
+jobs:
+  public-qa:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'feat/buyer-case-studies' && (github.event.action != 'closed' || github.event.pull_request.merged)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      QA_MODE: ${{ github.event.action == 'closed' && 'production' || 'preview' }}
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.merged && github.event.pull_request.merge_commit_sha || github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check exact authorised source changes
+        run: python3 scripts/check_buyer_cases_preview.py --source-only --output /tmp/buyer-cases-qa/source
+      - name: Read-only hosted browser and guarded interaction QA
+        run: |
+          if [ "$QA_MODE" = production ]; then
+            python3 scripts/check_buyer_cases_preview.py --host https://represent.au --production --output /tmp/buyer-cases-qa/browser
+          else
+            python3 scripts/check_buyer_cases_preview.py --output /tmp/buyer-cases-qa/browser
+          fi
+      - name: Audit hosted public inventory
+        if: always()
+        run: |
+          if [ "$QA_MODE" = production ]; then
+            python3 -c "import sys; sys.path.insert(0, 'scripts'); import check_buyer_cases_preview as qa; qa.ready('https://represent.au', True)"
+            python3 scripts/check-publication.py --host https://represent.au --json /tmp/buyer-cases-qa/publication.json
+          else
+            python3 -c "import sys; sys.path.insert(0, 'scripts'); import check_buyer_cases_preview as qa; qa.ready('https://feat-buyer-case-studies.represent-commercial.pages.dev', False)"
+            python3 scripts/check-publication.py --host https://feat-buyer-case-studies.represent-commercial.pages.dev --json /tmp/buyer-cases-qa/publication.json
+          fi
+      - name: Save reports and screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: buyer-cases-${{ github.event.action }}-${{ github.event.pull_request.head.sha }}
+          path: /tmp/buyer-cases-qa
+          retention-days: 14
+          if-no-files-found: error
