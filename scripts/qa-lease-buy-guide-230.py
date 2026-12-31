@@ -24,7 +24,7 @@ while(a&&a!==document.body){const s=getComputedStyle(a),b=a.getBoundingClientRec
 for(const a of main.querySelectorAll('.ar,.dq-answer,.guide-compare,.guide-compare__row>dt,.guide-compare__row>dd,.dq-table th,.dq-table td,.ar-kv dt,.ar-kv dd,.ar-cta,.guide-enquiry .ge-intro,.guide-enquiry .ge-card,.ar-judge')){
 if(!vis(a))continue;const b=a.getBoundingClientRect(),s=getComputedStyle(a),z=b.width/a.offsetWidth||1,L=b.left+parseFloat(s.paddingLeft)*z,R=b.right-parseFloat(s.paddingRight)*z;
 iter(a,(n,e,r)=>{if(e.closest('.table-scroll,.dq-chart-scroll'))return;if(r.left<L-3||r.right>R+3)errs.push('component '+a.className+' '+n.textContent.trim().slice(0,70))})}
-for(const a of main.querySelectorAll('table caption,.guide-compare__caption')){if(!vis(a))continue;const b=a.getBoundingClientRect(),t=a.closest('table,.guide-compare').getBoundingClientRect();if(b.width<t.width-4||b.left<t.left-3||b.right>t.right+3)errs.push('caption width '+b.width+' vs '+t.width)}
+for(const a of main.querySelectorAll('table caption,.guide-compare__caption')){if(!vis(a))continue;const b=a.getBoundingClientRect(),t=(a.closest('.dq-table-scroll')||a.closest('table,.guide-compare')).getBoundingClientRect();if(b.width<t.width-4||b.left<t.left-3||b.right>t.right+3)errs.push('caption width '+b.width+' vs '+t.width)}
 for(const a of main.querySelectorAll('.guide-bullets')){const s=getComputedStyle(a);if(parseFloat(s.paddingInlineStart)!==28||!['disc','decimal'].includes(s.listStyleType)||s.listStylePosition!=='outside')errs.push('list styling');for(const li of a.children){let k=getComputedStyle(li);if(k.display!=='list-item'||parseFloat(k.paddingInlineStart)!==4)errs.push('list indentation');}}
 for(const a of main.querySelectorAll('.ar-cta a.btn,.guide-enquiry a.btn,details.faq__item>summary,.guide-enquiry button[type=submit]')){const b=a.getBoundingClientRect();if(!vis(a)||b.height<43.5||b.left<-1||b.right>W+1)errs.push('CTA geometry '+a.textContent.trim())}
 return [...new Set(errs)].slice(0,40)}"""
@@ -58,6 +58,15 @@ def guide_checks(p):
  assert p.locator('.guide-compare__row').count()==6
  assert p.locator('.guide-compare__row dd .guide-compare__label').count()==12
  for v in ('$119,000','$159,400','$1,042,193','$1,069,558','$1,500,392','$1,798,721'):assert v in p.locator('.dq-table').inner_text(),v
+ table=p.locator('.dq-table-scroll')
+ assert table.get_attribute('tabindex')=='0' and table.get_attribute('aria-describedby')=='financial-table-scroll-hint'
+ table.focus();assert table.evaluate('(e)=>document.activeElement===e')
+ # Every numeric string must fit on one line inside its own cell, including enlarged mobile text.
+ assert p.locator('.dq-table tbody td').evaluate_all("""cells=>cells.every(e=>{let r=document.createRange();r.selectNodeContents(e);let b=e.getBoundingClientRect(),a=[...r.getClientRects()];return a.length===1 && a[0].left>=b.left-1 && a[0].right<=b.right+1})"""),'numeric cell wraps or overflows'
+ if table.evaluate('(e)=>e.scrollWidth>e.clientWidth+2'):
+  table.evaluate('(e)=>e.scrollLeft=e.scrollWidth');assert table.evaluate('(e)=>e.scrollLeft>0')
+  assert table.evaluate('(e)=>{let b=e.getBoundingClientRect(),c=e.querySelector("tbody tr.is-result:last-child td:last-child").getBoundingClientRect();return c.right<=b.right+2&&c.left>=b.left-2}'),'last numeric cell unreachable'
+  table.evaluate('(e)=>e.scrollLeft=0')
  assert p.locator('#worked-example a[href="/lease-vs-buy"]').count()==1
  assert p.locator('.dq-chart-scroll').get_attribute('tabindex')=='0'
  chart=p.locator('.dq-chart-scroll')
@@ -74,7 +83,7 @@ def guide_checks(p):
  assert p.locator('form#guide-form input[name=email][required]').count()==1
  assert p.locator('form#guide-form input[name=first_name][required]').count()==1
  assert p.locator('#guide-form').get_attribute('data-opportunity-type')=='Acquisition Advisory'
- p.evaluate('scrollTo(0,0)')
+ p.evaluate('document.activeElement.blur();scrollTo(0,0)')
 with sync_playwright() as pw:
  b=getattr(pw,engine).launch(headless=True)
  for w,z in [(1440,1),(768,1),(430,1),(393,1),(390,1),(375,1),(320,1),(430,1.25),(393,1.25),(390,1.25),(375,1.25),(320,1.25)]:
@@ -91,7 +100,12 @@ with sync_playwright() as pw:
     p.screenshot(path=str(out/f'candidate-{w}-{z}.png'),full_page=True)
    p.locator('.ar-hero').screenshot(path=str(out/f'candidate-hero-{w}-{z}.png'))
    p.locator('#occupancy-cost').screenshot(path=str(out/f'candidate-comparison-{w}-{z}.png'))
-   p.locator('.dq-table').screenshot(path=str(out/f'candidate-financial-table-{w}-{z}.png'))
+   table=p.locator('.dq-table-scroll')
+   table.screenshot(path=str(out/f'candidate-financial-table-{w}-{z}.png'))
+   if table.evaluate('(e)=>e.scrollWidth>e.clientWidth+2'):
+    table.evaluate('(e)=>e.scrollLeft=e.scrollWidth')
+    table.screenshot(path=str(out/f'candidate-financial-table-right-{w}-{z}.png'))
+    table.evaluate('(e)=>e.scrollLeft=0')
    p.locator('#local-market-evidence + p').screenshot(path=str(out/f'candidate-evidence-{w}-{z}.png'))
   c.close()
  # Compare existing style and baseline guide at desktop and mobile; representative routes without submissions.
