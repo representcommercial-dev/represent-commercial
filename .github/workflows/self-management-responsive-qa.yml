@@ -1,0 +1,31 @@
+name: Self-management guide responsive QA
+on:
+  pull_request:
+    paths:
+      - self-managing-commercial-property-brisbane.html
+      - scripts/check_self_management_responsive.py
+      - .github/workflows/self-management-responsive-qa.yml
+permissions:
+  contents: read
+jobs:
+  comparison-responsive:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Install pinned browser-test dependency
+        run: |
+          python3 -m pip install --break-system-packages playwright==1.62.0
+          python3 -m playwright install --with-deps webkit chromium
+      - name: Verify full guide wrapping in WebKit and Chromium
+        run: python3 scripts/check_self_management_responsive.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: self-management-guide-browser-qa
+          path: /tmp/rc-self-management-qa
+          retention-days: 7
