@@ -1,0 +1,102 @@
+import json, os, sys, re, threading, http.server, functools, pathlib, urllib.parse
+from playwright.sync_api import sync_playwright
+root=pathlib.Path(os.environ['QA_ROOT']); engine=os.environ['ENGINE']; slug='commercial-property-management-fees-reddit'
+out=root/('results-'+engine);out.mkdir(exist_ok=True)
+class Quiet(http.server.SimpleHTTPRequestHandler):
+ def log_message(self,*args):pass
+ def translate_path(self,path):
+  x=super().translate_path(path)
+  if pathlib.Path(x).is_dir():return x
+  if not pathlib.Path(x).exists() and pathlib.Path(x+'.html').is_file():return x+'.html'
+  return x
+server=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,directory=str(root)))
+threading.Thread(target=server.serve_forever,daemon=True).start();host=f'http://127.0.0.1:{server.server_port}'
+font=(root/'assets/fonts/rc-local-fonts.v1.css').read_text().replace('url(/assets/fonts/',f'url({host}/assets/fonts/')
+booking='https://api.leadconnectorhq.com/widget/booking/VKQj045GbpNxvyfeCvTr'
+report=[]
+geom="""() => {const W=document.documentElement.clientWidth,errs=[], main=document.querySelector('main')||document.body;
+if(document.documentElement.scrollWidth>W+1)errs.push('page overflow '+document.documentElement.scrollWidth);
+const vis=e=>e&&e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden'&&getComputedStyle(e).display!=='none'&&!e.closest('script,style,svg,noscript,.sr-only,[hidden]');
+const rects=n=>{const r=document.createRange();r.selectNodeContents(n);return [...r.getClientRects()]};
+const iter=(a,fn)=>{let walk=document.createTreeWalker(a,NodeFilter.SHOW_TEXT);while(walk.nextNode()){let n=walk.currentNode,e=n.parentElement;if(n.textContent.trim()&&vis(e))for(const r of rects(n))if(r.width>1&&r.height>1)fn(n,e,r)}};
+iter(main,(n,e,r)=>{if(e.closest('.table-scroll'))return;if(r.left<-1||r.right>W+1)errs.push('viewport '+n.textContent.trim().slice(0,65));let a=e;
+while(a&&a!==document.body){const s=getComputedStyle(a),b=a.getBoundingClientRect();if(['hidden','clip','auto','scroll'].includes(s.overflowX)&&b.width>4&&(r.left<b.left-2||r.right>b.right+2)){errs.push('clipped '+n.textContent.trim().slice(0,50)+' by '+a.className);break}a=a.parentElement}});
+for(const a of main.querySelectorAll('.ar,.dq-answer,.ar-cmp th,.ar-cmp td,.guide-owner-hero-cta,.guide-owner-review-invite,.guide-enquiry .ge-intro,.guide-enquiry .ge-card,.ar-judge')){
+if(!vis(a))continue;const b=a.getBoundingClientRect(),s=getComputedStyle(a),z=b.width/a.offsetWidth||1,L=b.left+parseFloat(s.paddingLeft)*z,R=b.right-parseFloat(s.paddingRight)*z;
+iter(a,(n,e,r)=>{if(e.closest('.table-scroll'))return;if(r.left<L-3||r.right>R+3)errs.push('component '+a.className+' '+n.textContent.trim().slice(0,70))})}
+for(const a of main.querySelectorAll('table caption')){if(!vis(a))continue;const b=a.getBoundingClientRect(),t=a.closest('table').getBoundingClientRect();if(b.width<t.width-4||b.left<t.left-3||b.right>t.right+3)errs.push('caption width '+b.width+' vs '+t.width)}
+for(const a of main.querySelectorAll('.guide-bullets')){const s=getComputedStyle(a);if(parseFloat(s.paddingInlineStart)!==28||!['disc','decimal'].includes(s.listStyleType)||s.listStylePosition!=='outside')errs.push('list styling');for(const li of a.children){let k=getComputedStyle(li);if(k.display!=='list-item'||parseFloat(k.paddingInlineStart)!==4)errs.push('list indentation');}}
+for(const a of main.querySelectorAll('.guide-owner-hero-cta a,.guide-owner-review-invite a,.guide-enquiry a.btn,.guide-enquiry button[type=submit]')){const b=a.getBoundingClientRect();if(!vis(a)||b.height<43.5||b.left<-1||b.right>W+1)errs.push('CTA geometry '+a.textContent.trim())}
+return [...new Set(errs)].slice(0,40)}"""
+def context(b,w):
+ c=b.new_context(viewport={'width':w,'height':900 if w>700 else 844},device_scale_factor=1,has_touch=w<700,is_mobile=w<700,reduced_motion='reduce',service_workers='block')
+ def route(r):
+  u=urllib.parse.urlsplit(r.request.url)
+  if u.hostname=='fonts.googleapis.com':return r.fulfill(status=200,content_type='text/css',body=font,headers={'access-control-allow-origin':'*'})
+  if r.request.method=='GET' and u.netloc==urllib.parse.urlsplit(host).netloc:return r.continue_()
+  if r.request.method=='GET' and r.request.url=='https://link.msgsndr.com/js/form_embed.js':return r.fulfill(status=200,content_type='text/javascript',body='/* Mocked existing calendar loader. No external traffic. */')
+  if r.request.method=='GET' and r.request.url==booking:return r.fulfill(status=200,content_type='text/html',body='<html><body>QA-only mock calendar. No appointment slots or submissions.</body></html>')
+  return r.abort()
+ c.route('**/*',route)
+ p=c.new_page();errors=[];p.on('pageerror',lambda e:errors.append(str(e)))
+ return c,p,errors
+def loadpage(p,url,zoom=1,expand=True):
+ res=p.goto(url,wait_until='domcontentloaded',timeout=40000);assert res.status==200,(url,res.status)
+ if zoom!=1:p.add_style_tag(content='body{zoom:'+str(zoom)+'}')
+ if expand:p.evaluate("() => document.querySelectorAll('main details').forEach(x=>x.open=true)")
+ p.evaluate("""async () => {await document.fonts.ready;await Promise.all([document.fonts.load('700 40px "Barlow Condensed"'),document.fonts.load('italic 400 40px "Cormorant Garamond"'),document.fonts.load('400 16px "DM Sans"')]);}""")
+ assert p.evaluate("""() => ['700 40px "Barlow Condensed"','italic 400 40px "Cormorant Garamond"','400 16px "DM Sans"'].every(x=>document.fonts.check(x))""")
+ p.evaluate("""async()=>{for(let y=0;y<document.body.scrollHeight;y+=Math.max(350,innerHeight-150)){scrollTo(0,y);await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))}scrollTo(0,0);await new Promise(r=>requestAnimationFrame(r))}""")
+def guide_checks(p):
+ assert p.locator('h1').count()==1
+ assert 'how to compare proposals' in p.locator('h1 span.italic').inner_text()
+ assert p.locator('.ar-stand').inner_text().startswith('There is no single standard commercial property management fee in Brisbane')
+ assert '$250 plus GST per property per month' in p.locator('.ar-stand').inner_text()
+ assert p.locator('#published-management-fee + p').get_by_role('link').get_attribute('href')=='/commercial-property-management#management-appointment'
+ assert '$3,300 including GST' in p.locator('#published-management-fee + p').inner_text()
+ assert p.locator('.ar-cmp').count()==1
+ for v in ('$6,600','$7,590'):assert v in p.locator('.ar-cmp').inner_text()
+ assert '$990 more' in p.locator('#compare').inner_text()
+ for selector,destination,label in [('.guide-owner-hero-cta a','/book-a-call','Book a Discovery Call'),('.guide-owner-review-invite a','/commercial-property-performance-review','Request a Property Performance Review'),('.guide-enquiry .ge-intro a.btn--lg','/commercial-property-performance-review','Request a Property Performance Review'),('.guide-enquiry .guide-booking-option a','/book-a-call','Book a Discovery Call')]:
+  a=p.locator(selector);assert a.count()==1 and a.get_attribute('href')==destination and a.inner_text().strip()==label,selector
+  assert a.is_visible(),selector
+  if destination=='/book-a-call':assert a.get_attribute('data-discovery-call')=='guide'
+  a.focus();assert a.evaluate("(e)=>document.activeElement===e")
+ assert p.locator('form#guide-form input[name=email][required]').count()==1
+ assert p.locator('form#guide-form input[name=first_name][required]').count()==1
+ assert p.locator('.guide-enquiry a[href="/commercial-property-performance-review#pr-form"]').count()==1
+ assert p.locator('#guide-form').get_attribute('data-opportunity-type')=='Management Only'
+ p.evaluate('scrollTo(0,0)')
+with sync_playwright() as pw:
+ b=getattr(pw,engine).launch(headless=True)
+ for w,z in [(1440,1),(768,1),(430,1),(393,1),(390,1),(375,1),(320,1),(430,1.25),(393,1.25),(390,1.25),(375,1.25),(320,1.25)]:
+  c,p,errs=context(b,w);loadpage(p,host+'/'+slug,z);guide_checks(p);e=p.evaluate(geom)+errs
+  print(w,z,e,flush=True);report.append({'width':w,'zoom':z,'errors':e})
+  if (w,z) in [(1440,1),(390,1),(320,1.25)]:
+   p.screenshot(path=str(out/f'candidate-{w}-{z}.png'),full_page=True)
+   p.locator('.ar-hero').screenshot(path=str(out/f'candidate-hero-{w}-{z}.png'))
+   p.locator('#compare').screenshot(path=str(out/f'candidate-compare-{w}-{z}.png'))
+  c.close()
+ # Compare existing style and baseline guide at desktop and mobile; representative routes without submissions.
+ for w in (1440,390):
+  for path,sel in [('baseline.html','.ar-hero'),('how-do-i-find-commercial-premises-for-my-business-in-brisbane','.ar-hero'),('renew-or-relocate-commercial-premises-brisbane','.ar-hero'),('commercial-property-management-report','.ar-hero')]:
+   c,p,errs=context(b,w);loadpage(p,host+'/'+path);p.locator(sel).screenshot(path=str(out/f'reference-{path}-{w}.png'));assert not errs,(path,errs);c.close()
+  for path in ['','commercial-property-management','guides','insights','lease-vs-buy','contact','book-a-call']:
+   c,p,errs=context(b,w);loadpage(p,host+'/'+path,expand=False)
+   assert p.locator('h1').count()==1,(path,w)
+   assert p.evaluate('document.documentElement.scrollWidth<=document.documentElement.clientWidth+1'),(path,w,'overflow')
+   assert not errs,(path,w,errs)
+   c.close()
+ # Follow exact hero link and mock calendar load, no real calendar request or slot selection.
+ c,p,errs=context(b,390);loadpage(p,host+'/'+slug);p.locator('.guide-owner-hero-cta a').click();p.wait_for_url(host+'/book-a-call')
+ assert p.locator('#discovery-load').is_visible()
+ assert p.locator('a[data-discovery-call="calendar-fallback"]').get_attribute('href')==booking
+ p.locator('#discovery-load').click()
+ p.locator('#discovery-calendar iframe').wait_for(state='visible',timeout=15000)
+ assert p.locator('#discovery-calendar iframe').get_attribute('src')==booking
+ assert 'Choose a time' in p.locator('#discovery-status').inner_text()
+ assert not errs,errs
+ p.screenshot(path=str(out/'booking-mocked.png'),full_page=True);c.close();b.close()
+ (out/'report.json').write_text(json.dumps(report,indent=2))
+ print('Representative and booking destination/mock calendar checks passed; no external provider traffic or submissions',flush=True)
+ if any(x['errors'] for x in report):sys.exit(1)
