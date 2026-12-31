@@ -286,7 +286,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
         <div class="card">
           <p class="card-label">Income expiry profile</p>
           <div class="prof" id="prof"></div>
-          <p class="hint" style="margin-top:20px;">Bands measure time remaining from the calculation date. A holding-over tenancy is shown as expired. <strong>Existing profile limitation:</strong> rent from leases expired before the calculation date also appears in the 0–1 year band, so these bars may total more than 100%. Use the tenancy detail and the combined next-12-months figure to identify affected income; do not add the overlapping bars.</p>
+          <p class="hint" style="margin-top:20px;">Bands measure time remaining from the calculation date. Each tenancy’s entered annual net rent appears in one band only. Leases expiring on or before the calculation date are grouped as expired / holding over. The 0–1 year band covers future expiries before one year.</p>
         </div>
 
       </div>
@@ -396,7 +396,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
         <h4>Years remaining</h4>
         <p>The number of days from the calculation date to the lease expiry date, divided by 365.25. A lease that has already expired is assigned zero remaining years rather than a negative term. Its entered rent remains in the denominator and counts towards near-term expiry exposure.</p>
         <h4>Expiry profile</h4>
-        <p>The profile displays shares of entered annual net rent by time remaining. It helps reveal expiry concentration: the same WALE can conceal very different renewal risks. As noted above, the existing bands overlap for expired leases; consult the individual tenancy detail instead of summing those bars.</p>
+        <p>The profile displays shares of entered annual net rent by time remaining. It helps reveal expiry concentration: the same WALE can conceal very different renewal risks. Each tenancy is allocated to a single expiry band. The combined next-12-months and next-3-years figures include expired income and expiries at the respective time limits.</p>
         <h4>Options to renew</h4>
         <p>Enter the expiry of the current term, rather than assuming an unexercised tenant option extends it. Where an option has been exercised and documented, use the confirmed extended expiry. Check any early termination rights separately with your solicitor.</p>
         <h4>What is excluded</h4>
@@ -650,8 +650,10 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
     var maxBand = 0;
     var bands = BANDS.map(function (b) {
       var amt = rows.filter(function (r) {
-        var v = b.lo === -Infinity ? r.yrsRaw : r.yrs;
-        return v >= b.lo && (b.hi === Infinity ? true : v < b.hi);
+        // Match the tenancy detail: expired includes the calculation date.
+        if (r.yrsRaw <= 0) return b.lo === -Infinity;
+        if (b.lo === -Infinity) return false;
+        return r.yrsRaw >= b.lo && (b.hi === Infinity ? true : r.yrsRaw < b.hi);
       }).reduce(function (a, r) { return a + r.rent; }, 0);
       maxBand = Math.max(maxBand, amt);
       return { k: b.k, amt: amt };
