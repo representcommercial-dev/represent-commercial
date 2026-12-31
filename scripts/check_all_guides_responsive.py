@@ -204,7 +204,7 @@ def main():
     # QA-only: run the existing bounded public inventory audit against the exact preview.
     if ENGINE=="chromium" and SHARD==0:
         import subprocess
-        subprocess.run(["python3", str(ROOT/"scripts/check-publication.py"), "--host", "https://1a12e182.represent-commercial.pages.dev", "--json", str(OUT/"hosted-publication.json")], check=True, cwd=ROOT)
+        subprocess.run(["python3", str(ROOT/"scripts/check-publication.py"), "--host", "https://5675a5eb.represent-commercial.pages.dev", "--json", str(OUT/"hosted-publication.json")], check=True, cwd=ROOT)
     failures=[x for x in results if x["errors"] or x["clipped"]]
     print(f"{ENGINE} shard {SHARD}: {len(paths)} guides, {len(results)} combinations, {len(failures)} failures",flush=True)
     if failures:raise SystemExit(1)
