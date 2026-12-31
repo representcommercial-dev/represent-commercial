@@ -59,7 +59,7 @@ def regression(p):
  s['already_expired']=snapshot(p)
  assert [s['already_expired'][k] for k in ('r-wale','s-12','s-top')]==['3.75','25.0%','75.0%'],s['already_expired']
  # Explicitly prove the unchanged baseline defect instead of treating it as correct math.
- bands={p.locator('.prof-k').nth(i).inner_text():p.locator('.prof-v').nth(i).inner_text().splitlines()[0] for i in range(p.locator('.prof-k').count())}
+ bands={p.locator('.prof-k').nth(i).text_content().strip():p.locator('.prof-v').nth(i).inner_text().splitlines()[0].strip() for i in range(p.locator('.prof-k').count())}
  assert bands['Expired / holding over'].strip()=='25.0%' and any('0 – 1 yr' in k and v=='25.0%' for k,v in bands.items()),bands
  assert abs(sum(float(v.replace('%','')) for v in bands.values())-125.0)<.01,bands
  s['known_existing_overlap']=bands
