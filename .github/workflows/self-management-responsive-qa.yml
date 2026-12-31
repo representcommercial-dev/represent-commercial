@@ -6,6 +6,7 @@ on:
       - managing-retail-property-brisbane.html
       - managing-office-property-brisbane.html
       - commercial-property-management-after-settlement-queensland.html
+      - commercial-lease-assignment-subletting-queensland.html
       - scripts/check_self_management_responsive.py
       - .github/workflows/self-management-responsive-qa.yml
 permissions:
@@ -41,6 +42,11 @@ jobs:
           GUIDE_QA_PATH: /commercial-property-management-after-settlement-queensland
           GUIDE_QA_OUTPUT: /tmp/rc-settlement-guide-qa
         run: python3 scripts/check_self_management_responsive.py
+      - name: Verify lease assignment guide wrapping in WebKit and Chromium
+        env:
+          GUIDE_QA_PATH: /commercial-lease-assignment-subletting-queensland
+          GUIDE_QA_OUTPUT: /tmp/rc-assignment-guide-qa
+        run: python3 scripts/check_self_management_responsive.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -50,4 +56,5 @@ jobs:
             /tmp/rc-retail-guide-qa
             /tmp/rc-office-guide-qa
             /tmp/rc-settlement-guide-qa
+            /tmp/rc-assignment-guide-qa
           retention-days: 7

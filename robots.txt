@@ -333,6 +333,9 @@ Allow: /managing-office-property-brisbane/$
 Allow: /commercial-property-management-after-settlement-queensland$
 Allow: /commercial-property-management-after-settlement-queensland.html$
 Allow: /commercial-property-management-after-settlement-queensland/$
+Allow: /commercial-lease-assignment-subletting-queensland$
+Allow: /commercial-lease-assignment-subletting-queensland.html$
+Allow: /commercial-lease-assignment-subletting-queensland/$
 Allow: /commercial-asset-management$
 Allow: /commercial-asset-management.html$
 Allow: /commercial-asset-management/$
