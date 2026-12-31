@@ -175,6 +175,8 @@ def main():
                                 if result["width"]!=width: result["errors"].append("layout viewport width mismatch")
                                 results.append(result)
                                 if variant=="normal" and width in (390,1440) and path in {
+                                    "/how-to-market-commercial-property-for-lease-brisbane",
+                                    "/how-do-i-find-commercial-premises-for-my-business-in-brisbane",
                                     "/commercial-property-management-fees-reddit",
                                     "/changing-commercial-property-managers-brisbane",
                                     "/cost-to-lease-commercial-property-brisbane",
