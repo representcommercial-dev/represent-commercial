@@ -4,6 +4,7 @@ on:
     paths:
       - self-managing-commercial-property-brisbane.html
       - managing-retail-property-brisbane.html
+      - managing-office-property-brisbane.html
       - scripts/check_self_management_responsive.py
       - .github/workflows/self-management-responsive-qa.yml
 permissions:
@@ -29,6 +30,11 @@ jobs:
           GUIDE_QA_PATH: /managing-retail-property-brisbane
           GUIDE_QA_OUTPUT: /tmp/rc-retail-guide-qa
         run: python3 scripts/check_self_management_responsive.py
+      - name: Verify office property guide wrapping in WebKit and Chromium
+        env:
+          GUIDE_QA_PATH: /managing-office-property-brisbane
+          GUIDE_QA_OUTPUT: /tmp/rc-office-guide-qa
+        run: python3 scripts/check_self_management_responsive.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -36,4 +42,5 @@ jobs:
           path: |
             /tmp/rc-self-management-qa
             /tmp/rc-retail-guide-qa
+            /tmp/rc-office-guide-qa
           retention-days: 7
