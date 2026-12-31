@@ -1,0 +1,30 @@
+name: Sitewide typography preview QA
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  typography-preview:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'preview/typography'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Check organic heading contract
+        run: python3 -m unittest discover -s scripts -p 'test_site_typography.py' -v
+      - name: Guarded hosted responsive audit
+        run: python3 scripts/check_site_typography_preview.py --host https://preview-typography.represent-commercial.pages.dev --output /tmp/typography-qa
+      - name: Verify published inventory in preview
+        if: always()
+        run: python3 scripts/check-publication.py --host https://preview-typography.represent-commercial.pages.dev --json /tmp/typography-qa/publication.json
+      - name: Retain read-only responsive evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-typography-qa
+          path: /tmp/typography-qa
+          retention-days: 14
+          if-no-files-found: error
