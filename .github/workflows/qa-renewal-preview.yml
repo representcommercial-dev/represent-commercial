@@ -1,0 +1,60 @@
+name: Renewal vs relocation exact preview QA
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/qa-renewal-preview.yml'
+      - 'scripts/qa-renewal-preview.py'
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright
+      - run: python -m playwright install --with-deps ${{ matrix.engine }}
+      - name: Compare baseline and hosted preview; read-only browser QA
+        env:
+          ENGINE: ${{ matrix.engine }}
+          QA_ROOT: ${{ github.workspace }}
+          PREVIEW_URL: https://c46d9e55.represent-commercial.pages.dev
+        run: |
+          test "$(git hash-object renewal-vs-relocation.html)" = "$(git rev-parse 8feede6105647ce9e75bf4aaa993ab938d947947:renewal-vs-relocation.html)"
+          python scripts/qa-renewal-preview.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: renewal-preview-${{ matrix.engine }}
+          path: results-${{ matrix.engine }}/
+          retention-days: 7
+  hosted-publication:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Official hosted preview publishing audit
+        run: |
+          python scripts/check-publication.py --host https://c46d9e55.represent-commercial.pages.dev --json /tmp/renewal-preview.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: renewal-preview-publication
+          path: /tmp/renewal-preview.json
+          retention-days: 7
