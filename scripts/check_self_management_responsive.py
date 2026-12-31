@@ -14,7 +14,7 @@ import os
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-GUIDE = "/self-managing-commercial-property-brisbane"
+GUIDE = os.environ.get("GUIDE_QA_PATH", "/self-managing-commercial-property-brisbane")
 OUT = Path(os.environ.get("GUIDE_QA_OUTPUT", "/tmp/rc-self-management-qa"))
 WIDTHS = (320, 375, 390, 393, 430, 768, 1440)
 CHECK = """() => {

@@ -324,6 +324,9 @@ Allow: /commercial-lease-security-bank-guarantees-queensland/$
 Allow: /self-managing-commercial-property-brisbane$
 Allow: /self-managing-commercial-property-brisbane.html$
 Allow: /self-managing-commercial-property-brisbane/$
+Allow: /managing-retail-property-brisbane$
+Allow: /managing-retail-property-brisbane.html$
+Allow: /managing-retail-property-brisbane/$
 Allow: /commercial-asset-management$
 Allow: /commercial-asset-management.html$
 Allow: /commercial-asset-management/$
