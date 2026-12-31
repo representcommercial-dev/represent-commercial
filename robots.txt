@@ -348,6 +348,9 @@ Allow: /commercial-tenant-onboarding-queensland/$
 Allow: /commercial-property-budget-queensland$
 Allow: /commercial-property-budget-queensland.html$
 Allow: /commercial-property-budget-queensland/$
+Allow: /commercial-property-capital-works-queensland$
+Allow: /commercial-property-capital-works-queensland.html$
+Allow: /commercial-property-capital-works-queensland/$
 Allow: /commercial-asset-management$
 Allow: /commercial-asset-management.html$
 Allow: /commercial-asset-management/$
