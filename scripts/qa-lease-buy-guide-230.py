@@ -23,8 +23,8 @@ iter(main,(n,e,r)=>{if(e.closest('.table-scroll,.dq-chart-scroll'))return;if(r.l
 while(a&&a!==document.body){const s=getComputedStyle(a),b=a.getBoundingClientRect();if(['hidden','clip','auto','scroll'].includes(s.overflowX)&&b.width>4&&(r.left<b.left-2||r.right>b.right+2)){errs.push('clipped '+n.textContent.trim().slice(0,50)+' by '+a.className);break}a=a.parentElement}});
 for(const a of main.querySelectorAll('.ar,.dq-answer,.guide-compare,.guide-compare__row>dt,.guide-compare__row>dd,.dq-table th,.dq-table td,.ar-kv dt,.ar-kv dd,.ar-cta,.guide-enquiry .ge-intro,.guide-enquiry .ge-card,.ar-judge')){
 if(!vis(a))continue;const b=a.getBoundingClientRect(),s=getComputedStyle(a),z=b.width/a.offsetWidth||1,L=b.left+parseFloat(s.paddingLeft)*z,R=b.right-parseFloat(s.paddingRight)*z;
-iter(a,(n,e,r)=>{if(e.closest('.table-scroll,.dq-chart-scroll'))return;if(r.left<L-3||r.right>R+3)errs.push('component '+a.className+' '+n.textContent.trim().slice(0,70))})}
-for(const a of main.querySelectorAll('table caption,.guide-compare__caption')){if(!vis(a))continue;const b=a.getBoundingClientRect(),t=(a.closest('.dq-table-scroll')||a.closest('table,.guide-compare')).getBoundingClientRect();if(b.width<t.width-4||b.left<t.left-3||b.right>t.right+3)errs.push('caption width '+b.width+' vs '+t.width)}
+iter(a,(n,e,r)=>{if(e.closest('.dq-chart-scroll')||(e.closest('.table-scroll')&&!a.matches('.dq-table th,.dq-table td')))return;if(r.left<L-3||r.right>R+3)errs.push('component '+a.className+' '+n.textContent.trim().slice(0,70))})}
+for(const a of main.querySelectorAll('table caption,.guide-compare__caption,.dq-financial-caption')){if(!vis(a))continue;const b=a.getBoundingClientRect(),t=(a.closest('.dq-financial-comparison')||a.closest('.dq-table-scroll')||a.closest('table,.guide-compare')).getBoundingClientRect();if(b.width<t.width-4||b.left<t.left-3||b.right>t.right+3)errs.push('caption width '+b.width+' vs '+t.width)}
 for(const a of main.querySelectorAll('.guide-bullets')){const s=getComputedStyle(a);if(parseFloat(s.paddingInlineStart)!==28||!['disc','decimal'].includes(s.listStyleType)||s.listStylePosition!=='outside')errs.push('list styling');for(const li of a.children){let k=getComputedStyle(li);if(k.display!=='list-item'||parseFloat(k.paddingInlineStart)!==4)errs.push('list indentation');}}
 for(const a of main.querySelectorAll('.ar-cta a.btn,.guide-enquiry a.btn,details.faq__item>summary,.guide-enquiry button[type=submit]')){const b=a.getBoundingClientRect();if(!vis(a)||b.height<43.5||b.left<-1||b.right>W+1)errs.push('CTA geometry '+a.textContent.trim())}
 return [...new Set(errs)].slice(0,40)}"""
@@ -58,6 +58,8 @@ def guide_checks(p):
  assert p.locator('.guide-compare__row').count()==6
  assert p.locator('.guide-compare__row dd .guide-compare__label').count()==12
  for v in ('$119,000','$159,400','$1,042,193','$1,069,558','$1,500,392','$1,798,721'):assert v in p.locator('.dq-table').inner_text(),v
+ assert p.locator('.dq-table').get_attribute('aria-labelledby')=='financial-table-caption'
+ assert p.locator('#financial-table-caption').inner_text()=='Illustrative comparison of continuing to lease and buying the unit'
  table=p.locator('.dq-table-scroll')
  assert table.get_attribute('tabindex')=='0' and table.get_attribute('aria-describedby')=='financial-table-scroll-hint'
  table.focus();assert table.evaluate('(e)=>document.activeElement===e')
