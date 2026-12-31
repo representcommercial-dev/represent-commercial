@@ -345,6 +345,12 @@ Allow: /managing-vacant-commercial-property-brisbane/$
 Allow: /commercial-tenant-onboarding-queensland$
 Allow: /commercial-tenant-onboarding-queensland.html$
 Allow: /commercial-tenant-onboarding-queensland/$
+Allow: /commercial-property-budget-queensland$
+Allow: /commercial-property-budget-queensland.html$
+Allow: /commercial-property-budget-queensland/$
+Allow: /commercial-property-capital-works-queensland$
+Allow: /commercial-property-capital-works-queensland.html$
+Allow: /commercial-property-capital-works-queensland/$
 Allow: /how-to-choose-commercial-leasing-agent-brisbane$
 Allow: /how-to-choose-commercial-leasing-agent-brisbane.html$
 Allow: /how-to-choose-commercial-leasing-agent-brisbane/$
