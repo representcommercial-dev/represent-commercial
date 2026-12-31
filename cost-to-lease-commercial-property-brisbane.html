@@ -202,6 +202,14 @@
 .lc-ex__total span{font-family:var(--f-body);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.18em;color:var(--green)}
 .lc-ex__total b{font-family:var(--f-display);font-size:clamp(48px,5vw,64px);font-weight:700;color:var(--green);line-height:.9}
 .ar .lc-ex{margin:28px 0 0}
+/* Keep the vacancy example readable on small and enlarged mobile layouts. */
+@media (max-width:430px){
+  .lc-ex{padding:clamp(12px,5vw,24px)}
+  .lc-ex__row,.lc-ex__total{flex-wrap:wrap;gap:8px}
+  .lc-ex__in{min-width:0;max-width:100%;flex-wrap:wrap}
+  .lc-ex__in input{min-width:0;max-width:100%}
+  .lc-ex__total b{font-size:clamp(36px,10vw,48px);max-width:100%;overflow-wrap:anywhere}
+}
 </style>
 <style>/* CTA label wrap (2026-10-24): longer labels wrap on phones instead of overflowing */@media (max-width:600px){.btn{white-space:normal;max-width:100%;text-align:center}}</style>
 <link rel="stylesheet" href="/guide-enquiry.v1.css" />

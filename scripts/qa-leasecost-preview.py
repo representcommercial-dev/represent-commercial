@@ -61,6 +61,18 @@ def checks(p):
  assert p.locator('#guide-form input[name=email][required]').count()==1
  assert p.locator('#guide-form input[name=first_name][required]').count()==1
  p.evaluate('document.activeElement.blur();scrollTo(0,0)')
+def calculator_bounds(p):
+ return p.evaluate("""() => {
+ const box=document.querySelector('.lc-ex').getBoundingClientRect();
+ const errors=[];
+ for(const e of document.querySelectorAll('.lc-ex__in, .lc-ex__in input, .lc-ex__in span, .lc-ex__total span, .lc-ex__total b, .lc-weeks i')){
+   const r=e.getBoundingClientRect();
+   if(!r.width||!r.height)continue;
+   if(r.left<box.left-2||r.right>box.right+2||r.right>innerWidth+2)errors.push(e.id||e.textContent.trim()||e.className);
+   if(e.tagName==='I' && e.scrollWidth>e.clientWidth+2)errors.push('clipped grid label '+e.textContent);
+ }
+ return errors;
+ }""")
 def capture(p,w,v):
  # Full document capture for all main sections; separate focused screenshots for readability.
  if p.evaluate('document.documentElement.scrollHeight')<=30000:
@@ -85,6 +97,15 @@ def run(b):
   assert needle in CHECK
   check = CHECK.replace(needle, 'r.right>b.left+p.clientWidth*(b.width/(p.offsetWidth||b.width))+2') if v=='zoom' else CHECK
   q=p.evaluate(check)
+  q['errors']+=calculator_bounds(p)
+  if w<=430:
+   assert flows(p)==regression['baseline']
+   q['errors']+=calculator_bounds(p)
+   # Verify the longest regression total does not escape the example card.
+   p.locator('#ex-weeks').fill('520')
+   q['errors']+=calculator_bounds(p)
+   p.locator('#ex-weeks').fill('8')
+   p.evaluate('document.activeElement.blur();scrollTo(0,0)')
   q.update(expectedWidth=w,variant=v,pageerrors=errors)
   if q['width']!=w:q['errors'].append('viewport mismatch')
   layouts.append(q);print(w,v,q['errors'],q['clipped'],errors,flush=True)
