@@ -52,13 +52,13 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>WALE Calculator: Weighted Average Lease Expiry | Represent Commercial</title>
-<meta name="description" content="Calculate weighted average lease expiry by income from your tenancy schedule, with an income expiry profile. Represent Commercial, Brisbane and Queensland." />
+<meta name="description" content="Calculate weighted average lease expiry (WALE) by annual net rent. See upcoming expiries, tenant income concentration, a worked example and how to interpret the result." />
 <meta name="robots" content="index, follow" />
 <link rel="canonical" href="https://represent.au/wale-calculator" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://represent.au/wale-calculator" />
 <meta property="og:title" content="WALE Calculator: Weighted Average Lease Expiry | Represent Commercial" />
-<meta property="og:description" content="Calculate weighted average lease expiry by income from your tenancy schedule, with an income expiry profile. Represent Commercial, Brisbane and Queensland." />
+<meta property="og:description" content="Calculate weighted average lease expiry (WALE) by annual net rent. See upcoming expiries, tenant income concentration, a worked example and how to interpret the result." />
 <meta property="og:image" content="https://represent.au/og-default.v2.jpg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -68,7 +68,7 @@
 <meta property="og:locale" content="en_AU" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="WALE Calculator: Weighted Average Lease Expiry | Represent Commercial" />
-<meta name="twitter:description" content="Calculate weighted average lease expiry by income from your tenancy schedule, with an income expiry profile. Represent Commercial, Brisbane and Queensland." />
+<meta name="twitter:description" content="Calculate weighted average lease expiry (WALE) by annual net rent. See upcoming expiries, tenant income concentration, a worked example and how to interpret the result." />
 <meta name="twitter:image" content="https://represent.au/og-default.v2.jpg" />
 <meta name="twitter:image:alt" content="Represent Commercial. Renew, relocate or buy. Commercial property representation for business occupiers." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -122,6 +122,38 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
 .rc-example-table tbody th{font-weight:600}.rc-service-pricing .rc-static-example{max-width:900px;margin:20px 0 0}
 @media(max-width:560px){.rc-static-example .rc-example-table{font-size:14px}.rc-static-example .rc-example-table :is(th,td){padding:10px 6px}.rc-static-example h2{font-size:26px}}
 </style>
+<style id="rc-wale-editorial">
+.wale-interpretation{margin-top:28px}
+.wale-interpretation .method-body p,.wale-interpretation .guide-bullets{font-size:16px;line-height:1.7;color:#3E4A44;max-width:74ch}
+.wale-interpretation .guide-bullets{box-sizing:border-box;margin:12px 0 20px;padding-inline-start:28px;list-style-position:outside;list-style-type:decimal}
+.wale-interpretation .guide-bullets>li{display:list-item;padding-inline-start:4px;margin-block:0 8px}
+.wale-interpretation .guide-bullets>li:last-child{margin-bottom:0}
+.wale-interpretation a,.method-body a{overflow-wrap:anywhere}
+.wale-detail-hint{margin:0 0 12px}
+.wale-example-figure{margin:0;width:100%;min-width:0}
+.wale-example-figure figcaption{font-size:15px;font-weight:600;line-height:1.6;color:#004225}
+.wale-example-scroll{max-width:100%;overflow-x:auto;margin:12px 0 20px;border:1px solid #dedfd8;border-radius:6px}
+.wale-example-scroll:focus-visible,.table-scroll:focus-visible{outline:3px solid #8C6E1A;outline-offset:2px}
+.rc-static-example .wale-example-scroll .rc-example-table{margin:0;min-width:390px;table-layout:auto}
+.rc-static-example .wale-example-scroll .rc-example-table td:nth-child(2){white-space:nowrap;overflow-wrap:normal}
+.calc-col,.calc-grid,.card,.prof{min-width:0}
+.calc-grid{grid-template-columns:minmax(0,45fr) minmax(0,55fr)}
+@media(max-width:1040px){.calc-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.wale-detail-hint{padding-inline:24px}}
+@media(max-width:560px){
+ .sched-row{grid-template-columns:minmax(0,1fr) 44px}
+ .sched-row .input-shell:nth-child(2){grid-column:1/-1}
+ .sched-row .input-shell:nth-child(3){grid-column:1}
+ .sched-row .row-del{width:44px}
+ .prof-row{grid-template-columns:minmax(0,1fr) minmax(20px,1fr) minmax(56px,auto);gap:8px}
+ .pos-row,.kv-row{flex-wrap:wrap;gap:6px 12px}
+}
+@media(max-width:460px){
+ .sched-row{grid-template-columns:minmax(0,1fr);padding-bottom:8px;border-bottom:1px solid #E6E1D6}
+ .sched-row .input-shell:nth-child(3){grid-column:1/-1}
+ .sched-row .row-del{width:100%;grid-column:1/-1}
+}
+</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -131,7 +163,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
       "@id": "https://represent.au/wale-calculator#webpage",
       "url": "https://represent.au/wale-calculator",
       "name": "WALE Calculator: Weighted Average Lease Expiry | Represent Commercial",
-      "description": "Calculate weighted average lease expiry from tenancy income and remaining lease terms.",
+      "description": "Calculate weighted average lease expiry by annual net rent from lease expiry dates, and examine expiry timing and tenant income concentration.",
       "inLanguage": "en-AU",
       "isPartOf": {
         "@id": "https://represent.au/#website"
@@ -151,7 +183,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
       "@id": "https://represent.au/wale-calculator#application",
       "url": "https://represent.au/wale-calculator",
       "name": "WALE Calculator",
-      "description": "Calculate weighted average lease expiry from tenancy income and remaining lease terms.",
+      "description": "Calculate weighted average lease expiry by annual net rent from lease expiry dates, and examine expiry timing and tenant income concentration.",
       "applicationCategory": "FinanceApplication",
       "operatingSystem": "Web browser",
       "inLanguage": "en-AU",
@@ -214,11 +246,11 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
   <div class="circle" style="top: -44px; right: -44px; transform: none; width: 220px; height: 220px;"></div>
   <div class="container" style="position: relative; z-index: 1;">
     <h1 class="h-1 rc-page-title rc-page-title--editorial" style="color: #fff; margin-bottom: 32px; max-width: 980px;">
-      HOW LONG IS THE INCOME <span class="italic" style="color: var(--gold);">secured?</span>
+      COMMERCIAL PROPERTY <span class="italic" style="color: var(--gold);">WALE calculator</span>
     </h1>
     <hr class="gold-rule" style="margin-bottom: 28px;" />
     <p class="lede" style="max-width: 660px;">
-      WALE (weighted average lease expiry) is the average time remaining on a property’s leases, weighted by the rent each tenant pays, so the tenant carrying the rent carries the number. Enter the schedule to see the WALE and where the income expires. Options, incentives and tenant covenant are not modelled, so reconcile the result against the executed leases.
+      Weighted average lease expiry (WALE) is the average remaining lease term weighted by annual net rent: multiply each tenancy’s rent by its years remaining, add the results and divide by total annual net rent. WALE measures contractual expiry timing, not the security of the income; check upcoming expiries, tenant concentration and the executed leases alongside it.
     </p>
   </div>
 </section>
@@ -248,13 +280,13 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
           </div>
           <div class="sched" id="sched"></div>
           <button type="button" class="add-row" id="add-row">+ Add a tenancy</button>
-          <p class="hint" id="sched-note">Leave the rent or expiry blank on a row and it is excluded from the calculation.</p>
+          <p class="hint" id="sched-note">Use annual net rent excluding GST (not monthly rent or outgoings) and the confirmed current-term expiry. Rows without rent or an expiry are excluded from the calculation.</p>
         </div>
 
         <div class="card">
           <p class="card-label">Income expiry profile</p>
           <div class="prof" id="prof"></div>
-          <p class="hint" style="margin-top:20px;">Bands measure time remaining from the calculation date. A holding-over tenancy is shown as expired.</p>
+          <p class="hint" style="margin-top:20px;">Bands measure time remaining from the calculation date. Each tenancy’s entered annual net rent appears in one band only. Leases expiring on or before the calculation date are grouped as expired / holding over. The 0–1 year band covers future expiries before one year.</p>
         </div>
 
       </div>
@@ -267,6 +299,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
             <p class="adv-value"><em id="r-wale">0.00</em><span style="font-size:0.28em;color:#7C776C;letter-spacing:0.12em;margin-top:6px;">YEARS</span></p>
             <p class="adv-note" id="r-interp"></p>
             <p class="adv-cross" id="r-next"></p>
+            <p class="hint">The result describes remaining contractual term, not guaranteed rent or tenant creditworthiness. The next 12 months and 3 years figures include expired income.</p>
           </div>
           <div class="pos-row" style="border-top:1px solid #E6E1D6;margin-top:26px;padding-top:20px;">
             <div class="pos-k">Total passing income<small>Sum of the annual net rents entered</small></div>
@@ -308,8 +341,9 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
     </div>
 
     <div class="card table-card">
-      <p class="card-label">Tenancy detail</p>
-      <div class="table-scroll" tabindex="0" role="region" aria-label="HOW LONG IS THE INCOME secured? — comparison table 1">
+      <p class="card-label" id="wale-detail-title">Tenancy detail</p>
+      <p class="hint wale-detail-hint">Scroll sideways if needed to see all six columns.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-labelledby="wale-detail-title">
         <table class="yr">
           <thead>
             <tr>
@@ -329,13 +363,27 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
     <div class="card" id="how-to-calculate-wale" style="margin-top: 28px;">
       <h2 class="card-label" style="margin-bottom: 18px;">How to calculate WALE</h2>
       <div class="method-body" style="padding: 0;">
-        <p style="color: #3E4A44;">WALE by income measures how long a property’s rent is secured. Each tenancy is weighted by the annual net rent it pays, so a tenant paying most of the income carries most of the result.</p>
+        <p style="color: #3E4A44;">WALE by income describes the timing of the current contracted lease expiries. Each tenancy is weighted by its annual net rent, so a tenant contributing most of the rent has the greatest effect on the result. This is an income-weighted calculation, not an area-weighted one. See the description of income-weighted WALE in <a href="https://announcements.asx.com.au/asxpdf/20180925/pdf/43ylwnkph0vk4y.pdf#page=79">Cromwell Property Group’s 2018 annual report (p. 79)</a> for the general method; the inputs here use annual net rent.</p>
         <p style="font-family: var(--f-cond); font-size: 20px; font-weight: 600; letter-spacing: 0.02em; line-height: 1.4; color: var(--calc-green); margin-top: 18px;">WALE = sum of (annual net rent × years remaining) ÷ total annual net rent</p>
         <h3 style="font-family: var(--f-cond); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.16em; color: #806318; margin: 24px 0 6px;">Worked example (illustrative figures only)</h3>
         <p style="color: #3E4A44;">Tenant A pays $300,000 a year with 5.0 years remaining. Tenant B pays $100,000 a year with 1.0 year remaining. ($300,000 × 5.0 + $100,000 × 1.0) ÷ $400,000 = 4.0 years. Tenant A pays 75% of the income, so it carries 75% of the weight. These figures are not market data.</p>
-        <div class="rc-static-example" id="static-worked-example"><table class="rc-example-table"><caption>Existing WALE example: annual net rent excluding GST</caption><thead><tr><th scope="col">Tenant</th><th scope="col">Annual net rent</th><th scope="col">Years remaining</th></tr></thead><tbody><tr><th scope="row">Tenant A</th><td>$300,000</td><td>5.0</td></tr><tr><th scope="row">Tenant B</th><td>$100,000</td><td>1.0</td></tr><tr><th scope="row">Total income / weighted result</th><td>$400,000</td><td>4.00 years WALE</td></tr></tbody></table><p>The weighted numerator is $1,600,000 rent-years. Dividing by $400,000 annual net rent gives 4.00 years. Tenant A carries 75% of the weight. The live calculator derives remaining years from actual expiry dates using days ÷ 365.25, so date-based results can differ slightly from these assumed whole years. For example, from 1 January 2027 to 1 January 2032 and 1 January 2028, respectively, the displayed WALE rounds to 4.00 years. This is not a forecast of occupancy or income; vacancies, options, incentives and covenant risk are excluded.</p></div><p style="color: #3E4A44;">Testing the WALE and expiry profile before you buy is part of our <a href="/buyers-agency-investors">investment buyer’s agency</a> work. Owners managing an expiry profile can see <a href="/commercial-asset-management">commercial asset management</a>.</p>
+        <div class="rc-static-example" id="static-worked-example"><figure class="wale-example-figure"><figcaption id="wale-example-caption">Illustrative two-tenancy example: annual net rent excluding GST</figcaption><p class="hint">Scroll sideways if needed to compare all the figures.</p><div class="wale-example-scroll" tabindex="0" role="region" aria-label="Scrollable worked example table"><table class="rc-example-table" aria-labelledby="wale-example-caption"><thead><tr><th scope="col">Tenant</th><th scope="col">Annual net rent</th><th scope="col">Years remaining</th></tr></thead><tbody><tr><th scope="row">Tenant A</th><td>$300,000</td><td>5.0</td></tr><tr><th scope="row">Tenant B</th><td>$100,000</td><td>1.0</td></tr><tr><th scope="row">Total income / weighted result</th><td>$400,000</td><td>4.00 years WALE</td></tr></tbody></table></div></figure><p>The weighted numerator is $1,600,000 rent-years. Dividing by $400,000 annual net rent gives 4.00 years. Tenant A carries 75% of the weight. The live calculator derives remaining years from actual expiry dates using days ÷ 365.25, so date-based results can differ slightly from these assumed whole years. For example, from 1 January 2027 to 1 January 2032 and 1 January 2028, respectively, the displayed WALE rounds to 4.00 years. This is not a forecast of occupancy or income; vacancies, options, incentives and covenant risk are excluded.</p><p><strong>What the result conceals:</strong> 25% of this illustrative income expires in one year and 75% depends on one tenant. If both leases instead had four years remaining with the same rents, the WALE would still be 4.00 years, but all rent would fall due for renewal together. These are hypothetical schedules, not actual properties or achieved results.</p></div><p style="color: #3E4A44;">Testing the WALE and expiry profile before you buy is part of our <a href="/buyers-agency-investors">investment buyer’s agency</a> work. Owners managing an expiry profile can see <a href="/commercial-asset-management">commercial asset management</a>.</p>
       </div>
     </div>
+
+    <section class="card wale-interpretation" id="interpreting-wale" aria-labelledby="wale-interpretation-title">
+      <h2 class="card-label" id="wale-interpretation-title">How to interpret WALE before a renewal or purchase</h2>
+      <div class="method-body" style="padding:0">
+        <p>Represent Commercial’s published <a href="/commercial-asset-management#asset-report-example">asset management review framework</a> checks expiry dates, WALE and market rent evidence before setting a renewal strategy. In the <a href="/buyers-agency-investors#what-nick-assesses">investment purchase assessment</a>, Nick also considers passing rent, incentives, tenant covenant, options, market rent and future leasing demand. These are documented assessment criteria, not a market benchmark or a claim about a completed transaction.</p>
+        <p>Apply those checks to your calculator result:</p>
+        <ol class="guide-bullets">
+          <li><strong>Reconcile the schedule.</strong> Use the calculation date, current annual net rent, executed leases and documented extensions. Identify holding-over and incomplete rows separately.</li>
+          <li><strong>Check which income is exposed.</strong> Review the largest tenancy share and each expiry date, including income already expired and notice deadlines before expiry. See our <a href="/commercial-lease-expiry-management-queensland">lease expiry and options guide</a>.</li>
+          <li><strong>Test the renewal assumptions.</strong> Compare passing rent with relevant market evidence, consider covenant and incentives, and assess the likely cost and timing of any vacancy or reletting. A longer WALE alone is not evidence of stronger income.</li>
+        </ol>
+        <p>Use the resulting expiry priorities to decide which leases need attention first. A <a href="/commercial-property-performance-review">Commercial Property Performance Review</a> can identify lease risks and priorities for your property, subject to the agreed scope.</p>
+      </div>
+    </section>
 
     <details class="fold fold--method">
       <summary>
@@ -346,13 +394,13 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
         <h4>WALE by income</h4>
         <p>Each tenancy&rsquo;s years remaining to expiry is multiplied by its annual net rent. Those weighted terms are added together and divided by the total annual net rent. A tenancy paying half the income therefore carries half the weight, which is why one major tenant can set the number almost on its own.</p>
         <h4>Years remaining</h4>
-        <p>The number of days from the calculation date to the lease expiry date, divided by 365.25. A lease that has already expired is treated as zero rather than a negative, so a holding-over tenancy does not flatter the result by reducing it below what the remaining leases support.</p>
+        <p>The number of days from the calculation date to the lease expiry date, divided by 365.25. A lease that has already expired is assigned zero remaining years rather than a negative term. Its entered rent remains in the denominator and counts towards near-term expiry exposure.</p>
         <h4>Expiry profile</h4>
-        <p>Income is allocated to a band by the time remaining on its lease and expressed as a share of total passing income. The profile is what reveals concentration: a respectable WALE can still sit on a single expiry date.</p>
+        <p>The profile displays shares of entered annual net rent by time remaining. It helps reveal expiry concentration: the same WALE can conceal very different renewal risks. Each tenancy is allocated to a single expiry band. The combined next-12-months and next-3-years figures include expired income and expiries at the respective time limits.</p>
         <h4>Options to renew</h4>
-        <p>Enter the expiry of the current term. Market practice is to calculate WALE to the earliest expiry and treat further options as upside, because an option sits with the tenant, not the owner. Where an option has been exercised and documented, use the extended expiry.</p>
+        <p>Enter the expiry of the current term, rather than assuming an unexercised tenant option extends it. Where an option has been exercised and documented, use the confirmed extended expiry. Check any early termination rights separately with your solicitor.</p>
         <h4>What is excluded</h4>
-        <p>Area-weighted WALE, vacancy, incentives, rent reviews, early termination and make-good are not modelled, and no assessment of tenant covenant is made. A long WALE to a weak covenant is not a long WALE.</p>
+        <p>Area-weighted WALE, vacancy, incentives, rent reviews, early termination and make-good are not modelled, and no assessment of tenant covenant is made. A long WALE does not remove covenant or other income risks.</p>
       </div>
     </details>
 
@@ -602,8 +650,10 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
     var maxBand = 0;
     var bands = BANDS.map(function (b) {
       var amt = rows.filter(function (r) {
-        var v = b.lo === -Infinity ? r.yrsRaw : r.yrs;
-        return v >= b.lo && (b.hi === Infinity ? true : v < b.hi);
+        // Match the tenancy detail: expired includes the calculation date.
+        if (r.yrsRaw <= 0) return b.lo === -Infinity;
+        if (b.lo === -Infinity) return false;
+        return r.yrsRaw >= b.lo && (b.hi === Infinity ? true : r.yrsRaw < b.hi);
       }).reduce(function (a, r) { return a + r.rent; }, 0);
       maxBand = Math.max(maxBand, amt);
       return { k: b.k, amt: amt };
