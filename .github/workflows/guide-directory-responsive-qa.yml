@@ -6,6 +6,8 @@ on:
       - insights.html
       - scripts/test_guide_subjects.py
       - scripts/check_guide_directory_responsive.py
+      - scripts/check_insights_paths_responsive.py
+      - scripts/test_insights_paths.py
       - .github/workflows/guide-directory-responsive-qa.yml
 permissions:
   contents: read
@@ -25,9 +27,13 @@ jobs:
           python3 -m playwright install --with-deps webkit chromium
       - name: Verify directory filtering, search and responsive layout
         run: python3 scripts/check_guide_directory_responsive.py
+      - name: Verify Insights decision-path links and responsive layout
+        run: python3 scripts/check_insights_paths_responsive.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: guide-directory-browser-qa
-          path: /tmp/rc-guide-directory-qa
+          path: |
+            /tmp/rc-guide-directory-qa
+            /tmp/rc-insights-paths-qa
           retention-days: 7
