@@ -27,6 +27,7 @@ commercial-lease-expiry-management-queensland commercial-property-management-rep
 commercial-property-inspection-checklist-queensland managing-multi-tenanted-industrial-property-brisbane
 commercial-lease-security-bank-guarantees-queensland self-managing-commercial-property-brisbane
 managing-retail-property-brisbane
+managing-office-property-brisbane
 """.split())
 OWNERSHIP = {"2027-cgt-changes-commercial-property", "why-commercial-property-not-leasing",
              "cost-to-lease-commercial-property-brisbane"}
