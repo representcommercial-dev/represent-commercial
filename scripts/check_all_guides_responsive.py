@@ -163,6 +163,7 @@ def main():
                                     "/commercial-property-management-report",
                                     "/managing-commercial-strata-property-queensland",
                                     "/managing-vacant-commercial-property-brisbane",
+                                    "/commercial-tenant-onboarding-queensland",
                                 }:
                                     capture(page,f"{path[1:]}-{width}-complete.png")
                                 if result["errors"] or result["clipped"]:

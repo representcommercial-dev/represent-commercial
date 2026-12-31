@@ -342,6 +342,9 @@ Allow: /managing-commercial-strata-property-queensland/$
 Allow: /managing-vacant-commercial-property-brisbane$
 Allow: /managing-vacant-commercial-property-brisbane.html$
 Allow: /managing-vacant-commercial-property-brisbane/$
+Allow: /commercial-tenant-onboarding-queensland$
+Allow: /commercial-tenant-onboarding-queensland.html$
+Allow: /commercial-tenant-onboarding-queensland/$
 Allow: /commercial-asset-management$
 Allow: /commercial-asset-management.html$
 Allow: /commercial-asset-management/$
