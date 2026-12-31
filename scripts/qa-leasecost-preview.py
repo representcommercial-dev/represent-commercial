@@ -1,7 +1,7 @@
 import json,os,pathlib,urllib.parse,re
 from playwright.sync_api import sync_playwright
 from check_all_guides_responsive import CHECK
-root=pathlib.Path(os.environ['QA_ROOT']);engine=os.environ['ENGINE'];host=os.environ['PREVIEW_URL'].rstrip('/');base='https://represent.au'
+root=pathlib.Path(os.environ['QA_ROOT']);engine=os.environ['ENGINE'];host=os.environ['PREVIEW_URL'].rstrip('/');base='https://b25fe4cc.represent-commercial.pages.dev'
 slug='/cost-to-lease-commercial-property-brisbane';out=root/('results-'+engine);out.mkdir(exist_ok=True)
 paths={'/',slug,'/commercial-property-leasing','/why-commercial-property-not-leasing','/how-to-choose-commercial-leasing-agent-brisbane','/how-to-market-commercial-property-for-lease-brisbane','/commercial-property-performance-review','/vacancy-vs-rent-reduction','/effective-rent','/commercial-property-faqs','/guides','/insights','/contact','/book-a-call','/how-do-i-find-commercial-premises-for-my-business-in-brisbane','/renew-or-relocate-commercial-premises-brisbane'}
 origins={urllib.parse.urlsplit(x).netloc for x in (host,base)}

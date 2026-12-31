@@ -1,4 +1,4 @@
-name: Commercial leasing costs exact preview QA
+name: Commercial leasing costs live production QA
 on:
   pull_request:
     paths:
@@ -24,18 +24,18 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install playwright
       - run: python -m playwright install --with-deps ${{ matrix.engine }}
-      - name: Compare baseline and hosted preview; read-only browser QA
+      - name: Compare baseline and live production; read-only browser QA
         env:
           ENGINE: ${{ matrix.engine }}
           QA_ROOT: ${{ github.workspace }}
-          PREVIEW_URL: https://5cde40a1.represent-commercial.pages.dev
+          PREVIEW_URL: https://represent.au
         run: |
-          test "$(git hash-object cost-to-lease-commercial-property-brisbane.html)" = "$(git rev-parse 2b44890ae449f586d6285a6adef1a7353dd1a74e:cost-to-lease-commercial-property-brisbane.html)"
+          test "$(git hash-object cost-to-lease-commercial-property-brisbane.html)" = "$(git rev-parse ab35da21744cac60a0951ef1d8bb17189e9f7b9a:cost-to-lease-commercial-property-brisbane.html)"
           python scripts/qa-leasecost-preview.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: leasecost-preview-${{ matrix.engine }}
+          name: leasecost-live-${{ matrix.engine }}
           path: results-${{ matrix.engine }}/
           retention-days: 7
   hosted-publication:
@@ -49,12 +49,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Official hosted preview publishing audit
+      - name: Official hosted production publishing audit
         run: |
-          python scripts/check-publication.py --host https://5cde40a1.represent-commercial.pages.dev --json /tmp/leasecost-preview.json
+          python scripts/check-publication.py --host https://represent.au --json /tmp/leasecost-live.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: leasecost-preview-publication
-          path: /tmp/leasecost-preview.json
+          name: leasecost-live-publication
+          path: /tmp/leasecost-live.json
           retention-days: 7
