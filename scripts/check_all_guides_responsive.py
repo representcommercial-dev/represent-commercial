@@ -41,6 +41,21 @@ CHECK = r"""() => {
    if(viewport<=700)for(let i=1;i<children.length;i++)if(rect(children[i]).top<rect(children[i-1]).bottom-1)errors.push('comparison mobile overlap');
   }
  }
+ // Native captions are also subject to width checks. In a deliberately
+ // scrollable numeric table the caption must span at least the visible area.
+ let captionsChecked=0;
+ for(const cap of main.querySelectorAll('table>caption')){
+  const table=cap.parentElement;
+  if(!visible(table))continue;
+  let width=rect(table).width;
+  for(let p=table.parentElement;p&&p!==main;p=p.parentElement){
+   const cs=getComputedStyle(p);
+   if(['auto','scroll'].includes(cs.overflowX)&&p.scrollWidth>p.clientWidth+2)width=Math.min(width,p.clientWidth);
+  }
+  captionsChecked++;
+  const r=rect(cap);
+  if(!visible(cap)||r.width<width*.9)errors.push('native table caption width: '+cap.textContent.trim().slice(0,100)+' ('+Math.round(r.width)+' / '+Math.round(width)+')');
+ }
  const walker=document.createTreeWalker(main,NodeFilter.SHOW_TEXT);let n,count=0;
  const clipping=new Set();
  while(n=walker.nextNode()){
@@ -75,7 +90,7 @@ CHECK = r"""() => {
  }
  const faq=[...main.querySelectorAll('details')];
  if(faq.some(d=>!d.open))errors.push('FAQ not expanded');
- return {width:viewport,documentWidth:document.documentElement.scrollWidth,textRects:count,errors:[...new Set(errors)],clipped:[...clipping],scrollableNativeTables:[...scrollTables]};
+ return {width:viewport,documentWidth:document.documentElement.scrollWidth,textRects:count,captionsChecked,errors:[...new Set(errors)],clipped:[...clipping],scrollableNativeTables:[...scrollTables]};
 }"""
 
 class Handler(SimpleHTTPRequestHandler):

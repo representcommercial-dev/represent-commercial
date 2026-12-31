@@ -1,4 +1,4 @@
-/* Guide FAQ presentation only; no form or tracking selectors. */
+/* Shared guide FAQ and responsive table presentation; no form or tracking selectors. */
 main details > summary { display:flex; align-items:center; justify-content:space-between; gap:20px; min-height:48px; padding:18px 0; cursor:pointer; list-style:none; }
 main details > summary::-webkit-details-marker { display:none; }
 main details > summary::marker { content:""; }
@@ -12,3 +12,14 @@ main details[open] > summary .guide-expander::after { transform:rotate(0); }
 .ar .faq > details:last-child { border-bottom:1px solid rgba(0,66,37,.2); }
 .ar .faq details .faq__a { padding:0 0 20px; }
 .ar .faq details .faq__a p { margin:0; }
+
+/* Stacked comparison captions must occupy the article width rather than the
+   anonymous table-caption box. Keep genuinely tabular fee tables native. */
+@media(max-width:600px){
+  .ar table.ar-cmp:not(.fees-guide .tr-table-wrap .ar-cmp)>caption,
+  .ar table.ar-cmp[data-layout="stack"]>caption{
+    display:block;box-sizing:border-box;width:100%;max-width:100%;
+    text-align:left;white-space:normal;overflow-wrap:anywhere;
+  }
+  .ar .ar-cmp td:not([data-h])::before{content:none}
+}
