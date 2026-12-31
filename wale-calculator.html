@@ -148,6 +148,11 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
  .prof-row{grid-template-columns:minmax(0,1fr) minmax(20px,1fr) minmax(56px,auto);gap:8px}
  .pos-row,.kv-row{flex-wrap:wrap;gap:6px 12px}
 }
+@media(max-width:460px){
+ .sched-row{grid-template-columns:minmax(0,1fr);padding-bottom:8px;border-bottom:1px solid #E6E1D6}
+ .sched-row .input-shell:nth-child(3){grid-column:1/-1}
+ .sched-row .row-del{width:100%;grid-column:1/-1}
+}
 </style>
 <script type="application/ld+json">
 {
