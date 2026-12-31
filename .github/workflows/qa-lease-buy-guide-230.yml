@@ -30,9 +30,9 @@ jobs:
           QA_ROOT: ${{ github.workspace }}
         run: |
           git show f8feba66d1d5e6583e4e84dfafe08fc628e2613f:guide-lease-vs-buy.html > baseline.html
-          test "$(git hash-object guide-lease-vs-buy.html)" = "$(git rev-parse a66639f3fbab8ade54de2392d74285d8359c8868:guide-lease-vs-buy.html)"
-          test "$(git hash-object sitemap.xml)" = "$(git rev-parse a66639f3fbab8ade54de2392d74285d8359c8868:sitemap.xml)"
-          test "$(git hash-object llms.txt)" = "$(git rev-parse a66639f3fbab8ade54de2392d74285d8359c8868:llms.txt)"
+          test "$(git hash-object guide-lease-vs-buy.html)" = "$(git rev-parse 0407fb1c77c8c5ce887ce661f9630891f7dce366:guide-lease-vs-buy.html)"
+          test "$(git hash-object sitemap.xml)" = "$(git rev-parse 0407fb1c77c8c5ce887ce661f9630891f7dce366:sitemap.xml)"
+          test "$(git hash-object llms.txt)" = "$(git rev-parse 0407fb1c77c8c5ce887ce661f9630891f7dce366:llms.txt)"
           python scripts/qa-lease-buy-guide-230.py
       - uses: actions/upload-artifact@v4
         if: always()
@@ -53,20 +53,20 @@ jobs:
       - name: Verify source and controlled hosted preview
         run: |
           python scripts/check-guide-publishing.py /guide-lease-vs-buy
-          python scripts/check-publication.py --host https://b87433b0.represent-commercial.pages.dev --json /tmp/lease-buy-guide-hosted.json
+          python scripts/check-publication.py --host https://71e829d9.represent-commercial.pages.dev --json /tmp/lease-buy-guide-hosted.json
           python - <<'PY'
           from urllib.request import Request, urlopen
           from pathlib import Path
           import re
           expected=Path('guide-lease-vs-buy.html').read_text()
-          with urlopen(Request('https://b87433b0.represent-commercial.pages.dev/guide-lease-vs-buy',headers={'User-Agent':'Represent-Commercial-Publishing-QA/1.0'}),timeout=40) as r:
+          with urlopen(Request('https://71e829d9.represent-commercial.pages.dev/guide-lease-vs-buy',headers={'User-Agent':'Represent-Commercial-Publishing-QA/1.0'}),timeout=40) as r:
             assert r.status==200
             assert 'noindex' in r.headers.get('X-Robots-Tag','').lower()
             actual=r.read().decode()
           expected=re.sub(r'<!-- Microsoft Clarity -->\n<script\b[^>]*>[\s\S]*?</script>\n','\n',expected,count=1)
           assert expected==actual,'Hosted content differs beyond documented preview-only Clarity suppression'
           for path in ['sitemap.xml','llms.txt','robots.txt']:
-            with urlopen(Request('https://b87433b0.represent-commercial.pages.dev/'+path,headers={'User-Agent':'Represent-Commercial-Publishing-QA/1.0'}),timeout=40) as r:
+            with urlopen(Request('https://71e829d9.represent-commercial.pages.dev/'+path,headers={'User-Agent':'Represent-Commercial-Publishing-QA/1.0'}),timeout=40) as r:
               assert r.status==200
               body=r.read().decode()
               if path=='robots.txt':assert body.endswith(Path(path).read_text())
