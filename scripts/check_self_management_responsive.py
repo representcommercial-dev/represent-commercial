@@ -24,6 +24,27 @@ CHECK = """() => {
  const overflow=(el,label)=>{if(el.scrollWidth>el.clientWidth+2)errors.push(label+' scrollWidth '+el.scrollWidth+' > '+el.clientWidth)};
  if(document.documentElement.scrollWidth>viewport+2)errors.push('page overflow');
  if(document.querySelectorAll('h1').length!==1)errors.push('H1 count');
+ // Verify the new assignment guide's approved terminal accent in the rendered browser.
+ let heading=null;
+ if(location.pathname==='/commercial-lease-assignment-subletting-queensland'){
+   const h=main.querySelector('h1'), accents=[...h.querySelectorAll('span.italic')], accent=accents[0];
+   if(!accent||accents.length!==1||!visible(accent)){
+     errors.push('missing single visible heading accent');
+   }else{
+     const hs=getComputedStyle(h), as=getComputedStyle(accent);
+     heading={text:h.textContent.trim(),accent:accent.textContent.trim(),
+       primaryFont:hs.fontFamily,primaryWeight:hs.fontWeight,primaryTransform:hs.textTransform,
+       accentFont:as.fontFamily,accentStyle:as.fontStyle,accentWeight:as.fontWeight,accentColor:as.color};
+     if(heading.text!=='Queensland commercial lease assignments and subletting'||
+        heading.accent!=='assignments and subletting'||
+        h.lastChild!==accent)errors.push('wrong terminal accent');
+     if(!heading.primaryFont.includes('Barlow Condensed')||heading.primaryWeight!=='700'||
+        heading.primaryTransform!=='uppercase')errors.push('wrong primary heading typography');
+     if(!heading.accentFont.includes('Cormorant Garamond')||heading.accentStyle!=='italic'||
+        heading.accentWeight!=='400'||heading.accentColor!=='rgb(201, 168, 76)')errors.push('wrong gold italic accent typography');
+   }
+ }
+
  const blocks=[...main.querySelectorAll('.sm-compare')];
  if(blocks.length!==2)errors.push('comparison count');
  blocks.forEach((block,i)=>{
@@ -67,7 +88,7 @@ CHECK = """() => {
  const ctas=[...main.querySelectorAll('a.btn')].filter(visible);
  if(ctas.length<4)errors.push('missing CTA');
  for(const a of ctas){const r=rect(a);if(r.width<=0||r.height<44||r.left<-2||r.right>viewport+2)errors.push('CTA bounds '+a.textContent.trim());}
- return {width:viewport,documentWidth:document.documentElement.scrollWidth,textRects:count,rows:blocks.map(b=>b.querySelectorAll('.sm-compare__row').length),ctas:ctas.length,errors:[...new Set(errors)]};
+ return {width:viewport,documentWidth:document.documentElement.scrollWidth,textRects:count,rows:blocks.map(b=>b.querySelectorAll('.sm-compare__row').length),ctas:ctas.length,heading,errors:[...new Set(errors)]};
 }"""
 
 class Handler(SimpleHTTPRequestHandler):
@@ -118,6 +139,8 @@ def main():
                                 failures.extend(f"{engine} {width} {label}: {e}" for e in result["errors"])
                                 if label=="normal" and width in (393,1440):
                                     page.screenshot(path=str(OUT/f"{engine}-{width}-complete.png"),full_page=True,animations="disabled")
+                                    if GUIDE=="/commercial-lease-assignment-subletting-queensland":
+                                        page.locator("main h1").screenshot(path=str(OUT/f"{engine}-{width}-heading.png"),animations="disabled")
                                     for section in ("#comparison","#worked-example"):
                                         page.locator(section).screenshot(path=str(OUT/f"{engine}-{width}-{section[1:]}.png"),animations="disabled")
                         finally: context.close()

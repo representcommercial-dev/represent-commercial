@@ -22,7 +22,9 @@ jobs:
         run: python3 scripts/check-sharing-metadata.py
       - name: Validate public publishing inventory and legacy review findings
         run: python3 scripts/check-publication.py
-      - name: Exercise negative publishing fixtures and robots matching
+      - name: Exercise negative publishing fixtures, robots matching and changed H1 accents
+        env:
+          TYPOGRAPHY_BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: python3 -m unittest discover -s scripts -p 'test_*.py' -v
       - name: Exercise calculator result accessibility and selected control state
         run: node --test scripts/test-calculator-accessibility.mjs
