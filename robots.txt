@@ -351,6 +351,9 @@ Allow: /commercial-property-budget-queensland/$
 Allow: /commercial-property-capital-works-queensland$
 Allow: /commercial-property-capital-works-queensland.html$
 Allow: /commercial-property-capital-works-queensland/$
+Allow: /commercial-property-insurance-renewal-queensland$
+Allow: /commercial-property-insurance-renewal-queensland.html$
+Allow: /commercial-property-insurance-renewal-queensland/$
 Allow: /commercial-asset-management$
 Allow: /commercial-asset-management.html$
 Allow: /commercial-asset-management/$
