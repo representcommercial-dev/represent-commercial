@@ -359,6 +359,7 @@
 }
 </script>
 <style id="guide-native-table-caption-layout">.ar table{width:100%;max-width:100%;table-layout:fixed;overflow-wrap:anywhere}.ar table caption{caption-side:top;text-align:left;font:600 14px/1.5 var(--f-body);color:var(--green);padding:0 0 10px;white-space:normal;width:auto}.ar table th,.ar table td{white-space:normal;overflow-wrap:anywhere}@media(max-width:480px){.ar table th,.ar table td{padding:9px 5px;font-size:13px}}</style>
+<style id="guide-chart-scroll-layout">.ar .dq-chart{overflow:visible;min-width:0;max-width:100%}.ar .dq-chart-scroll{overflow-x:auto;max-width:100%;min-width:0}.ar .dq-chart-scroll:focus-visible{outline:2px solid var(--green);outline-offset:3px}.ar .dq-chart-scroll svg{min-width:620px}.ar .dq-chart-hint{font-size:14px;line-height:1.5;margin:0 0 12px;color:var(--text-dark)}</style>
 </head>
 <body>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1090298970505526&amp;ev=PageView&amp;noscript=1" alt="" /></noscript>
@@ -469,7 +470,8 @@
         </table>
             <p class="dq-cap">Buying shows property value less the remaining loan and selling costs. Leasing shows the deposit and acquisition costs not spent, invested at 6% p.a., with each year’s cash-flow difference between owning and leasing added to or deducted from that fund. Gold marks the stronger net position. Figures rounded.</p>
             <div class="dq-chart">
-        <svg viewBox="0 0 880 366" role="img" aria-label="Net position over ten years. Leasing leads at the end of year four. Buying first leads at the end of year five and is about $298,000 ahead by year ten.">
+        <p class="dq-chart-hint" id="net-position-scroll-hint">Scroll the chart horizontally if needed to see all ten years. The figures and key findings are also provided in the table and text.</p>
+        <div class="dq-chart-scroll" tabindex="0" role="region" aria-label="Ten-year net position chart" aria-describedby="net-position-scroll-hint"><svg viewBox="0 0 880 366" role="img" aria-label="Net position over ten years. Leasing leads at the end of year four. Buying first leads at the end of year five and is about $298,000 ahead by year ten.">
           <g stroke="#F0EDE4" stroke-width="1">
             <line x1="88" y1="320" x2="840" y2="320"></line><line x1="88" y1="247.5" x2="840" y2="247.5"></line><line x1="88" y1="175" x2="840" y2="175"></line><line x1="88" y1="102.5" x2="840" y2="102.5"></line><line x1="88" y1="30" x2="840" y2="30"></line>
           </g>
@@ -492,7 +494,7 @@
           </g>
           <text x="88" y="16" font-family="'DM Sans',sans-serif" font-size="12" font-weight="700" fill="#004225">Net position ($)</text>
           <text x="840" y="358" font-family="'DM Sans',sans-serif" font-size="12" font-weight="700" fill="#004225" text-anchor="end">Years from purchase</text>
-        </svg>
+        </svg></div>
         <div class="dq-read">
           <div><h4><i style="border-color: #004225;"></i>Buy</h4><p>Net position if the unit were bought now and sold at that anniversary, after selling costs.</p></div>
           <div><h4><i style="border-color: #8A918A; border-top-style: dashed;"></i>Lease</h4><p>Net position if the business kept leasing and invested the upfront capital and annual cash-flow savings.</p></div>

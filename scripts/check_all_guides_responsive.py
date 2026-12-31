@@ -49,18 +49,23 @@ CHECK = r"""() => {
   const range=document.createRange();range.selectNodeContents(n);
   for(const r of range.getClientRects()){
    if(r.width<.5||r.height<.5)continue;count++;
-   let scroll=false,clip=false;
+   let scroll=false,clip=false,hidden=false;
    for(let p=e;p&&p!==main;p=p.parentElement){
     const cs=getComputedStyle(p),b=rect(p);
+    // Deliberately visually hidden, screen-reader-accessible column headers in stacked tables.
+    if(p.tagName==='THEAD'&&cs.position==='absolute'&&p.clientWidth<=1&&p.clientHeight<=1&&cs.clipPath!=='none'){hidden=true;break;}
     if(!['hidden','clip','auto','scroll'].includes(cs.overflowX))continue;
     if(r.left<b.left-2||r.right>b.left+p.clientWidth+2){
      if(['auto','scroll'].includes(cs.overflowX)&&p.scrollWidth>p.clientWidth+2&&e.closest('table')&&!e.closest('.guide-compare,.sm-compare')){
       scroll=true;scrollTables.add((p.className||p.tagName).toString());break;
      }
+     if(['auto','scroll'].includes(cs.overflowX)&&p.scrollWidth>p.clientWidth+2&&e.closest('svg')&&p.matches('.dq-chart-scroll[tabindex="0"][role="region"][aria-label][aria-describedby]')&&visible(document.getElementById(p.getAttribute('aria-describedby')))){
+      scroll=true;break;
+     }
      clip=true;break;
     }
    }
-   if(clip||(!scroll&&(r.left<-2||r.right>viewport+2)))clipping.add(t.slice(0,100));
+   if(!hidden&&(clip||(!scroll&&(r.left<-2||r.right>viewport+2))))clipping.add(t.slice(0,100));
   }
  }
  for(const a of main.querySelectorAll('a.btn,button.btn,button.form-submit')){
@@ -82,6 +87,16 @@ class Handler(SimpleHTTPRequestHandler):
         return str(result)
     def do_POST(self): self.send_error(405)
     do_PUT=do_PATCH=do_DELETE=do_POST
+
+def capture(page, filename):
+    height=page.evaluate("document.documentElement.scrollHeight")
+    if height<=32000:
+        page.screenshot(path=str(OUT/filename),full_page=True,animations="disabled")
+    else:
+        for i,fraction in enumerate((0,.25,.5,.75,1)):
+            page.evaluate("(f)=>scrollTo(0,(document.documentElement.scrollHeight-innerHeight)*f)",fraction)
+            page.screenshot(path=str(OUT/filename.replace(".png",f"-part-{i+1}.png")),animations="disabled")
+        page.evaluate("scrollTo(0,0)")
 
 def main():
     OUT.mkdir(parents=True,exist_ok=True)
@@ -132,11 +147,11 @@ def main():
                                     "/how-to-expand-your-restaurant-brand-brisbane-south-east-queensland",
                                     "/commercial-property-management-report",
                                 }:
-                                    page.screenshot(path=str(OUT/f"{path[1:]}-{width}-complete.png"),full_page=True,animations="disabled")
+                                    capture(page,f"{path[1:]}-{width}-complete.png")
                                 if result["errors"] or result["clipped"]:
                                     print("FAIL",json.dumps(result),flush=True)
                                     if width in (320,390,1440) and variant=="normal":
-                                        page.screenshot(path=str(OUT/f"{path[1:]}-{width}-failure.png"),full_page=True,animations="disabled")
+                                        capture(page,f"{path[1:]}-{width}-failure.png")
                                 if style:style.evaluate("e=>e.remove()")
                         print("Checked",ENGINE,"mobile" if mobile else "desktop",path,flush=True)
                     context.close()
