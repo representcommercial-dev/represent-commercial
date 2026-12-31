@@ -175,6 +175,8 @@ def main():
                                 if result["width"]!=width: result["errors"].append("layout viewport width mismatch")
                                 results.append(result)
                                 if variant=="normal" and width in (390,1440) and path in {
+                                    "/how-to-calculate-commercial-rent",
+                                    "/how-do-i-find-commercial-premises-for-my-business-in-brisbane",
                                     "/commercial-property-management-fees-reddit",
                                     "/changing-commercial-property-managers-brisbane",
                                     "/cost-to-lease-commercial-property-brisbane",
@@ -199,6 +201,10 @@ def main():
     finally:
         server.shutdown();server.server_close()
         (OUT/"results.json").write_text(json.dumps(results,indent=2))
+    # QA-only: run the existing bounded public inventory audit against the exact preview.
+    if ENGINE=="chromium" and SHARD==0:
+        import subprocess
+        subprocess.run(["python3", str(ROOT/"scripts/check-publication.py"), "--host", "https://1a12e182.represent-commercial.pages.dev", "--json", str(OUT/"hosted-publication.json")], check=True, cwd=ROOT)
     failures=[x for x in results if x["errors"] or x["clipped"]]
     print(f"{ENGINE} shard {SHARD}: {len(paths)} guides, {len(results)} combinations, {len(failures)} failures",flush=True)
     if failures:raise SystemExit(1)
