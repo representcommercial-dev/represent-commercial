@@ -73,7 +73,14 @@ with sync_playwright() as pw:
   c,p,errs=context(b,w);loadpage(p,host+'/'+slug,z);guide_checks(p);e=p.evaluate(geom)+errs
   print(w,z,e,flush=True);report.append({'width':w,'zoom':z,'errors':e})
   if (w,z) in [(1440,1),(390,1),(320,1.25)]:
-   p.screenshot(path=str(out/f'candidate-{w}-{z}.png'),full_page=True)
+   if (w,z)==(320,1.25):
+    # WebKit caps one image at 32767 pixels; capture every visible region in document order instead.
+    regions=p.locator('main > section[data-screen-label="Article header"], main > section[data-screen-label="Direct answer"], .ar-toc, .ar > section.ar-sec, .ar > aside.guide-owner-review-invite, #guide-enquiry, footer')
+    assert regions.count()>=12,regions.count()
+    for index in range(regions.count()):
+     regions.nth(index).screenshot(path=str(out/f'candidate-320-1.25-part-{index:02}.png'))
+   else:
+    p.screenshot(path=str(out/f'candidate-{w}-{z}.png'),full_page=True)
    p.locator('.ar-hero').screenshot(path=str(out/f'candidate-hero-{w}-{z}.png'))
    p.locator('#compare').screenshot(path=str(out/f'candidate-compare-{w}-{z}.png'))
   c.close()
