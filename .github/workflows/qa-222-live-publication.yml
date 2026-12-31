@@ -1,0 +1,45 @@
+name: PR 222 live website QA
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - 'scripts/qa_occupancy_live.py'
+      - '.github/workflows/qa-222-live-publication.yml'
+permissions:
+  contents: read
+jobs:
+  hosted-publication:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - run: python3 scripts/check-publication.py --host https://represent.au --json /tmp/occupancy-live-publication.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: occupancy-live-publication
+          path: /tmp/occupancy-live-publication.json
+  live-calculator:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright
+      - run: python -m playwright install --with-deps ${{ matrix.engine }}
+      - run: python scripts/qa_occupancy_live.py ${{ matrix.engine }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: occupancy-live-${{ matrix.engine }}
+          path: qa-live/
