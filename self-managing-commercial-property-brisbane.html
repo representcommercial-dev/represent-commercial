@@ -429,10 +429,6 @@
 <link rel="stylesheet" href="/guide-presentation.v1.css" />
 <link rel="stylesheet" href="/accessibility.v1.css" />
 <style id="tenant-selection-presentation">
-.tenant-selection-guide .tr-table-wrap{overflow-x:auto;max-width:100%;margin:24px 0 12px;scroll-margin-top:100px}
-.tenant-selection-guide .tr-table-wrap table{min-width:620px;margin:0;width:100%}
-.tenant-selection-guide .tr-table-wrap caption{text-align:left;font:600 14px/1.6 var(--f-body);color:#004225;padding:0 0 12px}
-.tenant-selection-guide .tr-table-wrap tfoot td,.tenant-selection-guide .tr-table-wrap tfoot th{padding-top:20px;border-top:2px solid #004225}
 .tenant-selection-guide .tr-caption,.tenant-selection-guide .tr-assumptions{font-size:14px;line-height:1.7;color:#526057;margin:16px 0 32px}
 .tenant-selection-guide .tr-assumptions{padding:20px;background:#edf3ee;border-left:3px solid #004225}
 .tenant-selection-guide .tr-outcome{margin-top:36px}
@@ -445,11 +441,24 @@
 .tenant-selection-guide .ar-note{color:#526057!important}.tenant-selection-guide .ar-by{margin-top:24px}
 .tenant-selection-guide .guide-enquiry .ge-intro>p+p{margin-top:32px}
 @media(max-width:600px){.tenant-selection-guide .tr-breakdown div{grid-template-columns:1fr;gap:4px}.tenant-selection-guide .ar-toc{position:static}.tenant-selection-guide .ar-stand{font-size:17px}}
-/* Stack labelled financial rows on narrow screens without horizontal scrolling. */
-@media(max-width:600px){
-  #comparison .tr-table-wrap table,#worked-example .tr-table-wrap table{min-width:0;width:100%!important}
-  #comparison .ar-cmp caption,#worked-example .ar-cmp caption{display:block;width:100%;white-space:normal}
-  #comparison .ar-cmp th,#comparison .ar-cmp td,#worked-example .ar-cmp th,#worked-example .ar-cmp td{white-space:normal;overflow-wrap:anywhere}
+/* Labelled comparisons: normal-flow blocks on phones; paired columns on wider screens.
+   No table display overrides, intrinsic table widths or clipped scroll containers. */
+.sm-compare{box-sizing:border-box;width:100%;max-width:100%;min-width:0;margin:26px 0 30px;font-family:var(--f-body)}
+.ar .sm-compare__caption{display:block;width:auto;max-width:100%;margin:0 0 10px;font:600 14px/1.6 var(--f-body);color:var(--green);white-space:normal;overflow-wrap:break-word}
+.sm-compare__list{margin:0;padding:0;min-width:0}
+.sm-compare__row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,1.35fr);gap:18px;align-items:start;padding:18px 0;border-bottom:1px solid rgba(0,66,37,.15);min-width:0}
+.sm-compare__row:first-child{border-top:1px solid rgba(0,66,37,.15)}
+.sm-compare__row>dt,.sm-compare__row>dd{box-sizing:border-box;min-width:0;max-width:100%;margin:0;font:400 16px/1.6 var(--f-body);color:var(--text-dark);white-space:normal;overflow-wrap:break-word;overflow-wrap:anywhere;word-break:normal}
+.sm-compare__row>dt{color:var(--green);font-weight:600}
+.sm-compare__label{display:block;margin:0 0 4px;color:var(--green);font:600 14px/1.5 var(--f-body);white-space:normal}
+.sm-compare__value{display:block;font:inherit;line-height:inherit;white-space:normal;overflow-wrap:inherit}
+.sm-compare__row--total{border-top:2px solid var(--green);background:#edf3ee;padding:18px 12px}
+.sm-compare__row--total .sm-compare__value{font-weight:700;font-variant-numeric:tabular-nums}
+@media(max-width:700px){
+  .sm-compare__row{display:block;padding:18px 0}
+  .sm-compare__row>dt{margin:0 0 12px;font-size:17px;line-height:1.5}
+  .sm-compare__row>dd+dd{margin-top:14px}
+  .sm-compare__row--total{padding:18px 12px}
 }
 #guide-enquiry .ge-card .guide-booking-option{margin-top:20px}
 #guide-enquiry .ge-card .guide-booking-option__note{margin-top:10px}
@@ -519,22 +528,64 @@
 <ul class="ar-ul"><li>Recurring late rent, unclear allocations or outstanding tenant queries.</li><li>An approaching rent review, option window, lease expiry or tenant change.</li><li>Outgoings budgets, recoveries or expenditure that are not being regularly reconciled.</li><li>Several tenants with different lease terms, or maintenance and shared-site issues requiring coordination.</li><li>Growing business or family commitments, prolonged travel or no reliable backup.</li></ul>
 <p>One event does not automatically justify an ongoing appointment. The key question is whether you can consistently manage the work and the associated decisions. A solicitor or other specialist may be more appropriate for a particular issue, such as interpreting a disputed lease clause.</p></section>
 <section class="ar-sec" id="comparison"><h2>3. Compare the two management arrangements</h2>
-<div class="tr-table-wrap" tabindex="0" role="region" aria-label="Self-management versus professional management comparison"><table class="ar-cmp"><caption>Questions to compare before deciding</caption><thead><tr><th scope="col">Responsibility</th><th scope="col">Self-management</th><th scope="col">Appointed manager</th></tr></thead><tbody>
-<tr><th scope="row">Rent and balances</th><td data-h="Self-management">You maintain billing, reconcile payments and follow up tenant balances.</td><td data-h="Appointed manager">Agreed administration and reporting are allocated to the manager; you review exceptions.</td></tr>
-<tr><th scope="row">Lease events</th><td data-h="Self-management">You maintain the calendar and coordinate advice and action.</td><td data-h="Appointed manager">The agreed monitoring and coordination sit with the manager; material decisions remain yours.</td></tr>
-<tr><th scope="row">Repairs and maintenance</th><td data-h="Self-management">You receive issues, organise quotes and approve work.</td><td data-h="Appointed manager">The manager coordinates the agreed work within authority and escalates decisions.</td></tr>
-<tr><th scope="row">Availability and backup</th><td data-h="Self-management">You arrange cover for absences and urgent issues.</td><td data-h="Appointed manager">Confirm actual contact and backup arrangements in advance.</td></tr>
-<tr><th scope="row">Costs</th><td data-h="Self-management">Your time, systems and external support costs.</td><td data-h="Appointed manager">Written fees, expenses, retained owner time and any separately scoped services.</td></tr>
-</tbody></table></div>
+<section class="sm-compare" aria-labelledby="comparison-intro">
+<p class="sm-compare__caption" id="comparison-intro">Questions to compare before deciding</p>
+<dl class="sm-compare__list">
+<div class="sm-compare__row">
+<dt>Rent and balances</dt>
+<dd><span class="sm-compare__label">Self-management</span><span class="sm-compare__value">You maintain billing, reconcile payments and follow up tenant balances.</span></dd>
+<dd><span class="sm-compare__label">Appointed manager</span><span class="sm-compare__value">Agreed administration and reporting are allocated to the manager; you review exceptions.</span></dd>
+</div>
+<div class="sm-compare__row">
+<dt>Lease events</dt>
+<dd><span class="sm-compare__label">Self-management</span><span class="sm-compare__value">You maintain the calendar and coordinate advice and action.</span></dd>
+<dd><span class="sm-compare__label">Appointed manager</span><span class="sm-compare__value">The agreed monitoring and coordination sit with the manager; material decisions remain yours.</span></dd>
+</div>
+<div class="sm-compare__row">
+<dt>Repairs and maintenance</dt>
+<dd><span class="sm-compare__label">Self-management</span><span class="sm-compare__value">You receive issues, organise quotes and approve work.</span></dd>
+<dd><span class="sm-compare__label">Appointed manager</span><span class="sm-compare__value">The manager coordinates the agreed work within authority and escalates decisions.</span></dd>
+</div>
+<div class="sm-compare__row">
+<dt>Availability and backup</dt>
+<dd><span class="sm-compare__label">Self-management</span><span class="sm-compare__value">You arrange cover for absences and urgent issues.</span></dd>
+<dd><span class="sm-compare__label">Appointed manager</span><span class="sm-compare__value">Confirm actual contact and backup arrangements in advance.</span></dd>
+</div>
+<div class="sm-compare__row">
+<dt>Costs</dt>
+<dd><span class="sm-compare__label">Self-management</span><span class="sm-compare__value">Your time, systems and external support costs.</span></dd>
+<dd><span class="sm-compare__label">Appointed manager</span><span class="sm-compare__value">Written fees, expenses, retained owner time and any separately scoped services.</span></dd>
+</div>
+</dl>
+</section>
 <p>Compare equivalent scopes. Read the <a href="/commercial-property-management-fees-reddit">commercial property management fees guide</a> before comparing proposals, especially where different fees or expenses apply.</p></section>
 <section class="ar-sec" id="worked-example"><h2>4. Worked example: put a value on your time</h2>
 <p>Imagine a fictional owner of a Brisbane industrial property who spends six hours each month administering the lease and property, plus eight hours during a particularly busy year. They value their time at $100 per hour. An illustrative management proposal costs $5,400 a year excluding GST, and the owner estimates they will still spend 18 hours reviewing reports and making decisions each year.</p>
-<div class="tr-table-wrap" tabindex="0" role="region" aria-label="Illustrative annual owner time and management cost"><table class="ar-cmp"><caption>Illustrative annual comparison, AUD excluding GST; not a fee quote</caption><thead><tr><th scope="col">Item</th><th scope="col">Self-management</th><th scope="col">Appoint a manager</th></tr></thead><tbody>
-<tr><th scope="row">Owner time</th><td data-h="Self-management">80 hours</td><td data-h="Appoint a manager">18 hours</td></tr>
-<tr><th scope="row">Assumed value of time</th><td data-h="Self-management">$8,000</td><td data-h="Appoint a manager">$1,800</td></tr>
-<tr><th scope="row">Illustrative management fee</th><td data-h="Self-management">$0</td><td data-h="Appoint a manager">$5,400</td></tr>
-<tr><th scope="row">Combined time value and fee</th><td data-h="Self-management"><strong>$8,000</strong></td><td data-h="Appoint a manager"><strong>$7,200</strong></td></tr>
-</tbody></table></div>
+<section class="sm-compare" aria-labelledby="worked-example-intro">
+<p class="sm-compare__caption" id="worked-example-intro">Illustrative annual comparison, AUD excluding GST; not a fee quote</p>
+<dl class="sm-compare__list">
+<div class="sm-compare__row">
+<dt>Owner time</dt>
+<dd><span class="sm-compare__label">Self-management</span><span class="sm-compare__value">80 hours</span></dd>
+<dd><span class="sm-compare__label">Appoint a manager</span><span class="sm-compare__value">18 hours</span></dd>
+</div>
+<div class="sm-compare__row">
+<dt>Assumed value of time</dt>
+<dd><span class="sm-compare__label">Self-management</span><span class="sm-compare__value">$8,000</span></dd>
+<dd><span class="sm-compare__label">Appoint a manager</span><span class="sm-compare__value">$1,800</span></dd>
+</div>
+<div class="sm-compare__row">
+<dt>Illustrative management fee</dt>
+<dd><span class="sm-compare__label">Self-management</span><span class="sm-compare__value">$0</span></dd>
+<dd><span class="sm-compare__label">Appoint a manager</span><span class="sm-compare__value">$5,400</span></dd>
+</div>
+<div class="sm-compare__row sm-compare__row--total">
+<dt>Combined time value and fee</dt>
+<dd><span class="sm-compare__label">Self-management</span><span class="sm-compare__value"><strong>$8,000</strong></span></dd>
+<dd><span class="sm-compare__label">Appoint a manager</span><span class="sm-compare__value"><strong>$7,200</strong></span></dd>
+</div>
+</dl>
+</section>
 <p>On these assumptions, the owner would release 62 hours a year and the combined illustrative time value and fee would be $800 lower. The time value is not a cash saving. If the owner values that time at $50 an hour instead, self-management is $4,000 compared with $6,300 for the appointment. Neither estimate predicts actual savings or performance.</p>
 <p>Other property expenses, GST cash flow, tax, financing, legal costs, leasing fees and any separate services are excluded from both sides. Use your own workload, fee proposal and retained responsibilities. The <a href="/management-estimator">management value estimator</a> provides a separate way to examine assumptions about management costs and property income.</p></section>
 <aside class="guide-enquiry-invite guide-owner-review-invite" data-screen-label="Mid-guide property review" aria-label="Property performance review"><h3>Not sure whether to keep managing the property yourself?</h3><p>Start with a review of the property’s current position, the work requiring attention and the decisions that should remain with you.</p><a href="/commercial-property-performance-review" class="btn btn--gold" data-cta="self-managing-commercial-property-brisbane:middle">Request a Property Performance Review</a></aside>
