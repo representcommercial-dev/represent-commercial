@@ -88,6 +88,9 @@
 .cg p,.cg li{font-family:var(--f-body);font-size:16px;line-height:1.65;color:#26302B;max-width:780px;text-wrap:pretty}
 .cg ul{padding-left:20px;margin:10px 0 0}
 .cg li{margin:6px 0}
+.cg .guide-bullets{box-sizing:border-box;max-width:780px;margin:16px 0 20px;padding-inline-start:28px;list-style:decimal outside}
+.cg .guide-bullets>li{display:list-item;padding-inline-start:4px;margin-block:0 8px}
+.cg .guide-bullets>li:last-child{margin-bottom:0}
 .cg-t{width:100%;max-width:780px;border-collapse:collapse;margin:16px 0 8px;font-family:var(--f-body);font-size:15.5px}
 .cg-t th,.cg-t td{text-align:left;padding:10px 12px 10px 0;border-top:1px solid rgba(0,66,37,.14);vertical-align:top}
 .cg-t th{font-weight:700;color:#004225}
@@ -225,7 +228,23 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
 .rc-static-example h2,.rc-static-example h3{font-family:var(--f-cond,"Barlow Condensed",sans-serif);font-size:28px;line-height:1.2;margin:0 0 16px}
 .rc-static-example p{font-size:16px;line-height:1.7;color:#3E4A44;margin:14px 0;max-width:900px}
 .rc-static-example .rc-example-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:15px;line-height:1.6;margin:20px 0}
-.rc-example-table caption{text-align:left;font-weight:600;padding:0 0 12px;color:#004225}
+.renewal-example-figure{margin:20px 0;min-width:0;width:100%}
+.renewal-example-figure figcaption{font-size:15px;font-weight:600;line-height:1.6;color:#004225}
+.renewal-example-scroll{max-width:100%;overflow-x:auto;margin-top:12px;border:1px solid #dedfd8;border-radius:6px}
+.renewal-example-scroll:focus-visible{outline:3px solid #8C6E1A;outline-offset:2px}
+.rc-static-example .renewal-example-scroll .rc-example-table{margin:0;min-width:420px;table-layout:auto}
+.rc-static-example .renewal-example-scroll .rc-example-table td{white-space:nowrap;overflow-wrap:normal}
+@media(max-width:600px){
+.calc-grid,.calc-col,.mini-grid{grid-template-columns:minmax(0,1fr);min-width:0}
+.calc-grid>.card,.calc-col>.card,.mini-grid>.card,.result-stats>.stat{min-width:0}
+.result-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pos-row,.kv-row,.card-head{flex-wrap:wrap;gap:8px}
+}
+@media(max-width:360px){
+.result-stats{grid-template-columns:minmax(0,1fr)}
+.result-stats>.stat{padding:18px 0 14px;border-left:0}
+.result-stats>.stat:not(:first-child){border-top:1px solid #E6E1D6}
+}
 .rc-static-example .rc-example-table :is(th,td){padding:12px 10px;text-align:left;vertical-align:top;border-bottom:1px solid #dedfd8;overflow-wrap:anywhere;white-space:normal}
 .rc-example-table thead th{background:#edf3ee;color:#004225;border-bottom:2px solid #004225!important;font-weight:700}
 .rc-example-table tbody th{font-weight:600}.rc-service-pricing .rc-static-example{max-width:900px;margin:20px 0 0}
@@ -324,11 +343,11 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
   <div class="circle" style="top: -44px; right: -44px; transform: none; width: 220px; height: 220px;"></div>
   <div class="container" style="position: relative; z-index: 1;">
     <h1 class="h-1 rc-page-title rc-page-title--editorial" style="color: #fff; margin-bottom: 32px; max-width: 980px;">
-      LEASE RENEWAL VS RELOCATION: SHOULD YOU STAY OR <span class="italic" style="color: var(--gold);">move?</span>
+      LEASE RENEWAL VS RELOCATION: SHOULD YOU <span class="italic" style="color: var(--gold);">stay or move?</span>
     </h1>
     <hr class="gold-rule" style="margin-bottom: 28px;" />
     <p class="lede" style="max-width: 660px;">
-      A new lease can come with a better rent or a larger incentive, depending on the market and the premises. It also comes with fitout, removals and a make-good bill on the premises you are leaving. This puts both options on one line. Cash totals are indicative and undiscounted, and business disruption is not modelled.
+      Renewing is cheaper when total rent, outgoings and upgrade costs after incentives are less than the equivalent relocation costs, including fit-out, moving, make-good and overlap rent, over the same lease term. Compare the indicative, undiscounted totals and upfront capital, then separately assess premises suitability and business disruption, which are not modelled.
     </p>
   </div>
 </section>
@@ -450,7 +469,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
       </div>
     </div>
 
-    <section class="rc-static-example" id="static-worked-example" aria-labelledby="static-example-title"><h2 id="static-example-title">Worked example: is it cheaper to renew or relocate?</h2><p>A lower asking rent does not necessarily make relocating cheaper. Fit-out, make-good and moving costs can outweigh the saving. This hypothetical Brisbane business compares two five-year options, each for 500m². Enter annual net rent of $240/m² to renew or $210/m² to relocate, with a 0% annual review, $0 outgoings and no overlap. Renewal offers 1.5 months rent free; relocation offers six months.</p><table class="rc-example-table"><caption>Illustrative inputs and outputs in Australian dollars</caption><thead><tr><th scope="col">Cost over five years</th><th scope="col">Renew</th><th scope="col">Relocate</th></tr></thead><tbody><tr><th scope="row">Base rent before incentive</th><td>$600,000</td><td>$525,000</td></tr><tr><th scope="row">Fit-out or renewal upgrade</th><td>$10,000</td><td>$85,000</td></tr><tr><th scope="row">Make-good on current premises</th><td>$0</td><td>$30,000</td></tr><tr><th scope="row">Relocation costs</th><td>$0</td><td>$20,000</td></tr><tr><th scope="row">Rent-free incentive deducted</th><td>($15,000)</td><td>($52,500)</td></tr><tr><th scope="row">Total indicative cost</th><td>$595,000</td><td>$607,500</td></tr></tbody></table><p>Although the alternative premises offer $75,000 less base rent over five years, relocating costs $12,500 more after the other costs and incentives. On these assumptions, renewing produces the lower nominal cost.</p><p>The calculator values rent-free months at the starting net rent. Six months on the alternative premises equals $52,500; a landlord fit-out contribution would instead reduce the tenant-funded fit-out input. Do not enter the same incentive twice.</p><p>These figures are hypothetical, exclude GST and use no rent reviews, outgoings or overlapping rent for simplicity. Financing, tax, discounting and business disruption are excluded. This scenario uses the existing calculation method, rather than the calculator’s default inputs.</p><p>Test higher reviews, different areas, fit-out costs and moving dates. Also consider future operational capacity and productivity. Use the <a href="/renew-or-relocate-commercial-premises-brisbane">renew or relocate guide</a> alongside this cost comparison.</p></section>
+    <section class="rc-static-example" id="static-worked-example" aria-labelledby="static-example-title"><h2 id="static-example-title">Worked example: is it cheaper to renew or relocate?</h2><p>A lower asking rent does not necessarily make relocating cheaper. Fit-out, make-good and moving costs can outweigh the saving. This hypothetical Brisbane business compares two five-year options, each for 500m². Enter annual net rent of $240/m² to renew or $210/m² to relocate, with a 0% annual review, $0 outgoings and no overlap. Renewal offers 1.5 months rent free; relocation offers six months.</p><figure class="renewal-example-figure"><figcaption id="renewal-example-caption">Illustrative inputs and outputs in Australian dollars</figcaption><div class="renewal-example-scroll" role="region" tabindex="0" aria-label="Scrollable renewal and relocation cost comparison"><table class="rc-example-table" aria-labelledby="renewal-example-caption"><thead><tr><th scope="col">Cost over five years</th><th scope="col">Renew</th><th scope="col">Relocate</th></tr></thead><tbody><tr><th scope="row">Base rent before incentive</th><td>$600,000</td><td>$525,000</td></tr><tr><th scope="row">Fit-out or renewal upgrade</th><td>$10,000</td><td>$85,000</td></tr><tr><th scope="row">Make-good on current premises</th><td>$0</td><td>$30,000</td></tr><tr><th scope="row">Relocation costs</th><td>$0</td><td>$20,000</td></tr><tr><th scope="row">Rent-free incentive deducted</th><td>($15,000)</td><td>($52,500)</td></tr><tr><th scope="row">Total indicative cost</th><td>$595,000</td><td>$607,500</td></tr></tbody></table></div></figure><p>Although the alternative premises offer $75,000 less base rent over five years, relocating costs $12,500 more after the other costs and incentives. On these assumptions, renewing produces the lower nominal cost.</p><p>The calculator values rent-free months at the starting net rent. Six months on the alternative premises equals $52,500; a landlord fit-out contribution would instead reduce the tenant-funded fit-out input. Do not enter the same incentive twice.</p><p>These figures are hypothetical, exclude GST and use no rent reviews, outgoings or overlapping rent for simplicity. Financing, tax, discounting and business disruption are excluded. This scenario uses the existing calculation method, rather than the calculator’s default inputs.</p><p>Test higher reviews, different areas, fit-out costs and moving dates. Also consider future operational capacity and productivity. Use the <a href="/renew-or-relocate-commercial-premises-brisbane">renew or relocate guide</a> alongside this cost comparison.</p></section>
 <details class="fold fold--method">
       <summary><span>How this is calculated</span><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
       <div class="method-body">
@@ -485,8 +504,13 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
       </ul>
     </div>
     <div class="cg-b">
-      <h2>A practical decision framework</h2>
-      <p>Start with the business requirement, then test the options in this order. First, confirm the key dates in your current lease. Second, establish what the market would offer for comparable premises, including incentives. Third, compare the total cost of each option with this calculator and the <a href="/occupancy-cost">occupancy cost comparison</a>. Finally, weigh the factors above. Whether relocating brings a lower rent or a larger incentive depends on the market, the premises and the landlord, so treat the rent and incentive inputs as assumptions to test.</p>
+      <h2 id="renewal-decision-framework">How Nick assesses a renewal or relocation</h2>
+      <p>Represent Commercial’s published <a href="/tenant-representation#tenant-advisory-process">tenant advisory process</a> starts with the operational requirement and lease dates, tests proposals against market evidence and credible alternatives, and compares the full cost over the term before negotiating. Nick’s <a href="/tenant-representation#negotiation-advantage">owner-side negotiation framework</a> considers vacancy risk, market evidence, the practical alternatives available to the business and the economics of the whole lease, rather than an incentive in isolation.</p>
+      <ol class="guide-bullets">
+        <li><strong>Confirm what the business needs.</strong> Check the current lease dates, required area and realistic alternative premises. Ask your solicitor to confirm notice and option dates and make-good obligations.</li>
+        <li><strong>Compare the actual terms.</strong> Put both written proposals on the same term, including rent, outgoings, reviews, incentives and one-off expenses. This calculator uses one annual review rate for rent and outgoings in both options; check the separate cash flows if the offers have different reviews. Use the <a href="/occupancy-cost">occupancy cost calculator</a> to explore the ongoing costs.</li>
+        <li><strong>Test the decision before committing.</strong> Use the cost difference and break-even net rent as negotiation inputs, check the upfront cash and timing of the move, and then weigh the operational factors above. A lower rent or larger incentive is an assumption to verify, not a guaranteed saving.</li>
+      </ol>
       <p>Tenant representation covers both paths: <a href="/tenant-representation#renew">negotiating a lease renewal</a> and <a href="/tenant-representation#relocate">finding and negotiating new premises</a>. The <a href="/renew-or-relocate-commercial-premises-brisbane">renew or relocate guide</a> walks through the decision step by step.</p>
     </div>
   </div>
@@ -694,13 +718,16 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
     var m = model();
     var diff = m.nTotal - m.rTotal;
     var renewWins = diff > 0;
+    var level = Math.abs(diff) < 1;
     txt('g-renew', money(m.curArea * (m.rRent + nid('r-og'))));
     txt('g-upfront', money(m.nCap));
     txt('r-head', 'Over a ' + m.N + '-year term');
-    txt('r-label', Math.abs(diff) < 1 ? 'The two options are level' : (renewWins ? 'Renewing costs less' : 'Relocating costs less'));
+    txt('r-label', level ? 'The two options are level' : (renewWins ? 'Renewing costs less' : 'Relocating costs less'));
     txt('r-main', moneyShort(Math.abs(diff)));
     txt('r-interp', 'Renewing costs ' + money(m.rTotal) + ' over ' + m.N + ' years against ' + money(m.nTotal) +
-      ' to relocate, a difference of ' + money(Math.abs(diff)) + ' in favour of ' + (renewWins ? 'renewing' : 'relocating') + '. ' +
+      ' to relocate' + (level
+        ? (diff === 0 ? ', with no cost difference. ' : ', with a cost difference of less than $1. ')
+        : ', a difference of ' + money(Math.abs(diff)) + ' in favour of ' + (renewWins ? 'renewing' : 'relocating') + '. ') +
       'Relocating requires ' + money(m.nCap) + ' of upfront capital before the first day of occupation.');
     txt('r-cross', 'Break-even rent on the new premises ' + money2(m.beRent) + '/m\u00b2 net');
     txt('r-renew', moneyShort(m.rTotal));
@@ -720,13 +747,14 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
     txt('k-n-total', money(m.nTotal));
     document.getElementById('yr-rows').innerHTML = m.years.map(function (r) {
       var flip = r.cum <= 0;
+      var cumulativeLevel = Math.abs(r.cum) < 1;
       return '<tr' + (r.y === 1 ? ' class="is-be"' : '') + '>' +
         '<td class="yr-c">' + r.y + '</td>' +
         '<td>' + money(r.r) + '</td>' +
         '<td>' + money(r.n) + '</td>' +
         '<td>' + (r.d >= 0 ? '+' : '\u2212') + '$' + fmt0.format(Math.abs(Math.round(r.d))) + '</td>' +
         '<td>' + (r.cum >= 0 ? '+' : '\u2212') + '$' + fmt0.format(Math.abs(Math.round(r.cum))) + '</td>' +
-        '<td>' + (flip ? '<span class="adv adv--on">Relocation</span>' : '<span class="adv adv--off">Renewal</span>') + '</td></tr>';
+        '<td>' + (cumulativeLevel ? '<span class="adv">Level</span>' : flip ? '<span class="adv adv--on">Relocation</span>' : '<span class="adv adv--off">Renewal</span>') + '</td></tr>';
     }).join('');
     store = { m: m, diff: diff, renewWins: renewWins };
     if (window.rcEvents) window.rcEvents.calculatorComplete(m.curArea > 0 && m.nArea > 0 && isFinite(diff));
@@ -746,7 +774,9 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
       relocation_terms: fmt0.format(m.nArea) + ' m2 at ' + money2(m.nRent) + '/m2 net + ' + money2(nid('n-og')) + '/m2 outgoings, ' + m.nInc + ' mths rent free',
       relocation_capital: 'Fitout ' + money(m.nFit) + ', moving ' + money(m.nMove) + ', make-good ' + money(m.nMg) + ', overlap ' + money(m.overlap),
       renewal_total: money(m.rTotal), relocation_total: money(m.nTotal),
-      outcome: (store.renewWins ? 'Renewal cheaper by ' : 'Relocation cheaper by ') + money(Math.abs(store.diff)),
+      outcome: Math.abs(store.diff) < 1
+        ? (store.diff === 0 ? 'The two options are level (no cost difference)' : 'The two options are level (difference below $1)')
+        : (store.renewWins ? 'Renewal cheaper by ' : 'Relocation cheaper by ') + money(Math.abs(store.diff)),
       break_even_rent: money2(m.beRent) + '/m2 net on the new premises'
     };
   }
