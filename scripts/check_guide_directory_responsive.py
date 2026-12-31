@@ -10,7 +10,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = Path(os.environ.get("GUIDE_QA_OUTPUT", "/tmp/rc-guide-directory-qa"))
-WIDTHS = (320, 375, 393, 768, 1440)
+WIDTHS = (320, 375, 390, 393, 430, 768, 1440)
 
 
 class Handler(SimpleHTTPRequestHandler):
@@ -46,7 +46,7 @@ BOUNDS = """() => {
      while(node=walker.nextNode()){
        if(!node.textContent.trim()||!visible(node.parentElement))continue;
        const range=document.createRange();range.selectNodeContents(node);
-       for(const box of range.getClientRects())if(box.width>0&&(box.left<r.left-2||box.right>r.right+2))errors.push('clipped text: '+node.textContent.trim().slice(0,70));
+       for(const box of range.getClientRects())if(box.width>0&&(box.left<r.left-2||box.right>r.right+2||box.top<r.top-2||box.bottom>r.bottom+2))errors.push('clipped text: '+node.textContent.trim().slice(0,70));
      }
    }
  }
@@ -101,6 +101,10 @@ def main():
                             assert b.get_attribute("aria-pressed") == "true"
                             assert page.locator('[data-guide-filter][aria-pressed="true"]').count() == 1
                             assert page.locator("#guide-results [data-guide-subject]:not([hidden])").count() == expected
+                            label = b.inner_text().strip().lower()
+                            if subject != "all":
+                                noun = "guide" if expected == 1 else "guides"
+                                assert page.locator("#guide-subject-count").inner_text() == f"Showing {expected} {noun} in {label}."
                             assert not page.evaluate(BOUNDS), page.evaluate(BOUNDS)
                             record[subject] = expected
                         management = page.locator('[data-guide-filter="property-management"]')

@@ -10,13 +10,13 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 LABELS = {
     "all": "All guides",
-    "tenant-representation": "Tenant representation",
+    "tenant-representation": "Commercial tenant representation",
     "commercial-leasing": "Commercial leasing",
     "lease-renewals": "Lease renewals",
     "buying-business-premises": "Buying business premises",
     "lease-versus-buy": "Lease versus buy",
-    "property-management": "Property management",
-    "property-ownership": "Property ownership",
+    "property-management": "Commercial property management",
+    "property-ownership": "Commercial property ownership",
 }
 MANAGEMENT = set("""
 commercial-property-management-fees-reddit changing-commercial-property-managers-brisbane
