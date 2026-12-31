@@ -2,7 +2,7 @@ import json,os,pathlib,re,sys,urllib.parse,math
 from playwright.sync_api import sync_playwright
 root=pathlib.Path(os.environ['QA_ROOT']);engine=os.environ['ENGINE'];candidate=os.environ['PREVIEW_URL'].rstrip('/');base='https://represent.au';slug='/renewal-vs-relocation'
 out=root/('results-'+engine);out.mkdir(exist_ok=True)
-paths=['/','/renewal-vs-relocation','/renew-or-relocate-commercial-premises-brisbane','/tenant-representation','/occupancy-cost','/effective-rent','/guides','/insights','/tools','/commercial-property-faqs','/contact','/book-a-call']
+paths=['/','/renewal-vs-relocation','/renew-or-relocate-commercial-premises-brisbane','/tenant-representation','/occupancy-cost','/effective-rent','/guides','/insights','/tools','/commercial-property-faqs','/contact','/book-a-call','/how-much-does-a-commercial-buyers-agent-cost-brisbane']
 origins={urllib.parse.urlsplit(x).netloc for x in (candidate,base)}
 font=(root/'assets/fonts/rc-local-fonts.v1.css').read_text()
 booking='https://api.leadconnectorhq.com/widget/booking/VKQj045GbpNxvyfeCvTr'

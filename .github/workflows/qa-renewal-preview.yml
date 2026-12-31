@@ -28,9 +28,9 @@ jobs:
         env:
           ENGINE: ${{ matrix.engine }}
           QA_ROOT: ${{ github.workspace }}
-          PREVIEW_URL: https://033f0e01.represent-commercial.pages.dev
+          PREVIEW_URL: https://1116e691.represent-commercial.pages.dev
         run: |
-          test "$(git hash-object renewal-vs-relocation.html)" = "$(git rev-parse de311b8e0805dd1f329527aba0cd8abbee22107c:renewal-vs-relocation.html)"
+          test "$(git hash-object renewal-vs-relocation.html)" = "$(git rev-parse 3766619a20d9ccdbc7f478bfdf96576ce7cd7a4b:renewal-vs-relocation.html)"
           python scripts/qa-renewal-preview.py
       - uses: actions/upload-artifact@v4
         if: always()
@@ -51,7 +51,7 @@ jobs:
           python-version: '3.12'
       - name: Official hosted preview publishing audit
         run: |
-          python scripts/check-publication.py --host https://033f0e01.represent-commercial.pages.dev --json /tmp/renewal-preview.json
+          python scripts/check-publication.py --host https://1116e691.represent-commercial.pages.dev --json /tmp/renewal-preview.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
