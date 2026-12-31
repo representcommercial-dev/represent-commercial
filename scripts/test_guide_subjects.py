@@ -29,6 +29,7 @@ commercial-lease-security-bank-guarantees-queensland self-managing-commercial-pr
 managing-retail-property-brisbane
 managing-office-property-brisbane
 commercial-property-management-after-settlement-queensland
+commercial-lease-assignment-subletting-queensland
 """.split())
 OWNERSHIP = {"2027-cgt-changes-commercial-property", "why-commercial-property-not-leasing",
              "cost-to-lease-commercial-property-brisbane"}
