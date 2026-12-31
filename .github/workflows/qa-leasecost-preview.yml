@@ -1,0 +1,60 @@
+name: Commercial leasing costs exact preview QA
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/qa-leasecost-preview.yml'
+      - 'scripts/qa-leasecost-preview.py'
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright
+      - run: python -m playwright install --with-deps ${{ matrix.engine }}
+      - name: Compare baseline and hosted preview; read-only browser QA
+        env:
+          ENGINE: ${{ matrix.engine }}
+          QA_ROOT: ${{ github.workspace }}
+          PREVIEW_URL: https://f9337e3c.represent-commercial.pages.dev
+        run: |
+          test "$(git hash-object cost-to-lease-commercial-property-brisbane.html)" = "$(git rev-parse a1271ca1de989aecc258579a7f96484b7947ccca:cost-to-lease-commercial-property-brisbane.html)"
+          python scripts/qa-leasecost-preview.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: leasecost-preview-${{ matrix.engine }}
+          path: results-${{ matrix.engine }}/
+          retention-days: 7
+  hosted-publication:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Official hosted preview publishing audit
+        run: |
+          python scripts/check-publication.py --host https://f9337e3c.represent-commercial.pages.dev --json /tmp/leasecost-preview.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: leasecost-preview-publication
+          path: /tmp/leasecost-preview.json
+          retention-days: 7
