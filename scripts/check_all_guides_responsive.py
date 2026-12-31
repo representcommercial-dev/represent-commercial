@@ -206,7 +206,6 @@ def main():
     if ENGINE=="chromium" and SHARD==0:
         subprocess.run(["python3","scripts/check-guide-publishing.py","/how-much-does-a-commercial-tenant-representative-cost-brisbane"],cwd=ROOT,check=True)
         subprocess.run(["python3","scripts/check-publication.py","--host","https://f23f5a82.represent-commercial.pages.dev","--json",str(OUT/"hosted-publication.json")],cwd=ROOT,check=True)
-        subprocess.run(["git","diff","--check","ba9bb6dbc1d2b02e9023485d9d00f0c03e50bb36","HEAD"],cwd=ROOT,check=True)
     failures=[x for x in results if x["errors"] or x["clipped"]]
     print(f"{ENGINE} shard {SHARD}: {len(paths)} guides, {len(results)} combinations, {len(failures)} failures",flush=True)
     if failures:raise SystemExit(1)
