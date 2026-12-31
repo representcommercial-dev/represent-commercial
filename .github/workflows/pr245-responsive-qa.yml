@@ -1,0 +1,65 @@
+name: PR 245 isolated responsive QA
+on:
+  push:
+    branches: [qa/pr-245-responsive]
+permissions:
+  contents: read
+jobs:
+  responsive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Inspect approved portfolio in isolated browser
+        run: |
+          python3 - <<'PY'
+          import sys, threading, json, base64, pathlib, time
+          from http.server import ThreadingHTTPServer
+          sys.path.insert(0, 'scripts')
+          import check_markdown_pilot_responsive as qa
+          qa.PAGES = ('/commercial-property-management', '/case-studies')
+          server = ThreadingHTTPServer(('127.0.0.1',0), qa.StaticPreview)
+          threading.Thread(target=server.serve_forever,daemon=True).start()
+          origin=f'http://127.0.0.1:{server.server_port}'
+          output=pathlib.Path('/tmp/rc245-visual');output.mkdir()
+          browser=qa.Browser()
+          def capture(name, sel, width):
+              rect=browser.js('const r=document.querySelector(arguments[0]).getBoundingClientRect();return {x:Math.max(0,r.x+scrollX),y:Math.max(0,r.y+scrollY),width:Math.min(r.width,innerWidth),height:r.height}',sel)
+              data=browser.cdp('Page.captureScreenshot',{'format':'jpeg','quality':65,'captureBeyondViewport':True,'clip':{**rect,'scale':min(1,900/width)}})['data']
+              (output/(name+'.jpg')).write_bytes(base64.b64decode(data))
+              print('RC_QA_IMAGE '+name+' '+data,flush=True)
+          try:
+              for w,h in [(375,812),(390,844),(768,1024),(1440,900)]:
+                  browser.viewport(w,h)
+                  browser.navigate(origin+'/commercial-property-management#management-portfolio')
+                  time.sleep(.8)
+                  result=browser.js('''const s=document.querySelector('#management-portfolio'), r=s.getBoundingClientRect(), a=[...s.querySelectorAll('article')], k=a.map(v=>{const b=v.getBoundingClientRect();return {x:b.x,y:b.y,width:b.width,scroll:v.scrollWidth,client:v.clientWidth}});return {viewport:innerWidth,doc:document.documentElement.scrollWidth,heading:s.querySelector('h2').innerText,section:{x:r.x,right:r.right,top:r.top},cards:k,fonts:document.fonts.status,links:s.querySelectorAll('a').length,images:s.querySelectorAll('img').length}''')
+                  assert result['viewport']==w and result['doc']<=w+1, result
+                  assert len(result['cards'])==3 and result['links']==4 and result['images']==0 and result['fonts']=='loaded',result
+                  assert result['section']['x']>=0 and result['section']['right']<=w+1 and result['section']['top']>=60,result
+                  assert all(c['x']>=0 and c['x']+c['width']<=w+1 and c['scroll']<=c['client']+1 for c in result['cards']),result
+                  if w<900: assert len(set(round(c['x']) for c in result['cards']))==1 and len(set(round(c['y']) for c in result['cards']))==3,result
+                  else: assert len(set(round(c['y']) for c in result['cards']))==1,result
+                  print('RC_QA_LAYOUT '+str(w)+' '+json.dumps(result),flush=True)
+                  capture(f'portfolio-{w}', '#management-portfolio', w)
+                  browser.navigate(origin+'/case-studies')
+                  time.sleep(.8)
+                  link=browser.js('''const l=document.querySelector('a[href="/commercial-property-management#management-portfolio"]'),r=l.getBoundingClientRect();return {viewport:innerWidth,doc:document.documentElement.scrollWidth,x:r.x,right:r.right,width:r.width,text:l.innerText,color:getComputedStyle(l).color}''')
+                  assert link['doc']<=w+1 and link['x']>=0 and link['right']<=w+1 and link['width']>0,link
+                  print('RC_QA_LINK '+str(w)+' '+json.dumps(link),flush=True)
+                  capture(f'case-link-{w}', 'main .section--hero', w)
+              assert not qa.StaticPreview.attempted_mutations, qa.StaticPreview.attempted_mutations
+              print('All four viewport checks passed. No mutation requests.',flush=True)
+          finally:
+              browser.close();server.shutdown()
+          PY
+      - name: Retain QA images
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rc245-responsive-evidence
+          path: /tmp/rc245-visual
+          retention-days: 7
