@@ -152,11 +152,12 @@
 .ar .dq-cap{font-size:14px;line-height:1.7;margin:12px 0 24px}
 .ar .dq-table th,.ar .dq-table td{font-size:15px;line-height:1.4}
 .ar .dq-table tbody td{font-size:20px;white-space:nowrap;overflow-wrap:normal;word-break:normal}
-.ar .dq-table-scroll{max-width:100%;overflow-x:auto;container-type:inline-size;overscroll-behavior-inline:contain}
+.ar .dq-table-scroll{max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain}
 .ar .dq-table-scroll:focus-visible{outline:2px solid var(--green);outline-offset:3px}
 .ar .dq-table-scroll .dq-table{min-width:350px}
-.ar .dq-table-scroll caption{position:sticky;left:0;max-width:100cqw;box-sizing:border-box}
-.ar .dq-table-scroll-hint{font-size:14px;line-height:1.7;margin:0 0 12px;color:var(--text-mid)}
+.ar .dq-financial-comparison{margin:0;max-width:100%}
+.ar .dq-financial-caption{font-family:var(--f-body);font-size:14px;line-height:1.5;font-weight:600;color:var(--green);margin:0 0 8px;max-width:100%;overflow-wrap:break-word}
+.ar .dq-table-scroll-hint{font-size:14px;line-height:1.7;margin:0 0 12px;color:var(--text-dark)}
 .ar .dq-chart{margin:8px 0 28px}
 .ar .dq-read{grid-template-columns:1fr 1fr}
 .ar .dq-read p{font-size:14.5px;line-height:1.65}
@@ -468,8 +469,10 @@
               <div><dt>Selling costs at exit</dt><dd>2%</dd></div>
             </dl>
             <p class="dq-cap">Rent, price and the other inputs are illustrative assumptions chosen for this example. They are not recorded medians or forecasts. The model excludes GST and tax; the $84,000 transfer duty is a rounded illustrative input, not a duty quote. To reproduce the result, select principal and interest and “Yes, sell”. Enter $101,500 annual rent and $17,500 tenant outgoings, $23,500 annual owner costs, $84,000 duty and $8,000 total legal and due diligence costs. Enter 30% for the deposit and 10 years for the holding period. Set other one-off costs to zero and use the rates shown above.</p>
+            <figure class="dq-financial-comparison">
+            <figcaption class="dq-financial-caption" id="financial-table-caption">Illustrative comparison of continuing to lease and buying the unit</figcaption>
             <p class="dq-table-scroll-hint" id="financial-table-scroll-hint">If the table does not fit your screen, scroll sideways to compare all the figures.</p>
-            <div class="table-scroll dq-table-scroll" tabindex="0" role="region" aria-label="Financial comparison table" aria-describedby="financial-table-scroll-hint"><table class="dq-table"><caption>Illustrative comparison of continuing to lease and buying the unit</caption>
+            <div class="table-scroll dq-table-scroll" tabindex="0" role="region" aria-label="Financial comparison table" aria-describedby="financial-table-scroll-hint"><table class="dq-table" aria-labelledby="financial-table-caption">
           <thead>
             <tr><th scope="col">&nbsp;</th><th scope="col"><i style="background: #8A918A;"></i>Keep leasing</th><th scope="col"><i style="background: var(--green);"></i>Buy the unit</th></tr>
           </thead>
@@ -482,7 +485,7 @@
             <tr class="is-result"><th scope="row">Net position at 5 years</th><td class="is-lease">$1,042,193</td><td class="is-lead">$1,069,558</td></tr>
             <tr class="is-result"><th scope="row">Net position at 10 years</th><td class="is-lease">$1,500,392</td><td class="is-lead">$1,798,721</td></tr>
           </tbody>
-        </table></div>
+        </table></div></figure>
             <p class="dq-cap">Buying shows property value less the remaining loan and selling costs. Leasing shows the deposit and acquisition costs not spent, invested at 6% p.a., with each year’s cash-flow difference between owning and leasing added to or deducted from that fund. Gold marks the stronger net position. Figures rounded.</p>
             <div class="dq-chart">
         <p class="dq-chart-hint" id="net-position-scroll-hint">Scroll the chart horizontally if needed to see all ten years. The figures and key findings are also provided in the table and text.</p>
