@@ -1,0 +1,33 @@
+name: Guide directory responsive QA
+on:
+  pull_request:
+    paths:
+      - guides.html
+      - insights.html
+      - scripts/test_guide_subjects.py
+      - scripts/check_guide_directory_responsive.py
+      - .github/workflows/guide-directory-responsive-qa.yml
+permissions:
+  contents: read
+jobs:
+  directory-responsive:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Install pinned browser-test dependency
+        run: |
+          python3 -m pip install --break-system-packages playwright==1.62.0
+          python3 -m playwright install --with-deps webkit chromium
+      - name: Verify directory filtering, search and responsive layout
+        run: python3 scripts/check_guide_directory_responsive.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: guide-directory-browser-qa
+          path: /tmp/rc-guide-directory-qa
+          retention-days: 7
