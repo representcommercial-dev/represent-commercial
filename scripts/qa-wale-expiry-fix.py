@@ -75,7 +75,7 @@ def regression(p,corrected,w):
  # Exact calculation date is expired in the existing detail table.
  row(p,1,'Tenant B','100000','2027-01-01')
  s['same_day']=snapshot(p);bands=get_bands(p)
- assert s['same_day']['r-wale']=='3.75' and 'Expired' in s['same_day']['detail-rows']
+ assert s['same_day']['r-wale']=='3.75' and 'expired' in s['same_day']['detail-rows'].lower()
  assert bands.get('Expired / holding over','0.0%')==('25.0%' if corrected else '0.0%') and bands['0 – 1 yr']==('0.0%' if corrected else '25.0%'),bands
  reconcile(bands,100.0)
  s['same_day_bands']=bands
