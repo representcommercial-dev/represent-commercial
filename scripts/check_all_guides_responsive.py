@@ -60,9 +60,9 @@ CHECK = r"""() => {
  // and a shared hanging indent. Legacy bespoke lists are not restyled here.
  let indentedListsChecked=0;
  const proseLists=[...main.querySelectorAll('article ul.guide-bullets,article ol.guide-bullets')];
- if(location.pathname==='/commercial-tenant-onboarding-queensland'){
+ if(['/commercial-tenant-onboarding-queensland','/commercial-property-budget-queensland'].includes(location.pathname)){
   const ordinary=[...main.querySelectorAll('article .ar-sec > ul,article .ar-sec > ol')];
-  if(ordinary.length!==2||ordinary.some(l=>!l.classList.contains('guide-bullets')))errors.push('onboarding prose list missing approved indentation component');
+  if(ordinary.length!==2||ordinary.some(l=>!l.classList.contains('guide-bullets')))errors.push('new guide prose list missing approved indentation component');
  }
  for(const list of proseLists){
   if(!visible(list))continue;
@@ -185,6 +185,7 @@ def main():
                                     "/managing-commercial-strata-property-queensland",
                                     "/managing-vacant-commercial-property-brisbane",
                                     "/commercial-tenant-onboarding-queensland",
+                                    "/commercial-property-budget-queensland",
                                 }:
                                     capture(page,f"{path[1:]}-{width}-complete.png")
                                 if result["errors"] or result["clipped"]:
