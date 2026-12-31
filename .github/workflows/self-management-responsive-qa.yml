@@ -5,6 +5,7 @@ on:
       - self-managing-commercial-property-brisbane.html
       - managing-retail-property-brisbane.html
       - managing-office-property-brisbane.html
+      - commercial-property-management-after-settlement-queensland.html
       - scripts/check_self_management_responsive.py
       - .github/workflows/self-management-responsive-qa.yml
 permissions:
@@ -35,6 +36,11 @@ jobs:
           GUIDE_QA_PATH: /managing-office-property-brisbane
           GUIDE_QA_OUTPUT: /tmp/rc-office-guide-qa
         run: python3 scripts/check_self_management_responsive.py
+      - name: Verify settlement management guide wrapping in WebKit and Chromium
+        env:
+          GUIDE_QA_PATH: /commercial-property-management-after-settlement-queensland
+          GUIDE_QA_OUTPUT: /tmp/rc-settlement-guide-qa
+        run: python3 scripts/check_self_management_responsive.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -43,4 +49,5 @@ jobs:
             /tmp/rc-self-management-qa
             /tmp/rc-retail-guide-qa
             /tmp/rc-office-guide-qa
+            /tmp/rc-settlement-guide-qa
           retention-days: 7
