@@ -245,6 +245,15 @@
 .rent-guide .rent-example-inputs ul{margin:16px 0 18px;padding-left:22px}
 .rent-guide .rent-example-inputs p:last-child{margin-bottom:0}
 .rent-guide a:focus-visible,.rent-guide summary:focus-visible{outline:3px solid var(--green);outline-offset:4px;border-radius:2px}
+#check-calculator-inputs p+p{margin-top:16px}
+@media(max-width:360px){
+  .rent-guide .cg-t{table-layout:fixed}
+  .rent-guide .cg-t th,.rent-guide .cg-t td{padding:10px 4px}
+  .rent-guide .cg-t thead th:first-child{width:44%}
+  .rent-guide .cg-t thead th:not(:first-child){width:28%}
+  .rent-guide .cg-t th:first-child{overflow-wrap:anywhere}
+  .rent-guide .cg-t caption{padding:10px 4px}
+}
 @media(max-width:1050px){#shared-assumptions .assumptions-grid{grid-template-columns:minmax(0,240px) minmax(0,340px);gap:26px 32px}}
 @media(max-width:600px){#shared-assumptions .assumptions-grid{grid-template-columns:1fr;gap:24px}.rent-formulas{grid-template-columns:1fr}.rent-formulas > div{padding:20px}.rent-guide .rent-step{padding-top:26px;margin-top:26px}.rent-guide .cg-t th,.rent-guide .cg-t td{padding:12px 10px;font-size:14px}.rent-guide .rent-result{padding:18px}.rent-guide .rent-example-inputs{padding:18px}}
 </style>
