@@ -1,8 +1,9 @@
-name: Self-management guide responsive QA
+name: Property management guide responsive QA
 on:
   pull_request:
     paths:
       - self-managing-commercial-property-brisbane.html
+      - managing-retail-property-brisbane.html
       - scripts/check_self_management_responsive.py
       - .github/workflows/self-management-responsive-qa.yml
 permissions:
@@ -23,9 +24,16 @@ jobs:
           python3 -m playwright install --with-deps webkit chromium
       - name: Verify full guide wrapping in WebKit and Chromium
         run: python3 scripts/check_self_management_responsive.py
+      - name: Verify retail guide wrapping in WebKit and Chromium
+        env:
+          GUIDE_QA_PATH: /managing-retail-property-brisbane
+          GUIDE_QA_OUTPUT: /tmp/rc-retail-guide-qa
+        run: python3 scripts/check_self_management_responsive.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: self-management-guide-browser-qa
-          path: /tmp/rc-self-management-qa
+          name: property-management-guide-browser-qa
+          path: |
+            /tmp/rc-self-management-qa
+            /tmp/rc-retail-guide-qa
           retention-days: 7
