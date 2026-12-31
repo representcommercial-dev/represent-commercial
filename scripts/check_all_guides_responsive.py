@@ -161,6 +161,7 @@ def main():
                                     "/commercial-property-inspection-checklist-queensland",
                                     "/how-to-expand-your-restaurant-brand-brisbane-south-east-queensland",
                                     "/commercial-property-management-report",
+                                    "/managing-commercial-strata-property-queensland",
                                 }:
                                     capture(page,f"{path[1:]}-{width}-complete.png")
                                 if result["errors"] or result["clipped"]:
