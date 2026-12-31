@@ -56,6 +56,27 @@ CHECK = r"""() => {
   const r=rect(cap);
   if(!visible(cap)||r.width<width*.9)errors.push('native table caption width: '+cap.textContent.trim().slice(0,100)+' ('+Math.round(r.width)+' / '+Math.round(width)+')');
  }
+ // Prospective prose-list component: native marker, inset from paragraph,
+ // and a shared hanging indent. Legacy bespoke lists are not restyled here.
+ let indentedListsChecked=0;
+ const proseLists=[...main.querySelectorAll('article ul.guide-bullets,article ol.guide-bullets')];
+ if(location.pathname==='/commercial-tenant-onboarding-queensland'){
+  const ordinary=[...main.querySelectorAll('article .ar-sec > ul,article .ar-sec > ol')];
+  if(ordinary.length!==2||ordinary.some(l=>!l.classList.contains('guide-bullets')))errors.push('onboarding prose list missing approved indentation component');
+ }
+ for(const list of proseLists){
+  if(!visible(list))continue;
+  indentedListsChecked++;
+  const lr=rect(list),cs=getComputedStyle(list),indent=parseFloat(cs.paddingInlineStart);
+  const expectedType=list.tagName==='UL'?'disc':'decimal';
+  if(indent<27||cs.listStylePosition!=='outside'||cs.listStyleType!==expectedType)errors.push('prose list marker or indentation');
+  for(const item of list.children){
+   if(item.tagName!=='LI'||!visible(item))continue;
+   const ir=rect(item),isc=getComputedStyle(item);
+   const itemInset=ir.left+parseFloat(isc.paddingInlineStart)-lr.left;
+   if(itemInset<31||ir.right>lr.right+2||isc.display!=='list-item'||isc.listStyleType!==expectedType||isc.listStylePosition!=='outside')errors.push('prose list item hanging indent or marker: '+item.textContent.trim().slice(0,70));
+  }
+ }
  const walker=document.createTreeWalker(main,NodeFilter.SHOW_TEXT);let n,count=0;
  const clipping=new Set();
  while(n=walker.nextNode()){
@@ -90,7 +111,7 @@ CHECK = r"""() => {
  }
  const faq=[...main.querySelectorAll('details')];
  if(faq.some(d=>!d.open))errors.push('FAQ not expanded');
- return {width:viewport,documentWidth:document.documentElement.scrollWidth,textRects:count,captionsChecked,errors:[...new Set(errors)],clipped:[...clipping],scrollableNativeTables:[...scrollTables]};
+ return {width:viewport,documentWidth:document.documentElement.scrollWidth,textRects:count,captionsChecked,indentedListsChecked,errors:[...new Set(errors)],clipped:[...clipping],scrollableNativeTables:[...scrollTables]};
 }"""
 
 class Handler(SimpleHTTPRequestHandler):
@@ -163,6 +184,7 @@ def main():
                                     "/commercial-property-management-report",
                                     "/managing-commercial-strata-property-queensland",
                                     "/managing-vacant-commercial-property-brisbane",
+                                    "/commercial-tenant-onboarding-queensland",
                                 }:
                                     capture(page,f"{path[1:]}-{width}-complete.png")
                                 if result["errors"] or result["clipped"]:
