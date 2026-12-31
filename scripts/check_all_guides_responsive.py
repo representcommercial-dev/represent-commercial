@@ -178,6 +178,7 @@ def main():
                                     "/how-to-assess-commercial-tenant-brisbane",
                                     "/how-to-choose-commercial-property-manager-brisbane",
                                     "/what-does-a-commercial-property-manager-do",
+                                    "/how-much-does-a-commercial-buyers-agent-cost-brisbane",
                                     "/how-do-i-find-commercial-premises-for-my-business-in-brisbane",
                                     "/commercial-property-management-fees-reddit",
                                     "/changing-commercial-property-managers-brisbane",
