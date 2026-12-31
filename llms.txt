@@ -166,7 +166,7 @@ Additional services for investors and property owners:
 - [Lease Incentive & Effective Rent Calculator](https://represent.au/effective-rent)
 - [Rent Review Calculator](https://represent.au/rent-review)
 - [SMSF Business Premises Calculator](https://represent.au/smsf-commercial-property-calculator)
-- [WALE Calculator](https://represent.au/wale-calculator): Weighted average lease expiry for investors and property owners
+- [WALE Calculator](https://represent.au/wale-calculator): Calculate income-weighted lease expiry by annual net rent, interpret near-term expiry and tenant concentration, and review the documented owner and investment assessment checks.
 
 - [Acquisition Cost and Yield Calculator](https://represent.au/acquisition-yield): Compare the purchase price, acquisition expenses, equity, interest-only cash flow and net yield on total cost for a commercial investment.
 - [Net Yield and Property Value Calculator](https://represent.au/yield-value): Calculate annual net income, yield on price and total cost, and indicative capitalised value using explicit income and expense assumptions.
