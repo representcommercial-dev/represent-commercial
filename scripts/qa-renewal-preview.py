@@ -9,12 +9,12 @@ booking='https://api.leadconnectorhq.com/widget/booking/VKQj045GbpNxvyfeCvTr'
 geom="""() => {const W=document.documentElement.clientWidth,errs=[],main=document.querySelector('main');
 if(document.documentElement.scrollWidth>W+1)errs.push('page overflow '+document.documentElement.scrollWidth+' vs '+W);
 const vis=e=>e&&e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden'&&getComputedStyle(e).display!=='none'&&!e.closest('script,style,svg,noscript,.sr-only,[hidden]');
-let walk=document.createTreeWalker(main,NodeFilter.SHOW_TEXT);while(walk.nextNode()){let n=walk.currentNode,e=n.parentElement;if(!n.textContent.trim()||!vis(e)||e.closest('.table-scroll'))continue;
+let walk=document.createTreeWalker(main,NodeFilter.SHOW_TEXT);while(walk.nextNode()){let n=walk.currentNode,e=n.parentElement;if(!n.textContent.trim()||!vis(e)||e.closest('.table-scroll,.renewal-example-scroll'))continue;
 let r=document.createRange();r.selectNodeContents(n);for(let b of r.getClientRects()){if(b.width<1||b.height<1)continue;if(b.left<-1||b.right>W+1)errs.push('viewport '+n.textContent.trim().slice(0,80));
 let a=e;while(a&&a!==document.body){let s=getComputedStyle(a),c=a.getBoundingClientRect();if(['hidden','clip','auto','scroll'].includes(s.overflowX)&&c.width>4&&(b.left<c.left-2||b.right>c.right+2)){errs.push('clipped '+n.textContent.trim().slice(0,65)+' by '+a.className);break}a=a.parentElement}
 }}
-for(const el of main.querySelectorAll('.card,.calc-col,.field,.input-shell,.result-stats,.lead-card,.rc-static-example,.rc-example-table,.guide-bullets')){if(!vis(el))continue;let b=el.getBoundingClientRect();if(b.left<-1||b.right>W+1)errs.push('box overflow '+el.className+' '+b.left+' '+b.right)}
-const tab=main.querySelector('.rc-example-table'),cap=tab.querySelector('caption');if(Math.abs(cap.getBoundingClientRect().width-tab.getBoundingClientRect().width)>3)errs.push('caption not full width');
+for(const el of main.querySelectorAll('.card,.calc-col,.field,.input-shell,.result-stats,.lead-card,.rc-static-example,.renewal-example-figure,.renewal-example-scroll,.guide-bullets')){if(!vis(el))continue;let b=el.getBoundingClientRect();if(b.left<-1||b.right>W+1)errs.push('box overflow '+el.className+' '+b.left+' '+b.right)}
+const fig=main.querySelector('.renewal-example-figure'),cap=fig.querySelector('figcaption');if(Math.abs(cap.getBoundingClientRect().width-fig.getBoundingClientRect().width)>3)errs.push('caption not full width');
 for(const a of main.querySelectorAll('.guide-bullets')){const s=getComputedStyle(a);if(parseFloat(s.paddingInlineStart)!==28||s.listStyleType!=='decimal'||s.listStylePosition!=='outside')errs.push('list styling');for(const li of a.children){let k=getComputedStyle(li);if(k.display!=='list-item'||parseFloat(k.paddingInlineStart)!==4)errs.push('list indentation');}}
 for(const a of main.querySelectorAll('button.reset-btn,button.lead-btn,.fold>summary,.grp>summary,.calculator-booking a')){let b=a.getBoundingClientRect();if(!vis(a)||b.height<43.5||b.left<-1||b.right>W+1)errs.push('control geometry '+a.className+' '+b.height)}
 return [...new Set(errs)].slice(0,50)}"""
@@ -79,10 +79,12 @@ def check_candidate(p):
  for link in ['/tenant-representation#tenant-advisory-process','/tenant-representation#negotiation-advantage','/occupancy-cost']:
   assert p.locator(f'.cg a[href="{link}"]').count()==1,link
  for value in ('$595,000','$607,500','$12,500'):assert value in p.locator('#static-worked-example').inner_text(),value
- assert p.locator('.rc-example-table caption').count()==1
- t=p.locator('.table-scroll');assert t.get_attribute('tabindex')=='0';t.focus();assert t.evaluate('(e)=>document.activeElement===e')
- if t.evaluate('(e)=>e.scrollWidth>e.clientWidth+2'):
-  t.evaluate('(e)=>e.scrollLeft=e.scrollWidth');assert t.evaluate('(e)=>e.scrollLeft>0');t.evaluate('(e)=>e.scrollLeft=0')
+ assert p.locator('figcaption#renewal-example-caption').count()==1
+ assert p.locator('.rc-example-table').get_attribute('aria-labelledby')=='renewal-example-caption'
+ for t in p.locator('.table-scroll,.renewal-example-scroll').all():
+  assert t.get_attribute('tabindex')=='0';t.focus();assert t.evaluate('(e)=>document.activeElement===e')
+  if t.evaluate('(e)=>e.scrollWidth>e.clientWidth+2'):
+   t.evaluate('(e)=>e.scrollLeft=e.scrollWidth');assert t.evaluate('(e)=>e.scrollLeft>0');t.evaluate('(e)=>e.scrollLeft=0')
  assert p.locator('.calculator-booking a[href="/book-a-call"]').count()==1
  assert p.locator('#lead-btn').inner_text()=='Discuss Your Options'
  p.evaluate('document.activeElement.blur();scrollTo(0,0)')
@@ -99,9 +101,9 @@ with sync_playwright() as pw:
    p.screenshot(path=str(out/f'full-{w}-{z}.png'),full_page=True)
    for label,sel in [('hero','.section--hero'),('inputs','.calc-grid>.card'),('result','.result-card'),('build-up','.mini-grid'),('year-by-year','.table-card'),('example','#static-worked-example'),('method','.fold--method'),('evidence','.cg'),('enquiry','.calc-cta')]:
     p.locator(sel).screenshot(path=str(out/f'{label}-{w}-{z}.png'))
-   t=p.locator('.table-scroll')
-   if t.evaluate('(e)=>e.scrollWidth>e.clientWidth+2'):
-    t.evaluate('(e)=>e.scrollLeft=e.scrollWidth');t.screenshot(path=str(out/f'table-right-{w}-{z}.png'));t.evaluate('(e)=>e.scrollLeft=0')
+   for label,t in [('table',p.locator('.table-scroll')),('example',p.locator('.renewal-example-scroll'))]:
+    if t.evaluate('(e)=>e.scrollWidth>e.clientWidth+2'):
+     t.evaluate('(e)=>e.scrollLeft=e.scrollWidth');t.screenshot(path=str(out/f'{label}-right-{w}-{z}.png'));t.evaluate('(e)=>e.scrollLeft=0')
   c.close()
  for w in (1440,390):
   vals=[]
