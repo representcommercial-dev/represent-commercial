@@ -86,15 +86,32 @@
 .cg-b:first-child{border-top:0;padding-top:0;margin-top:0}
 .cg h2{font-family:var(--f-display);font-weight:700;text-transform:uppercase;letter-spacing:.03em;font-size:clamp(26px,3.2vw,36px);line-height:1.1;color:#004225;margin:0 0 14px}
 .cg p,.cg li{font-family:var(--f-body);font-size:16px;line-height:1.65;color:#26302B;max-width:780px;text-wrap:pretty}
-.cg ul{padding-left:20px;margin:10px 0 0}
-.cg li{margin:6px 0}
+.cg .guide-bullets{padding-inline-start:28px;margin:10px 0 0;list-style:disc outside}
+.cg .guide-bullets>li{padding-inline-start:4px;margin:0 0 8px}
 .cg-t{width:100%;max-width:780px;border-collapse:collapse;margin:16px 0 8px;font-family:var(--f-body);font-size:15.5px}
 .cg-t th,.cg-t td{text-align:left;padding:10px 12px 10px 0;border-top:1px solid rgba(0,66,37,.14);vertical-align:top}
 .cg-t th{font-weight:700;color:#004225}
 .cg-t td.n,.cg-t th.n{text-align:right}
 .cg-note{font-size:14px !important;color:#4A504A !important}
 .cg a{color:#004225;text-decoration:underline;text-underline-offset:3px}
-@media (max-width:560px){.cg-t{font-size:14.5px}}
+.effective-example-figure{margin:16px 0 8px;max-width:780px}
+.effective-example-figure figcaption{font-size:14px;line-height:1.5;color:#4A504A;margin-bottom:8px}
+.effective-example-scroll{max-width:100%;overflow-x:auto}
+.effective-example-scroll:focus-visible{outline:2px solid #004225;outline-offset:3px}
+.effective-example-scroll .cg-t{min-width:340px;margin:0}
+.cg-t td.n{white-space:nowrap}
+@media(max-width:600px){
+  .calc-grid,.calc-col,.mini-grid{grid-template-columns:minmax(0,1fr);min-width:0}
+  .calc-grid>.card,.calc-col>.card,.mini-grid>.card,.result-stats>.stat{min-width:0}
+  .result-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pos-row,.kv-row,.card-head{flex-wrap:wrap;gap:8px}
+  .cg-t{font-size:14.5px}
+}
+@media(max-width:360px){
+  .result-stats{grid-template-columns:minmax(0,1fr)}
+  .result-stats>.stat{padding:18px 0 14px;border-left:0}
+  .result-stats>.stat:not(:first-child){border-top:1px solid #E6E1D6}
+}
 </style>
 <script type="application/ld+json">
 {
@@ -314,11 +331,11 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
   <div class="circle" style="top: -44px; right: -44px; transform: none; width: 220px; height: 220px;"></div>
   <div class="container" style="position: relative; z-index: 1;">
     <h1 class="h-1 rc-page-title rc-page-title--editorial" style="color: #fff; margin-bottom: 32px; max-width: 980px;">
-      EFFECTIVE RENT CALCULATOR: WHAT IS THE RENT AFTER THE <span class="italic" style="color: var(--gold);">incentive?</span>
+      EFFECTIVE RENT CALCULATOR: WHAT IS THE RENT <span class="italic" style="color: var(--gold);">after the incentive?</span>
     </h1>
     <hr class="gold-rule" style="margin-bottom: 28px;" />
     <p class="lede" style="max-width: 660px;">
-      Face rents move less than incentives do. Rent free, abatements and fitout contributions all reprice a deal without touching the headline. This converts the package into one comparable number. It compares rent only: use the <a href="/occupancy-cost" style="color: inherit; text-decoration: underline; text-underline-offset: 3px;">occupancy cost comparison</a> for outgoings, fit-out and area.
+      Effective rent is the average annual rent per square metre after lease incentives: subtract the total incentive value from the face rent over the lease term, then divide by the lease years and lettable area. This calculator includes rent reviews, rent-free periods, abatements and fit-out contributions; use the <a href="/occupancy-cost" style="color: inherit; text-decoration: underline; text-underline-offset: 3px;">occupancy cost comparison</a> to compare outgoings and the broader costs of occupying different premises.
     </p>
   </div>
 </section>
@@ -436,15 +453,15 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
       <summary><span>How this is calculated</span><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
       <div class="method-body">
         <h4>Face rent over the term</h4>
-        <p>Area multiplied by the face net rent, escalating at the annual review in every year after the first, summed across the term.</p>
+        <p>Area multiplied by the entered face rent (net or gross), escalating at the annual review in every year after the first, summed across the term.</p>
         <h4>Incentive value</h4>
-        <p>Only rent free and abatement reduce the rent payable. A fitout contribution or other cash incentive is a payment to the tenant, not a rent offset, so it lowers the effective rent and the total over the term without changing what is invoiced in any year. Rent free is valued at the year one net rent for the months granted. Abatement is entered as a percentage of the year one rent. The resulting dollar amount is applied unchanged in every year of the term and is not recalculated against the reviewed rent, so it does not grow as the face rent escalates. A 30 per cent abatement on a $200,000 year one rent is $60,000 a year for the whole term. Fitout contributions and other incentives are taken at the cash amount you enter. The total is deducted from the face rent over the term.</p>
+        <p>Only rent free and abatement reduce the rent payable. A fitout contribution or other cash incentive is a payment to the tenant, not a rent offset, so it lowers the effective rent and the total over the term without changing what is invoiced in any year. Rent free is valued at the entered year one rent for the months granted. Abatement is entered as a percentage of the year one rent. The resulting dollar amount is applied unchanged in every year of the term and is not recalculated against the reviewed rent, so it does not grow as the face rent escalates. A 30 per cent abatement on a $200,000 year one rent is $60,000 a year for the whole term. Fitout contributions and other incentives are taken at the cash amount you enter. The total is deducted from the face rent over the term.</p>
         <h4>Gross or net</h4>
-        <p>Where a rent is quoted gross, one figure covers rent and outgoings together and no separate outgoings entry applies. Where it is quoted net, the outgoings are entered separately and the gross rent is the sum of the two.</p>
+        <p>Where a rent is quoted gross, one figure covers rent and outgoings together and no separate outgoings entry applies. Where it is quoted net, the outgoings are entered separately and the gross comparison adds the entered annual outgoings rate unchanged. In gross mode, rent relief applies to the entered gross rent; if outgoings remain payable during rent-free periods or abatements, use the net basis and enter outgoings separately.</p>
         <h4>Effective rent</h4>
-        <p>The face rent over the term less the total incentive, divided by the term and the area. On a net basis it is reported as a net effective rent, and on a gross basis as a gross effective rent. It is the rent the deal actually produces, and the figure that belongs in a comparable-evidence file. Face rents with undisclosed incentives are the most common source of mispriced leasing evidence.</p>
+        <p>The face rent over the term less the total incentive, divided by the term and the area. On a net basis it is reported as a net effective rent, and on a gross basis as a gross effective rent. This is an average over the term, not the rent invoiced each year. The nominal calculation deducts the full entered incentive value; the annual payment rows cap rent reductions at the rent due and exclude cash contributions. Enter only incentives that actually apply together, and check the terms if the incentive exceeds the rent payable.</p>
         <h4>Discounted effective rent</h4>
-        <p>The same calculation with each year&rsquo;s cash flow discounted at the rate you enter, then annualised. Annual rents are discounted at the mid-point of each year, and a fitout contribution or other cash incentive is treated as paid at the mid-point of year one. That is the only timing assumption in the calculation; a contribution paid later in the term is worth less than shown. Because incentives are concentrated at the start of a term, the discounted figure is usually lower than the undiscounted one, which matters when comparing a large upfront contribution against rent free spread over years.</p>
+        <p>The same calculation with each year&rsquo;s cash flow discounted at the rate you enter, then annualised. Annual rents are discounted at the mid-point of each year, and a fitout contribution or other cash incentive is treated as paid at the mid-point of year one. A contribution paid later in the term has a lower present value at a positive discount rate. Because incentives are concentrated at the start of a term, the discounted figure is usually lower than the undiscounted one, which matters when comparing a large upfront contribution against rent free spread over years.</p>
         <h4>What is excluded</h4>
         <p>Outgoings appear only in the gross comparison and are assumed fully recoverable. Leasing fees, incentive amortisation for accounting purposes, GST, make-good, tenant covenant and any clawback on early termination are not modelled. Incentive treatment for tax and accounting should be confirmed with your adviser.</p>
       </div>
@@ -457,12 +474,17 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
   <div class="calc-wrap">
     <div class="cg-b">
       <h2>Face rent and effective rent</h2>
-      <p>Face rent is the rent written in the lease. Effective rent is what the rent is worth once incentives such as rent-free months or a fit-out contribution are spread across the term. Two offers with the same face rent can have very different effective rents, so landlords and tenants negotiate on both.</p>
+      <p>Face rent is the rent stated in the lease before tenant incentives. Effective rent spreads the value of those incentives across the lease term, including any rent reviews, so two offers with the same starting rent can have different effective rents.</p>
+      <p><strong>Nominal effective rent ($/m² p.a.) = (total face rent over the term − total incentive value) ÷ lease years ÷ lettable area.</strong></p>
+      <p>Compare offers on the same rental basis. Net effective rent excludes outgoings; gross effective rent includes them on the entered basis. The discounted figure additionally reflects the modelled timing of cash flows at the selected discount rate.</p>
     </div>
     <div class="cg-b">
       <h2>Worked example</h2>
-      <p>A hypothetical five-year lease of 1,000m² at a face net rent of $100/m² ($100,000 a year), with no rent reviews to keep the arithmetic simple, and six months rent free.</p>
-      <table class="cg-t">
+      <p>An illustrative five-year lease of 1,000m² at a face net rent of $100/m² ($100,000 a year) with six months rent free. Select net rent, enter these figures and set annual review, abatement, fit-out contribution, other incentive and discount rate to zero; outgoings are excluded from this net example.</p>
+      <figure class="effective-example-figure">
+        <figcaption id="effective-example-caption">Hypothetical calculation, excluding GST and outgoings. Not a market benchmark or client result.</figcaption>
+        <div class="effective-example-scroll" tabindex="0" role="region" aria-label="Worked effective rent comparison, scroll horizontally if needed">
+      <table class="cg-t" aria-labelledby="effective-example-caption">
         <tbody>
           <tr><th scope="row">Face rent over the term</th><td class="n">$500,000</td></tr>
           <tr><th scope="row">Incentive value (six months of rent)</th><td class="n">$50,000</td></tr>
@@ -470,7 +492,19 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
           <tr><th scope="row">Net effective rent</th><td class="n">$90,000 a year ($90/m²)</td></tr>
         </tbody>
       </table>
+        </div>
+      </figure>
       <p>The effective rent is 10% below the face rent. With rent reviews, the calculator escalates the face rent each year, while rent free stays valued at the year one rent.</p>
+    </div>
+    <div class="cg-b" id="compare-incentives">
+      <h2>What to check before comparing incentives</h2>
+      <p>Represent Commercial's published <a href="/tenant-representation#tenant-advisory-process">tenant advisory process</a> assesses rent, incentives, outgoings, reviews, fit-out, relocation and make-good over the full lease term. Applying Nick O’Toole’s published <a href="/commercial-lease-negotiation-checklist-brisbane#rent">lease negotiation checklist</a> to the calculator, check:</p>
+      <ul class="guide-bullets">
+        <li>Whether both starting rents are quoted on the same net or gross basis, and which charges remain payable during rent relief.</li>
+        <li>When rent reviews occur and how they are calculated; a larger incentive may be offset by higher rent over the term.</li>
+        <li>Whether rent-free periods, abatements and fit-out contributions genuinely apply together, when the benefits are available and whether repayment conditions apply.</li>
+      </ul>
+      <p>Compare the full commercial package before committing. For the structure and timing of incentives, see our <a href="/commercial-lease-incentives-brisbane">commercial lease incentives guide</a>.</p>
     </div>
     <div class="cg-b">
       <h2>Effective rent is not the whole decision</h2>
@@ -482,7 +516,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
 <section class="calc-cta">
   <div class="calc-wrap lead-wrap">
     <div class="lead-aside">
-      <p class="lead-p">Comparable evidence quoted on face rents without the incentive behind it will mislead an owner and a tenant equally. Represent negotiates and records both sides of that number.</p>
+      <p class="lead-p">A face rent without the incentive behind it can give an incomplete view of the lease economics. Represent Commercial assesses the full commercial package on the tenant’s behalf when appointed as tenant representative.</p>
       <a class="lead-link" href="/tenant-representation">Explore Tenant Representation &rarr;</a>
     </div>
     <div class="lead-card">
