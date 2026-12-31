@@ -27,10 +27,23 @@ jobs:
           output=pathlib.Path('/tmp/rc245-visual');output.mkdir()
           browser=qa.Browser()
           def capture(name, sel, width):
-              rect=browser.js('const r=document.querySelector(arguments[0]).getBoundingClientRect();return {x:Math.max(0,r.x+scrollX),y:Math.max(0,r.y+scrollY),width:Math.min(r.width,innerWidth),height:r.height}',sel)
-              data=browser.cdp('Page.captureScreenshot',{'format':'jpeg','quality':65,'captureBeyondViewport':True,'clip':{**rect,'scale':min(1,900/width)}})['data']
-              (output/(name+'.jpg')).write_bytes(base64.b64decode(data))
-              print('RC_QA_IMAGE '+name+' '+data,flush=True)
+              if name.startswith('portfolio-'):
+                  height=browser.js('return innerHeight')
+                  total=browser.js('return document.querySelector(arguments[0]).getBoundingClientRect().height',sel)
+                  base=browser.js('return document.querySelector(arguments[0]).getBoundingClientRect().top + scrollY',sel)
+                  offsets=list(range(0,int(total),height-180))
+                  for i,off in enumerate(offsets):
+                      browser.js('window.scrollTo({top:arguments[0],behavior:"instant"})',max(0,base+off-105))
+                      time.sleep(.35)
+                      data=browser.cdp('Page.captureScreenshot',{'format':'jpeg','quality':68,'captureBeyondViewport':False})['data']
+                      n=f'{name}-viewport-{i+1}'
+                      (output/(n+'.jpg')).write_bytes(base64.b64decode(data))
+                      print('RC_QA_IMAGE '+n+' '+data,flush=True)
+              else:
+                  rect=browser.js('const r=document.querySelector(arguments[0]).getBoundingClientRect();return {x:Math.max(0,r.x+scrollX),y:Math.max(0,r.y+scrollY),width:Math.min(r.width,innerWidth),height:r.height}',sel)
+                  data=browser.cdp('Page.captureScreenshot',{'format':'jpeg','quality':65,'captureBeyondViewport':True,'clip':{**rect,'scale':min(1,900/width)}})['data']
+                  (output/(name+'.jpg')).write_bytes(base64.b64decode(data))
+                  print('RC_QA_IMAGE '+name+' '+data,flush=True)
           try:
               for w,h in [(375,812),(390,844),(768,1024),(1440,900)]:
                   browser.viewport(w,h)
