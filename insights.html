@@ -253,6 +253,7 @@
 #start .kc-compare-options{margin:0 0 24px}
 #start .kc-compare-options>p{font:700 12px/1.5 var(--f-body);letter-spacing:.13em;text-transform:uppercase;color:var(--gold-ink);margin:0 0 8px}
 #start .kc-compare-options ul{display:flex;flex-wrap:wrap;gap:4px 28px}
+@media(max-width:620px){#start .kc-compare-options ul{display:block}}
 </style>
 <style id="insights-guides-button">
 .kc-all .kc-browse-guides{display:inline-flex;align-items:center;justify-content:center;gap:16px;box-sizing:border-box;min-height:56px;min-width:240px;max-width:100%;padding:16px 28px;font-size:16px;line-height:1.4;white-space:normal;text-align:center}
@@ -267,6 +268,9 @@
 .kc-owner-tools ul{display:flex;flex-wrap:wrap;gap:4px 28px;list-style:none;margin:0;padding:0}
 .kc-owner-tools a{display:inline-flex;align-items:center;min-height:44px;font:400 15px/1.6 var(--f-body);color:var(--green);max-width:100%}
 .kc-owner-tools a:focus-visible{outline:3px solid var(--gold-ink);outline-offset:3px}
+.kc-owner-management{margin:0 0 24px;padding-top:22px;border-top:2px solid var(--gold)}
+.kc-owner-management h3{font-family:var(--f-display);font-weight:700;text-transform:uppercase;letter-spacing:.03em;font-size:24px;line-height:1.15;color:var(--green);margin:0 0 8px}
+@media(max-width:620px){.kc-owner-tools ul{display:block}}
 </style>
 <link rel="stylesheet" href="/styles.v4-typography.css" />
 </head>
@@ -324,11 +328,45 @@
 
       <div class="kc-sec" id="start" data-screen-label="Start with your decision">
         <div class="kc-head"><div><h2>Start with your decision</h2><p>Guides, calculators and services grouped by what the business is deciding.</p></div></div>
-        <nav class="kc-compare-options" aria-label="Compare your premises options"><p>Compare your options</p><ul class="kc-decision-links"><li><a style="font-family: var(--f-body); font-size: 15.5px; line-height: 1.6; color: var(--green);" href="/renewal-vs-relocation">Renewal vs relocation calculator</a></li><li><a style="font-family: var(--f-body); font-size: 15.5px; line-height: 1.6; color: var(--green);" href="/guide-lease-vs-buy">Lease vs buy guide</a></li><li><a style="font-family: var(--f-body); font-size: 15.5px; line-height: 1.6; color: var(--green);" href="/lease-vs-buy">Lease vs buy calculator</a></li></ul></nav>
+        <nav class="kc-compare-options" data-insights-path="compare" aria-label="Compare your premises options">
+          <p>Compare your options</p>
+          <ul class="kc-decision-links">
+              <li><a style="font-family: var(--f-body); font-size: 15.5px; line-height: 1.6; color: var(--green);" href="/renewal-vs-relocation">Renewal vs relocation calculator</a></li>
+              <li><a style="font-family: var(--f-body); font-size: 15.5px; line-height: 1.6; color: var(--green);" href="/guide-lease-vs-buy">Lease vs buy guide</a></li>
+              <li><a style="font-family: var(--f-body); font-size: 15.5px; line-height: 1.6; color: var(--green);" href="/lease-vs-buy">Lease vs buy calculator</a></li>
+          </ul>
+        </nav>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 24px;">
-          <div style="padding: 22px 0; border-top: 2px solid var(--gold);"><h3 style="font-family: var(--f-display); font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; font-size: 24px; color: var(--green); margin: 0 0 8px;">Renew</h3><ul class="kc-decision-links"><li><a style="font-family: var(--f-body); font-size: 15.5px; line-height: 1.6; color: var(--green);" href="/tenant-representation#renew">Lease renewal advice</a></li><li><a style="font-family: var(--f-body); font-size: 15.5px; line-height: 1.6; color: var(--green);" href="/renew-or-relocate-commercial-premises-brisbane">Commercial lease renewal guide</a></li><li><a style="font-family: var(--f-body); font-size: 15.5px; line-height: 1.6; color: var(--green);" href="/commercial-lease-make-good-negotiation-brisbane">Make-good negotiation guide</a></li><li><a style="font-family: var(--f-body); font-size: 15.5px; line-height: 1.6; color: var(--green);" href="/rent-review">Rent review calculator</a></li><li><a style="font-family: var(--f-body); font-size: 15.5px; line-height: 1.6; color: var(--green);" href="/effective-rent">Effective rent calculator</a></li></ul></div>
-          <div style="padding: 22px 0; border-top: 2px solid var(--gold);"><h3 style="font-family: var(--f-display); font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; font-size: 24px; color: var(--green); margin: 0 0 8px;">Relocate</h3><ul class="kc-decision-links"><li><a style="font-family: var(--f-body); font-size: 15.5px; line-height: 1.6; color: var(--green);" href="/tenant-representation#relocate">Premises search and lease negotiation</a></li><li><a style="font-family: var(--f-body); font-size: 15.5px; line-height: 1.6; color: var(--green);" href="/how-do-i-find-commercial-premises-for-my-business-in-brisbane">Finding commercial premises guide</a></li><li><a style="font-family: var(--f-body); font-size: 15.5px; line-height: 1.6; color: var(--green);" href="/how-to-compare-commercial-lease-offers">Comparing commercial lease offers</a></li><li><a style="font-family: var(--f-body); font-size: 15.5px; line-height: 1.6; color: var(--green);" href="/occupancy-cost">Occupancy cost calculator</a></li><li><a style="font-family: var(--f-body); font-size: 15.5px; line-height: 1.6; color: var(--green);" href="/locations">Brisbane industrial precinct data</a></li></ul></div>
-          <div style="padding: 22px 0; border-top: 2px solid var(--gold);"><h3 style="font-family: var(--f-display); font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; font-size: 24px; color: var(--green); margin: 0 0 8px;">Buy</h3><ul class="kc-decision-links"><li><a style="font-family: var(--f-body); font-size: 15.5px; line-height: 1.6; color: var(--green);" href="/buyers-agency-owner-occupiers">Buyer representation</a></li><li><a style="font-family: var(--f-body); font-size: 15.5px; line-height: 1.6; color: var(--green);" href="/how-much-does-it-cost-to-buy-commercial-property-queensland">Commercial property purchase costs</a></li><li><a style="font-family: var(--f-body); font-size: 15.5px; line-height: 1.6; color: var(--green);" href="/how-to-negotiate-commercial-property-purchase-brisbane">Assessing and negotiating an identified property</a></li><li><a style="font-family: var(--f-body); font-size: 15.5px; line-height: 1.6; color: var(--green);" href="/how-to-avoid-buying-the-wrong-commercial-property">Avoiding the wrong premises</a></li><li><a style="font-family: var(--f-body); font-size: 15.5px; line-height: 1.6; color: var(--green);" href="/buying-industrial-strata-unit-brisbane">Industrial strata buying guide</a></li></ul></div>
+          <div data-insights-path="renew" style="padding: 22px 0; border-top: 2px solid var(--gold);">
+            <h3 style="font-family: var(--f-display); font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; font-size: 24px; color: var(--green); margin: 0 0 8px;">Renew</h3>
+            <ul class="kc-decision-links">
+              <li><a style="font-family: var(--f-body); font-size: 15.5px; line-height: 1.6; color: var(--green);" href="/tenant-representation#renew">Commercial lease renewal advice</a></li>
+              <li><a style="font-family: var(--f-body); font-size: 15.5px; line-height: 1.6; color: var(--green);" href="/renew-or-relocate-commercial-premises-brisbane">How to negotiate a commercial lease renewal</a></li>
+              <li><a style="font-family: var(--f-body); font-size: 15.5px; line-height: 1.6; color: var(--green);" href="/how-far-before-my-commercial-lease-expires-should-i-start-looking">When to start planning before your lease expires</a></li>
+              <li><a style="font-family: var(--f-body); font-size: 15.5px; line-height: 1.6; color: var(--green);" href="/commercial-lease-negotiation-checklist-brisbane">Commercial lease negotiation checklist</a></li>
+              <li><a style="font-family: var(--f-body); font-size: 15.5px; line-height: 1.6; color: var(--green);" href="/rent-review">Rent review calculator</a></li>
+            </ul>
+          </div>
+          <div data-insights-path="relocate" style="padding: 22px 0; border-top: 2px solid var(--gold);">
+            <h3 style="font-family: var(--f-display); font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; font-size: 24px; color: var(--green); margin: 0 0 8px;">Relocate</h3>
+            <ul class="kc-decision-links">
+              <li><a style="font-family: var(--f-body); font-size: 15.5px; line-height: 1.6; color: var(--green);" href="/tenant-representation#relocate">Premises search and lease negotiation</a></li>
+              <li><a style="font-family: var(--f-body); font-size: 15.5px; line-height: 1.6; color: var(--green);" href="/how-do-i-find-commercial-premises-for-my-business-in-brisbane">Finding commercial premises in Brisbane</a></li>
+              <li><a style="font-family: var(--f-body); font-size: 15.5px; line-height: 1.6; color: var(--green);" href="/how-to-compare-commercial-lease-offers">Comparing commercial lease offers</a></li>
+              <li><a style="font-family: var(--f-body); font-size: 15.5px; line-height: 1.6; color: var(--green);" href="/occupancy-cost">Occupancy cost calculator</a></li>
+              <li><a style="font-family: var(--f-body); font-size: 15.5px; line-height: 1.6; color: var(--green);" href="/how-to-choose-commercial-tenant-representative">How to choose a commercial tenant representative</a></li>
+            </ul>
+          </div>
+          <div data-insights-path="buy" style="padding: 22px 0; border-top: 2px solid var(--gold);">
+            <h3 style="font-family: var(--f-display); font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; font-size: 24px; color: var(--green); margin: 0 0 8px;">Buy</h3>
+            <ul class="kc-decision-links">
+              <li><a style="font-family: var(--f-body); font-size: 15.5px; line-height: 1.6; color: var(--green);" href="/buyers-agency-owner-occupiers">Commercial buyer’s agent for owner-occupiers</a></li>
+              <li><a style="font-family: var(--f-body); font-size: 15.5px; line-height: 1.6; color: var(--green);" href="/how-much-does-it-cost-to-buy-commercial-property-queensland">Commercial property purchase costs</a></li>
+              <li><a style="font-family: var(--f-body); font-size: 15.5px; line-height: 1.6; color: var(--green);" href="/how-to-avoid-buying-the-wrong-commercial-property">Avoiding the wrong business premises</a></li>
+              <li><a style="font-family: var(--f-body); font-size: 15.5px; line-height: 1.6; color: var(--green);" href="/commercial-property-due-diligence-checklist-queensland">Commercial property due diligence checklist</a></li>
+              <li><a style="font-family: var(--f-body); font-size: 15.5px; line-height: 1.6; color: var(--green);" href="/when-to-appoint-commercial-buyers-agent-brisbane">When to appoint a commercial buyer’s agent</a></li>
+            </ul>
+          </div>
         </div>
       </div>
 
@@ -390,22 +428,27 @@
         </div>
       </div>
 
-<div class="kc-sec" id="owners" data-screen-label="Property owners and investors"><div class="kc-head"><div><h2>Property owners and investors</h2><p>Selected resources for buying, owning, managing and leasing commercial investment property.</p></div><a href="/property-owners-investors">Explore owner and investor services →</a></div><div class="kc-grid"><a class="kc-card" href="/commercial-property-investor-school">
+<div class="kc-sec" id="owners" data-screen-label="Property owners and investors"><div class="kc-head"><div><h2>Property owners and investors</h2><p>Selected resources for buying, owning, managing and leasing commercial investment property.</p></div><a href="/property-owners-investors">Explore owner and investor services →</a></div><nav class="kc-owner-tools kc-owner-management" data-insights-path="management" aria-labelledby="management-resources-heading">
+          <h3 id="management-resources-heading">Commercial property management</h3>
+          <ul>
+              <li><a href="/commercial-property-management">Commercial property management services</a></li>
+              <li><a href="/how-to-choose-commercial-property-manager-brisbane">How to choose a commercial property manager</a></li>
+              <li><a href="/commercial-property-management-fees-reddit">Commercial property management fees</a></li>
+              <li><a href="/self-managing-commercial-property-brisbane">Should you self-manage your commercial property?</a></li>
+              <li><a href="/management-estimator">Management Value Estimator</a></li>
+          </ul>
+        </nav>
+        <div class="kc-grid kc-grid--2"><a class="kc-card" href="/commercial-property-investor-school">
           <div class="kc-kicker">Course</div>
           <h3>Commercial Property Investor School</h3>
           <p>Free interactive lessons for commercial property investors: yield and value, value-add, leasing and vacancy, refinancing and downside cash flow.</p>
           <span class="kc-open">Open course <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
-        </a><a class="kc-card" href="/commercial-property-management-fees-reddit" data-guide-subject="property-management">
-          <div class="kc-kicker">Commercial property management</div>
-          <h3>Commercial property management fees in Brisbane: how to compare proposals</h3>
-          <p>Compare fee bases, included services and separate charges, with an illustrative example and owner checklist.</p>
-          <span class="kc-open">Read guide <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
         </a><a class="kc-card" href="/acquisition-yield" data-calculator-subject="investment-returns">
           <div class="kc-kicker">Investment returns</div>
           <h3>Acquisition cost and yield</h3>
           <p>Build the full cost of a commercial acquisition, including duty, due diligence and finance, then test yield on cost, cash on cash return and sensitivity.</p>
           <span class="kc-open">Open tool <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
-        </a></div><nav class="kc-owner-tools" aria-label="More owner and investor calculators"><h3>More owner calculators</h3><ul><li><a href="/yield-value">Net yield and property value</a></li><li><a href="/wale-calculator">WALE calculator</a></li><li><a href="/vacancy-vs-rent-reduction">Vacancy vs rent reduction</a></li><li><a href="/management-estimator">Management Value Estimator</a></li><li><a href="/rental-reversion">Rental reversion and value uplift</a></li><li><a href="/calculator">Rent offset saving calculator</a></li></ul></nav></div>
+        </a></div><nav class="kc-owner-tools" aria-label="More owner and investor calculators"><h3>More owner calculators</h3><ul><li><a href="/yield-value">Net yield and property value</a></li><li><a href="/wale-calculator">WALE calculator</a></li><li><a href="/vacancy-vs-rent-reduction">Vacancy vs rent reduction</a></li><li><a href="/rental-reversion">Rental reversion and value uplift</a></li><li><a href="/calculator">Rent offset saving calculator</a></li></ul></nav></div>
 
       <div class="kc-sec">
         <div class="kc-head">
