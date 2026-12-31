@@ -360,6 +360,9 @@ Allow: /how-to-choose-commercial-leasing-agent-brisbane/$
 Allow: /how-to-market-commercial-property-for-lease-brisbane$
 Allow: /how-to-market-commercial-property-for-lease-brisbane.html$
 Allow: /how-to-market-commercial-property-for-lease-brisbane/$
+Allow: /how-to-assess-commercial-tenant-brisbane$
+Allow: /how-to-assess-commercial-tenant-brisbane.html$
+Allow: /how-to-assess-commercial-tenant-brisbane/$
 Allow: /commercial-asset-management$
 Allow: /commercial-asset-management.html$
 Allow: /commercial-asset-management/$
