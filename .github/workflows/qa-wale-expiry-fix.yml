@@ -1,0 +1,60 @@
+name: WALE expiry band correction exact preview QA
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/qa-wale-expiry-fix.yml'
+      - 'scripts/qa-wale-expiry-fix.py'
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright
+      - run: python -m playwright install --with-deps ${{ matrix.engine }}
+      - name: Compare baseline and hosted preview; read-only browser QA
+        env:
+          ENGINE: ${{ matrix.engine }}
+          QA_ROOT: ${{ github.workspace }}
+          PREVIEW_URL: https://a7f94f00.represent-commercial.pages.dev
+        run: |
+          test "$(git hash-object wale-calculator.html)" = "$(git rev-parse 9f3ba6412c4767b2c38e2eb5619941ffff4ce1cd:wale-calculator.html)"
+          python scripts/qa-wale-expiry-fix.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wale-expiry-fix-${{ matrix.engine }}
+          path: results-${{ matrix.engine }}/
+          retention-days: 7
+  hosted-publication:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Official hosted preview publishing audit
+        run: |
+          python scripts/check-publication.py --host https://a7f94f00.represent-commercial.pages.dev --json /tmp/wale-expiry-fix.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wale-expiry-fix-publication
+          path: /tmp/wale-expiry-fix.json
+          retention-days: 7
