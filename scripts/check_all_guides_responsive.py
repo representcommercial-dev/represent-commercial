@@ -177,6 +177,7 @@ def main():
                                 if variant=="normal" and width in (390,1440) and path in {
                                     "/how-to-assess-commercial-tenant-brisbane",
                                     "/how-to-choose-commercial-property-manager-brisbane",
+                                    "/what-does-a-commercial-property-manager-do",
                                     "/how-do-i-find-commercial-premises-for-my-business-in-brisbane",
                                     "/commercial-property-management-fees-reddit",
                                     "/changing-commercial-property-managers-brisbane",
