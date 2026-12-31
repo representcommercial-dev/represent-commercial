@@ -1,0 +1,20 @@
+name: QA only PR 219 live publication verification
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  live-inventory:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'codex/qa-219-live-publishing-inventory'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Read-only live site inventory
+        run: python3 scripts/check-publication.py --host https://represent.au --json /tmp/qa-219-production-publication.json
