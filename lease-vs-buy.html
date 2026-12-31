@@ -303,6 +303,27 @@
 .cg h2{font-family:var(--f-display);font-weight:700;text-transform:uppercase;letter-spacing:.03em;font-size:clamp(26px,3.2vw,36px);line-height:1.1;color:#004225;margin:0 0 14px}
 .cg p,.cg li{font-family:var(--f-body);font-size:16px;line-height:1.65;color:#26302B;max-width:780px;text-wrap:pretty}
 .cg-b p + p{margin-top:14px}
+/* Page-only responsive refinements: preserve model and native table/graph content. */
+.chart-scroll{max-width:100%;min-width:0;overflow-x:auto}
+.chart-scroll:focus-visible{outline:3px solid #8C6E1A;outline-offset:3px}
+.chart-scroll-note,.table-scroll-note{display:none;font:400 14px/1.55 var(--f-sans);color:#4A5850;margin:0 0 14px}
+.table-scroll-note{padding:0 24px}
+@media(max-width:768px){.chart-scroll-note,.table-scroll-note{display:block}.chart-scroll .chart-svg{min-width:1040px}}
+@media(max-width:400px){
+  .pos-row{flex-direction:column;align-items:flex-start;gap:8px}
+  .pos-k small{max-width:none}
+  .pos-v{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+}
+@media(max-width:360px){
+  .result-stats{grid-template-columns:minmax(0,1fr)!important}
+  .result-stats .stat{min-width:0;padding:16px 0!important;border-left:0!important;border-top:1px solid #E6E1D6}
+  .result-stats .stat:first-child{border-top:0}
+  .stat__v{white-space:normal;overflow-wrap:anywhere}
+  .grp-total,.mini-grid .kv-row{flex-direction:column;align-items:flex-start;gap:6px}
+  .grp-total b,.mini-grid .kv-row b{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+  .adv-value{font-size:clamp(36px,5.6vw,70px)}
+  .adv-value em{overflow-wrap:anywhere}
+}
 .cg ul{padding-left:20px;margin:10px 0 0}
 .cg li{margin:6px 0}
 .cg-t{width:100%;max-width:780px;border-collapse:collapse;margin:16px 0 8px;font-family:var(--f-body);font-size:15.5px}
@@ -587,7 +608,7 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
     </h1>
     <hr class="gold-rule" style="margin-bottom: 28px;" />
     <p class="lede" style="max-width: 760px;">
-      Compare the modelled property equity from buying with the value of capital retained and invested when leasing equivalent commercial premises over the same period: the higher end position leads under your assumptions. Test 5, 10, 15 or 20 years using your property, finance and return assumptions; the result is indicative, excludes tax and GST, and is not a recommendation to buy or lease.
+      Compare property equity from buying with the invested capital retained when leasing equivalent commercial premises: the higher modelled end position leads. Test both over 5, 10, 15 or 20 years using your assumptions; the model excludes tax and GST and does not recommend either option.
     </p>
   <p style="font-size:15px;line-height:1.65;margin:20px 0 0;max-width:760px;color:rgba(255,255,255,0.9);">Considering a purchase? Explore our <a href="/buyers-agency" style="color:inherit;text-decoration:underline;">buyer’s agency services</a> or <a href="/buyers-agency-owner-occupiers" style="color:inherit;text-decoration:underline;">representation for businesses buying their own premises</a>.</p>
 </div>
@@ -909,11 +930,15 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
           <span class="leg"><i class="i-lease"></i>Lease</span>
         </div>
       </div>
-      <svg class="chart-svg" id="chart" viewBox="0 0 1040 380" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Modelled financial position of owning versus leasing across the analysis period"></svg>
+      <p class="chart-scroll-note">Scroll the chart horizontally to read the labels. The tables below show the same modelled positions by year.</p>
+      <div class="chart-scroll" role="region" aria-label="Financial position chart" tabindex="0">
+        <svg class="chart-svg" id="chart" viewBox="0 0 1040 380" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Modelled financial position of owning versus leasing across the analysis period"></svg>
+      </div>
     </div>
 
     <div class="card table-card">
       <p class="card-label">Position at key years</p>
+      <p class="table-scroll-note">Scroll the tables horizontally to see all columns.</p>
       <div class="table-scroll" tabindex="0" role="region" aria-label="LEASE VS BUY calculator. — comparison table 1">
         <table class="yr">
           <thead>

@@ -16,14 +16,19 @@ geom="""() => { const w=document.documentElement.clientWidth, err=[];
 if(document.documentElement.scrollWidth>w+1) err.push('document overflow '+document.documentElement.scrollWidth);
 const scope=document.querySelector('main')||document.body;
 const walker=document.createTreeWalker(scope,NodeFilter.SHOW_TEXT);
-while(walker.nextNode()){ const n=walker.currentNode,e=n.parentElement;if(!n.textContent.trim()||!e||e.closest('script,style,svg,noscript,.table-scroll,.site-nav,.site-header,.site-footer,.sr-only,.calc-sr-status,[hidden]'))continue;
+while(walker.nextNode()){ const n=walker.currentNode,e=n.parentElement;if(!n.textContent.trim()||!e||e.closest('script,style,svg,noscript,.table-scroll,.chart-scroll,.site-nav,.site-header,.site-footer,.sr-only,.calc-sr-status,[hidden]'))continue;
  const s=getComputedStyle(e);if(s.display==='none'||s.visibility==='hidden'||!e.getClientRects().length)continue;
  const range=document.createRange();range.selectNodeContents(n);for(const r of range.getClientRects()){if(r.width<1||r.height<1)continue;if(r.left<-1||r.right>w+1){err.push('viewport text '+n.textContent.trim().slice(0,70)+' '+Math.round(r.left)+' '+Math.round(r.right));break}
  let a=e;while(a&&a!==document.body){const cs=getComputedStyle(a),b=a.getBoundingClientRect();if(['hidden','clip','auto','scroll'].includes(cs.overflowX)&&b.width>4&& (r.left < b.left-2||r.right>b.right+2)){err.push('clipped '+n.textContent.trim().slice(0,60)+' by '+a.className);break}a=a.parentElement;} }
  if(err.length>25)break;
 }
 for(const a of document.querySelectorAll('.rc-example-table th,.rc-example-table td'))if(a.scrollWidth>a.clientWidth+1)err.push('cell overflow '+a.textContent);
-for(const s of document.querySelectorAll('.table-scroll'))if(s.scrollWidth>s.clientWidth+1&&s.tabIndex!==0)err.push('unfocusable scroll');
+for(const s of document.querySelectorAll('.table-scroll,.chart-scroll'))if(s.scrollWidth>s.clientWidth+1&&s.tabIndex!==0)err.push('unfocusable scroll');
+for(const a of document.querySelectorAll('.pos-row,.result-stats .stat,.grp-total,.mini-grid .kv-row,.adv-block')) {
+ const b=a.getBoundingClientRect(),s=getComputedStyle(a);const zoom=a.getBoundingClientRect().width/a.offsetWidth || 1;const left=b.left+parseFloat(s.paddingLeft)*zoom,right=b.right-parseFloat(s.paddingRight)*zoom;
+ const w=document.createTreeWalker(a,NodeFilter.SHOW_TEXT);
+ while(w.nextNode()){const n=w.currentNode,e=n.parentElement;if(!n.textContent.trim()||!e.getClientRects().length||getComputedStyle(e).visibility==='hidden')continue;const r=document.createRange();r.selectNodeContents(n);for(const t of r.getClientRects())if(t.width>1&&(t.left<left-3||t.right>right+3))err.push('component overflow '+a.className+' '+n.textContent.trim().slice(0,50));}
+}
 return [...new Set(err)]; }"""
 def ctx(b,w,zoom=1):
  c=b.new_context(viewport={'width':w,'height':900 if w>700 else 844},device_scale_factor=1,has_touch=w<700,is_mobile=w<700,ignore_https_errors=False,service_workers='block')
@@ -67,7 +72,17 @@ with sync_playwright() as pw:
  report=[]
  for w,z in [(1440,1),(768,1),(430,1),(393,1),(390,1),(375,1),(320,1),(430,1.25),(393,1.25),(390,1.25),(375,1.25),(320,1.25)]:
   c,p=ctx(b,w,z);openpage(p,test,z)
-  e=p.evaluate(geom);report.append({'width':w,'zoom':z,'errors':e});print(w,z,e,flush=True)
+  e=p.evaluate(geom)
+  if w<=768:
+   for sel in ['.chart-scroll','.table-scroll']:
+    loc=p.locator(sel).first
+    assert loc.get_attribute('tabindex')=='0'
+    assert loc.evaluate('(e)=>e.scrollWidth>e.clientWidth'),sel
+    assert loc.evaluate('(e)=>{e.scrollLeft=e.scrollWidth;return e.scrollLeft>0}'),sel
+    loc.evaluate('(e)=>e.scrollLeft=0')
+   if (w,z)==(390,1):
+    loc=p.locator('.chart-scroll');loc.evaluate('(e)=>e.scrollLeft=e.scrollWidth');loc.screenshot(path=str(out/'mobile-chart-scrolled.png'));loc.evaluate('(e)=>e.scrollLeft=0');p.evaluate('window.scrollTo(0,0)')
+  report.append({'width':w,'zoom':z,'errors':e});print(w,z,e,flush=True)
   if (w,z) in [(1440,1),(390,1),(320,1.25)]:
    p.screenshot(path=str(out/f'candidate-{w}-{z}.png'),full_page=True)
   c.close()

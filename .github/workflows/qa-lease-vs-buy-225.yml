@@ -29,9 +29,9 @@ jobs:
           ENGINE: ${{ matrix.engine }}
           QA_ROOT: ${{ github.workspace }}
         run: |
-          git show 3a47eeb30d0e3c9f2f89681543793b1d80356df4:lease-vs-buy.html > baseline.html
+          git show c7547d414e572f11e4681a9e7a5b1c31cddc4495:lease-vs-buy.html > baseline.html
           cp lease-vs-buy.html candidate.html
-          test "$(git hash-object candidate.html)" = "$(git rev-parse f6396a0de2f8a83ee879ebe4128ef3a52a47fde2:lease-vs-buy.html)"
+          test "$(git hash-object candidate.html)" = "$(git rev-parse 1674ada6f857eb81a9299a14dc707d728aa11f82:lease-vs-buy.html)"
           python scripts/qa-lease-vs-buy-225.py
       - uses: actions/upload-artifact@v4
         if: always()
@@ -51,17 +51,17 @@ jobs:
           python-version: '3.12'
       - name: Verify exact hosted preview and public inventory
         run: |
-          python scripts/check-publication.py --host https://fe459459.represent-commercial.pages.dev --json /tmp/lease-buy-hosted.json
+          python scripts/check-publication.py --host https://887b5318.represent-commercial.pages.dev --json /tmp/lease-buy-hosted.json
           python - <<'PY'
           from urllib.request import Request, urlopen
           import re
           from pathlib import Path
           expected=Path('lease-vs-buy.html').read_text()
-          with urlopen(Request('https://fe459459.represent-commercial.pages.dev/lease-vs-buy',headers={'User-Agent':'Represent-Commercial-Publishing-QA/1.0'}),timeout=40) as r:
+          with urlopen(Request('https://887b5318.represent-commercial.pages.dev/lease-vs-buy',headers={'User-Agent':'Represent-Commercial-Publishing-QA/1.0'}),timeout=40) as r:
             assert r.status==200
             assert 'noindex' in r.headers.get('X-Robots-Tag','').lower()
             actual=r.read().decode()
-          for token in ['52 leases and 54 sales','3,973/m²','higher end position leads','https://represent.au/lease-vs-buy','local-market-inputs','211,975']:
+          for token in ['52 leases and 54 sales','3,973/m²','higher modelled end position leads','https://represent.au/lease-vs-buy','local-market-inputs','211,975']:
             assert token in expected and token in actual,token
           # Cloudflare may rewrite the shared email/analytics elements; verify the primary calculator engine byte-for-byte.
           pat=r'<script\b[^>]*>[\s\S]*?function calc\(\)[\s\S]*?</script>'
