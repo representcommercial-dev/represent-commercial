@@ -5,6 +5,7 @@ Run with Playwright Chromium/WebKit installed. Split into shards in preview CI.
 import json
 import os
 import re
+import subprocess
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -175,6 +176,9 @@ def main():
                                 if result["width"]!=width: result["errors"].append("layout viewport width mismatch")
                                 results.append(result)
                                 if variant=="normal" and width in (390,1440) and path in {
+                                    "/how-much-does-a-commercial-tenant-representative-cost-brisbane",
+                                    "/how-do-i-find-commercial-premises-for-my-business-in-brisbane",
+                                    "/renew-or-relocate-commercial-premises-brisbane",
                                     "/commercial-property-management-fees-reddit",
                                     "/changing-commercial-property-managers-brisbane",
                                     "/cost-to-lease-commercial-property-brisbane",
@@ -199,6 +203,10 @@ def main():
     finally:
         server.shutdown();server.server_close()
         (OUT/"results.json").write_text(json.dumps(results,indent=2))
+    if ENGINE=="chromium" and SHARD==0:
+        subprocess.run(["python3","scripts/check-guide-publishing.py","/how-much-does-a-commercial-tenant-representative-cost-brisbane"],cwd=ROOT,check=True)
+        subprocess.run(["python3","scripts/check-publication.py","--host","https://f23f5a82.represent-commercial.pages.dev","--json",str(OUT/"hosted-publication.json")],cwd=ROOT,check=True)
+        subprocess.run(["git","diff","--check","ba9bb6dbc1d2b02e9023485d9d00f0c03e50bb36","HEAD"],cwd=ROOT,check=True)
     failures=[x for x in results if x["errors"] or x["clipped"]]
     print(f"{ENGINE} shard {SHARD}: {len(paths)} guides, {len(results)} combinations, {len(failures)} failures",flush=True)
     if failures:raise SystemExit(1)
