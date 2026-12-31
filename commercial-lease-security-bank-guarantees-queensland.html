@@ -447,9 +447,9 @@
 @media(max-width:600px){.tenant-selection-guide .tr-breakdown div{grid-template-columns:1fr;gap:4px}.tenant-selection-guide .ar-toc{position:static}.tenant-selection-guide .ar-stand{font-size:17px}}
 /* Stack labelled financial rows on narrow screens without horizontal scrolling. */
 @media(max-width:600px){
-  #site-register .tr-table-wrap table,#worked-coordination .tr-table-wrap table{min-width:0;width:100%!important}
-  #site-register .ar-cmp caption,#worked-coordination .ar-cmp caption{display:block;width:100%;white-space:normal}
-  #site-register .ar-cmp th,#site-register .ar-cmp td,#worked-coordination .ar-cmp th,#worked-coordination .ar-cmp td{white-space:normal;overflow-wrap:anywhere}
+  :is(#security-types,#security-register,#worked-security) .tr-table-wrap table{min-width:0;width:100%!important}
+  :is(#security-types,#security-register,#worked-security) .ar-cmp caption{display:block;width:100%;white-space:normal}
+  :is(#security-types,#security-register,#worked-security) .ar-cmp th,:is(#security-types,#security-register,#worked-security) .ar-cmp td{white-space:normal;overflow-wrap:anywhere}
 }
 #guide-enquiry .ge-card .guide-booking-option{margin-top:20px}
 #guide-enquiry .ge-card .guide-booking-option__note{margin-top:10px}
@@ -502,7 +502,7 @@
 <section class="section section--green section--hero ar-hero" data-screen-label="Article header"><div class="container">
 <nav class="rn-crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true"> / </span><a href="/guides">Guides</a><span aria-hidden="true"> / </span><span aria-current="page">Commercial lease security and bank guarantees in Queensland</span></nav>
 <div class="svc-h1">Commercial property management guide</div><h1 class="brandline h-1" style="max-width:1040px">Commercial lease security <span class="italic" style="color:var(--gold)">and bank guarantees in Queensland</span></h1><hr class="gold-rule" style="margin-bottom:28px" />
-<p class="ar-stand">A practical guide for commercial property owners in Brisbane to checking lease security, maintaining reliable records and managing changes during and at the end of a tenancy.</p>
+<p class="ar-stand">A practical guide for Brisbane commercial property owners on checking lease security, maintaining reliable records and managing changes during and at the end of a tenancy.</p>
 <div class="guide-owner-hero-cta" data-screen-label="Guide hero booking"><a href="/book-a-call" class="btn btn--lg btn--gold" data-discovery-call="guide">Book a Discovery Call</a><p>Complimentary 20-minute phone call. Nick will call you at your selected time.</p></div>
 <div class="ar-by"><picture><source srcset="nick-otoole-headshot.webp" type="image/webp" /><img src="nick-otoole-headshot.jpg" alt="" width="44" height="44" /></picture><span><b><a href="/about" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Nick O’Toole</a></b>Founder &amp; Director, Represent Commercial</span></div>
 </div></section>
