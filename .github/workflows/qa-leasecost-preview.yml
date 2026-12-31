@@ -28,9 +28,9 @@ jobs:
         env:
           ENGINE: ${{ matrix.engine }}
           QA_ROOT: ${{ github.workspace }}
-          PREVIEW_URL: https://38f6beab.represent-commercial.pages.dev
+          PREVIEW_URL: https://5cde40a1.represent-commercial.pages.dev
         run: |
-          test "$(git hash-object cost-to-lease-commercial-property-brisbane.html)" = "$(git rev-parse 6fa702fe97bbd15c244c7675b1773200eef9e822:cost-to-lease-commercial-property-brisbane.html)"
+          test "$(git hash-object cost-to-lease-commercial-property-brisbane.html)" = "$(git rev-parse 2b44890ae449f586d6285a6adef1a7353dd1a74e:cost-to-lease-commercial-property-brisbane.html)"
           python scripts/qa-leasecost-preview.py
       - uses: actions/upload-artifact@v4
         if: always()
@@ -51,7 +51,7 @@ jobs:
           python-version: '3.12'
       - name: Official hosted preview publishing audit
         run: |
-          python scripts/check-publication.py --host https://38f6beab.represent-commercial.pages.dev --json /tmp/leasecost-preview.json
+          python scripts/check-publication.py --host https://5cde40a1.represent-commercial.pages.dev --json /tmp/leasecost-preview.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
