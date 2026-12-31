@@ -1,0 +1,47 @@
+name: Occupancy calculator preview QA
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - 'scripts/qa_occupancy_cost_preview.py'
+      - '.github/workflows/qa-222-occupancy-calculator.yml'
+permissions:
+  contents: read
+jobs:
+  calculator:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright
+      - run: python -m playwright install --with-deps ${{ matrix.engine }}
+      - run: python scripts/qa_occupancy_cost_preview.py ${{ matrix.engine }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: occupancy-preview-${{ matrix.engine }}
+          path: qa-occupancy/
+  hosted-publication:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - run: python3 scripts/check-publication.py --host https://9a60490d.represent-commercial.pages.dev --json /tmp/occupancy-preview-publication.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: occupancy-hosted-publication
+          path: /tmp/occupancy-preview-publication.json
