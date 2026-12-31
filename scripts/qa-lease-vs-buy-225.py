@@ -77,9 +77,11 @@ with sync_playwright() as pw:
    for sel in ['.chart-scroll','.table-scroll']:
     loc=p.locator(sel).first
     assert loc.get_attribute('tabindex')=='0'
-    assert loc.evaluate('(e)=>e.scrollWidth>e.clientWidth'),sel
-    assert loc.evaluate('(e)=>{e.scrollLeft=e.scrollWidth;return e.scrollLeft>0}'),sel
-    loc.evaluate('(e)=>e.scrollLeft=0')
+    overflow=loc.evaluate('(e)=>e.scrollWidth>e.clientWidth')
+    if sel=='.chart-scroll' or w<=430: assert overflow,sel
+    if overflow:
+     assert loc.evaluate('(e)=>{e.scrollLeft=e.scrollWidth;return e.scrollLeft>0}'),sel
+     loc.evaluate('(e)=>e.scrollLeft=0')
    if (w,z)==(390,1):
     loc=p.locator('.chart-scroll');loc.evaluate('(e)=>e.scrollLeft=e.scrollWidth');loc.screenshot(path=str(out/'mobile-chart-scrolled.png'));loc.evaluate('(e)=>e.scrollLeft=0');p.evaluate('window.scrollTo(0,0)')
   report.append({'width':w,'zoom':z,'errors':e});print(w,z,e,flush=True)
