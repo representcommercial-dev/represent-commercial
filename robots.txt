@@ -558,6 +558,7 @@ Allow: /south-brisbane-mobile.webp$
 Allow: /south-brisbane.webp$
 Allow: /styles.css$
 Allow: /styles.v3.css$
+Allow: /styles.v4-typography.css$
 Allow: /service-presentation.v1.css$
 Allow: /service-presentation.v2.css$
 Allow: /service-presentation.v3.css$

@@ -1,0 +1,95 @@
+/* Public organic heading system. Keep the three brand fonts and existing
+   component structure. Load after page styles. No form, navigation, card,
+   calculator-control or script selectors. The explicit title role prevents
+   legacy eyebrow-style h1s and inline font sizes from fragmenting the scale. */
+main h1.rc-page-title {
+  font-family: var(--f-display, 'Barlow Condensed', sans-serif) !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: .02em !important;
+  line-height: 1 !important;
+  font-size: clamp(40px, 5vw, 68px) !important;
+  overflow-wrap: break-word;
+}
+main h1.rc-page-title--editorial {
+  font-size: clamp(40px, 7vw, 88px) !important;
+}
+main h1.rc-page-title--feature {
+  font-size: clamp(44px, 6.6vw, 96px) !important;
+  line-height: .95 !important;
+}
+main h1.rc-page-title--compact {
+  font-size: clamp(38px, 4vw, 58px) !important;
+}
+main h1.rc-page-title--light { color: var(--green) !important; }
+main h1.rc-page-title .italic {
+  font-family: var(--f-editorial, 'Cormorant Garamond', serif) !important;
+  font-weight: 400 !important;
+  font-style: italic !important;
+  text-transform: none !important;
+  letter-spacing: -.01em !important;
+  color: var(--gold) !important;
+  white-space: normal !important;
+}
+main h1.rc-page-title--light .italic {
+  color: var(--gold-text-on-light, #806318) !important;
+}
+main h1.rc-page-title .rc-accent--lowercase { text-transform: lowercase !important; }
+
+/* Primary editorial headings are not eyebrows. Retain the existing About
+   statement as supporting copy without changing its words or semantic level. */
+main h1.about-h1.rc-page-title {
+  color: #fff;
+  margin: 0 0 20px;
+}
+main .rc-about-strapline {
+  font-size: clamp(22px, 2vw, 28px);
+  line-height: 1.25;
+  letter-spacing: .02em;
+}
+
+/* Standard section-heading roles, rather than styling every heading as a
+   billboard. Keep card titles, FAQ questions, report labels and tool outputs
+   at their established component size. */
+main :is(.ar .ar-sec > h2, .dq-answer h2) {
+  font-family: var(--f-display);
+  font-size: clamp(28px, 3.2vw, 38px);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .015em;
+  line-height: 1.08;
+  overflow-wrap: break-word;
+}
+main .ar .ar-sec > h3 {
+  font-family: var(--f-display);
+  font-size: 22px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .02em;
+  line-height: 1.18;
+  overflow-wrap: break-word;
+}
+main :is(h2.h-2, h2.h-3, h2.h-4) {
+  font-family: var(--f-display);
+  font-weight: 700;
+  line-height: 1.05;
+  overflow-wrap: break-word;
+}
+.service-framework main :is(h2.so-h2, .service-close h2) {
+  font-family: var(--f-display);
+  font-size: clamp(32px, 3.4vw, 44px) !important;
+  line-height: 1.08;
+  letter-spacing: .015em;
+  overflow-wrap: break-word;
+}
+/* Preserve deliberate FAQ interface typography. */
+main details > summary > h3 {
+  overflow-wrap: break-word;
+}
+@media (max-width: 600px) {
+  main h1.rc-page-title { font-size: 40px !important; }
+  main h1.rc-page-title--feature { font-size: clamp(44px, 11vw, 60px) !important; }
+  main h1.rc-page-title--compact { font-size: clamp(34px, 9.6vw, 40px) !important; }
+  main .ar .ar-sec > h2, main .dq-answer h2 { font-size: 28px; }
+  main .ar .ar-sec > h3 { font-size: 22px; }
+}
