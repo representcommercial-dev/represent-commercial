@@ -53,11 +53,11 @@ jobs:
         run: |
           python scripts/check-publication.py --host https://fe459459.represent-commercial.pages.dev --json /tmp/lease-buy-hosted.json
           python - <<'PY'
-          from urllib.request import urlopen
+          from urllib.request import Request, urlopen
           import re
           from pathlib import Path
           expected=Path('lease-vs-buy.html').read_text()
-          with urlopen('https://fe459459.represent-commercial.pages.dev/lease-vs-buy',timeout=40) as r:
+          with urlopen(Request('https://fe459459.represent-commercial.pages.dev/lease-vs-buy',headers={'User-Agent':'Represent-Commercial-Publishing-QA/1.0'}),timeout=40) as r:
             assert r.status==200
             assert 'noindex' in r.headers.get('X-Robots-Tag','').lower()
             actual=r.read().decode()
