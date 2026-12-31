@@ -128,6 +128,69 @@ test('relocate cheaper, exact tie, negative and undefined break-even',()=>{
   const neg={...publishedExample,relocation_fitout_aud:1000000};assert.ok(assertParity(neg).break_even_relocation_net_rent_aud_m2_pa<0);assert.match(calculate(neg).warnings[0],/Negative/);
   const undefinedBE={...publishedExample,term_years:1,relocation_rent_free_months:12};assert.equal(assertParity(undefinedBE).break_even_relocation_net_rent_aud_m2_pa,null);assert.match(calculate(undefinedBE).warnings[0],/No unique/);
 });
+// Execute the actual calculator's render and summary functions with a stub DOM.
+// Stop immediately before the lead form handler: no tracking, network or enquiry.
+function browserDisplay(input) {
+  const source = html.match(/^  var fmt0 = new Intl.NumberFormat[\s\S]+?(?=^  var form = document.getElementById\('lead-form'\);)/m)[0];
+  const elements = Object.fromEntries(Object.entries(DOM_TO_INPUT).map(([id,key])=>[id,{value:String(input[key]),addEventListener(){}}]));
+  const result = runInNewContext(source + '\nsummaryFields()', {
+    document:{getElementById(id){return elements[id] ||= {addEventListener(){}};}},
+    window:{},
+  });
+  return {
+    label:elements['r-label'].textContent, interpretation:elements['r-interp'].textContent,
+    amount:elements['r-main'].textContent,
+    ahead:[...elements['yr-rows'].innerHTML.matchAll(/<span class="adv(?: [^"]+)?">([^<]+)<\/span>/g)].map(m=>m[1]),
+    outcome:result.outcome,
+  };
+}
+const levelInput = {...publishedExample, term_years:1, current_area_m2:1, new_area_m2:1,
+  renewal_net_rent_aud_m2_pa:100, relocation_net_rent_aud_m2_pa:100,
+  renewal_outgoings_aud_m2_pa:0, relocation_outgoings_aud_m2_pa:0,
+  renewal_rent_free_months:0, relocation_rent_free_months:0, renewal_upgrade_aud:0,
+  relocation_fitout_aud:0, relocation_moving_aud:0, relocation_make_good_aud:0, overlap_months:0};
+test('exact tie is neutral in browser interpretation, cumulative table and enquiry outcome',()=>{
+  const x={...levelInput,term_years:5};
+  assert.equal(assertParity(x).lower_cost,'level');
+  const d=browserDisplay(x);
+  assert.equal(d.label,'The two options are level');
+  assert.equal(d.amount,'$0');
+  assert.match(d.interpretation,/with no cost difference/);
+  assert.doesNotMatch(d.interpretation,/in favour of/);
+  assert.deepEqual(d.ahead,Array(5).fill('Level'));
+  assert.equal(d.outcome,'The two options are level (no cost difference)');
+});
+test('sub-dollar differences in both directions use existing level threshold consistently',()=>{
+  for(const rent of [99.4,100.6]){
+    const x={...levelInput,relocation_net_rent_aud_m2_pa:rent};
+    assert.equal(assertParity(x).lower_cost,'level');
+    const d=browserDisplay(x);
+    assert.equal(d.label,'The two options are level');
+    assert.match(d.interpretation,/with a cost difference of less than \$1/);
+    assert.doesNotMatch(d.interpretation,/in favour of/);
+    assert.deepEqual(d.ahead,['Level']);
+    assert.equal(d.outcome,'The two options are level (difference below $1)');
+  }
+});
+test('both one-dollar threshold boundaries preserve existing winner wording',()=>{
+  for(const [rent,winner,verb] of [[99,'Relocation','relocating'],[101,'Renewal','renewing']]){
+    const x={...levelInput,relocation_net_rent_aud_m2_pa:rent};
+    assert.equal(assertParity(x).lower_cost,winner.toLowerCase());
+    const d=browserDisplay(x);
+    assert.equal(d.label,verb[0].toUpperCase()+verb.slice(1)+' costs less');
+    assert.match(d.interpretation,new RegExp('in favour of '+verb));
+    assert.deepEqual(d.ahead,[winner]);
+    assert.equal(d.outcome,winner+' cheaper by $1');
+  }
+});
+test('intermediate cumulative tie does not obscure the eventual lower cost',()=>{
+  const x={...levelInput,term_years:2,renewal_upgrade_aud:10,relocation_net_rent_aud_m2_pa:110};
+  assert.equal(assertParity(x).lower_cost,'renewal');
+  const d=browserDisplay(x);
+  assert.equal(d.label,'Renewing costs less');
+  assert.deepEqual(d.ahead,['Level','Renewal']);
+  assert.equal(d.outcome,'Renewal cheaper by $10');
+});
 test('break-even price balances totals to the precision of the original formula',()=>{
   const b=model(example);const result=model({...example,relocation_net_rent_aud_m2_pa:b.beRent});
   assert.ok(Math.abs(result.rTotal-result.nTotal)<0.0001);

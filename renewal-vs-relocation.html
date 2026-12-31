@@ -718,13 +718,16 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
     var m = model();
     var diff = m.nTotal - m.rTotal;
     var renewWins = diff > 0;
+    var level = Math.abs(diff) < 1;
     txt('g-renew', money(m.curArea * (m.rRent + nid('r-og'))));
     txt('g-upfront', money(m.nCap));
     txt('r-head', 'Over a ' + m.N + '-year term');
-    txt('r-label', Math.abs(diff) < 1 ? 'The two options are level' : (renewWins ? 'Renewing costs less' : 'Relocating costs less'));
+    txt('r-label', level ? 'The two options are level' : (renewWins ? 'Renewing costs less' : 'Relocating costs less'));
     txt('r-main', moneyShort(Math.abs(diff)));
     txt('r-interp', 'Renewing costs ' + money(m.rTotal) + ' over ' + m.N + ' years against ' + money(m.nTotal) +
-      ' to relocate, a difference of ' + money(Math.abs(diff)) + ' in favour of ' + (renewWins ? 'renewing' : 'relocating') + '. ' +
+      ' to relocate' + (level
+        ? (diff === 0 ? ', with no cost difference. ' : ', with a cost difference of less than $1. ')
+        : ', a difference of ' + money(Math.abs(diff)) + ' in favour of ' + (renewWins ? 'renewing' : 'relocating') + '. ') +
       'Relocating requires ' + money(m.nCap) + ' of upfront capital before the first day of occupation.');
     txt('r-cross', 'Break-even rent on the new premises ' + money2(m.beRent) + '/m\u00b2 net');
     txt('r-renew', moneyShort(m.rTotal));
@@ -744,13 +747,14 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
     txt('k-n-total', money(m.nTotal));
     document.getElementById('yr-rows').innerHTML = m.years.map(function (r) {
       var flip = r.cum <= 0;
+      var cumulativeLevel = Math.abs(r.cum) < 1;
       return '<tr' + (r.y === 1 ? ' class="is-be"' : '') + '>' +
         '<td class="yr-c">' + r.y + '</td>' +
         '<td>' + money(r.r) + '</td>' +
         '<td>' + money(r.n) + '</td>' +
         '<td>' + (r.d >= 0 ? '+' : '\u2212') + '$' + fmt0.format(Math.abs(Math.round(r.d))) + '</td>' +
         '<td>' + (r.cum >= 0 ? '+' : '\u2212') + '$' + fmt0.format(Math.abs(Math.round(r.cum))) + '</td>' +
-        '<td>' + (flip ? '<span class="adv adv--on">Relocation</span>' : '<span class="adv adv--off">Renewal</span>') + '</td></tr>';
+        '<td>' + (cumulativeLevel ? '<span class="adv">Level</span>' : flip ? '<span class="adv adv--on">Relocation</span>' : '<span class="adv adv--off">Renewal</span>') + '</td></tr>';
     }).join('');
     store = { m: m, diff: diff, renewWins: renewWins };
     if (window.rcEvents) window.rcEvents.calculatorComplete(m.curArea > 0 && m.nArea > 0 && isFinite(diff));
@@ -770,7 +774,9 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
       relocation_terms: fmt0.format(m.nArea) + ' m2 at ' + money2(m.nRent) + '/m2 net + ' + money2(nid('n-og')) + '/m2 outgoings, ' + m.nInc + ' mths rent free',
       relocation_capital: 'Fitout ' + money(m.nFit) + ', moving ' + money(m.nMove) + ', make-good ' + money(m.nMg) + ', overlap ' + money(m.overlap),
       renewal_total: money(m.rTotal), relocation_total: money(m.nTotal),
-      outcome: (store.renewWins ? 'Renewal cheaper by ' : 'Relocation cheaper by ') + money(Math.abs(store.diff)),
+      outcome: Math.abs(store.diff) < 1
+        ? (store.diff === 0 ? 'The two options are level (no cost difference)' : 'The two options are level (difference below $1)')
+        : (store.renewWins ? 'Renewal cheaper by ' : 'Relocation cheaper by ') + money(Math.abs(store.diff)),
       break_even_rent: money2(m.beRent) + '/m2 net on the new premises'
     };
   }
