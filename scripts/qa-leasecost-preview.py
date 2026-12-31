@@ -79,7 +79,12 @@ def run(b):
  print('Vacancy calculator baseline/preview: five scenarios identical',flush=True)
  variants=[(w,v) for w in [320,375,390,393,430,768,1440] for v in (['normal','enlarged'] if w<=430 else ['normal'])]+[(320,'zoom'),(390,'zoom')]
  for w,v in variants:
-  c,p,errors=context(b,w);load(p,host+slug,v);checks(p);q=p.evaluate(CHECK)
+  c,p,errors=context(b,w);load(p,host+slug,v);checks(p)
+  # getBoundingClientRect is scaled by CSS zoom; clientWidth and offsetWidth are not.
+  needle = 'r.right>b.left+p.clientWidth+2'
+  assert needle in CHECK
+  check = CHECK.replace(needle, 'r.right>b.left+p.clientWidth*(b.width/(p.offsetWidth||b.width))+2') if v=='zoom' else CHECK
+  q=p.evaluate(check)
   q.update(expectedWidth=w,variant=v,pageerrors=errors)
   if q['width']!=w:q['errors'].append('viewport mismatch')
   layouts.append(q);print(w,v,q['errors'],q['clipped'],errors,flush=True)
