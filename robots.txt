@@ -321,6 +321,9 @@ Allow: /managing-multi-tenanted-industrial-property-brisbane/$
 Allow: /commercial-lease-security-bank-guarantees-queensland$
 Allow: /commercial-lease-security-bank-guarantees-queensland.html$
 Allow: /commercial-lease-security-bank-guarantees-queensland/$
+Allow: /self-managing-commercial-property-brisbane$
+Allow: /self-managing-commercial-property-brisbane.html$
+Allow: /self-managing-commercial-property-brisbane/$
 Allow: /commercial-asset-management$
 Allow: /commercial-asset-management.html$
 Allow: /commercial-asset-management/$
