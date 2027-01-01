@@ -1,4 +1,5 @@
 """Offline source parity and crawler permissions; no live private requests."""
+import json
 import re
 import unittest
 from urllib.parse import urljoin
@@ -94,7 +95,13 @@ class MarkdownPilot(unittest.TestCase):
                 self.assertNotIn("Thank you. Your enquiry has been received.", md)
                 self.assertIn("Author: [Nick O’Toole](https://represent.au/about)", md)
                 self.assertIn("Published: 2026-12-28", md)
-                self.assertIn("Modified: 2026-12-28", md)
+                articles = [node for script in doc.descendants("script")
+                            if script.attrs.get("type") == "application/ld+json"
+                            for payload in [json.loads(script.text())]
+                            for node in payload.get("@graph", [payload])
+                            if node.get("@type") == "Article"]
+                self.assertEqual(len(articles), 1)
+                self.assertIn(f"Modified: {articles[0]['dateModified']}", md)
                 self.assertIn(f"Canonical source: [https://represent.au/{slug}]", md)
                 self.assertLess(len(md.encode()), source.stat().st_size)
 
