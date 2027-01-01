@@ -1,0 +1,36 @@
+name: Related guides | corrected preview publication and parity
+on:
+  push:
+    branches:
+      - qa/sitewide-related-guides-publishing
+permissions:
+  contents: read
+jobs:
+  publication:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Full source publication and unit tests
+        run: |
+          python3 scripts/generate_markdown_pilot.py --check
+          python3 scripts/check-guide-publishing.py
+          python3 scripts/check-guide-publishing.py --changed-from fb2465907db4373c458dd1d029282d91675fcd86
+          python3 scripts/check-sharing-metadata.py
+          python3 scripts/check-publication.py
+          python3 -m unittest discover -s scripts -p 'test_*.py' -v
+          git diff --check fb2465907db4373c458dd1d029282d91675fcd86 HEAD
+      - name: Exact corrected hosted publication
+        run: |
+          mkdir -p publication-evidence
+          python3 scripts/check-publication.py --host https://eb30ec26.represent-commercial.pages.dev --json publication-evidence/hosted.json
+      - name: Upload publication evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: related-guides-corrected-publication
+          path: publication-evidence/
+          retention-days: 14
