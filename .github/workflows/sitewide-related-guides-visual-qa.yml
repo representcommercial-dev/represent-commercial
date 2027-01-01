@@ -1,0 +1,171 @@
+name: Related guides | exact preview full directory QA
+on:
+  push:
+    branches:
+      - qa/sitewide-related-guides-visual
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+        chunk: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install browser
+        run: |
+          python3 -m pip install playwright
+          python3 -m playwright install --with-deps ${{ matrix.engine }}
+      - name: Check related guides in hosted preview
+        env:
+          PREVIEW_ORIGIN: https://ae8b8211.represent-commercial.pages.dev
+          ENGINE: ${{ matrix.engine }}
+          CHUNK: ${{ matrix.chunk }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re
+          from pathlib import Path
+          from urllib.parse import urlsplit
+          from playwright.sync_api import sync_playwright
+
+          origin=os.environ["PREVIEW_ORIGIN"]
+          engine=os.environ["ENGINE"]
+          chunk=int(os.environ["CHUNK"])
+          expected=json.loads("{\"buying-equipment-hire-premises-brisbane\":[\"/commercial-property-due-diligence-checklist-queensland\",\"/buy-warehouse-trade-business-brisbane\",\"/freehold-vs-industrial-strata-brisbane\",\"/how-much-does-it-cost-to-buy-commercial-property-queensland\"],\"when-to-appoint-commercial-buyers-agent-brisbane\":[\"/what-does-a-commercial-buyers-agent-do\",\"/how-to-choose-commercial-buyers-agent-brisbane\",\"/how-much-does-a-commercial-buyers-agent-cost-brisbane\",\"/how-long-does-it-take-to-buy-commercial-property-queensland\"],\"buying-logistics-transport-depot-brisbane\":[\"/buying-equipment-hire-premises-brisbane\",\"/buying-warehouse-wholesale-distribution-brisbane\",\"/commercial-property-due-diligence-checklist-queensland\",\"/freehold-vs-industrial-strata-brisbane\"],\"buying-warehouse-wholesale-distribution-brisbane\":[\"/buying-logistics-transport-depot-brisbane\",\"/commercial-property-due-diligence-checklist-queensland\",\"/buying-industrial-strata-unit-brisbane\",\"/how-much-does-it-cost-to-buy-commercial-property-queensland\"],\"buying-food-manufacturing-premises-brisbane\":[\"/commercial-property-due-diligence-checklist-queensland\",\"/freehold-vs-industrial-strata-brisbane\",\"/how-much-does-it-cost-to-buy-commercial-property-queensland\",\"/how-long-does-it-take-to-buy-commercial-property-queensland\"],\"buying-engineering-metal-fabrication-premises-brisbane\":[\"/buying-automotive-workshop-premises-brisbane\",\"/commercial-property-due-diligence-checklist-queensland\",\"/buying-industrial-strata-unit-brisbane\",\"/how-much-does-it-cost-to-buy-commercial-property-queensland\"],\"buying-automotive-workshop-premises-brisbane\":[\"/buy-warehouse-trade-business-brisbane\",\"/buying-engineering-metal-fabrication-premises-brisbane\",\"/commercial-property-due-diligence-checklist-queensland\",\"/buying-industrial-strata-unit-brisbane\"],\"how-long-does-it-take-to-buy-commercial-property-queensland\":[\"/when-to-appoint-commercial-buyers-agent-brisbane\",\"/commercial-property-due-diligence-checklist-queensland\",\"/buying-vacant-vs-tenanted-commercial-property\",\"/how-to-buy-commercial-property-at-auction-queensland\"],\"freehold-vs-industrial-strata-brisbane\":[\"/buying-industrial-strata-unit-brisbane\",\"/commercial-property-due-diligence-checklist-queensland\",\"/how-much-does-it-cost-to-buy-commercial-property-queensland\",\"/buying-vacant-vs-tenanted-commercial-property\"],\"buying-vacant-vs-tenanted-commercial-property\":[\"/how-long-does-it-take-to-buy-commercial-property-queensland\",\"/commercial-property-due-diligence-checklist-queensland\",\"/can-i-buy-the-building-my-business-rents\",\"/how-to-negotiate-commercial-property-purchase-brisbane\"],\"how-to-buy-commercial-property-at-auction-queensland\":[\"/commercial-property-due-diligence-checklist-queensland\",\"/how-to-determine-commercial-property-value-brisbane\",\"/how-much-does-it-cost-to-buy-commercial-property-queensland\",\"/how-to-negotiate-commercial-property-purchase-brisbane\"],\"how-to-find-off-market-commercial-properties-brisbane\":[\"/when-to-appoint-commercial-buyers-agent-brisbane\",\"/how-to-choose-commercial-buyers-agent-brisbane\",\"/commercial-property-due-diligence-checklist-queensland\",\"/how-to-determine-commercial-property-value-brisbane\"],\"how-to-determine-commercial-property-value-brisbane\":[\"/how-to-negotiate-commercial-property-purchase-brisbane\",\"/commercial-property-due-diligence-checklist-queensland\",\"/how-much-does-it-cost-to-buy-commercial-property-queensland\",\"/how-to-avoid-buying-the-wrong-commercial-property\"],\"commercial-property-due-diligence-checklist-queensland\":[\"/how-to-avoid-buying-the-wrong-commercial-property\",\"/buy-warehouse-trade-business-brisbane\",\"/when-to-appoint-commercial-buyers-agent-brisbane\",\"/how-much-does-it-cost-to-buy-commercial-property-queensland\"],\"how-to-choose-commercial-buyers-agent-brisbane\":[\"/what-does-a-commercial-buyers-agent-do\",\"/how-much-does-a-commercial-buyers-agent-cost-brisbane\",\"/when-to-appoint-commercial-buyers-agent-brisbane\",\"/commercial-property-due-diligence-checklist-queensland\"],\"buying-commercial-property-through-smsf-queensland\":[\"/how-much-does-it-cost-to-buy-commercial-property-queensland\",\"/commercial-property-due-diligence-checklist-queensland\",\"/how-much-does-a-commercial-buyers-agent-cost-brisbane\",\"/buying-vacant-vs-tenanted-commercial-property\"],\"how-to-negotiate-commercial-property-purchase-brisbane\":[\"/how-much-does-it-cost-to-buy-commercial-property-queensland\",\"/buying-industrial-strata-unit-brisbane\",\"/buying-commercial-property-through-smsf-queensland\",\"/can-i-buy-the-building-my-business-rents\"],\"how-much-does-it-cost-to-buy-commercial-property-queensland\":[\"/guide-lease-vs-buy\",\"/buying-commercial-property-through-smsf-queensland\",\"/commercial-property-due-diligence-checklist-queensland\",\"/how-much-does-a-commercial-buyers-agent-cost-brisbane\"],\"buying-industrial-strata-unit-brisbane\":[\"/freehold-vs-industrial-strata-brisbane\",\"/commercial-property-due-diligence-checklist-queensland\",\"/how-much-does-it-cost-to-buy-commercial-property-queensland\",\"/how-to-negotiate-commercial-property-purchase-brisbane\"],\"buy-warehouse-trade-business-brisbane\":[\"/commercial-property-due-diligence-checklist-queensland\",\"/buying-industrial-strata-unit-brisbane\",\"/guide-lease-vs-buy\",\"/how-to-negotiate-a-warehouse-lease-in-brisbane\"],\"how-to-expand-your-restaurant-brand-brisbane-south-east-queensland\":[\"/how-to-negotiate-a-commercial-lease-fit-out-contribution\",\"/how-to-compare-commercial-lease-offers\",\"/how-to-calculate-commercial-rent\",\"/how-to-choose-commercial-tenant-representative\"],\"how-much-does-a-commercial-buyers-agent-cost-brisbane\":[\"/how-to-choose-commercial-buyers-agent-brisbane\",\"/what-does-a-commercial-buyers-agent-do\",\"/when-to-appoint-commercial-buyers-agent-brisbane\",\"/how-to-avoid-buying-the-wrong-commercial-property\"],\"how-far-before-my-commercial-lease-expires-should-i-start-looking\":[\"/renew-or-relocate-commercial-premises-brisbane\",\"/how-do-i-find-commercial-premises-for-my-business-in-brisbane\",\"/who-can-negotiate-a-commercial-lease-on-my-behalf\",\"/commercial-lease-make-good-negotiation-brisbane\"],\"how-to-negotiate-a-warehouse-lease-in-brisbane\":[\"/how-to-compare-commercial-lease-offers\",\"/commercial-lease-negotiation-checklist-brisbane\",\"/how-to-calculate-commercial-rent\",\"/commercial-lease-make-good-negotiation-brisbane\"],\"how-to-negotiate-a-commercial-lease-fit-out-contribution\":[\"/commercial-lease-incentives-brisbane\",\"/how-to-negotiate-a-rent-free-period-commercial-lease\",\"/how-to-compare-commercial-lease-offers\",\"/how-to-expand-your-restaurant-brand-brisbane-south-east-queensland\"],\"how-to-negotiate-a-rent-free-period-commercial-lease\":[\"/commercial-lease-incentives-brisbane\",\"/how-to-negotiate-a-commercial-lease-fit-out-contribution\",\"/how-to-compare-commercial-lease-offers\",\"/how-to-calculate-commercial-rent\"],\"commercial-lease-incentives-brisbane\":[\"/how-to-negotiate-a-commercial-lease-fit-out-contribution\",\"/how-to-negotiate-a-rent-free-period-commercial-lease\",\"/how-to-compare-commercial-lease-offers\",\"/how-to-calculate-commercial-rent\"],\"commercial-lease-negotiation-checklist-brisbane\":[\"/how-to-compare-commercial-lease-offers\",\"/commercial-lease-incentives-brisbane\",\"/commercial-lease-make-good-negotiation-brisbane\",\"/who-can-negotiate-a-commercial-lease-on-my-behalf\"],\"how-to-compare-commercial-lease-offers\":[\"/how-to-calculate-commercial-rent\",\"/commercial-lease-incentives-brisbane\",\"/commercial-lease-negotiation-checklist-brisbane\",\"/commercial-lease-make-good-negotiation-brisbane\"],\"how-to-lease-a-small-office-in-brisbane\":[\"/how-do-i-find-commercial-premises-for-my-business-in-brisbane\",\"/how-to-calculate-commercial-rent\",\"/how-to-compare-commercial-lease-offers\",\"/how-to-choose-commercial-tenant-representative\"],\"how-do-i-find-commercial-premises-for-my-business-in-brisbane\":[\"/how-to-lease-a-small-office-in-brisbane\",\"/how-far-before-my-commercial-lease-expires-should-i-start-looking\",\"/how-to-compare-commercial-lease-offers\",\"/how-to-choose-commercial-tenant-representative\"],\"who-can-negotiate-a-commercial-lease-on-my-behalf\":[\"/commercial-lease-negotiation-checklist-brisbane\",\"/how-much-does-a-commercial-tenant-representative-cost-brisbane\",\"/how-to-choose-commercial-tenant-representative\",\"/renew-or-relocate-commercial-premises-brisbane\"],\"how-much-does-a-commercial-tenant-representative-cost-brisbane\":[\"/how-to-choose-commercial-tenant-representative\",\"/who-can-negotiate-a-commercial-lease-on-my-behalf\",\"/how-to-compare-commercial-lease-offers\",\"/renew-or-relocate-commercial-premises-brisbane\"],\"how-to-calculate-commercial-rent\":[\"/how-to-compare-commercial-lease-offers\",\"/commercial-lease-incentives-brisbane\",\"/renew-or-relocate-commercial-premises-brisbane\",\"/guide-lease-vs-buy\"],\"renew-or-relocate-commercial-premises-brisbane\":[\"/how-far-before-my-commercial-lease-expires-should-i-start-looking\",\"/commercial-lease-negotiation-checklist-brisbane\",\"/commercial-lease-make-good-negotiation-brisbane\",\"/guide-lease-vs-buy\"],\"commercial-lease-make-good-negotiation-brisbane\":[\"/renew-or-relocate-commercial-premises-brisbane\",\"/how-far-before-my-commercial-lease-expires-should-i-start-looking\",\"/commercial-lease-negotiation-checklist-brisbane\",\"/how-to-compare-commercial-lease-offers\"],\"how-to-avoid-buying-the-wrong-commercial-property\":[\"/commercial-property-due-diligence-checklist-queensland\",\"/buy-warehouse-trade-business-brisbane\",\"/how-much-does-it-cost-to-buy-commercial-property-queensland\",\"/when-to-appoint-commercial-buyers-agent-brisbane\"],\"guide-lease-vs-buy\":[\"/how-much-does-it-cost-to-buy-commercial-property-queensland\",\"/how-to-avoid-buying-the-wrong-commercial-property\",\"/how-to-calculate-commercial-rent\",\"/can-i-buy-the-building-my-business-rents\"],\"how-to-choose-commercial-tenant-representative\":[\"/how-much-does-a-commercial-tenant-representative-cost-brisbane\",\"/who-can-negotiate-a-commercial-lease-on-my-behalf\",\"/how-do-i-find-commercial-premises-for-my-business-in-brisbane\",\"/commercial-lease-negotiation-checklist-brisbane\"],\"what-does-a-commercial-buyers-agent-do\":[\"/how-to-choose-commercial-buyers-agent-brisbane\",\"/how-much-does-a-commercial-buyers-agent-cost-brisbane\",\"/how-to-find-off-market-commercial-properties-brisbane\",\"/when-to-appoint-commercial-buyers-agent-brisbane\"],\"can-i-buy-the-building-my-business-rents\":[\"/guide-lease-vs-buy\",\"/how-to-avoid-buying-the-wrong-commercial-property\",\"/how-much-does-it-cost-to-buy-commercial-property-queensland\",\"/how-to-negotiate-commercial-property-purchase-brisbane\"],\"2027-cgt-changes-commercial-property\":[\"/how-to-determine-commercial-property-value-brisbane\",\"/commercial-property-budget-queensland\",\"/commercial-property-capital-works-queensland\",\"/commercial-property-management-report\"],\"commercial-property-management-fees-reddit\":[\"/how-to-choose-commercial-property-manager-brisbane\",\"/changing-commercial-property-managers-brisbane\",\"/what-does-a-commercial-property-manager-do\",\"/commercial-property-management-report\"],\"changing-commercial-property-managers-brisbane\":[\"/how-to-choose-commercial-property-manager-brisbane\",\"/commercial-property-management-fees-reddit\",\"/commercial-property-management-report\",\"/what-does-a-commercial-property-manager-do\"],\"why-commercial-property-not-leasing\":[\"/how-to-choose-commercial-leasing-agent-brisbane\",\"/how-to-market-commercial-property-for-lease-brisbane\",\"/cost-to-lease-commercial-property-brisbane\",\"/managing-vacant-commercial-property-brisbane\"],\"cost-to-lease-commercial-property-brisbane\":[\"/how-to-choose-commercial-leasing-agent-brisbane\",\"/how-to-market-commercial-property-for-lease-brisbane\",\"/why-commercial-property-not-leasing\",\"/how-to-assess-commercial-tenant-brisbane\"],\"how-to-choose-commercial-property-manager-brisbane\":[\"/what-does-a-commercial-property-manager-do\",\"/commercial-property-management-fees-reddit\",\"/changing-commercial-property-managers-brisbane\",\"/self-managing-commercial-property-brisbane\"],\"what-does-a-commercial-property-manager-do\":[\"/how-to-choose-commercial-property-manager-brisbane\",\"/commercial-property-management-fees-reddit\",\"/managing-retail-property-brisbane\",\"/managing-office-property-brisbane\"],\"commercial-property-outgoings-queensland\":[\"/commercial-property-budget-queensland\",\"/commercial-property-management-report\",\"/commercial-rent-reviews-queensland\",\"/commercial-property-management-fees-reddit\"],\"commercial-rent-reviews-queensland\":[\"/commercial-lease-expiry-management-queensland\",\"/commercial-property-outgoings-queensland\",\"/commercial-property-management-report\",\"/commercial-rent-arrears-queensland\"],\"commercial-rent-arrears-queensland\":[\"/commercial-lease-security-bank-guarantees-queensland\",\"/commercial-rent-reviews-queensland\",\"/commercial-lease-assignment-subletting-queensland\",\"/commercial-property-management-report\"],\"commercial-property-maintenance-queensland\":[\"/commercial-property-inspection-checklist-queensland\",\"/commercial-property-capital-works-queensland\",\"/commercial-property-budget-queensland\",\"/commercial-property-insurance-renewal-queensland\"],\"commercial-lease-expiry-management-queensland\":[\"/commercial-rent-reviews-queensland\",\"/commercial-lease-security-bank-guarantees-queensland\",\"/managing-vacant-commercial-property-brisbane\",\"/how-to-market-commercial-property-for-lease-brisbane\"],\"commercial-property-management-report\":[\"/commercial-property-budget-queensland\",\"/commercial-property-outgoings-queensland\",\"/commercial-rent-arrears-queensland\",\"/commercial-lease-expiry-management-queensland\"],\"commercial-property-inspection-checklist-queensland\":[\"/commercial-property-maintenance-queensland\",\"/commercial-property-capital-works-queensland\",\"/commercial-property-insurance-renewal-queensland\",\"/commercial-property-management-report\"],\"managing-multi-tenanted-industrial-property-brisbane\":[\"/managing-commercial-strata-property-queensland\",\"/commercial-property-inspection-checklist-queensland\",\"/commercial-property-outgoings-queensland\",\"/commercial-lease-expiry-management-queensland\"],\"commercial-lease-security-bank-guarantees-queensland\":[\"/commercial-tenant-onboarding-queensland\",\"/commercial-rent-arrears-queensland\",\"/commercial-lease-assignment-subletting-queensland\",\"/commercial-lease-expiry-management-queensland\"],\"self-managing-commercial-property-brisbane\":[\"/what-does-a-commercial-property-manager-do\",\"/commercial-property-management-fees-reddit\",\"/how-to-choose-commercial-property-manager-brisbane\",\"/commercial-property-management-report\"],\"managing-retail-property-brisbane\":[\"/commercial-property-outgoings-queensland\",\"/commercial-property-maintenance-queensland\",\"/commercial-lease-expiry-management-queensland\",\"/commercial-property-budget-queensland\"],\"managing-office-property-brisbane\":[\"/commercial-property-outgoings-queensland\",\"/commercial-property-inspection-checklist-queensland\",\"/commercial-lease-expiry-management-queensland\",\"/commercial-property-budget-queensland\"],\"commercial-property-management-after-settlement-queensland\":[\"/commercial-tenant-onboarding-queensland\",\"/commercial-lease-security-bank-guarantees-queensland\",\"/commercial-property-inspection-checklist-queensland\",\"/changing-commercial-property-managers-brisbane\"],\"commercial-lease-assignment-subletting-queensland\":[\"/commercial-lease-security-bank-guarantees-queensland\",\"/commercial-rent-arrears-queensland\",\"/commercial-lease-expiry-management-queensland\",\"/managing-retail-property-brisbane\"],\"managing-commercial-strata-property-queensland\":[\"/managing-multi-tenanted-industrial-property-brisbane\",\"/commercial-property-capital-works-queensland\",\"/commercial-property-insurance-renewal-queensland\",\"/commercial-property-management-after-settlement-queensland\"],\"managing-vacant-commercial-property-brisbane\":[\"/why-commercial-property-not-leasing\",\"/how-to-market-commercial-property-for-lease-brisbane\",\"/commercial-property-insurance-renewal-queensland\",\"/cost-to-lease-commercial-property-brisbane\"],\"commercial-tenant-onboarding-queensland\":[\"/commercial-lease-security-bank-guarantees-queensland\",\"/commercial-property-outgoings-queensland\",\"/commercial-property-management-report\",\"/how-to-assess-commercial-tenant-brisbane\"],\"commercial-property-budget-queensland\":[\"/commercial-property-outgoings-queensland\",\"/commercial-property-capital-works-queensland\",\"/commercial-property-insurance-renewal-queensland\",\"/commercial-property-management-report\"],\"commercial-property-capital-works-queensland\":[\"/commercial-property-maintenance-queensland\",\"/commercial-property-inspection-checklist-queensland\",\"/commercial-property-budget-queensland\",\"/2027-cgt-changes-commercial-property\"],\"how-to-choose-commercial-leasing-agent-brisbane\":[\"/how-to-market-commercial-property-for-lease-brisbane\",\"/cost-to-lease-commercial-property-brisbane\",\"/why-commercial-property-not-leasing\",\"/how-to-assess-commercial-tenant-brisbane\"],\"how-to-market-commercial-property-for-lease-brisbane\":[\"/how-to-choose-commercial-leasing-agent-brisbane\",\"/cost-to-lease-commercial-property-brisbane\",\"/why-commercial-property-not-leasing\",\"/how-to-assess-commercial-tenant-brisbane\"],\"commercial-property-insurance-renewal-queensland\":[\"/commercial-property-budget-queensland\",\"/commercial-property-capital-works-queensland\",\"/commercial-property-inspection-checklist-queensland\",\"/managing-vacant-commercial-property-brisbane\"],\"how-to-assess-commercial-tenant-brisbane\":[\"/commercial-lease-security-bank-guarantees-queensland\",\"/commercial-tenant-onboarding-queensland\",\"/how-to-choose-commercial-leasing-agent-brisbane\",\"/commercial-lease-assignment-subletting-queensland\"]}")
+          items=list(expected.items())[chunk*18:(chunk+1)*18]
+          allowed={urlsplit(origin).hostname,"fonts.googleapis.com","fonts.gstatic.com"}
+          out=Path("related-evidence");out.mkdir(exist_ok=True)
+          rows=[]; failures=[]
+          def route(r):
+              request=r.request
+              if request.method in ("GET","HEAD") and urlsplit(request.url).hostname in allowed: r.continue_()
+              else: r.abort()
+
+          geometry="""() => {
+           const s=document.querySelector('article #related-guides'), ul=s.querySelector('ul'), items=[...ul.children], links=[...ul.querySelectorAll('a')];
+           const rect=e=>e.getBoundingClientRect();
+           const a=rect(s),u=rect(ul),p=rect(s.querySelector('h2'));
+           const nodes=[s,ul,s.querySelector('h2'),...items];
+           const clipping=nodes.filter(e=>rect(e).left < -1 || rect(e).right > innerWidth+1 || e.scrollWidth>e.clientWidth+3).map(e=>e.innerText.slice(0,70));
+           const linkOverflow=links.filter(e=>[...e.getClientRects()].some(r=>r.left<u.left-1 || r.right>u.right+1)).map(e=>e.innerText);
+           const itemStyle=getComputedStyle(items[0]),listStyle=getComputedStyle(ul);
+           const cta=[...document.querySelectorAll('main [data-guide-cta],main .guide-enquiry,main .svc-close,main .ar-close')].filter(e=>!s.contains(e)&&e.compareDocumentPosition(s)&Node.DOCUMENT_POSITION_PRECEDING);
+           return {viewport:innerWidth,documentWidth:document.documentElement.scrollWidth,sectionWidth:a.width,listWidth:u.width,clipping,linkOverflow,
+             indent:listStyle.paddingInlineStart,itemPadding:itemStyle.paddingInlineStart,gap:itemStyle.marginBlockEnd,marker:listStyle.listStyleType,position:listStyle.listStylePosition,display:itemStyle.display,
+             links:links.map(e=>e.getAttribute('href')),labels:links.map(e=>e.innerText),heading:s.querySelector('h2').innerText,
+             toc:document.querySelectorAll('.ar-toc a[href="#related-guides"]').length,sections:document.querySelectorAll('#related-guides').length,
+             lastArticleSection:s.parentElement.lastElementChild===s,
+             loadedFonts:[...document.fonts].filter(f=>f.status==='loaded').map(f=>f.family),
+             visible:a.width>0&&a.height>0&&getComputedStyle(s).visibility==='visible'};
+          }"""
+          def check(page,slug,links,width,mode,errors):
+              g=page.evaluate(geometry); f=[]
+              if g["viewport"]!=width: f.append("viewport")
+              if g["documentWidth"]>width+3: f.append("page horizontal overflow")
+              if g["clipping"] or g["linkOverflow"]: f.append("related text clipping")
+              if [g["indent"],g["itemPadding"],g["gap"],g["marker"],g["position"],g["display"]]!=["28px","4px","8px","disc","outside","list-item"]: f.append("bullet style")
+              if g["links"]!=links or len(set(g["links"]))!=4 or any(not x.strip() for x in g["labels"]): f.append("related destinations or labels")
+              if g["heading"].strip().lower()!="related guides" or g["toc"]!=1 or g["sections"]!=1 or not g["lastArticleSection"] or not g["visible"]: f.append("block structure or visibility")
+              if not g["loadedFonts"]: f.append("fonts")
+              if errors: f.append("page error: "+str(errors)[:250])
+              if mode=="normal":
+                  link=page.locator("#related-guides a").first
+                  link.focus()
+                  if not link.evaluate("e=>document.activeElement===e"): f.append("keyboard focus")
+              rows.append({"engine":engine,"slug":slug,"width":width,"mode":mode,**g,"failures":f})
+              if f: failures.append((slug,width,mode,f))
+          def capture(page,slug,width):
+              section=page.locator("#related-guides")
+              page.evaluate("() => { const e=document.querySelector('#related-guides'); window.scrollTo({top:window.scrollY+e.getBoundingClientRect().top-140,behavior:'instant'}); }")
+              page.wait_for_timeout(60)
+              section.screenshot(path=str(out/f"{slug}-{width}.png"),animations="disabled",timeout=15000)
+              # The representative screenshots show layout and the existing closing action together.
+              if slug in ["commercial-property-due-diligence-checklist-queensland","how-to-compare-commercial-lease-offers","changing-commercial-property-managers-brisbane","how-to-choose-commercial-leasing-agent-brisbane"]:
+                  page.screenshot(path=str(out/f"{slug}-{width}-viewport.png"),animations="disabled",timeout=15000)
+
+          with sync_playwright() as p:
+              browser=getattr(p,engine).launch()
+              for mobile,widths in [(True,[(320,700),(375,812),(390,844),(393,852),(430,932)]),(False,[(768,1024),(1440,1000)])]:
+                  ctx=browser.new_context(viewport={"width":widths[0][0],"height":widths[0][1]},device_scale_factor=1,is_mobile=mobile,has_touch=mobile)
+                  ctx.route("**/*",route)
+                  for slug,links in items:
+                      page=ctx.new_page();errors=[]
+                      page.on("pageerror",lambda e: errors.append(str(e)))
+                      try:
+                          page.set_viewport_size({"width":widths[0][0],"height":widths[0][1]})
+                          resp=page.goto(origin+"/"+slug,wait_until="load",timeout=45000)
+                          if resp is None or resp.status!=200 or resp.headers.get("x-robots-tag")!="noindex": raise AssertionError("preview HTTP/noindex")
+                          page.evaluate("document.fonts.ready")
+                          assert page.locator('link[rel="canonical"]').get_attribute("href")=="https://represent.au/"+slug
+                          for width,height in widths:
+                              page.set_viewport_size({"width":width,"height":height})
+                              page.evaluate("document.fonts.ready")
+                              page.wait_for_timeout(50)
+                              check(page,slug,links,width,"normal",errors)
+                              if width in [390,1440]:
+                                  capture(page,slug,width)
+                              if width==390:
+                                  # Expand all native FAQs without clicks or external writes. Then test the
+                                  # Related guides placement and wrapping with the longer article.
+                                  original=page.evaluate("() => [...document.querySelectorAll('main article details')].map(e=>{const v=e.open;e.open=true;return v})")
+                                  page.wait_for_timeout(70)
+                                  check(page,slug,links,width,"expanded-faq",errors)
+                                  page.evaluate("(states)=>[...document.querySelectorAll('main article details')].forEach((e,i)=>e.open=states[i])",original)
+                                  style=page.add_style_tag(content="#related-guides li,#related-guides p {font-size:1.25em !important;}")
+                                  page.wait_for_timeout(50)
+                                  check(page,slug,links,width,"125pct-related-text",errors)
+                                  style.evaluate("e=>e.remove()")
+                          print(f"{engine} {slug} {'mobile' if mobile else 'desktop'} checked",flush=True)
+                      except Exception as e:
+                          failures.append((slug,"exception",str(e)[:500]))
+                          print("ERROR",engine,slug,str(e)[:500],flush=True)
+                      finally:
+                          page.close()
+                  ctx.close()
+              browser.close()
+          (out/"results.json").write_text(json.dumps({"rows":rows,"failures":failures},indent=2))
+          print(f"{engine} chunk {chunk}: {len(rows)} checks, {len(failures)} failures",flush=True)
+          if failures:
+              print(json.dumps(failures,indent=2),flush=True)
+              raise SystemExit(1)
+          PY
+      - name: Upload screenshots and geometry
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: related-guides-${{ matrix.engine }}-${{ matrix.chunk }}
+          path: related-evidence/
+          retention-days: 14
+  publication:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Full source publication and unit tests
+        run: |
+          python3 scripts/check-guide-publishing.py
+          python3 scripts/check-guide-publishing.py --changed-from fb2465907db4373c458dd1d029282d91675fcd86
+          python3 scripts/check-sharing-metadata.py
+          python3 scripts/check-publication.py
+          python3 -m unittest discover -s scripts -p 'test_*.py' -v
+          git diff --check fb2465907db4373c458dd1d029282d91675fcd86 HEAD
+      - name: Full hosted publication audit
+        run: |
+          mkdir -p publication-evidence
+          python3 scripts/check-publication.py --host https://ae8b8211.represent-commercial.pages.dev --json publication-evidence/hosted.json
+      - name: Upload publication evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: related-guides-publication
+          path: publication-evidence/
+          retention-days: 14
