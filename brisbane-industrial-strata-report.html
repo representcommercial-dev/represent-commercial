@@ -51,14 +51,14 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Brisbane Industrial Strata Report | Q3 2026 | Represent Commercial</title>
-<meta name="description" content="Research preview for Brisbane industrial strata sales in July to September 2026: comparing recorded prices and usable warehouse space before buying business premises." />
+<meta name="description" content="Brisbane City Council industrial strata sales, July to September 2026: median recorded price, price bands and indicative rates by unit size." />
 <meta name="robots" content="noindex, follow" />
 <link rel="canonical" href="https://represent.au/brisbane-industrial-strata-report" />
 <meta name="author" content="Nick O'Toole, Represent Commercial" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://represent.au/brisbane-industrial-strata-report" />
 <meta property="og:title" content="Brisbane Industrial Strata Report | Q3 2026 | Represent Commercial" />
-<meta property="og:description" content="Research preview for Brisbane industrial strata sales in July to September 2026: comparing recorded prices and usable warehouse space before buying business premises." />
+<meta property="og:description" content="Brisbane City Council industrial strata sales, July to September 2026: median recorded price, price bands and indicative rates by unit size." />
 <meta property="og:image" content="https://represent.au/og-default.v2.jpg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -68,7 +68,7 @@
 <meta property="og:locale" content="en_AU" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Brisbane Industrial Strata Report | Q3 2026 | Represent Commercial" />
-<meta name="twitter:description" content="Research preview for Brisbane industrial strata sales in July to September 2026: comparing recorded prices and usable warehouse space before buying business premises." />
+<meta name="twitter:description" content="Brisbane City Council industrial strata sales, July to September 2026: median recorded price, price bands and indicative rates by unit size." />
 <meta name="twitter:image" content="https://represent.au/og-default.v2.jpg" />
 <meta name="twitter:image:alt" content="Represent Commercial" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -108,6 +108,22 @@
 .research-comparison dl div:last-child{padding-bottom:0}
 .research-comparison dt{font-size:14px;color:#3e4a44;line-height:1.5}
 .research-comparison dd{font-size:20px;font-weight:700;color:var(--green);margin:2px 0 0;line-height:1.3}
+.research-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:24px 0}
+.research-stats>div{min-width:0;background:#f5f2e9;border:1px solid #e6e1d6;border-radius:8px;padding:clamp(14px,2vw,22px)}
+.research-stats dt{font-size:14px;line-height:1.45;color:#3e4a44}
+.research-stats dd{font-family:var(--f-display);font-size:clamp(30px,4vw,44px);font-weight:700;line-height:1;margin:8px 0 0;color:var(--green);overflow-wrap:anywhere}
+.research-stats small{display:block;color:#3e4a44;font-size:13px;margin-top:8px;line-height:1.45}
+.research-chart{margin:24px 0 30px;padding:clamp(14px,3vw,24px);border:1px solid #e6e1d6;border-radius:8px;background:#fff;min-width:0}
+.research-chart figcaption{font-weight:700;color:var(--green);font-size:17px;line-height:1.4;margin-bottom:8px}
+.research-chart .chart-sub{font-size:14px;color:#3e4a44;margin:0 0 20px}
+.research-chart dl{margin:0}.research-chart dl>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;margin:0 0 14px}
+.research-chart dt,.research-chart dd{font-size:15px;line-height:1.4;margin:0}
+.research-chart dd{font-weight:700;color:var(--green);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.research-chart .bar-track{display:block;grid-column:1/-1;background:#e8ece7;border-radius:4px;height:14px;overflow:hidden}
+.research-chart .bar-fill{display:block;width:var(--bar);background:var(--green);height:100%;border-radius:4px}
+.research-chart .chart-note{font-size:14px;line-height:1.6;color:#3e4a44;margin:16px 0 0}
+.research-chart .small-sample{font-size:14px;color:#3e4a44;margin:0}
+@media(max-width:550px){.research-stats{grid-template-columns:1fr}.research-stats>div{padding:14px 18px}.research-stats dd{font-size:36px}.research-chart dt,.research-chart dd{font-size:14px}}
 .research-side{border-top:2px solid var(--gold);padding-top:18px;position:sticky;top:104px;min-width:0}
 .research-side h2{font-size:15px;color:var(--green);margin:0 0 12px;font-family:var(--f-body)}
 .research-side ul{list-style:none;padding:0;margin:0}
@@ -130,7 +146,7 @@
       "@id": "https://represent.au/brisbane-industrial-strata-report#webpage",
       "url": "https://represent.au/brisbane-industrial-strata-report",
       "name": "Brisbane Industrial Strata Report",
-      "description": "Research preview for Brisbane industrial strata sales in July to September 2026: comparing recorded prices and usable warehouse space before buying business premises.",
+      "description": "Brisbane City Council industrial strata sales, July to September 2026: median recorded price, price bands and indicative rates by unit size.",
       "inLanguage": "en-AU",
       "isPartOf": {
         "@id": "https://represent.au/#website"
@@ -199,7 +215,7 @@
       <p class="svc-h1">Represent Commercial Research · July to September 2026</p>
       <h1 class="brandline h-1 rc-page-title rc-page-title--editorial" style="color:#fff;max-width:1000px">Brisbane <span class="italic" style="color:var(--gold)">Industrial Strata Report</span></h1>
       <hr class="gold-rule" style="margin-bottom:24px" />
-      <p class="research-stand">Set a warehouse purchase budget using comparable recorded sales, then compare usable warehouse area, vehicle access and total ownership costs rather than price alone. The findings from our Brisbane City Council area review for July to September 2026 are withheld in this preview until publication rights are confirmed.</p>
+      <p class="research-stand">In our review of 31 eligible industrial strata sales recorded in the Brisbane City Council area from July to September 2026, the median recorded sale price was $1.045 million and 26 sales were below $1.5 million. Use the results to set a search budget, then compare usable warehouse and office area, vehicle access, power, title and total ownership costs before deciding what to offer.</p>
       <div class="research-by"><img src="/nick-otoole-headshot.webp" alt="" width="44" height="44" /><span><a href="/about">Nick O’Toole</a><br />Founder &amp; Director, Represent Commercial</span></div>
     </div>
   </section>
@@ -208,14 +224,45 @@
       <article class="research-article">
         <section id="findings">
           <h2>What did industrial units sell for?</h2>
-          <div class="research-notice"><p><strong>Research preview only.</strong> The quarter’s verified sale-price findings, charts and downloadable report are not available until data publication permission is confirmed.</p><p>Coverage is the Brisbane City Council area, not all of Greater Brisbane or South East Queensland. This is historical research, not an estimate of current market value.</p></div>
+          <dl class="research-stats">
+            <div><dt>Median recorded sale price</dt><dd>$1.045m</dd><small>31 eligible sales</small></div>
+            <div><dt>Below $1.5 million</dt><dd>84%</dd><small>26 of 31 sales (rounded)</small></div>
+            <div><dt>Below $1 million</dt><dd>12</dd><small>Of 31 eligible sales</small></div>
+          </dl>
+          <p>The most common price band was $1 million to under $1.5 million, with 14 of the 31 eligible sales. These are historical recorded prices, not asking prices or a current valuation.</p>
+          <figure class="research-chart" aria-labelledby="price-chart-caption">
+            <figcaption id="price-chart-caption">Recorded sale prices by price band</figcaption>
+            <p class="chart-sub">Number of eligible sales · n = 31 · bars start at zero</p>
+            <dl>
+              <div><dt>Under $750,000</dt><dd>5</dd><dd class="bar-track" aria-hidden="true"><span class="bar-fill" style="--bar:35.71%"></span></dd></div>
+              <div><dt>$750,000 to under $1m</dt><dd>7</dd><dd class="bar-track" aria-hidden="true"><span class="bar-fill" style="--bar:50.00%"></span></dd></div>
+              <div><dt>$1m to under $1.5m</dt><dd>14</dd><dd class="bar-track" aria-hidden="true"><span class="bar-fill" style="--bar:100.00%"></span></dd></div>
+              <div><dt>$1.5m to under $2m</dt><dd>3</dd><dd class="bar-track" aria-hidden="true"><span class="bar-fill" style="--bar:21.43%"></span></dd></div>
+              <div><dt>$2m and above</dt><dd>2</dd><dd class="bar-track" aria-hidden="true"><span class="bar-fill" style="--bar:14.29%"></span></dd></div>
+            </dl>
+            <p class="chart-note">Source: Represent Commercial analysis of RP Data recorded sales, 1 July to 30 September 2026. Brisbane City Council area only; recorded prices are not GST-normalised.</p>
+          </figure>
+          <h3>How did indicative rates vary by unit size?</h3>
+          <p>In the 18-sale rate subset, the smallest units had the highest observed median rate among the size groups with at least three observations. This is a small historical sample, not a prediction that price per square metre falls with size for every property.</p>
+          <figure class="research-chart" aria-labelledby="rate-chart-caption">
+            <figcaption id="rate-chart-caption">Indicative median recorded price per square metre by sourced building area</figcaption>
+            <p class="chart-sub">Australian dollars per m² · rounded to nearest dollar · bars start at zero</p>
+            <dl>
+              <div><dt>Under 150 m² (n = 5)</dt><dd>$5,545/m²</dd><dd class="bar-track" aria-hidden="true"><span class="bar-fill" style="--bar:92.42%"></span></dd></div>
+              <div><dt>150 to under 250 m² (n = 4)</dt><dd>$4,517/m²</dd><dd class="bar-track" aria-hidden="true"><span class="bar-fill" style="--bar:75.28%"></span></dd></div>
+              <div><dt>250 to under 400 m² (n = 7)</dt><dd>$4,161/m²</dd><dd class="bar-track" aria-hidden="true"><span class="bar-fill" style="--bar:69.35%"></span></dd></div>
+            </dl>
+            <p class="small-sample">400 m² and above: n = 2; median withheld due to the small sample.</p>
+            <p class="chart-note">18 eligible observations in total. Rates divide the RP Data recorded price by the sourced building/floor area, which may include offices and mezzanine; areas are not certified measured NLA, and GST treatment and area composition may differ.</p>
+          </figure>
+          <div class="research-notice"><p><strong>Coverage:</strong> Brisbane City Council area, not all of Greater Brisbane or South East Queensland. Research prepared 17 November 2026. The sample includes industrial units and qualifying industrial hybrids; purchaser use is unverified.</p></div>
         </section>
         <section id="methodology">
           <h2>How the research is assessed</h2>
-          <p>Represent Commercial's proposed analysis separates eligible normal sales with recorded prices from records that lack a usable price or are not directly comparable. Price-per-square-metre comparisons need a further check on the adopted floor-area basis.</p>
+          <p>Represent Commercial screened 223 source sale records and retained 40 industrial strata records, excluding standalone, non-industrial and six identified office-heavy sales. Of the retained records, 31 were eligible priced normal sales and 18 met the additional rate-comparison criteria. Six pending settlement advices, one combined sale, one partial-interest sale and one normal sale with unresolved transaction particulars were excluded from the price subset.</p>
           <ul class="guide-bullets">
             <li>Use the recorded sale date and price for the stated quarter; sales data does not establish who purchased for their own occupation.</li>
-            <li>Exclude unresolved prices and combined-unit records without an individual price allocation from price comparisons.</li>
+            <li>Exclude unresolved prices, combined-unit records without an individual price allocation, partial interests and uncertain sale particulars from price comparisons.</li>
             <li>Only compare square-metre rates where a reasonably consistent area basis is available. Confirm ground-floor warehouse, office and mezzanine areas separately before relying on them.</li>
             <li>Record limitations beside the results. Recorded prices may not be on a consistent GST basis.</li>
           </ul>
@@ -235,7 +282,7 @@
         </section>
         <section id="buyer-advice">
           <h2>Turn the research into a premises purchase brief</h2>
-          <p>Set your maximum acquisition budget, define the minimum operational requirements and check the timing against your existing lease. If you have identified a unit, compare like-for-like sales and confirm the costs, building condition and title with your advisers before negotiating.</p>
+          <p>Set your maximum acquisition budget, define the minimum operational requirements and check the timing against your existing lease. If you are still weighing ownership against leasing, use our <a href="/lease-vs-buy">lease versus buy comparison</a> to frame the decision. If you have identified a unit, compare like-for-like sales and confirm the costs, building condition and title with your advisers before negotiating.</p>
           <p>Represent Commercial acts on the buyer’s side. Learn how our <a href="/buyers-agency">commercial buyer’s agency in Brisbane</a> works, including <a href="/buyers-agency-owner-occupiers">acquisition representation for businesses buying their own premises</a> and <a href="/commercial-buyer-advisory">Nick’s purchase assessment approach</a>.</p>
           <p>Research is general information only, not a valuation or financial, tax, legal or building advice. Engage the relevant specialist advisers for your circumstances.</p>
         </section>
