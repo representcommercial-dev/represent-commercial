@@ -119,7 +119,7 @@ jobs:
           (result_dir/"results.json").write_text(json.dumps(rows,indent=2))
           if errors: raise SystemExit("\n".join(errors))
           print("PASS: both engines, 7 widths, checklist, comparison captions/rows, FAQ, booking destination, focus, 125% text; no external writes")
-          
+
           PY
       - name: Upload review screenshots and geometry
         if: always()
