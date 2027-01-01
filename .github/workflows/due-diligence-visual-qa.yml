@@ -1,0 +1,163 @@
+name: Due diligence guide | exact preview review
+on:
+  push:
+    branches:
+      - qa/due-diligence-visual
+permissions:
+  contents: read
+jobs:
+  visual:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install Chromium and WebKit
+        run: |
+          python3 -m pip install playwright
+          python3 -m playwright install --with-deps chromium webkit
+      - name: Desktop and mobile hosted preview QA
+        env:
+          PREVIEW_ORIGIN: https://390fb8dc.represent-commercial.pages.dev
+          QA_ENGINES: chromium,webkit
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import json, re
+          from urllib.parse import urlsplit
+          from playwright.sync_api import sync_playwright
+          import os
+          origin = os.environ["PREVIEW_ORIGIN"]
+          slug = "/commercial-property-due-diligence-checklist-queensland"
+          reference = "/how-do-i-find-commercial-premises-for-my-business-in-brisbane"
+          result_dir = Path("visual-evidence")
+          result_dir.mkdir(exist_ok=True)
+          allowed = {urlsplit(origin).hostname, "fonts.googleapis.com", "fonts.gstatic.com"}
+          errors = []
+          rows = []
+          with sync_playwright() as p:
+              for engine in os.environ.get("QA_ENGINES","chromium").split(","):
+                  browser = getattr(p, engine).launch(**({'executable_path':'/usr/bin/chromium','args':['--no-sandbox']} if os.environ.get('LOCAL_CHROMIUM') else {}))
+                  for width, height in [(320,700),(375,812),(390,844),(393,852),(430,932),(768,1024),(1440,1000)]:
+                      context = browser.new_context(viewport={"width":width,"height":height}, device_scale_factor=1, is_mobile=width<500, has_touch=width<500)
+                      blocked = []
+                      def route_handler(route):
+                          request = route.request
+                          if request.method == "GET" and urlsplit(request.url).hostname in allowed:
+                              route.continue_()
+                          else:
+                              blocked.append(request.url)
+                              route.abort()
+                      context.route("**/*", route_handler)
+                      page=context.new_page()
+                      js_errors=[]
+                      page.on("pageerror", lambda e: js_errors.append(str(e)))
+                      response=page.goto(origin+slug, wait_until="load", timeout=60000)
+                      page.evaluate("document.fonts.ready")
+                      page.wait_for_timeout(150)
+                      assert response.status==200 and response.headers.get("x-robots-tag")=="noindex"
+                      assert page.locator("#related-guides").count()==1
+                      metrics=page.evaluate("""() => {
+                        const article=document.querySelector('main article'), main=document.querySelector('main');
+                        const boxes=[...article.querySelectorAll('p,li,h2,h3,summary,td,th,caption,.guide-compare__row dt,.guide-compare__row dd,.guide-compare__label,.guide-compare__value')].filter(e=>e.getBoundingClientRect().width>0);
+                        const clipping=boxes.filter(e=>{const r=e.getBoundingClientRect();return r.x < -2 || r.right > innerWidth+2 || e.scrollWidth>e.clientWidth+3}).map(e=>e.innerText.slice(0,90));
+                        const list=article.querySelector('#suitability .guide-bullets'), item=list.firstElementChild;
+                        return {width:innerWidth,scroll:document.documentElement.scrollWidth,articleWidth:article.clientWidth,clipping,
+                        fonts:[...document.fonts].filter(f=>f.status==='loaded').map(f=>f.family),
+                        list:{indent:getComputedStyle(list).paddingLeft,padding:getComputedStyle(item).paddingLeft,gap:getComputedStyle(item).marginBottom,items:list.children.length},
+                        captions:[...article.querySelectorAll('table')].filter(t=>t.caption).map(t=>({caption:t.caption.offsetWidth,table:t.offsetWidth,container:t.parentElement.clientWidth})),
+                          compare:[...article.querySelectorAll('.guide-compare')].map(t=>({caption:t.querySelector('.guide-compare__caption').clientWidth,container:t.clientWidth,rows:t.querySelectorAll('.guide-compare__row').length,overflow:[...t.querySelectorAll('.guide-compare__row,.guide-compare__value')].filter(e=>e.scrollWidth>e.clientWidth+3).map(e=>e.innerText.slice(0,80))})),
+                          relatedCount:article.querySelectorAll('#related-guides li a').length, faqCount:article.querySelectorAll('details').length,
+                        ctas:[...main.querySelectorAll('a.btn,button.form-submit')].filter(x=>x.getBoundingClientRect().width > 0).map(x=>({height:Math.round(x.getBoundingClientRect().height),text:x.innerText,href:x.getAttribute('href')}))}
+                      }""")
+                      fail=[]
+                      if metrics["scroll"]>width+2: fail.append("page overflow")
+                      if metrics["clipping"]: fail.append("text clipping "+str(metrics["clipping"]))
+                      if metrics["list"]!={"indent":"28px","padding":"4px","gap":"8px","items":6}: fail.append("checklist style")
+                      if not metrics["fonts"]: fail.append("fonts unavailable")
+                      if any(cta["height"]<44 for cta in metrics["ctas"]): fail.append("CTA touch height")
+                      if any(c["caption"]<c["table"]-3 for c in metrics["captions"]): fail.append("caption width")
+                      if [c["rows"] for c in metrics["compare"]]!=[12,5,11] or any(c["overflow"] or c["caption"]<c["container"]-3 for c in metrics["compare"]): fail.append("comparison rows/caption")
+                      if metrics["relatedCount"]!=4 or metrics["faqCount"]!=8: fail.append("related guides / FAQ count")
+                      if js_errors: fail.append("uncaught script error")
+                      if width in [320,390,1440]:
+                          page.screenshot(path=str(result_dir/f"{engine}-{width}-full.png"),full_page=True,animations="disabled")
+                          for section in ["#suitability", "#warehouse-example", "#related-guides", "#guide-enquiry"]:
+                              target=page.locator(section)
+                              target.scroll_into_view_if_needed()
+                              target.screenshot(path=str(result_dir/f"{engine}-{width}-{section[1:]}.png"),animations="disabled")
+                      for details in page.locator("main details").all():
+                          details.locator("summary").click()
+                          if not details.locator(".faq__a").is_visible(): fail.append("FAQ did not expand")
+                          details.locator("summary").click()
+                          if details.get_attribute("open") is not None: fail.append("FAQ did not close")
+                      page.locator(".ar-toc a[href='#related-guides']").click()
+                      if page.evaluate("location.hash")!="#related-guides": fail.append("TOC anchor")
+                      booking=page.locator("main a[href='/book-a-call']").first
+                      booking.focus()
+                      if not booking.evaluate("e=>document.activeElement===e"): fail.append("booking focus")
+                      if width in [390,1440]:
+                          booking.click()
+                          page.wait_for_url("**/book-a-call",timeout=20000)
+                          if page.locator("main").count()!=1: fail.append("booking destination main")
+                          if not page.get_by_text("Show available times",exact=True).first.is_visible(): fail.append("calendar control")
+                          page.go_back(wait_until="load",timeout=30000)
+                          page.evaluate("document.fonts.ready")
+                      if width==390:
+                          page.add_style_tag(content="main article p,main article li,main article td,main article th,main article dt,main article dd {font-size:1.25em !important;}")
+                          if page.evaluate("document.documentElement.scrollWidth>innerWidth+2"): fail.append("125% text overflow")
+                          if page.evaluate("""() => [...document.querySelectorAll('main article p,main article li,main article td,main article th,main article dt,main article dd')].filter(e=>e.clientWidth>0).some(e=>e.scrollWidth>e.clientWidth+3)"""): fail.append("125% text clipping")
+                          page.screenshot(path=str(result_dir/f"{engine}-390-enlarged.png"),full_page=True,animations="disabled")
+                      row={"engine":engine,"width":width,**metrics,"failures":fail,"pageErrors":js_errors,"externalRequestsBlocked":len(blocked)}
+                      rows.append(row)
+                      print(json.dumps(row),flush=True)
+                      errors.extend([f"{engine} {width}: {err}" for err in fail])
+                      context.close()
+                  for width,height in [(390,844),(1440,1000)]:
+                      ctx=browser.new_context(viewport={"width":width,"height":height},device_scale_factor=1,is_mobile=width<500,has_touch=width<500)
+                      ctx.route("**/*",route_handler)
+                      page=ctx.new_page()
+                      page.goto(origin+reference,wait_until="load",timeout=60000)
+                      page.evaluate("document.fonts.ready")
+                      page.screenshot(path=str(result_dir/f"{engine}-{width}-reference.png"),animations="disabled")
+                      ctx.close()
+                  browser.close()
+          (result_dir/"results.json").write_text(json.dumps(rows,indent=2))
+          if errors: raise SystemExit("\n".join(errors))
+          print("PASS: 7 widths per engine, checklist, related guides, comparison captions/rows, FAQ, booking destination, focus, 125% text; no external writes")
+          PY
+      - name: Upload screenshots and geometry
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: due-diligence-visual
+          path: visual-evidence/
+          retention-days: 14
+  publication:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Publishing checks and unit tests
+        run: |
+          python3 scripts/check-guide-publishing.py
+          python3 scripts/check-guide-publishing.py --changed-from 7ea895d725469c2c1742c38a632ff8f570e19f01
+          python3 scripts/check-sharing-metadata.py
+          python3 scripts/check-publication.py
+          python3 -m unittest discover -s scripts -p 'test_*.py' -v
+          git diff --check 7ea895d725469c2c1742c38a632ff8f570e19f01 HEAD
+      - name: Hosted publication audit
+        run: |
+          mkdir -p publication-evidence
+          python3 scripts/check-publication.py --host https://390fb8dc.represent-commercial.pages.dev --json publication-evidence/hosted.json
+      - name: Upload publication evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: due-diligence-publication
+          path: publication-evidence/
+          retention-days: 14
