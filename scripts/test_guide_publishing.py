@@ -1,4 +1,4 @@
-"""Local guide-title policy fixtures; no network or public-content mutations."""
+"""Local guide publishing fixtures; no network or public-content mutations."""
 import importlib.util
 from pathlib import Path
 import unittest
@@ -48,6 +48,24 @@ class GuideTitleTests(unittest.TestCase):
     def test_long_specific_title_is_not_rejected_by_character_limit(self):
         self.assertEqual(GUIDES.title_metadata_errors(self.page(
             'How to Choose a Commercial Tenant Representative in Brisbane | Represent Commercial')), [])
+
+
+class GuideBookingMarkupTests(unittest.TestCase):
+    def test_nested_booking_note_is_rejected(self):
+        for source in (
+            '<p><p class="guide-booking-option__note">Call details</p><a href="/book-a-call">Book</a></p>',
+            "<p>\n<!-- Call details -->\n<p class='other guide-booking-option__note'>Call details</p></p>",
+        ):
+            with self.subTest(source=source):
+                self.assertTrue(GUIDES.booking_markup_errors(source))
+
+    def test_valid_sibling_booking_paragraphs_are_accepted(self):
+        for source in (
+            '<p class="guide-booking-option__note">Call details</p><p><a href="/book-a-call">Book</a></p>',
+            '<p>Introduction</p><p class="guide-booking-option__note">Call details</p>',
+        ):
+            with self.subTest(source=source):
+                self.assertEqual(GUIDES.booking_markup_errors(source), [])
 
 
 if __name__ == '__main__':
