@@ -106,6 +106,17 @@ def title_metadata_errors(page):
     return errors
 
 
+def booking_markup_errors(source):
+    """Reject the legacy paragraph wrapper around a booking note paragraph."""
+    nested_note = re.search(
+        r'<p\b[^>]*>\s*(?:<!--[\s\S]*?-->\s*)*<p\b[^>]*\bclass\s*=\s*'
+        r'([\"\'])[^\"\']*\bguide-booking-option__note\b[^\"\']*\1',
+        source, re.I,
+    )
+    return (["booking note paragraph must not be nested in another paragraph; use sibling paragraphs"]
+            if nested_note else [])
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("guides", nargs="*", help="Additional expected /guide-slug paths")
@@ -217,7 +228,9 @@ def main():
         if not file.is_file():
             errors.append(f"{path}: HTML source missing")
             continue
-        page = Page(file.read_text(encoding="utf-8"))
+        source = file.read_text(encoding="utf-8")
+        page = Page(source)
+        errors.extend(f"{path}: {message}" for message in booking_markup_errors(source))
         url = ORIGIN + path
         if page.canonicals != [url]:
             errors.append(f"{path}: expected one self-canonical {url}")
