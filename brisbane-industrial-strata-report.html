@@ -135,6 +135,18 @@
 .research-close .btn--outline{color:#fff;border-color:rgba(255,255,255,.65)}
 @media(max-width:850px){.research-content{display:flex;flex-direction:column}.research-side{position:static;width:100%;order:-1}.research-side ul{display:flex;flex-wrap:wrap;gap:4px 20px}.research-side a{border:0}}
 @media(max-width:550px){.research-comparison{grid-template-columns:1fr}.research-actions{align-items:stretch;flex-direction:column}.research-actions .btn{width:100%}.research-article section+section{margin-top:34px;padding-top:28px}}
+.research-request{background:#f5f2e9;border:1px solid #e6e1d6;border-top:3px solid var(--gold);border-radius:8px;padding:clamp(20px,4vw,36px);margin:28px 0 36px;scroll-margin-top:110px}
+.research-request h2{margin-bottom:12px}
+.research-request .research-fields{border:0;margin:0;padding:0;min-width:0}
+.research-request .research-fields label:not(.research-consent){display:block;color:var(--green);font-size:15px;font-weight:700;margin:0 0 6px}
+.research-request .research-fields input:not([type=checkbox]){display:block;box-sizing:border-box;width:100%;border:1px solid #9daba3;background:#fff;border-radius:4px;padding:12px 14px;font:inherit;min-height:48px;color:#23392d;margin:0 0 16px}
+.research-request .research-consent{display:flex;align-items:flex-start;gap:12px;font-size:15px;line-height:1.5;margin:4px 0 20px;cursor:pointer}
+.research-request .research-consent input{width:20px;height:20px;flex:0 0 20px;accent-color:var(--green);margin:2px 0 0}
+.research-request .research-privacy,.research-request .research-preview-note{font-size:13px;line-height:1.5;color:#46554b;margin:12px 0 0}
+.research-request .research-preview-note{font-weight:600}
+.research-request .research-result{padding:12px 0 0;color:var(--green);font-weight:600;margin:0}
+.research-request button{min-height:48px;max-width:100%;white-space:normal}
+@media(max-width:550px){.research-request button{width:100%}}
 </style>
 <link rel="stylesheet" href="/styles.v4-typography.css" />
 <script type="application/ld+json">
@@ -216,6 +228,7 @@
       <h1 class="brandline h-1 rc-page-title rc-page-title--editorial" style="color:#fff;max-width:1000px">Brisbane <span class="italic" style="color:var(--gold)">Industrial Strata Report</span></h1>
       <hr class="gold-rule" style="margin-bottom:24px" />
       <p class="research-stand">In our review of 31 eligible industrial strata sales recorded in the Brisbane City Council area from July to September 2026, the median recorded sale price was $1.045 million and 26 sales were below $1.5 million. Use the results to set a search budget, then compare usable warehouse and office area, vehicle access, power, title and total ownership costs before deciding what to offer.</p>
+      <div class="research-actions"><a class="btn btn--lg btn--gold" href="#request-pdf">Get the Full PDF Report</a></div>
       <div class="research-by"><img src="/nick-otoole-headshot.webp" alt="" width="44" height="44" /><span><a href="/about">Nick O’Toole</a><br />Founder &amp; Director, Represent Commercial</span></div>
     </div>
   </section>
@@ -257,6 +270,22 @@
           </figure>
           <div class="research-notice"><p><strong>Coverage:</strong> Brisbane City Council area, not all of Greater Brisbane or South East Queensland. Research prepared 17 November 2026. The sample includes industrial units and qualifying industrial hybrids; purchaser use is unverified.</p></div>
         </section>
+        <aside class="research-request" id="request-pdf" aria-labelledby="request-pdf-title">
+          <h2 id="request-pdf-title">Get the full PDF report</h2>
+          <p>Receive the quarterly research, including additional precinct-level comparisons and practical guidance for buying your business premises, by email.</p>
+          <fieldset class="research-fields" aria-describedby="report-privacy report-preview">
+            <legend class="research-privacy" style="margin-bottom:14px">Both fields are required.</legend>
+            <label for="report-first-name">First name</label>
+            <input id="report-first-name" type="text" autocomplete="given-name" required maxlength="100" />
+            <label for="report-email">Email address</label>
+            <input id="report-email" type="email" autocomplete="email" required maxlength="254" />
+            <label class="research-consent" for="research-opt-in"><input id="research-opt-in" type="checkbox" /> <span>Yes, email me future Represent Commercial research and market updates. I can unsubscribe at any time.</span></label>
+            <button class="btn btn--lg btn--gold" id="report-request-preview" type="button" disabled>Email me the PDF</button>
+          </fieldset>
+          <p class="research-privacy" id="report-privacy">We use your email to deliver the report. Future research is optional. See our <a href="/privacy">Privacy Policy</a>.</p>
+          <p class="research-preview-note" id="report-preview">Staging preview only. No details are stored and no email is sent. Use fictional test details only.</p>
+          <p class="research-result" id="report-result" role="status" aria-live="polite" hidden></p>
+        </aside>
         <section id="methodology">
           <h2>How the research is assessed</h2>
           <p>Represent Commercial screened 223 source sale records and retained 40 industrial strata records, excluding standalone, non-industrial and six identified office-heavy sales. Of the retained records, 31 were eligible priced normal sales and 18 met the additional rate-comparison criteria. Six pending settlement advices, one combined sale, one partial-interest sale and one normal sale with unresolved transaction particulars were excluded from the price subset.</p>
@@ -289,7 +318,7 @@
       </article>
       <nav class="research-side" aria-label="Report sections">
         <h2>In this report</h2>
-        <ul><li><a href="#findings">Quarterly findings</a></li><li><a href="#methodology">Research approach</a></li><li><a href="#compare">Compare usable space</a></li><li><a href="#buyer-advice">Apply the research</a></li></ul>
+        <ul><li><a href="#findings">Quarterly findings</a></li><li><a href="#request-pdf">Get the PDF report</a></li><li><a href="#methodology">Research approach</a></li><li><a href="#compare">Compare usable space</a></li><li><a href="#buyer-advice">Apply the research</a></li></ul>
       </nav>
     </div>
   </section>
@@ -384,5 +413,28 @@
   <script src="rc-attribution.v1.js"></script>
 <script src="rc-events.v3.js"></script>
 <script src="nav.v26.js" defer></script>
+<script>
+(function(){
+  // Preview-only demonstration. No form submission, external endpoint, storage or tracking.
+  var button=document.getElementById('report-request-preview');
+  var first=document.getElementById('report-first-name');
+  var email=document.getElementById('report-email');
+  var opt=document.getElementById('research-opt-in');
+  var result=document.getElementById('report-result');
+  if(!button||!first||!email||!opt||!result)return;
+  button.disabled=false;
+  button.addEventListener('click',function(){
+    first.setCustomValidity(first.value.trim()?'':'Please enter your first name.');
+    if(!first.reportValidity()||!email.reportValidity())return;
+    result.textContent=opt.checked?'Preview successful: PDF delivery and optional research subscription selected. No details saved or email sent.':'Preview successful: PDF delivery only. No details saved or email sent.';
+    result.hidden=false;
+    first.value='';email.value='';opt.checked=false;first.setCustomValidity('');
+  });
+  first.addEventListener('input',function(){first.setCustomValidity('');result.hidden=true;});
+  email.addEventListener('input',function(){result.hidden=true;});
+  opt.addEventListener('change',function(){result.hidden=true;});
+  [first,email].forEach(function(field){field.addEventListener('keydown',function(event){if(event.key==='Enter'){event.preventDefault();button.click();}});});
+})();
+</script>
 </body>
 </html>
