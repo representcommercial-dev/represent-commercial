@@ -139,8 +139,8 @@
 .research-request h2{margin-bottom:12px}
 .research-request .research-privacy,.research-request .research-preview-note{font-size:13px;line-height:1.5;color:#46554b;margin:12px 0 0}
 .research-request .research-preview-note{font-weight:600}
-.research-native-frame{display:block;width:100%;height:450px;border:0;border-radius:4px;background:#fff}
-@media(max-width:550px){.research-native-frame{height:520px}}
+.research-native-frame{display:block;width:100%;height:510px;border:0;border-radius:4px;background:#fff}
+@media(max-width:550px){.research-native-frame{height:690px}}
 </style>
 <link rel="stylesheet" href="/styles.v4-typography.css" />
 <script type="application/ld+json">
@@ -410,7 +410,7 @@
   const note = document.getElementById('report-preview');
   if(!mount || !note) return;
   const formUrl = 'https://api.leadconnectorhq.com/widget/form/Kp0VONMVYlBOB93eqA3u';
-  note.textContent = 'Staging QA only. This form sends a real test email. Use authorised test addresses only.';
+  note.textContent = 'Staging QA only. Use authorised test addresses only. Email delivery is enabled only during controlled tests.';
   const frame = document.createElement('iframe');
   frame.title = 'Request the Brisbane Industrial Strata PDF (staging test)';
   frame.className = 'research-native-frame';
