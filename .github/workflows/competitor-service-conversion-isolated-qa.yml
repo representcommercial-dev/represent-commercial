@@ -1,0 +1,100 @@
+name: Isolated competitor service conversion QA
+on:
+  push:
+    branches: ['qa/competitor-service-conversion-preview']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 24292d8dd1a9b9f984635f54971c113ca0affe1b
+          persist-credentials: false
+      - name: Install browser
+        run: |
+          python3 -m pip install playwright
+          python3 -m playwright install --with-deps ${{ matrix.engine }}
+      - name: Inspect exact preview at seven desktop and mobile widths
+        env:
+          ENGINE: ${{ matrix.engine }}
+        run: |
+          python3 - <<'PY'
+          from playwright.sync_api import sync_playwright
+          from pathlib import Path
+          import os, json
+          origin='https://518ad744.represent-commercial.pages.dev'
+          pages={
+            'commercial-property-management': ['Receive a free written property review from Nick','At the start of your appointment, we agree how urgent maintenance'],
+            'buyers-agency-owner-occupiers': ['The objective is not simply to complete a purchase.'],
+            'tenant-representation': ['Nick explains the commercial trade-offs','View a worked commercial lease comparison'],
+          }
+          widths=[320,375,390,393,430,768,1440]
+          out=Path('/tmp/service-qa');out.mkdir(exist_ok=True)
+          results=[];fail=[]
+          with sync_playwright() as p:
+            browser=getattr(p,os.environ['ENGINE']).launch()
+            for slug, phrases in pages.items():
+              page=browser.new_page(viewport={'width':1440,'height':900})
+              page.route('**/*',lambda route: route.continue_() if route.request.method in ('GET','HEAD') and (route.request.url.startswith(origin+'/') or route.request.url.startswith(('https://fonts.googleapis.com/','https://fonts.gstatic.com/'))) else route.abort())
+              errors=[];page.on('pageerror',lambda err:errors.append(str(err)))
+              try:
+                response=page.goto(origin+'/'+slug,wait_until='networkidle',timeout=45000)
+                assert response.status==200
+                assert 'noindex' in response.headers.get('x-robots-tag','').lower()
+                assert page.locator('link[rel=canonical]').get_attribute('href')=='https://represent.au/'+slug
+                assert page.locator('h1').count()==1
+                assert page.locator('main').count()==1
+                for w in widths:
+                  page.set_viewport_size({'width':w,'height':900})
+                  page.evaluate('document.fonts.ready')
+                  page.wait_for_timeout(100)
+                  dims=page.evaluate('''(phrases)=>{const main=document.querySelector('main'), problems=[], boxes=[]; for(const phrase of phrases){const e=[...main.querySelectorAll('p,a')].find(x=>x.textContent.includes(phrase));if(!e){problems.push('missing text '+phrase);continue}const r=e.getBoundingClientRect();boxes.push({text:phrase,width:r.width,height:r.height,left:r.left,right:r.right});if(r.width<1||r.height<1||r.left< -2||r.right>innerWidth+2||e.scrollWidth>e.clientWidth+2&&e.tagName!=='A')problems.push('overflow or hidden '+phrase);const walker=document.createTreeWalker(e,NodeFilter.SHOW_TEXT); let n;while(n=walker.nextNode()){const range=document.createRange();range.selectNodeContents(n);for(const b of range.getClientRects())if(b.width>0&&(b.left< -2||b.right>innerWidth+2))problems.push('clipped text '+phrase)}}return {width:innerWidth,scroll:document.documentElement.scrollWidth,problems,boxes,forms:main.querySelectorAll('form').length,booking:[...main.querySelectorAll('a[href="/book-a-call"]')].length}}''',phrases)
+                  if dims['scroll']>w+2: dims['problems'].append('page overflow')
+                  if dims['booking']<1: dims['problems'].append('missing existing booking route')
+                  results.append({'slug':slug,'width':w,**dims})
+                  if dims['problems']:fail.append((slug,w,dims['problems']))
+                  if w in (390,1440):
+                    page.screenshot(path=str(out/f'{slug}-{w}-full.png'),full_page=True,animations='disabled')
+                    for i,phrase in enumerate(phrases):
+                      loc=page.locator('main p,main a').filter(has_text=phrase).first
+                      loc.screenshot(path=str(out/f'{slug}-{w}-copy-{i}.png'),animations='disabled')
+                if errors:fail.append((slug,'script errors',errors))
+                print(slug,'tested',widths, flush=True)
+              except Exception as e:fail.append((slug,'exception',str(e)))
+              finally:page.close()
+            browser.close()
+          (out/'results.json').write_text(json.dumps({'results':results,'failures':fail},indent=2))
+          print(os.environ['ENGINE'],len(results),'viewport checks;',len(fail),'failures',json.dumps(fail),flush=True)
+          assert not fail
+          PY
+      - name: Retain screenshots and checks
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: service-conversion-${{ matrix.engine }}
+          path: /tmp/service-qa
+          retention-days: 14
+  publication:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 24292d8dd1a9b9f984635f54971c113ca0affe1b
+          persist-credentials: false
+      - name: Run hosted publication audit
+        run: python3 scripts/check-publication.py --host https://518ad744.represent-commercial.pages.dev --json /tmp/service-publication.json
+      - name: Save publication audit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: service-publication
+          path: /tmp/service-publication.json
+          retention-days: 14
