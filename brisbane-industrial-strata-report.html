@@ -137,16 +137,10 @@
 @media(max-width:550px){.research-comparison{grid-template-columns:1fr}.research-actions{align-items:stretch;flex-direction:column}.research-actions .btn{width:100%}.research-article section+section{margin-top:34px;padding-top:28px}}
 .research-request{background:#f5f2e9;border:1px solid #e6e1d6;border-top:3px solid var(--gold);border-radius:8px;padding:clamp(20px,4vw,36px);margin:28px 0 36px;scroll-margin-top:110px}
 .research-request h2{margin-bottom:12px}
-.research-request .research-fields{border:0;margin:0;padding:0;min-width:0}
-.research-request .research-fields label:not(.research-consent){display:block;color:var(--green);font-size:15px;font-weight:700;margin:0 0 6px}
-.research-request .research-fields input:not([type=checkbox]){display:block;box-sizing:border-box;width:100%;border:1px solid #9daba3;background:#fff;border-radius:4px;padding:12px 14px;font:inherit;min-height:48px;color:#23392d;margin:0 0 16px}
-.research-request .research-consent{display:flex;align-items:flex-start;gap:12px;font-size:15px;line-height:1.5;margin:4px 0 20px;cursor:pointer}
-.research-request .research-consent input{width:20px;height:20px;flex:0 0 20px;accent-color:var(--green);margin:2px 0 0}
 .research-request .research-privacy,.research-request .research-preview-note{font-size:13px;line-height:1.5;color:#46554b;margin:12px 0 0}
 .research-request .research-preview-note{font-weight:600}
-.research-request .research-result{padding:12px 0 0;color:var(--green);font-weight:600;margin:0}
-.research-request button{min-height:48px;max-width:100%;white-space:normal}
-@media(max-width:550px){.research-request button{width:100%}}
+.research-native-frame{display:block;width:100%;height:450px;border:0;border-radius:4px;background:#fff}
+@media(max-width:550px){.research-native-frame{height:520px}}
 </style>
 <link rel="stylesheet" href="/styles.v4-typography.css" />
 <script type="application/ld+json">
@@ -273,18 +267,10 @@
         <aside class="research-request" id="request-pdf" aria-labelledby="request-pdf-title">
           <h2 id="request-pdf-title">Get the full PDF report</h2>
           <p>Receive the quarterly research, including additional precinct-level comparisons and practical guidance for buying your business premises, by email.</p>
-          <fieldset class="research-fields" aria-describedby="report-privacy report-preview">
-            <legend class="research-privacy" style="margin-bottom:14px">Both fields are required.</legend>
-            <label for="report-first-name">First name</label>
-            <input id="report-first-name" type="text" autocomplete="given-name" required maxlength="100" />
-            <label for="report-email">Email address</label>
-            <input id="report-email" type="email" autocomplete="email" required maxlength="254" />
-            <label class="research-consent" for="research-opt-in"><input id="research-opt-in" type="checkbox" /> <span>Yes, email me future Represent Commercial research and market updates. I can unsubscribe at any time.</span></label>
-            <button class="btn btn--lg btn--gold" id="report-request-preview" type="button" disabled>Email me the PDF</button>
-          </fieldset>
+          <div id="research-form-mount" aria-label="PDF request form"></div>
           <p class="research-privacy" id="report-privacy">We use your email to deliver the report. Future research is optional. See our <a href="/privacy">Privacy Policy</a>.</p>
-          <p class="research-preview-note" id="report-preview">Staging preview only. No details are stored and no email is sent. Use fictional test details only.</p>
-          <p class="research-result" id="report-result" role="status" aria-live="polite" hidden></p>
+          <p class="research-preview-note" id="report-preview" role="status">PDF requests are not yet open. This research page is being prepared for launch.</p>
+          <noscript><p class="research-privacy">Enable JavaScript to access the request form when it is available.</p></noscript>
         </aside>
         <section id="methodology">
           <h2>How the research is assessed</h2>
@@ -415,25 +401,31 @@
 <script src="nav.v26.js" defer></script>
 <script>
 (function(){
-  // Preview-only demonstration. No form submission, external endpoint, storage or tracking.
-  var button=document.getElementById('report-request-preview');
-  var first=document.getElementById('report-first-name');
-  var email=document.getElementById('report-email');
-  var opt=document.getElementById('research-opt-in');
-  var result=document.getElementById('report-result');
-  if(!button||!first||!email||!opt||!result)return;
-  button.disabled=false;
-  button.addEventListener('click',function(){
-    first.setCustomValidity(first.value.trim()?'':'Please enter your first name.');
-    if(!first.reportValidity()||!email.reportValidity())return;
-    result.textContent=opt.checked?'Preview successful: PDF delivery and optional research subscription selected. No details saved or email sent.':'Preview successful: PDF delivery only. No details saved or email sent.';
-    result.hidden=false;
-    first.value='';email.value='';opt.checked=false;first.setCustomValidity('');
-  });
-  first.addEventListener('input',function(){first.setCustomValidity('');result.hidden=true;});
-  email.addEventListener('input',function(){result.hidden=true;});
-  opt.addEventListener('change',function(){result.hidden=true;});
-  [first,email].forEach(function(field){field.addEventListener('keydown',function(event){if(event.key==='Enter'){event.preventDefault();button.click();}});});
+  // QA only. Never connect a public production host to the staging HighLevel location.
+  // Release requires a separately approved production form and workflow.
+  const qaHost = 'preview-brisbane-industrial.represent-commercial.pages.dev';
+  if(location.protocol !== 'https:' || location.hostname !== qaHost ||
+      new URLSearchParams(location.search).get('research-qa') !== '1') return;
+  const mount = document.getElementById('research-form-mount');
+  const note = document.getElementById('report-preview');
+  if(!mount || !note) return;
+  const formUrl = 'https://api.leadconnectorhq.com/widget/form/Kp0VONMVYlBOB93eqA3u';
+  note.textContent = 'Staging QA only. This form sends a real test email. Use authorised test addresses only.';
+  const frame = document.createElement('iframe');
+  frame.title = 'Request the Brisbane Industrial Strata PDF (staging test)';
+  frame.className = 'research-native-frame';
+  frame.src = formUrl;
+  frame.referrerPolicy = 'strict-origin-when-cross-origin';
+  mount.appendChild(frame);
+  const fallback = document.createElement('p');
+  fallback.className = 'research-privacy';
+  const link = document.createElement('a');
+  link.href = formUrl;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  link.textContent = 'Open the staging form separately if the embedded form does not load';
+  fallback.appendChild(link);
+  mount.appendChild(fallback);
 })();
 </script>
 </body>
