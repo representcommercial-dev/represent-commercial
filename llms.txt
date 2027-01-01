@@ -151,6 +151,9 @@ Additional services for investors and property owners:
 
 - [How Brisbane landlords can assess a prospective commercial tenant](https://represent.au/how-to-assess-commercial-tenant-brisbane): Assess a prospective commercial tenant before accepting a lease offer in Brisbane: business suitability, financial capacity, security, works and competing terms.
 
+## Research
+- [Brisbane Industrial Strata Report | Q3 2026](https://represent.au/brisbane-industrial-strata-report): Historical Brisbane City Council industrial strata sales research. 31 eligible priced sales, median recorded price $1.045m; indicative price bands and rates by unit size, methodology and coverage limitations.
+
 ## Precinct market data
 - [Acacia Ridge](https://represent.au/Acacia%20Ridge)
 - [Brendale](https://represent.au/Brendale)
