@@ -42,6 +42,15 @@
  if(!button||!slot)return;
  button.addEventListener('click',function(e){
   if(!e.isTrusted||slot.querySelector('iframe'))return;
+  // HighLevel reads the parent page URL when the embed starts.
+  // Expose only the approved tags, after first-party attribution has run.
+  if(destination!==permanent){
+   try{
+    var parentUrl=new URL(w.location.href);
+    parentUrl.search=new URL(destination).search;
+    w.history.replaceState(w.history.state,'',parentUrl.href);
+   }catch(err){/* Keep direct booking available. */}
+  }
   measure('discovery_call_start','calendar-load');
   button.disabled=true;status.textContent='Loading available times…';
   function mount(){
