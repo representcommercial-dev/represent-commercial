@@ -1,0 +1,61 @@
+name: Occupier positioning preview QA
+on:
+  pull_request:
+    paths:
+      - '**.html'
+      - 'nav.v27.js'
+      - 'nav.v25-landlord.v1.js'
+      - 'robots.txt'
+      - 'scripts/test_occupier_positioning.py'
+      - 'scripts/check_occupier_positioning_browser.py'
+      - '.github/workflows/occupier-positioning-preview-qa.yml'
+permissions:
+  contents: read
+jobs:
+  source-preservation:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'copy/occupier-first-landlord-leasing'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify appointments, fees, forms, routes, tracking and protected content
+        env:
+          OCCUPIER_POSITIONING_RELEASE_QA: '1'
+        run: python3 -m unittest discover -s scripts -p 'test_occupier_positioning.py' -v
+  guarded-browser:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'copy/occupier-first-landlord-leasing'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install isolated browser tooling
+        run: |
+          python3 -m pip install --break-system-packages playwright==1.62.0
+          python3 -m playwright install --with-deps ${{ matrix.engine }}
+      - name: Guarded desktop, mobile, keyboard and entry-path review (local preview mirror)
+        env:
+          # Cloudflare returned 403 to both hosted runner IPs. Do not relax WAF.
+          # Exercise the verified source with the existing preview-only transform.
+          POSITIONING_QA_LOCAL_MIRROR: '1'
+          POSITIONING_QA_ENGINE: ${{ matrix.engine }}
+          # Immutable content preview from the reviewed content commit 528863d.
+          # Workflow/report-only follow-ups do not change its public page bytes.
+          POSITIONING_QA_ORIGIN: https://38bd54a4.represent-commercial.pages.dev
+        run: python3 scripts/check_occupier_positioning_browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: occupier-positioning-${{ matrix.engine }}
+          path: /tmp/rc-positioning-qa/${{ matrix.engine }}
+          retention-days: 14

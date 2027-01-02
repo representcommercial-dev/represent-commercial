@@ -105,6 +105,8 @@ Allow: /guides$
 Allow: /guides.html$
 Allow: /guides/$
 Allow: /nav.v26.js$
+Allow: /nav.v27.js$
+Allow: /nav.v25-landlord.v1.js$
 Allow: /how-to-negotiate-a-commercial-lease-fit-out-contribution$
 Allow: /how-to-negotiate-a-commercial-lease-fit-out-contribution.html$
 Allow: /how-to-negotiate-a-commercial-lease-fit-out-contribution/$
