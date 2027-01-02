@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/rc-measurement.v1.js"></script>
+<!-- Google Ads tag -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18457265873"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){
+    var m = window.rcMeasurement;
+    if (!m || !m.allowed()) return;
+    if (arguments[0] === 'event') {
+      if (!arguments[2] || typeof arguments[2] !== 'object') return gtag('event', arguments[1], {});
+      if (!m.event(arguments[1], arguments[2])) return;
+    }
+    dataLayer.push(arguments);
+  }
+  gtag('js', new Date());
+  var referralView = {page_location: 'https://represent.au/referral-partners', page_referrer: ''};
+  try {
+    var referralQuery = new URLSearchParams(location.search);
+    var referralEntry = ['utm_source','utm_medium','utm_campaign'].every(function(k){ return referralQuery.getAll(k).length === 1; }) &&
+      referralQuery.get('utm_source') === 'referral_partner' && referralQuery.get('utm_campaign') === 'premises_guide' &&
+      ['qr','pdf'].indexOf(referralQuery.get('utm_medium')) >= 0;
+    if (referralEntry) {
+      referralView.campaign_source = 'referral_partner';
+      referralView.campaign_medium = referralQuery.get('utm_medium');
+      referralView.campaign_name = 'premises_guide';
+    }
+  } catch (e) { /* Unknown entry data is never copied into analytics metadata. */ }
+  gtag('config', 'AW-18457265873', {page_location: 'https://represent.au/referral-partners', page_referrer: ''});
+  gtag('config', 'G-D0RB6DF7H3', referralView);
+</script>
+<!-- Microsoft Clarity -->
+<script type="text/javascript">
+  (function(c,l,a,r,i,t,y){
+    if (!c.rcMeasurement || !c.rcMeasurement.allowed()) return;
+    c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+  })(window, document, "clarity", "script", "yyk80juahe");
+</script>
+<!-- Meta Pixel Code (dataset 1090298970505526). Loads once per page and sends one PageView.
+     Runs only on represent.au outside measurement test mode.
+     Lead is sent by rc-events.v3.js only after a confirmed website enquiry. -->
+<script>
+  (function () {
+    if (!window.rcMeasurement || !window.rcMeasurement.allowed()) return;
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}
+    (window,document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1090298970505526');
+    fbq('track', 'PageView');
+  })();
+</script>
+<!-- End Meta Pixel Code -->
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Commercial Property Referral Partners | Represent Commercial</title>
+<meta name="description" content="Helping accountants, bankers, brokers and business advisers identify when clients need help renewing, relocating or buying commercial premises in Brisbane and SEQ." />
+<link rel="canonical" href="https://represent.au/referral-partners" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://represent.au/referral-partners" />
+<meta property="og:title" content="Commercial Property Referral Partners | Represent Commercial" />
+<meta property="og:description" content="Helping accountants, bankers, brokers and business advisers identify when clients need help renewing, relocating or buying commercial premises in Brisbane and SEQ." />
+<meta property="og:site_name" content="Represent Commercial" />
+<meta property="og:locale" content="en_AU" />
+<meta property="og:image" content="https://represent.au/og-default.v2.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:alt" content="Represent Commercial. Renew, relocate or buy. Commercial property representation for business occupiers." />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Commercial Property Referral Partners | Represent Commercial" />
+<meta name="twitter:description" content="Helping accountants, bankers, brokers and business advisers identify when clients need help renewing, relocating or buying commercial premises in Brisbane and SEQ." />
+<meta name="twitter:image" content="https://represent.au/og-default.v2.jpg" />
+<meta name="twitter:image:alt" content="Represent Commercial. Renew, relocate or buy. Commercial property representation for business occupiers." />
+<link rel="preload" href="/assets/fonts/barlow-condensed-normal-700.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/dm-sans-normal-400-700.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/cormorant-garamond-italic-400-600.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/assets/fonts/rc-local-fonts.v1.css" />
+<link rel="stylesheet" href="/styles.v3.css" />
+<link rel="stylesheet" href="/accessibility.v1.css" />
+<link rel="stylesheet" href="/referral-partners.v1.css" />
+<link rel="stylesheet" href="/styles.v4-typography.css" />
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+<link rel="icon" href="/favicon-16.png" sizes="16x16" type="image/png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "RealEstateAgent",
+      "@id": "https://represent.au/#organisation",
+      "name": "Represent Commercial",
+      "description": "Principal-led commercial property representation for established businesses in Brisbane and South East Queensland renewing, relocating or buying the premises they operate from: tenant representation for lease renewals and relocations, buyer representation for businesses buying their own premises, and lease versus buy comparison. Represent Commercial also acts for selected investors and property owners through investment buyer’s agency, property management, leasing and asset management appointments, acting exclusively for the appointed client in each matter.",
+      "knowsAbout": [
+        "Commercial tenant representation",
+        "Commercial lease renewal",
+        "Business premises relocation",
+        "Buying business premises",
+        "Lease versus buy decisions",
+        "Industrial and warehouse premises"
+      ],
+      "url": "https://represent.au/",
+      "telephone": "+61 401 825 999",
+      "email": "enquiries@represent.au",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Level 3, 240 Queen St",
+        "addressLocality": "Brisbane",
+        "addressRegion": "QLD",
+        "postalCode": "4000",
+        "addressCountry": "AU"
+      },
+      "areaServed": [
+        {
+          "@type": "Place",
+          "name": "Brisbane, QLD"
+        },
+        {
+          "@type": "Place",
+          "name": "South East Queensland"
+        },
+        {
+          "@type": "Place",
+          "name": "Acacia Ridge, QLD"
+        },
+        {
+          "@type": "Place",
+          "name": "Brendale, QLD"
+        },
+        {
+          "@type": "Place",
+          "name": "Hemmant, QLD"
+        },
+        {
+          "@type": "Place",
+          "name": "Yatala, QLD"
+        }
+      ],
+      "founder": {
+        "@id": "https://represent.au/#nick"
+      },
+      "slogan": "Exclusively on your side of the table.",
+      "hasCredential": "Queensland Real Estate Agent Licence 4949809",
+      "taxID": "59 696 915 170",
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "telephone": "+61 401 825 999",
+          "email": "enquiries@represent.au",
+          "contactType": "customer service",
+          "areaServed": "AU",
+          "availableLanguage": [
+            "en"
+          ]
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://represent.au/#nick",
+      "name": "Nick O'Toole",
+      "jobTitle": "Founder & Director",
+      "worksFor": {
+        "@id": "https://represent.au/#organisation"
+      },
+      "telephone": "+61 401 825 999",
+      "email": "enquiries@represent.au",
+      "sameAs": [
+        "https://www.linkedin.com/in/nickotoole/",
+        "https://www.youtube.com/@NickOToole",
+        "https://www.instagram.com/nick.otoole/"
+      ],
+      "description": "20+ years in commercial property and asset management across office, retail and industrial. Founder & Director of Represent Commercial. Former Asset and Development Manager at Nicolas Malouf Investments. Real Estate Agent Licence 4949809.",
+      "url": "https://represent.au/about"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://represent.au/#website",
+      "url": "https://represent.au/",
+      "name": "Represent Commercial",
+      "inLanguage": "en-AU",
+      "publisher": {
+        "@id": "https://represent.au/#organisation"
+      }
+    },
+    {
+      "@type": "CollectionPage",
+      "@id": "https://represent.au/referral-partners#webpage",
+      "url": "https://represent.au/referral-partners",
+      "name": "When can we help your clients?",
+      "description": "Helping accountants, bankers, brokers and business advisers identify when clients need help renewing, relocating or buying commercial premises in Brisbane and SEQ.",
+      "inLanguage": "en-AU",
+      "isPartOf": {
+        "@id": "https://represent.au/#website"
+      },
+      "publisher": {
+        "@id": "https://represent.au/#organisation"
+      },
+      "about": {
+        "@id": "https://represent.au/#organisation"
+      },
+      "mentions": {
+        "@id": "https://represent.au/#nick"
+      },
+      "image": "https://represent.au/og-default.v2.jpg",
+      "breadcrumb": {
+        "@id": "https://represent.au/referral-partners#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://represent.au/referral-partners#scenarios"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://represent.au/referral-partners#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://represent.au/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Referral partners",
+          "item": "https://represent.au/referral-partners"
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://represent.au/referral-partners#scenarios",
+      "name": "Client premises scenarios",
+      "numberOfItems": 14,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Our lease ends next year.",
+          "url": "https://represent.au/referral-partners#expiry"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "We’d like to stay.",
+          "url": "https://represent.au/referral-partners#renew"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "We need to move.",
+          "url": "https://represent.au/referral-partners#move"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "The landlord wants the fit-out removed.",
+          "url": "https://represent.au/referral-partners#make-good"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "The landlord wants a big increase.",
+          "url": "https://represent.au/referral-partners#rent-rise"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "We’ve received two offers.",
+          "url": "https://represent.au/referral-partners#offers"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "We’re about to sign an offer.",
+          "url": "https://represent.au/referral-partners#before-signing"
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "name": "We’ve outgrown our premises.",
+          "url": "https://represent.au/referral-partners#outgrown"
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "name": "We’re opening another location.",
+          "url": "https://represent.au/referral-partners#new-site"
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "name": "Would moving be worth it?",
+          "url": "https://represent.au/referral-partners#move-cost"
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "name": "Should we keep renting or buy?",
+          "url": "https://represent.au/referral-partners#lease-buy"
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "name": "Would our landlord sell?",
+          "url": "https://represent.au/referral-partners#landlord-sale"
+        },
+        {
+          "@type": "ListItem",
+          "position": 13,
+          "name": "We want to buy our own premises.",
+          "url": "https://represent.au/referral-partners#buy-search"
+        },
+        {
+          "@type": "ListItem",
+          "position": 14,
+          "name": "We’ve found a property.",
+          "url": "https://represent.au/referral-partners#purchase"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="site-header">
+  <div class="site-header__inner">
+    <a href="/" class="logo" aria-label="Represent Commercial home">
+      <div class="logo__primary">REPRESENT</div>
+      <div class="logo__sub">COMMERCIAL</div>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/buyers-agency-owner-occupiers" class="site-nav__link">Buy Premises</a>
+      <a href="/tenant-representation" class="site-nav__link">Lease or Renew</a>
+      <a href="/lease-vs-buy" class="site-nav__link">Lease vs Buy</a>
+      <a href="/property-owners-investors" class="site-nav__link">Property Owners</a>
+      <a href="/insights" class="site-nav__link">Insights</a>
+      <a href="/about" class="site-nav__link">About</a>
+      <a href="/book-a-call" class="btn btn--sm btn--gold site-nav__cta">Book a Call</a>
+    </nav>
+  </div>
+</header>
+<main class="partner-page" id="main-content" tabindex="-1">
+<div id="referral-partners">
+<section class="section section--green partner-hero" aria-labelledby="partner-title"><div class="container">
+<p class="eyebrow eyebrow--gold">REFERRAL PARTNER GUIDE</p>
+<h1 class="rc-page-title rc-page-title--standard" id="partner-title">When can we <span class="italic">help your clients?</span></h1>
+<p class="partner-lead">If a client is deciding whether to renew, relocate or buy their business premises, introduce them to Nick before they commit to terms. Nick works directly with established businesses across Brisbane and South East Queensland.</p><div class="partner-actions"><!--email_off--><a class="btn btn--lg btn--gold" href="mailto:nick@represent.au?subject=Client%20introduction%20%7C%20Business%20premises&amp;body=Hi%20Nick%2C%0D%0A%0D%0AI%E2%80%99d%20like%20to%20introduce%20%5Bclient%20name%5D%20from%20%5Bbusiness%5D%2C%20copied%20here%20with%20their%20permission.%0D%0A%0D%0AThey%E2%80%99re%20considering%20%5Bpremises%20decision%5D%20and%20need%20to%20decide%20by%20%5Bdate%5D.%0D%0A%0D%0ACould%20you%20arrange%20a%20time%20to%20talk%20through%20their%20options%3F%0D%0A%0D%0AThanks%2C%0D%0A%5BYour%20name%5D" data-referral-contact="introduction" data-referral-placement="hero">Introduce a Client</a><!--/email_off--><a class="btn btn--lg btn--outline" href="/book-a-call" data-referral-contact="booking" data-referral-placement="hero">Book a 20-Minute Call with Nick</a></div><p class="partner-note">Complimentary 20-minute phone discussion. Nick will call you.</p></div></section>
+<nav class="partner-jumps" aria-label="Client premises situations"><div class="container"><ol><li><a href="#lease-expiry"><span class="partner-index">01</span><span>Lease Expiring</span></a></li><li><a href="#lease-terms"><span class="partner-index">02</span><span>Rent and Lease Terms</span></a></li><li><a href="#growth"><span class="partner-index">03</span><span>Growth and Relocation</span></a></li><li><a href="#buying"><span class="partner-index">04</span><span>Buying Business Premises</span></a></li></ol></div></nav>
+<noscript><div class="section partner-fine"><div class="container">Select a client statement to read the explanation. All scenarios and links work without JavaScript; a scenario link takes you to its statement.</div></div></noscript>
+<div id="scenarios">
+<section class="section partner-group" id="lease-expiry" aria-labelledby="lease-expiry-heading"><div class="container partner-group-grid"><div><p class="partner-index">01</p><h2 id="lease-expiry-heading">Lease Expiring</h2></div><div class="partner-scenarios">
+<details id="expiry" data-referral-scenario="expiry"><summary><span class="partner-index" aria-hidden="true">01</span><h3>“Our lease ends next year.”</h3><span class="partner-toggle" aria-hidden="true">+</span></summary><div class="partner-answer"><p>Option dates, fit-out and handback arrangements can require decisions well before the lease ends.</p><p><strong>When to introduce Nick:</strong> While there is still time to compare staying, moving or buying. The client’s solicitor should confirm option and notice deadlines.</p><p><strong>How Nick can help:</strong> Map key dates, assess the premises requirements and compare realistic commercial options.</p><p><a class="partner-resource" href="/how-far-before-my-commercial-lease-expires-should-i-start-looking" data-referral-resource="expiry">Plan ahead for a commercial lease expiry</a></p></div></details>
+<details id="renew" data-referral-scenario="renew"><summary><span class="partner-index" aria-hidden="true">02</span><h3>“We’d like to stay.”</h3><span class="partner-toggle" aria-hidden="true">+</span></summary><div class="partner-answer"><p>A renewal should be tested against market evidence, the premises’ suitability and the cost of moving.</p><p><strong>When to introduce Nick:</strong> Before the client accepts the landlord’s proposal or exercises an option, alongside advice from their solicitor.</p><p><strong>How Nick can help:</strong> Assess the renewal offer and negotiate rent, incentives and other commercial terms within the agreed appointment.</p><p><a class="partner-resource" href="/renew-or-relocate-commercial-premises-brisbane" data-referral-resource="renew">Compare renewal and relocation options</a></p></div></details>
+<details id="move" data-referral-scenario="move"><summary><span class="partner-index" aria-hidden="true">03</span><h3>“We need to move.”</h3><span class="partner-toggle" aria-hidden="true">+</span></summary><div class="partner-answer"><p>Available premises must fit the business’s operations, budget and relocation timetable.</p><p><strong>When to introduce Nick:</strong> Before the client commits to a new site, allowing time for inspections, commercial assessment and any required works.</p><p><strong>How Nick can help:</strong> Define the brief, find and compare premises, and negotiate the lease with the client’s solicitor handling legal documentation.</p><p><a class="partner-resource" href="/tenant-representation" data-referral-resource="move">Explore tenant representation for a relocation</a></p></div></details>
+<details id="make-good" data-referral-scenario="make-good"><summary><span class="partner-index" aria-hidden="true">04</span><h3>“The landlord wants the fit-out removed.”</h3><span class="partner-toggle" aria-hidden="true">+</span></summary><div class="partner-answer"><p>The requested works may differ from the client’s actual lease obligations and entry condition records.</p><p><strong>When to introduce Nick:</strong> When a handback demand arrives or before planning the exit. The client’s solicitor should confirm the legal obligation.</p><p><strong>How Nick can help:</strong> Assess the commercial scope and costs, then negotiate works or a make-good settlement where agreement is possible.</p><p><a class="partner-resource" href="/commercial-lease-make-good-negotiation-brisbane" data-referral-resource="make-good">Understand commercial make-good negotiations</a></p></div></details>
+</div></div></section>
+<section class="section partner-group" id="lease-terms" aria-labelledby="lease-terms-heading"><div class="container partner-group-grid"><div><p class="partner-index">02</p><h2 id="lease-terms-heading">Rent and Lease Terms</h2></div><div class="partner-scenarios">
+<details id="rent-rise" data-referral-scenario="rent-rise"><summary><span class="partner-index" aria-hidden="true">05</span><h3>“The landlord wants a big increase.”</h3><span class="partner-toggle" aria-hidden="true">+</span></summary><div class="partner-answer"><p>The review method, market evidence and cumulative rent increases can materially affect the next commitment.</p><p><strong>When to introduce Nick:</strong> As soon as the proposal arrives, before accepting it. Refer review rights, notices and disputes to the client’s solicitor.</p><p><strong>How Nick can help:</strong> Assess the proposed rent increase and its commercial effect, then negotiate where the lease and circumstances allow.</p><p><a class="partner-resource" href="/rent-review" data-referral-resource="rent-rise">Model the effect of commercial rent reviews</a></p></div></details>
+<details id="offers" data-referral-scenario="offers"><summary><span class="partner-index" aria-hidden="true">06</span><h3>“We’ve received two offers.”</h3><span class="partner-toggle" aria-hidden="true">+</span></summary><div class="partner-answer"><p>Different rents, incentives, outgoings and fit-out costs can make headline offers difficult to compare.</p><p><strong>When to introduce Nick:</strong> Before choosing a property or accepting either offer.</p><p><strong>How Nick can help:</strong> Compare incentives and total occupancy costs over a consistent period, alongside operational suitability and key obligations.</p><p><a class="partner-resource" href="/how-to-compare-commercial-lease-offers" data-referral-resource="offers">Compare commercial lease offers on total cost</a></p></div></details>
+<details id="before-signing" data-referral-scenario="before-signing"><summary><span class="partner-index" aria-hidden="true">07</span><h3>“We’re about to sign an offer.”</h3><span class="partner-toggle" aria-hidden="true">+</span></summary><div class="partner-answer"><p>A lease proposal or heads of agreement may carry commitments before the final lease is signed.</p><p><strong>When to introduce Nick:</strong> Before signing or accepting terms. If something is already accepted, ask the client’s solicitor to establish its effect first.</p><p><strong>How Nick can help:</strong> Review and negotiate the commercial terms, including rent, incentives, works, security and make-good, alongside legal advice.</p><p><a class="partner-resource" href="/commercial-lease-negotiation-checklist-brisbane" data-referral-resource="before-signing">Check commercial lease terms before committing</a></p></div></details>
+</div></div></section>
+<section class="section partner-group" id="growth" aria-labelledby="growth-heading"><div class="container partner-group-grid"><div><p class="partner-index">03</p><h2 id="growth-heading">Growth and Relocation</h2></div><div class="partner-scenarios">
+<details id="outgrown" data-referral-scenario="outgrown"><summary><span class="partner-index" aria-hidden="true">08</span><h3>“We’ve outgrown our premises.”</h3><span class="partner-toggle" aria-hidden="true">+</span></summary><div class="partner-answer"><p>More floor area alone may not resolve limits on storage, workflow, staff, customer access or future growth.</p><p><strong>When to introduce Nick:</strong> When operating constraints emerge, while the client can still assess expansion, relocation or a purchase.</p><p><strong>How Nick can help:</strong> Define the practical requirements and shortlist sites against the business’s busiest operating day, budget and timing.</p><p><a class="partner-resource" href="/how-do-i-find-commercial-premises-for-my-business-in-brisbane" data-referral-resource="outgrown">Define the brief for suitable business premises</a></p></div></details>
+<details id="new-site" data-referral-scenario="new-site"><summary><span class="partner-index" aria-hidden="true">09</span><h3>“We’re opening another location.”</h3><span class="partner-toggle" aria-hidden="true">+</span></summary><div class="partner-answer"><p>A new site needs to fit the customer catchment, operating model and establishment budget.</p><p><strong>When to introduce Nick:</strong> Before the client settles on a location or accepts lease terms.</p><p><strong>How Nick can help:</strong> Assess locations and shortlisted premises, compare commercial alternatives and negotiate terms. Technical and planning checks remain with qualified advisers.</p><p><a class="partner-resource" href="/tenant-representation" data-referral-resource="new-site">Assess and negotiate premises for another location</a></p></div></details>
+<details id="move-cost" data-referral-scenario="move-cost"><summary><span class="partner-index" aria-hidden="true">10</span><h3>“Would moving be worth it?”</h3><span class="partner-toggle" aria-hidden="true">+</span></summary><div class="partner-answer"><p>A lower rent may be outweighed by fit-out, relocation, make-good and business interruption costs.</p><p><strong>When to introduce Nick:</strong> Before accepting a renewal or committing to replacement premises.</p><p><strong>How Nick can help:</strong> Compare staying with relocating on a consistent cost and timing basis, including the operational benefits and disruption.</p><p><a class="partner-resource" href="/renewal-vs-relocation" data-referral-resource="move-cost">Compare the costs of renewing and relocating</a></p></div></details>
+</div></div></section>
+<section class="section partner-group" id="buying" aria-labelledby="buying-heading"><div class="container partner-group-grid"><div><p class="partner-index">04</p><h2 id="buying-heading">Buying Business Premises</h2></div><div class="partner-scenarios">
+<details id="lease-buy" data-referral-scenario="lease-buy"><summary><span class="partner-index" aria-hidden="true">11</span><h3>“Should we keep renting or buy?”</h3><span class="partner-toggle" aria-hidden="true">+</span></summary><div class="partner-answer"><p>Ownership changes the capital commitment, flexibility and ongoing costs of the business’s premises.</p><p><strong>When to introduce Nick:</strong> Before the client commits to another lease or pursues a property purchase.</p><p><strong>How Nick can help:</strong> Compare leasing with ownership and assess suitable property options, working alongside the client’s finance, tax and legal advisers.</p><p><a class="partner-resource" href="/lease-vs-buy" data-referral-resource="lease-buy">Compare leasing with buying business premises</a></p></div></details>
+<details id="landlord-sale" data-referral-scenario="landlord-sale"><summary><span class="partner-index" aria-hidden="true">12</span><h3>“Would our landlord sell?”</h3><span class="partner-toggle" aria-hidden="true">+</span></summary><div class="partner-answer"><p>Buying the existing premises may avoid a move, but the owner’s willingness, property suitability and price still need assessment.</p><p><strong>When to introduce Nick:</strong> Before the client approaches the owner or agrees a price.</p><p><strong>How Nick can help:</strong> Assess the potential purchase, approach the owner and negotiate on the client’s behalf if an opportunity exists. A sale is not guaranteed.</p><p><a class="partner-resource" href="/can-i-buy-the-building-my-business-rents" data-referral-resource="landlord-sale">Explore buying the premises a business already rents</a></p></div></details>
+<details id="buy-search" data-referral-scenario="buy-search"><summary><span class="partner-index" aria-hidden="true">13</span><h3>“We want to buy our own premises.”</h3><span class="partner-toggle" aria-hidden="true">+</span></summary><div class="partner-answer"><p>The search must balance operational requirements, acquisition costs, timing and capital needed by the business.</p><p><strong>When to introduce Nick:</strong> Once ownership is being considered, before the brief and budget become tied to a particular property.</p><p><strong>How Nick can help:</strong> Search for and assess properties, compare price evidence, negotiate the purchase and coordinate independent specialist due diligence.</p><p><a class="partner-resource" href="/buyers-agency-owner-occupiers" data-referral-resource="buy-search">Explore buyer representation for business premises</a></p></div></details>
+<details id="purchase" data-referral-scenario="purchase"><summary><span class="partner-index" aria-hidden="true">14</span><h3>“We’ve found a property.”</h3><span class="partner-toggle" aria-hidden="true">+</span></summary><div class="partner-answer"><p>The asking price, contract conditions, required works and possession timing all affect whether the purchase suits the business.</p><p><strong>When to introduce Nick:</strong> Before making an offer, bidding or committing to terms, with legal and funding advice in place.</p><p><strong>How Nick can help:</strong> Assess price evidence and commercial suitability, then negotiate the purchase. A full property search is not required; legal, financial and technical advice remains with the client’s specialists.</p><p><a class="partner-resource" href="/how-to-negotiate-commercial-property-purchase-brisbane" data-referral-resource="purchase">Assess and negotiate a commercial property purchase</a></p></div></details>
+</div></div></section>
+</div>
+<section class="section section--green partner-close" aria-labelledby="partner-close-heading"><div class="container partner-close-grid"><div><h2 id="partner-close-heading">Have a client in mind?</h2><p>An early introduction can help your client understand their options before committing to a lease or purchase.</p><div class="partner-actions"><!--email_off--><a class="btn btn--lg btn--gold" href="mailto:nick@represent.au?subject=Client%20introduction%20%7C%20Business%20premises&amp;body=Hi%20Nick%2C%0D%0A%0D%0AI%E2%80%99d%20like%20to%20introduce%20%5Bclient%20name%5D%20from%20%5Bbusiness%5D%2C%20copied%20here%20with%20their%20permission.%0D%0A%0D%0AThey%E2%80%99re%20considering%20%5Bpremises%20decision%5D%20and%20need%20to%20decide%20by%20%5Bdate%5D.%0D%0A%0D%0ACould%20you%20arrange%20a%20time%20to%20talk%20through%20their%20options%3F%0D%0A%0D%0AThanks%2C%0D%0A%5BYour%20name%5D" data-referral-contact="introduction" data-referral-placement="close">Introduce a Client</a><!--/email_off--><a class="btn btn--lg btn--outline" href="/book-a-call" data-referral-contact="booking" data-referral-placement="close">Book a 20-Minute Call with Nick</a></div><p class="partner-note">Complimentary 20-minute phone discussion. Nick will call you at your selected time.</p><p class="partner-note">Please get your client’s permission before sharing their details.</p></div><address class="partner-contact"><strong>Nick O’Toole</strong><br />Founder &amp; Director<br /><a href="tel:+61401825999" data-referral-contact="telephone" data-referral-placement="contact-details">0401 825 999</a><br /><!--email_off--><a href="mailto:nick@represent.au" data-referral-contact="email" data-referral-placement="contact-details">nick@represent.au</a><!--/email_off--></address></div></section>
+<section class="partner-fine" aria-label="Appointment and specialist advice"><div class="container"><p>An introduction does not appoint Represent Commercial. Scope and fees are agreed before engagement. Nick provides commercial property advice and representation; legal, taxation, financial and technical advice remains with the client’s qualified advisers.</p></div></section>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div class="site-footer__grid">
+      <div class="footer-brand">
+        <div class="logo__primary">REPRESENT</div>
+        <div class="logo__sub">COMMERCIAL</div>
+        <hr class="gold-rule" />
+        <div class="tagline">Exclusively on your side of the table.</div>
+        <p>Independent commercial property representation for businesses renewing, relocating or buying their premises.</p>
+      </div>
+      <div class="footer-col">
+        <h3>Business Premises</h3>
+        <ul>
+          <li><a href="/business-premises">Renew, Relocate or Buy</a></li>
+          <li><a href="/buyers-agency-owner-occupiers">Buy Business Premises</a></li>
+          <li><a href="/buyers-agency">Commercial Buyer’s Agency</a></li>
+          <li><a href="/tenant-representation">Tenant Representation</a></li>
+          <li><a href="/renewal-vs-relocation">Renew or Relocate</a></li>
+          <li><a href="/lease-vs-buy">Lease vs Buy</a></li>
+          <li><a href="/occupancy-cost">Occupancy Cost Comparison</a></li>
+        </ul>
+        <h3 style="margin-top: 16px;"><a href="/property-owners-investors" style="font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; text-decoration: none; display: inline;">Property Owners &amp; Investors</a></h3>
+        <ul>
+          <li><a href="/buyers-agency-investors">Investment Buyer’s Agency</a></li>
+          <li><a href="/commercial-property-management">Commercial Property Management</a></li>
+          <li><a href="/commercial-property-leasing">Commercial Leasing</a></li>
+          <li><a href="/commercial-asset-management">Commercial Asset Management</a></li>
+        </ul>
+        <h3 style="margin-top: 16px;">Company</h3>
+        <ul>
+          <li><a href="/about">About</a></li>
+          <li><a href="/contact">Contact</a></li>
+          <li><a href="/referrals" style="color: var(--gold);">Referrals</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Insights</h3>
+        <ul>
+          <li><a href="/insights">Knowledge</a></li>
+          <li><a href="/guides">Guides</a></li>
+          <li><a href="/case-studies">Case Studies</a></li>
+          <li><a href="/tools">Resources &amp; Tools</a></li>
+          <li><a href="/commercial-property-faqs">FAQs</a></li>
+        </ul>
+        <h3 style="margin-top: 16px;">Locations</h3>
+        <ul>
+          <li><a href="/locations">All Locations</a></li>
+          <li><a href="/Acacia%20Ridge">Acacia Ridge</a></li>
+          <li><a href="/Brendale">Brendale</a></li>
+          <li><a href="/Hemmant">Hemmant</a></li>
+          <li><a href="/Yatala">Yatala</a></li>
+        </ul>
+      </div>
+      <div class="footer-col footer-contact">
+        <h3>Contact</h3>
+        <div>Nick O'Toole</div>
+        <div>Founder &amp; Director</div>
+        <div class="stack"><a href="tel:+61401825999">+61 401 825 999</a></div>
+        <div><a href="mailto:enquiries@represent.au">enquiries@represent.au</a></div>
+        <div class="stack">Level 3, 240 Queen St<br />Brisbane Queensland 4000</div>
+        <div class="stack" style="display: flex; flex-wrap: wrap; gap: 4px 18px;">
+          <a href="https://www.linkedin.com/in/nickotoole/" target="_blank" rel="noopener" class="footer-linkedin" style="gap: 6px; margin-top: 0;"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.95v5.66H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a>
+          <a href="https://www.youtube.com/@NickOToole" target="_blank" rel="noopener" class="footer-linkedin" style="gap: 6px; margin-top: 0;"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6z"/></svg> YouTube</a>
+          <a href="https://www.instagram.com/nick.otoole/" target="_blank" rel="noopener" class="footer-linkedin" style="gap: 6px; margin-top: 0;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.6" cy="6.4" r="1.2" fill="currentColor" stroke="none"/></svg> Instagram</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-meta">
+      <div>© 2026 Represent Commercial Pty Ltd. All rights reserved.</div>
+      <div class="footer-meta__legals" style="flex-wrap: wrap; row-gap: 6px;">
+        <div><span>Licensee</span>Nicholas O'Toole</div>
+        <div><span>Real Estate Agent Licence</span>4949809</div>
+        <div><span>ABN</span>59 696 915 170</div>
+        <div><a href="/privacy">Privacy Policy</a></div>
+      </div>
+    </div>
+  </div>
+</footer>
+<script src="/rc-attribution.v1.js"></script>
+<script src="/rc-events.v3.js"></script>
+<script src="/nav.v26.js" defer></script>
+<script src="/referral-partners.v1.js" defer></script>
+</body>
+</html>

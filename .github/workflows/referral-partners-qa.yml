@@ -1,0 +1,51 @@
+name: Referral partners resource QA
+on:
+  pull_request:
+    paths:
+      - referral-partners.html
+      - referral-partners.v1.js
+      - referral-partners.v1.css
+      - scripts/test-referral-partners.mjs
+      - scripts/test_referral_partners.py
+      - scripts/check_referral_partners_browser.py
+      - .github/workflows/referral-partners-qa.yml
+permissions:
+  contents: read
+jobs:
+  resource-contracts:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - run: node --test scripts/test-referral-partners.mjs
+      - run: python3 -m unittest discover -s scripts -p 'test_referral_partners.py' -v
+  guarded-browser:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'feat/referral-partners-resource'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Install isolated browser tooling
+        run: |
+          python3 -m pip install --break-system-packages playwright==1.62.0
+          python3 -m playwright install --with-deps ${{ matrix.engine }}
+      - name: Preview layouts and mocked-production engagement without provider writes
+        env:
+          REFERRAL_QA_ENGINE: ${{ matrix.engine }}
+          REFERRAL_QA_ORIGIN: https://feat-referral-partners-resource.represent-commercial.pages.dev
+        run: python3 scripts/check_referral_partners_browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: referral-partners-${{ matrix.engine }}
+          path: /tmp/rc-referral-partners-qa/${{ matrix.engine }}
+          retention-days: 14

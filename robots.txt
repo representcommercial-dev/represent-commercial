@@ -95,6 +95,11 @@ User-agent: PerplexityBot
 User-agent: Perplexity-User
 Disallow: /
 Content-Signal: search=yes,ai-input=yes,ai-train=no,use=full
+Allow: /referral-partners$
+Allow: /referral-partners.html$
+Allow: /referral-partners/$
+Allow: /referral-partners.v1.css$
+Allow: /referral-partners.v1.js$
 Allow: /guides$
 Allow: /guides.html$
 Allow: /guides/$
