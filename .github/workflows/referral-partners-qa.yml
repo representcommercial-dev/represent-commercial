@@ -41,7 +41,7 @@ jobs:
       - name: Preview layouts and mocked-production engagement without provider writes
         env:
           REFERRAL_QA_ENGINE: ${{ matrix.engine }}
-          REFERRAL_QA_ORIGIN: https://feat-referral-partners-resource.represent-commercial.pages.dev
+          REFERRAL_QA_ORIGIN: https://feat-referral-partners-resou.represent-commercial.pages.dev
         run: python3 scripts/check_referral_partners_browser.py
       - uses: actions/upload-artifact@v4
         if: always()

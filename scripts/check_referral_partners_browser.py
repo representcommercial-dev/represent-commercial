@@ -89,6 +89,9 @@ def wait_preview():
     body=r.read().decode();assert r.status==200 and marker in body
     assert 'data-referral-scenario="purchase"' in body
     assert 'noindex' in r.headers.get('X-Robots-Tag','').lower()
+   for asset in ['/referral-partners.v1.js','/referral-partners.v1.css']:
+    with urlopen(Request(PREVIEW+asset,headers={'User-Agent':'Represent-Guarded-Preview-QA','Cache-Control':'no-cache'}),timeout=15) as r:
+     assert r.status==200 and r.read()==(ROOT/asset[1:]).read_bytes(),asset
    return
   except Exception:
    if time.monotonic()>deadline:raise
