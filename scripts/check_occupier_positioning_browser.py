@@ -126,7 +126,7 @@ def run(browser):
   policy.focus();p.keyboard.press('Enter');p.wait_for_url(ORIGIN+'/commercial-property-management#representation-and-conflicts')
   h=p.locator('#representation-and-conflicts h2');expect(h).to_be_visible();p.wait_for_timeout(250)
   assert h.bounding_box()['y']>=p.locator('header').bounding_box()['height']-2,(path,'sticky header obscures policy')
-  expect(p.locator('#representation-and-conflicts')).to_contain_text('before accepting or continuing')
+  expect(p.locator('#representation-and-conflicts')).to_contain_text('Before accepting or continuing')
   expect(p.locator('#representation-and-conflicts')).to_contain_text('Disclosure does not remove a conflict')
   report['checks'].append({'policy_entry':path,'result':'keyboard and anchor pass'})
  ready(p,'/commercial-property-leasing');d=p.locator('details').filter(has=p.locator('summary',has_text="Can you lease a property you don't manage?"))
