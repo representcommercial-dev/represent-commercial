@@ -450,6 +450,9 @@ Allow: /buying-medical-allied-health-premises-brisbane/$
 Allow: /buying-office-premises-professional-services-brisbane$
 Allow: /buying-office-premises-professional-services-brisbane.html$
 Allow: /buying-office-premises-professional-services-brisbane/$
+Allow: /buying-fitness-studio-premises-brisbane$
+Allow: /buying-fitness-studio-premises-brisbane.html$
+Allow: /buying-fitness-studio-premises-brisbane/$
 Allow: /buying-industrial-strata-unit-brisbane$
 Allow: /buying-industrial-strata-unit-brisbane.html$
 Allow: /buying-industrial-strata-unit-brisbane/$
