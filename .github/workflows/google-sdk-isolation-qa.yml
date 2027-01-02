@@ -1,0 +1,40 @@
+name: Isolated Google SDK investigation
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  sdk-investigation:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'qa/google-sdk-isolation'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Verify the default-deny policy and transport overrides without a browser
+        env:
+          SDK_QA_OUTPUT: ${{ runner.temp }}/google-sdk-isolation-results
+        run: node scripts/qa/google-sdk-isolation/check-boundary.mjs
+      - name: Install test tooling into runner temporary storage only
+        run: npm install --prefix "$RUNNER_TEMP/sdk-isolation-tools" --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright-core@1.66.1
+      - name: Run actual SDK with collection blocked and synthetic pages only
+        env:
+          SDK_PLAYWRIGHT_MODULE: ${{ runner.temp }}/sdk-isolation-tools/node_modules/playwright-core
+          SDK_QA_OUTPUT: ${{ runner.temp }}/google-sdk-isolation-results
+        run: |
+          SDK_CHROME_BIN="$(command -v google-chrome)" node scripts/qa/google-sdk-isolation/run.mjs
+      - name: Retain sanitised synthetic observations
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: google-sdk-isolation-observations
+          path: ${{ runner.temp }}/google-sdk-isolation-results
+          retention-days: 14
