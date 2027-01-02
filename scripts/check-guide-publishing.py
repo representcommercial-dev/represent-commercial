@@ -90,6 +90,7 @@ class Page(HTMLParser):
 
 # Shared, tested matcher handles encoding and repeated managed/origin groups.
 from robots_policy import parse_robots, allowed
+from guide_metadata import validate as validate_guide_metadata
 
 
 def title_metadata_errors(page):
@@ -246,6 +247,10 @@ def main():
             continue
         indexed += 1
         errors.extend(f"{path}: {message}" for message in title_metadata_errors(page))
+        try:
+            validate_guide_metadata(source)
+        except ValueError as error:
+            errors.append(f"{path}: guide date/reading-time metadata: {error}")
         if cards[path] != 1:
             errors.append(f"{path}: expected one Guides directory card, found {cards[path]}")
         if not page.robots or "index" not in directives:
@@ -272,7 +277,7 @@ def main():
         print("\n".join("FAIL: " + e for e in errors), file=sys.stderr)
         return 1
     print(f"PASS: {indexed} indexable directory guides; {excluded} noindex guides correctly excluded.")
-    print("Guide title branding/alignment, directory, featured Insights cards, crawler paths/assets, sitemap and AI inventory checked.")
+    print("Guide title branding/alignment, dates and reading time, directory, featured Insights cards, crawler paths/assets, sitemap and AI inventory checked.")
     return 0
 
 

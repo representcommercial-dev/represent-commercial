@@ -308,9 +308,5 @@
     "/referrals-agents",
     "/smsf-owner-occupier-buyers-agent"
   ],
-  "legacy": {
-    "ARTICLE_DATES /guide-lease-vs-buy | Missing datePublished; verify genuine dates, never invent them": "Legacy article lacks one or both verified historical dates. Preserve existing attribution and metadata; confirm original publication/material modification records before adding dates. New guides must supply genuine dates.",
-    "ARTICLE_DATES /how-to-avoid-buying-the-wrong-commercial-property | Missing datePublished; verify genuine dates, never invent them": "Legacy article lacks one or both verified historical dates. Preserve existing attribution and metadata; confirm original publication/material modification records before adding dates. New guides must supply genuine dates.",
-    "ARTICLE_DATES /cost-to-lease-commercial-property-brisbane | Missing datePublished; verify genuine dates, never invent them": "Existing legacy article, present in September 2026 staging and subsequent production release history; exact original public publication date not verified. The 2026-12-29 editorial change supplies dateModified; retain visible date warning until publication date is verified."
-  }
+  "legacy": {}
 }

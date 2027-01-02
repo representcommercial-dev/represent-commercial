@@ -29,6 +29,13 @@ CHECK = r"""() => {
   const hs=getComputedStyle(h),as=getComputedStyle(accent);
   if(!hs.fontFamily.includes('Barlow Condensed')||!as.fontFamily.includes('Cormorant Garamond')||as.fontStyle!=='italic')errors.push('title typography');
  }
+ const byline=main.querySelector('.ar-by'), metadata=byline?.querySelector('.guide-reading-meta'), portrait=byline?.querySelector('img');
+ if(!visible(byline)||!visible(metadata)||!visible(metadata?.querySelector('time'))||!visible(portrait)||byline.querySelectorAll('.guide-reading-meta').length!==1)errors.push('missing visible date, reading time or author portrait');
+ else {
+  const r=rect(byline),m=rect(metadata),p=rect(portrait);
+  if(m.left<r.left-2||m.right>r.right+2||m.top<r.top-2||m.bottom>r.bottom+2)errors.push('date and reading time out of author block');
+  if(m.left<p.right-2&&m.right>p.left+2&&m.top<p.bottom-2&&m.bottom>p.top+2)errors.push('date and reading time overlap author portrait');
+ }
  for(const block of main.querySelectorAll('.guide-compare,.sm-compare')){
   const cap=block.querySelector('.guide-compare__caption,.sm-compare__caption');
   if(!cap||!visible(cap)||rect(cap).width<rect(block).width*.9)errors.push('comparison caption width');
