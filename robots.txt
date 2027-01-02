@@ -99,6 +99,7 @@ Allow: /referral-partners$
 Allow: /referral-partners.html$
 Allow: /referral-partners/$
 Allow: /referral-partners.v1.css$
+Allow: /referral-partners.v2.css$
 Allow: /referral-partners.v1.js$
 Allow: /guides$
 Allow: /guides.html$
