@@ -47,6 +47,11 @@ class ReferralPartnersTests(unittest.TestCase):
   graph=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',self.text,re.S)[1])['@graph']
   self.assertEqual(len([n for n in graph if n['@type']=='CollectionPage']),1);self.assertFalse(any(n['@type'] in ['Article','BlogPosting','FAQPage'] for n in graph))
   self.assertEqual(next(n for n in graph if n['@type']=='ItemList')['numberOfItems'],14)
+ def test_form_alternative_and_clear_email_labels(self):
+  forms=[a for tag,a in self.page.tags if tag=='a' and a.get('class')=='partner-form-link']
+  self.assertEqual(len(forms),2);self.assertTrue(all(a['href']=='/refer-a-client' for a in forms))
+  self.assertEqual(len(re.findall(r'data-referral-contact="introduction"[^>]*>Introduce by Email</a>',self.text)),2)
+  self.assertTrue((ROOT/'refer-a-client.html').is_file())
  def test_no_internal_utm_or_navigation_enrolment(self):
   for tag,a in self.page.tags:
    if tag=='a' and a.get('href','').startswith('/'):self.assertNotIn('utm_',a['href'])

@@ -454,6 +454,18 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
       // also the referrer when JavaScript is unavailable.
       var intro = new FormData(form);
       intro.set('replyto', String(intro.get('email') || ''));
+      // Forward only the approved referral campaign, keeping first and last touch separate.
+      [['first_touch', 'firstTouch'], ['last_touch', 'lastTouch']].forEach(function (touch) {
+        try {
+          if (!window.rcAttribution) return;
+          var attr = window.rcAttribution[touch[1]]();
+          if (!attr || attr.utm_source !== 'referral_partner' || attr.utm_campaign !== 'premises_guide' ||
+              ['qr', 'pdf'].indexOf(attr.utm_medium) === -1) return;
+          ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function (key) {
+            intro.set(touch[0] + '_' + key, attr[key]);
+          });
+        } catch (err) { /* Attribution must never prevent an introduction. */ }
+      });
       fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: { 'Accept': 'application/json' },
