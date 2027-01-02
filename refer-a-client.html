@@ -147,9 +147,45 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
 .rc-ai-notice a:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:2px}
 .submit-row .privacy.rc-ai-notice{white-space:normal;flex:1 1 240px;max-width:40ch}
 </style>
+<style id="intro-page-layout">
+/* Presentation only: keep every field and the submission contract unchanged. */
+.intro-page .intro-section { padding: 56px 48px 64px; }
+.intro-page .intro-layout { display: grid; grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr); grid-template-rows: auto 1fr; grid-template-areas: "copy form" "contact form"; gap: 24px 48px; max-width: 1180px; align-items: start; }
+.intro-page .intro-copy { grid-area: copy; min-width: 0; }
+.intro-page .intro-form-column { grid-area: form; min-width: 0; }
+.intro-page .intro-contact { grid-area: contact; min-width: 0; }
+.intro-page .intro-copy .intro-lead { max-width: 480px; margin: 0 0 16px; font-size: 16px; line-height: 1.65; }
+.intro-page .intro-copy .intro-reassurance { max-width: 480px; margin: 0; font-size: 16px; line-height: 1.65; }
+.intro-page .intro-contact .contact-row__label { color: #526057; }
+.intro-page #form-card { padding: 28px; }
+.intro-page #intro-form .form-grid { min-width: 0; gap: 12px; margin-bottom: 0; }
+.intro-page #intro-form .field { min-width: 0; margin-bottom: 18px; }
+.intro-page #intro-form .field > label { font-size: 14px; font-weight: 600; line-height: 1.5; text-transform: none; letter-spacing: normal; margin-bottom: 8px; }
+.intro-page #intro-form .enq-fieldset legend { font-size: 14px; line-height: 1.5; text-transform: none; letter-spacing: normal; }
+.intro-page #intro-form .enq-toggle { gap: 8px; }
+.intro-page #intro-form .enq-opt { display: flex; align-items: center; justify-content: flex-start; min-height: 52px; padding: 12px 16px; margin: 0; font-size: 14px; line-height: 1.5; text-transform: none; letter-spacing: normal; text-align: left; }
+.intro-page #intro-form .field input:not([type=hidden]):not([type=radio]):not([type=checkbox]),
+.intro-page #intro-form .field textarea { box-sizing: border-box; min-width: 0; width: 100%; min-height: 48px; font-size: 16px; line-height: 1.5; }
+.intro-page #intro-form .field textarea { min-height: 112px; }
+.intro-page #intro-form .field > label.consent { display: flex; gap: 10px; align-items: flex-start; margin: 0; font-size: 16px; line-height: 1.6; font-weight: 400; text-transform: none; letter-spacing: normal; }
+.intro-page #intro-form label.consent input { flex: none; width: 18px; height: 18px; margin: 4px 0 0; padding: 0; }
+.intro-page #intro-form .form-note { font-size: 14px; line-height: 1.6; }
+.intro-page #intro-form .form-submit { min-height: 48px; font-size: 16px; }
+@media (max-width: 900px) {
+  .intro-page .intro-section { padding: 40px 24px 48px; }
+  .intro-page .intro-layout { grid-template-columns: minmax(0,1fr); grid-template-rows: auto; grid-template-areas: "copy" "form" "contact"; gap: 24px; max-width: 680px; }
+  .intro-page .intro-copy .intro-lead, .intro-page .intro-copy .intro-reassurance { max-width: none; }
+  .intro-page .intro-contact { margin-top: 4px; }
+}
+@media (max-width: 620px) {
+  .intro-page .intro-section { padding: 32px 20px 40px; }
+  .intro-page #form-card { padding: 20px; }
+  .intro-page #intro-form .form-grid { grid-template-columns: minmax(0,1fr); gap: 0; }
+}
+</style>
 <link rel="stylesheet" href="/styles.v4-typography.css" />
 </head>
-<body>
+<body class="intro-page">
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1090298970505526&amp;ev=PageView&amp;noscript=1" alt="" /></noscript>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 
@@ -173,28 +209,19 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
 
 <main id="main-content" tabindex="-1">
 
-  <section class="section section--light" style="padding: 140px 48px 96px;">
-    <div class="container" style="display: grid; grid-template-columns: 1fr 1fr; gap: 96px; align-items: start;">
+  <section class="section section--light intro-section">
+    <div class="container intro-layout">
 
-      <div class="reveal">
+      <div class="reveal intro-copy">
         <div class="eyebrow eyebrow--dim-light">Referrals</div>
         <h1 class="h-2 rc-page-title rc-page-title--light" style="font-size: clamp(40px,5vw,72px); color: var(--green); margin-bottom: 28px;">INTRODUCE<br /><span class="italic rc-accent--lowercase">A CLIENT.</span></h1>
         <hr class="gold-rule" style="margin-bottom: 28px;" />
-        <p class="body" style="margin-bottom: 24px; max-width: 440px;">
-          Introduce a business facing a premises decision: a lease renewal, a relocation, buying its own premises or comparing leasing with buying.<br /><br />Tell us who they are and what they need. Nick will make contact and keep you informed.
-        </p>
-        <p class="body" style="margin-bottom: 40px; max-width: 440px;">
-          No property address is required, and no referral agreement is created by this form.
-        </p>
+        <p class="body intro-lead">With your client’s permission, introduce a business considering a lease renewal, relocation or premises purchase. Nick O’Toole will contact them and keep you informed.</p>
+        <p class="body intro-reassurance">No property address is required, and no referral agreement is created by this form.</p>
 
-        <div class="contact-list">
-          <div class="contact-row"><div class="contact-row__label">Mobile</div><a href="tel:+61401825999">+61 401 825 999</a></div>
-          <div class="contact-row"><div class="contact-row__label">Email</div><a href="mailto:enquiries@represent.au">enquiries@represent.au</a></div>
-          <div class="contact-row"><div class="contact-row__label">All pathways</div><a href="/referrals">Referral pathways</a></div>
-        </div>
       </div>
 
-      <div class="reveal">
+      <div class="reveal intro-form-column">
         <div class="form-card" id="form-card">
           <form id="intro-form" method="POST" action="https://api.web3forms.com/submit">
             <input type="hidden" name="access_key" value="d4d35cc8-e70b-4d77-bd5d-0e788dfac3a8" />
@@ -279,6 +306,12 @@ textarea:not(:disabled):not(:focus):not([aria-invalid=true]):not(.is-invalid tex
             <p class="body" style="font-size: 14px;">Nick will make contact and keep you updated on where it goes.</p>
           </div>
         </div>
+      </div>
+
+      <div class="contact-list intro-contact">
+        <div class="contact-row"><div class="contact-row__label">Mobile</div><a href="tel:+61401825999">+61 401 825 999</a></div>
+        <div class="contact-row"><div class="contact-row__label">Email</div><a href="mailto:enquiries@represent.au">enquiries@represent.au</a></div>
+        <div class="contact-row"><div class="contact-row__label">All pathways</div><a href="/referrals">Referral pathways</a></div>
       </div>
 
     </div>
