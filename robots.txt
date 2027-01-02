@@ -95,6 +95,9 @@ User-agent: PerplexityBot
 User-agent: Perplexity-User
 Disallow: /
 Content-Signal: search=yes,ai-input=yes,ai-train=no,use=full
+Allow: /brisbane-industrial-strata-report$
+Allow: /brisbane-industrial-strata-report.html$
+Allow: /brisbane-industrial-strata-report/$
 Allow: /guides$
 Allow: /guides.html$
 Allow: /guides/$
