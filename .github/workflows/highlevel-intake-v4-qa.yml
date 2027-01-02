@@ -1,0 +1,28 @@
+name: HighLevel intake v4 offline QA
+
+on:
+  pull_request:
+    paths:
+      - 'scripts/qa/highlevel-intake-v4/**'
+      - '.github/workflows/highlevel-intake-v4-qa.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  offline-contract:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Exercise v4 contract, durable fixture recovery and target guards
+        run: node --import ./scripts/qa/highlevel-intake-v4/no-network.mjs --test scripts/qa/highlevel-intake-v4/*.test.mjs
+      - name: Verify four deliberately restored protocol faults are detected
+        run: node scripts/qa/highlevel-intake-v4/mutations.mjs
+      - name: Check whitespace
+        run: git diff --check
