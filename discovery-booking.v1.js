@@ -1,7 +1,20 @@
-// Booking engagement only. No appointment-success inference or attribution forwarding.
+// Booking engagement only. Only forward the fixed referral campaign. Never infer booking success.
 (function(w,d){
  'use strict';
  var permanent='https://api.leadconnectorhq.com/widget/booking/VKQj045GbpNxvyfeCvTr';
+ function calendarUrl(){
+  try{
+   var t=w.rcAttribution.lastTouch();
+   if(t.utm_source==='referral_partner' && t.utm_campaign==='premises_guide' &&
+      (t.utm_medium==='qr'||t.utm_medium==='pdf')){
+    return permanent+'?utm_source=referral_partner&utm_medium='+t.utm_medium+'&utm_campaign=premises_guide';
+   }
+  }catch(err){/* Storage unavailable: keep the ordinary calendar. */}
+  return permanent;
+ }
+ var destination=calendarUrl();
+ var fallback=d.querySelector('a[data-discovery-call="calendar-fallback"]');
+ if(fallback && fallback.href===permanent)fallback.href=destination;
  var placements=['home-hero','home-close','buy-hero','lease-hero','contact','calculator','guide','calendar-load','calendar-fallback'];
  var sent={};
  function measure(name,placement){
@@ -18,7 +31,7 @@
   if(!e.isTrusted||!e.target||!e.target.closest)return;
   var a=e.target.closest('a[data-discovery-call]');if(!a)return;
   var u;try{u=new URL(a.href,w.location.href);}catch(err){return;}
-  if(!((u.origin===w.location.origin&&u.pathname==='/book-a-call'&&!u.search&&!u.hash)||u.href===permanent))return;
+  if(!((u.origin===w.location.origin&&u.pathname==='/book-a-call'&&!u.search&&!u.hash)||u.href===destination))return;
   measure('discovery_call_click',a.getAttribute('data-discovery-call'));
  });
  var button=d.getElementById('discovery-load'),slot=d.getElementById('discovery-calendar'),status=d.getElementById('discovery-status');
@@ -29,7 +42,7 @@
   button.disabled=true;status.textContent='Loading available times…';
   function mount(){
    if(slot.querySelector('iframe'))return;
-   var frame=d.createElement('iframe');frame.src=permanent;
+   var frame=d.createElement('iframe');frame.src=destination;
    frame.title='Book a Premises Discovery Call';frame.id='VKQj045GbpNxvyfeCvTr_1797601050016';
    frame.style.cssText='width:100%;border:none;';frame.referrerPolicy='no-referrer';
    // Register the vendor message/resizer handlers BEFORE the calendar can load from cache.
