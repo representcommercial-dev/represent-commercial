@@ -77,7 +77,7 @@ def layout(p,path,width):
  assert p.evaluate('innerWidth')==width,(path,width)
  assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),(path,width,'horizontal overflow')
  assert p.locator('footer a[href="/commercial-property-leasing"]').inner_text()=='Landlord Leasing',path
- assert p.locator('nav a[href="/commercial-property-leasing"]').inner_text()=='Landlord Leasing',path
+ assert p.locator('nav a[href="/commercial-property-leasing"]').text_content().strip()=='Landlord Leasing',path
  assert p.locator('.nav-toggle').count()==1,path
  assert p.locator('h1').evaluate('e=>{const r=e.getBoundingClientRect();return r.width>0&&r.left>=0&&r.right<=innerWidth+1}'),path
  report['checks'].append({'path':path,'width':width,'layout':'pass'})
@@ -108,6 +108,10 @@ def run(browser):
  for path in EXTRA:
   for width in [375,1440]:
    p.set_viewport_size({'width':width,'height':900});ready(p,path);layout(p,path,width)
+ # Desktop dropdown uses its existing focus-within behaviour.
+ ready(p,'/');p.locator('nav a[href="/property-owners-investors"]').first.focus()
+ expect(p.locator('nav a[href="/commercial-property-leasing"]')).to_be_visible()
+ expect(p.locator('nav a[href="/commercial-property-leasing"]')).to_have_text('Landlord Leasing')
  # Actual owner entry path, with real keyboard navigation and unchanged routing.
  p.set_viewport_size({'width':375,'height':850});ready(p,'/')
  p.locator('.nav-toggle').click();expect(p.locator('.nav-toggle')).to_have_attribute('aria-expanded','true')
@@ -152,7 +156,7 @@ try:
  with sync_playwright() as pw:
   browser=getattr(pw,ENGINE).launch(headless=True);run(browser);browser.close()
 except Exception as e:
- report['errors'].append(str(e));report['traceback']=traceback.format_exc()
+ report['errors'].append(str(e));report['traceback']=traceback.format_exc();print(report['traceback'])
 finally:
  (OUT/'report.json').write_text(json.dumps(report,indent=2))
  print(json.dumps({'engine':ENGINE,'mode':report['mode'],'checks':len(report['checks']),'blocked_requests':len(report['blocked']),'writes':report['writes'],'page_errors':report['page_errors'],'asset_failures':report['asset_failures'],'errors':report['errors']},indent=2))
