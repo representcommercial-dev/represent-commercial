@@ -77,6 +77,16 @@ def ready(p,url):
  p.goto(url,wait_until='networkidle');p.evaluate('document.fonts.ready');expect(p.locator('[data-referral-scenario]')).to_have_count(14)
 
 def screenshot(p,name):
+ # Capture from the page top after keyboard/jump tests, without a stale focus
+ # overlay or an unfinished smooth scroll moving the shared sticky header.
+ p.evaluate('''async()=>{
+  if(document.activeElement instanceof HTMLElement)document.activeElement.blur();
+  document.documentElement.style.scrollBehavior='auto';
+  window.scrollTo({top:0,left:0,behavior:'instant'});
+  await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+ }''')
+ p.wait_for_function('window.scrollY===0')
+ assert abs(p.locator('header').bounding_box()['y'])<=1,'Header must be at the top for review capture'
  p.screenshot(path=str(OUT/(name+'.png')),full_page=True,animations='disabled')
 
 def wait_preview():
