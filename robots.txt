@@ -447,6 +447,9 @@ Allow: /buying-equipment-hire-premises-brisbane/$
 Allow: /buying-medical-allied-health-premises-brisbane$
 Allow: /buying-medical-allied-health-premises-brisbane.html$
 Allow: /buying-medical-allied-health-premises-brisbane/$
+Allow: /buying-office-premises-professional-services-brisbane$
+Allow: /buying-office-premises-professional-services-brisbane.html$
+Allow: /buying-office-premises-professional-services-brisbane/$
 Allow: /buying-industrial-strata-unit-brisbane$
 Allow: /buying-industrial-strata-unit-brisbane.html$
 Allow: /buying-industrial-strata-unit-brisbane/$
