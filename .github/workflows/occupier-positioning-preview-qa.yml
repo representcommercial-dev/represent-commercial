@@ -43,8 +43,11 @@ jobs:
         run: |
           python3 -m pip install --break-system-packages playwright==1.62.0
           python3 -m playwright install --with-deps ${{ matrix.engine }}
-      - name: Guarded desktop, mobile, keyboard and entry-path review
+      - name: Guarded desktop, mobile, keyboard and entry-path review (local preview mirror)
         env:
+          # Cloudflare returned 403 to both hosted runner IPs. Do not relax WAF.
+          # Exercise the verified source with the existing preview-only transform.
+          POSITIONING_QA_LOCAL_MIRROR: '1'
           POSITIONING_QA_ENGINE: ${{ matrix.engine }}
           # Immutable content preview from the reviewed content commit 528863d.
           # Workflow/report-only follow-ups do not change its public page bytes.

@@ -3,22 +3,25 @@
 External providers, analytics, non-GET methods and private paths are blocked
 before any navigation. Baseline captures are fulfilled from git, not production.
 """
-import json, mimetypes, os, re, subprocess, time, traceback
+import json, mimetypes, os, re, subprocess, time, traceback, threading
+from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit, unquote
 from urllib.request import Request,urlopen
 from playwright.sync_api import sync_playwright,expect
 ROOT=Path(__file__).resolve().parents[1]
 BASE='feb1b092cae1d3af4a669a8b9834a01dd9168637'
-ORIGIN=os.environ['POSITIONING_QA_ORIGIN'].rstrip('/')
+HOSTED=os.environ['POSITIONING_QA_ORIGIN'].rstrip('/')
+MIRROR=os.environ.get('POSITIONING_QA_LOCAL_MIRROR')=='1'
+ORIGIN=HOSTED
 ENGINE=os.environ.get('POSITIONING_QA_ENGINE','chromium')
 OUT=Path('/tmp/rc-positioning-qa')/ENGINE;OUT.mkdir(parents=True,exist_ok=True)
-assert ORIGIN.startswith('https://') and urlsplit(ORIGIN).hostname.endswith('.represent-commercial.pages.dev')
+assert HOSTED.startswith('https://') and urlsplit(HOSTED).hostname.endswith('.represent-commercial.pages.dev')
 PAGES=['/','/property-owners-investors','/commercial-property-leasing','/commercial-property-management','/tenant-representation','/commercial-lease-negotiation-brisbane','/buyers-agency-owner-occupiers','/commercial-asset-management','/buyers-agency-investors','/commercial-property-faqs']
 EXTRA=['/book-a-call','/contact','/guides','/lease-vs-buy','/how-to-negotiate-a-warehouse-lease-in-brisbane','/Acacia%20Ridge']
 DOCS=set(PAGES+EXTRA)
 ASSETS={'.css','.js','.woff2','.woff','.ttf','.jpg','.jpeg','.png','.webp','.svg','.ico','.avif'}
-report={'engine':ENGINE,'preview':ORIGIN,'baseline':BASE,'checks':[],'blocked':[],'writes':[],'page_errors':[],'asset_failures':[],'console_errors':[],'errors':[]}
+report={'engine':ENGINE,'preview':HOSTED,'mode':'local source mirror' if MIRROR else 'hosted preview','hosted_runner_limitation':'Cloudflare returned HTTP 403; no security controls changed' if MIRROR else None,'baseline':BASE,'checks':[],'blocked':[],'writes':[],'page_errors':[],'asset_failures':[],'console_errors':[],'errors':[]}
 def file(path):
  path=unquote(path)
  if path in ['/Acacia Ridge']:return ROOT/'Acacia Ridge.html'
@@ -27,6 +30,21 @@ def file(path):
  if any(x in path.split('/') for x in ['..','api','functions','scripts','releases','.git','cdn-cgi']):return None
  p=(ROOT/path.lstrip('/')).resolve()
  return p if p.is_relative_to(ROOT) and p.suffix.lower() in ASSETS and p.is_file() else None
+
+def start_mirror():
+ class Handler(BaseHTTPRequestHandler):
+  def do_GET(self):
+   f=file(urlsplit(self.path).path)
+   if f is None:self.send_error(404);return
+   body=f.read_bytes()
+   if f.suffix=='.html':
+    # Exact existing preview-only transform from functions/_middleware.js.
+    body=re.sub(rb'<!-- Microsoft Clarity -->\s*<script\b[^>]*>[\s\S]*?</script>',b'',body,count=1,flags=re.I)
+   self.send_response(200);self.send_header('Content-Type',mimetypes.guess_type(f.name)[0] or 'application/octet-stream');self.send_header('X-Robots-Tag','noindex');self.end_headers();self.wfile.write(body)
+  def log_message(self,*args):pass
+ server=ThreadingHTTPServer(('127.0.0.1',0),Handler)
+ threading.Thread(target=server.serve_forever,daemon=True).start()
+ return server,'http://127.0.0.1:'+str(server.server_address[1])
 
 def context(browser,baseline=False,javascript=True):
  c=browser.new_context(java_script_enabled=javascript,service_workers='block',reduced_motion='reduce',viewport={'width':390,'height':844})
@@ -128,6 +146,8 @@ def run(browser):
  assert not report['page_errors'],report['page_errors']
  assert not report['asset_failures'],report['asset_failures']
 try:
+ if MIRROR:
+  mirror,ORIGIN=start_mirror();report['browser_origin']=ORIGIN
  wait_preview()
  with sync_playwright() as pw:
   browser=getattr(pw,ENGINE).launch(headless=True);run(browser);browser.close()
@@ -135,5 +155,5 @@ except Exception as e:
  report['errors'].append(str(e));report['traceback']=traceback.format_exc()
 finally:
  (OUT/'report.json').write_text(json.dumps(report,indent=2))
- print(json.dumps({'engine':ENGINE,'checks':len(report['checks']),'blocked_requests':len(report['blocked']),'writes':report['writes'],'page_errors':report['page_errors'],'asset_failures':report['asset_failures'],'errors':report['errors']},indent=2))
+ print(json.dumps({'engine':ENGINE,'mode':report['mode'],'checks':len(report['checks']),'blocked_requests':len(report['blocked']),'writes':report['writes'],'page_errors':report['page_errors'],'asset_failures':report['asset_failures'],'errors':report['errors']},indent=2))
 if report['errors']:raise SystemExit(1)
