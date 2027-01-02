@@ -2,6 +2,10 @@
 (function(w,d){
  'use strict';
  var permanent='https://api.leadconnectorhq.com/widget/booking/VKQj045GbpNxvyfeCvTr';
+ // Draft preview only: never test against the live calendar.
+ if(w.location.hostname.endsWith('.represent-commercial.pages.dev')){
+  permanent='https://api.leadconnectorhq.com/widget/booking/6AEvBZVnHnvnGF5QhYqR';
+ }
  function calendarUrl(){
   try{
    var t=w.rcAttribution.lastTouch();
@@ -14,7 +18,7 @@
  }
  var destination=calendarUrl();
  var fallback=d.querySelector('a[data-discovery-call="calendar-fallback"]');
- if(fallback && fallback.href===permanent)fallback.href=destination;
+ if(fallback)fallback.href=destination;
  var placements=['home-hero','home-close','buy-hero','lease-hero','contact','calculator','guide','calendar-load','calendar-fallback'];
  var sent={};
  function measure(name,placement){
@@ -43,7 +47,7 @@
   function mount(){
    if(slot.querySelector('iframe'))return;
    var frame=d.createElement('iframe');frame.src=destination;
-   frame.title='Book a Premises Discovery Call';frame.id='VKQj045GbpNxvyfeCvTr_1797601050016';
+   frame.title='Book a Premises Discovery Call';frame.id=permanent.split('/').pop()+'_1797601050016';
    frame.style.cssText='width:100%;border:none;';frame.referrerPolicy='no-referrer';
    // Register the vendor message/resizer handlers BEFORE the calendar can load from cache.
    slot.appendChild(frame);
