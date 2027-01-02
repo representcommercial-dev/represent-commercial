@@ -401,31 +401,48 @@
 <script src="nav.v26.js" defer></script>
 <script>
 (function(){
-  // QA only. Never connect a public production host to the staging HighLevel location.
-  // Release requires a separately approved production form and workflow.
+  // Only the approved production host can expose the public form, and only
+  // when the independent research delivery service reports release readiness.
+  if(location.protocol !== 'https:') return;
+  const host = location.hostname;
   const qaHost = 'preview-brisbane-industrial.represent-commercial.pages.dev';
-  if(location.protocol !== 'https:' || location.hostname !== qaHost ||
-      new URLSearchParams(location.search).get('research-qa') !== '1') return;
+  const query = new URLSearchParams(location.search);
   const mount = document.getElementById('research-form-mount');
   const note = document.getElementById('report-preview');
   if(!mount || !note) return;
-  const formUrl = 'https://api.leadconnectorhq.com/widget/form/Kp0VONMVYlBOB93eqA3u';
-  note.textContent = 'Staging QA only. Use authorised test addresses only. Email delivery is enabled only during controlled tests.';
-  const frame = document.createElement('iframe');
-  frame.title = 'Request the Brisbane Industrial Strata PDF (staging test)';
-  frame.className = 'research-native-frame';
-  frame.src = formUrl;
-  frame.referrerPolicy = 'strict-origin-when-cross-origin';
-  mount.appendChild(frame);
-  const fallback = document.createElement('p');
-  fallback.className = 'research-privacy';
-  const link = document.createElement('a');
-  link.href = formUrl;
-  link.target = '_blank';
-  link.rel = 'noopener noreferrer';
-  link.textContent = 'Open the staging form separately if the embedded form does not load';
-  fallback.appendChild(link);
-  mount.appendChild(fallback);
+  const stagingForm = 'https://api.leadconnectorhq.com/widget/form/Kp0VONMVYlBOB93eqA3u';
+  const productionForm = 'https://api.leadconnectorhq.com/widget/form/vTK1X5gUA6EbjnggZbu8';
+  const mountForm = (url, mode) => {
+    if(mount.querySelector('iframe')) return;
+    note.textContent = mode === 'public' ? 'We will email your PDF. Subscribing to future research is optional.' :
+      mode === 'staging' ? 'Staging QA only. Use authorised test addresses only.' :
+      'Production configuration preview only. Use authorised QA addresses; do not submit until the delivery workflow is ready.';
+    const frame = document.createElement('iframe');
+    frame.title = 'Request the Brisbane Industrial Strata PDF';
+    frame.className = 'research-native-frame';
+    frame.src = url;
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    mount.appendChild(frame);
+    const fallback = document.createElement('p');
+    fallback.className = 'research-privacy';
+    const link = document.createElement('a');
+    link.href = url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = 'Open the request form separately if the embedded form does not load';
+    fallback.appendChild(link);
+    mount.appendChild(fallback);
+  };
+  if(host === qaHost && query.get('research-qa') === '1') return mountForm(stagingForm, 'staging');
+  if(host === qaHost && query.get('research-prod-qa') === '1') return mountForm(productionForm, 'production-qa');
+  if(host !== 'represent.au') return;
+  fetch('https://rc-research-delivery-production.representcommercial.workers.dev/health', {
+    mode: 'cors', credentials: 'omit', cache: 'no-store'
+  }).then(response => response.ok ? response.json() : null).then(status => {
+    if(status && status.service === 'rc-research-delivery-production' && status.production_ready === true &&
+       status.delivery_enabled === true && status.bounce_enabled === true &&
+       status.qa_only === false && status.oauth_configured === true) mountForm(productionForm, 'public');
+  }).catch(() => { /* Fail closed: public form stays unavailable. */ });
 })();
 </script>
 </body>
