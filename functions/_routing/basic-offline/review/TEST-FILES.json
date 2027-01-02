@@ -1,0 +1,13 @@
+[
+  "tests/bounds.test.mjs",
+  "tests/compatibility.test.mjs",
+  "tests/contact-note.test.mjs",
+  "tests/corrections.test.mjs",
+  "tests/current-main.test.mjs",
+  "tests/cutover.test.mjs",
+  "tests/production-wiring.test.mjs",
+  "tests/profile-correction.test.mjs",
+  "tests/service.test.mjs",
+  "tests/site-preservation.test.mjs",
+  "tests/trusted-context.test.mjs"
+]

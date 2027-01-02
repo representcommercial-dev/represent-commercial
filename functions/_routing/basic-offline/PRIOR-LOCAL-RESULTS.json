@@ -1,0 +1,86 @@
+{
+  "status": "OFFLINE_RECONCILED_NOT_RELEASE_AUTHORISED",
+  "main": "71a42b942e5a26502746c07bfc5038598afdc609",
+  "remotePrHead": "e0c4a7756f03fd8a90b80e64da23b34d69713b7a",
+  "mainOnlyCommits": 23,
+  "prOnlyCommits": 7,
+  "remotePrUpdated": false,
+  "websiteChangedFiles": [
+    "assets/routing/sources.mjs"
+  ],
+  "websitePreservedFiles": 220,
+  "registrySources": 47,
+  "guideForms": 17,
+  "node": {
+    "passed": 475,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "workers": {
+    "passed": 79,
+    "total": 79,
+    "groups": [
+      {
+        "file": "runtime-results.json",
+        "passed": 27,
+        "total": 27
+      },
+      {
+        "file": "control-runtime-results.json",
+        "passed": 7,
+        "total": 7
+      },
+      {
+        "file": "context-runtime-results.json",
+        "passed": 7,
+        "total": 7
+      },
+      {
+        "file": "arc-runtime-results.json",
+        "passed": 25,
+        "total": 25
+      },
+      {
+        "file": "production-runtime-results.json",
+        "passed": 13,
+        "total": 13
+      }
+    ]
+  },
+  "pages": {
+    "passed": 11,
+    "total": 11
+  },
+  "syntax": {
+    "passed": 74,
+    "total": 74
+  },
+  "patchDryRun": true,
+  "bundle": {
+    "path": "dist/routing-worker.mjs",
+    "bytes": 1765814,
+    "sha256": "f5c4707bf31a2ddb3776014e6e9c75130ad18a2f35efeb535a7387aaf53ef582",
+    "inputCount": 158,
+    "uploaded": false
+  },
+  "holds": {
+    "activation": true,
+    "bookingAttribution": true,
+    "liveTesting": true,
+    "reviews": "open",
+    "costs": "provisional",
+    "retention": "provisional"
+  },
+  "settingsChanged": false,
+  "deployed": false,
+  "liveTests": false,
+  "nativeNodeFetchAttempts": 0,
+  "scope": "Current-main website preservation and synthetic local intake/runtime checks; no remote provider verification",
+  "proposedCurrentFenceRevision": "9b278293d0cfc29b678e488710d6a42539d2e2efea95793b110505ff9b71d883",
+  "sourceChanges": [
+    "browser registry: lease-expiry guide",
+    "backend registry: lease-expiry guide and optional paid-page size",
+    "offline held policy template: 47 sources and current handler source pin"
+  ]
+}

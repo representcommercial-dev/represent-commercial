@@ -1,0 +1,40 @@
+{
+  "name": "rc-enquiry-routing",
+  "account_id": "b35c5681eddffe8aa5dca3a85f031fce",
+  "main": "../dist/routing-worker.mjs",
+  "no_bundle": true,
+  "compatibility_date": "2026-08-06",
+  "compatibility_flags": [
+    "nodejs_compat",
+    "fetch_redirect_error"
+  ],
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [],
+  "triggers": {
+    "crons": []
+  },
+  "vars": {
+    "RC_ROUTING_ARMED": "off",
+    "RC_OPERATOR_ENABLED": "off",
+    "RC_GMAIL_ACCOUNT": "nick@represent.au",
+    "RC_GHL_SUBMISSION_FIELD_ID": ""
+  },
+  "d1_databases": [
+    {
+      "binding": "RC_ROUTING_D1",
+      "database_name": "rc-enquiry-routing",
+      "database_id": "b4205fe8-dc10-4840-8c1f-7035c588ffef",
+      "migrations_dir": "../migrations"
+    }
+  ],
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true
+    },
+    "traces": {
+      "enabled": true
+    }
+  }
+}
