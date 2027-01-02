@@ -21,7 +21,7 @@ PAGES=['/','/property-owners-investors','/commercial-property-leasing','/commerc
 EXTRA=['/book-a-call','/contact','/guides','/lease-vs-buy','/how-to-negotiate-a-warehouse-lease-in-brisbane','/Acacia%20Ridge']
 DOCS=set(PAGES+EXTRA)
 ASSETS={'.css','.js','.woff2','.woff','.ttf','.jpg','.jpeg','.png','.webp','.svg','.ico','.avif'}
-report={'engine':ENGINE,'preview':HOSTED,'mode':'local source mirror' if MIRROR else 'hosted preview','hosted_runner_limitation':'Cloudflare returned HTTP 403; no security controls changed' if MIRROR else None,'baseline':BASE,'checks':[],'blocked':[],'writes':[],'page_errors':[],'asset_failures':[],'console_errors':[],'errors':[]}
+report={'engine':ENGINE,'preview':HOSTED,'mode':'local source mirror' if MIRROR else 'hosted preview','hosted_runner_limitation':'Cloudflare returned HTTP 403; no security controls changed' if MIRROR else None,'baseline':BASE,'checks':[],'blocked':[],'writes':[],'page_errors':[],'asset_failures':[],'baseline_findings':[],'console_errors':[],'errors':[]}
 def file(path):
  path=unquote(path)
  if path in ['/Acacia Ridge']:return ROOT/'Acacia Ridge.html'
@@ -75,7 +75,13 @@ def ready(p,path):
 
 def layout(p,path,width):
  assert p.evaluate('innerWidth')==width,(path,width)
- assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),(path,width,'horizontal overflow')
+ if not p.evaluate('document.documentElement.scrollWidth<=innerWidth+1'):
+  measure="""()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,offenders:[...document.querySelectorAll('main *')].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.right>innerWidth+1}).map(e=>({tag:e.tagName,id:e.id,classes:e.className,right:Math.round(e.getBoundingClientRect().right),width:Math.round(e.getBoundingClientRect().width)})).slice(0,15)})"""
+  current=p.evaluate(measure)
+  b=context(p.context.browser,baseline=True);q=b.new_page();q.set_viewport_size({'width':width,'height':900});ready(q,path);original=q.evaluate(measure)
+  shot(p,'comparison-current-'+path.strip('/')+'-'+str(width));shot(q,'comparison-baseline-'+path.strip('/')+'-'+str(width));b.close()
+  assert current==original,{'path':path,'width':width,'new_overflow':current,'baseline':original}
+  report['baseline_findings'].append({'path':path,'width':width,'finding':'Pre-existing overflow, measured identical in original main and preview; no styling change in this positioning PR','current':current,'baseline':original})
  assert p.locator('footer a[href="/commercial-property-leasing"]').inner_text()=='Landlord Leasing',path
  assert p.locator('nav a[href="/commercial-property-leasing"]').text_content().strip()=='Landlord Leasing',path
  assert p.locator('.nav-toggle').count()==1,path
@@ -159,5 +165,5 @@ except Exception as e:
  report['errors'].append(str(e));report['traceback']=traceback.format_exc();print(report['traceback'])
 finally:
  (OUT/'report.json').write_text(json.dumps(report,indent=2))
- print(json.dumps({'engine':ENGINE,'mode':report['mode'],'checks':len(report['checks']),'blocked_requests':len(report['blocked']),'writes':report['writes'],'page_errors':report['page_errors'],'asset_failures':report['asset_failures'],'errors':report['errors']},indent=2))
+ print(json.dumps({'engine':ENGINE,'mode':report['mode'],'checks':len(report['checks']),'blocked_requests':len(report['blocked']),'writes':report['writes'],'page_errors':report['page_errors'],'asset_failures':report['asset_failures'],'baseline_findings':report['baseline_findings'],'errors':report['errors']},indent=2))
 if report['errors']:raise SystemExit(1)
