@@ -444,6 +444,9 @@ Allow: /how-much-does-it-cost-to-buy-commercial-property-queensland/$
 Allow: /buying-equipment-hire-premises-brisbane$
 Allow: /buying-equipment-hire-premises-brisbane.html$
 Allow: /buying-equipment-hire-premises-brisbane/$
+Allow: /buying-medical-allied-health-premises-brisbane$
+Allow: /buying-medical-allied-health-premises-brisbane.html$
+Allow: /buying-medical-allied-health-premises-brisbane/$
 Allow: /buying-industrial-strata-unit-brisbane$
 Allow: /buying-industrial-strata-unit-brisbane.html$
 Allow: /buying-industrial-strata-unit-brisbane/$
