@@ -113,6 +113,20 @@
   .ref-intro { padding: 56px 0 4px; }
   .ref-intro p { font-family: var(--f-cond); font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; font-size: clamp(22px, 3vw, 30px); line-height: 1.1; color: var(--ref-green); margin: 0; }
 
+  /* Adviser resource callout, contained within the existing intro section. */
+  .ref-guide { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 24px; margin-top: 28px; padding: 30px; border-top: 3px solid var(--ref-gold-cta); border-radius: 12px; background: var(--ref-green); color: #fff; }
+  .ref-guide h2 { margin: 0 0 10px; font-family: var(--f-cond); font-size: clamp(28px, 3vw, 34px); font-weight: 700; line-height: 1.08; text-transform: uppercase; letter-spacing: .02em; color: #fff; }
+  .ref-intro .ref-guide__copy { margin: 0; font-family: var(--f-sans); font-size: 16px; font-weight: 400; line-height: 1.65; text-transform: none; letter-spacing: normal; color: rgba(255,255,255,.88); }
+  .ref-guide__action { max-width: 100%; min-height: 48px; white-space: normal; text-align: center; }
+  .ref-guide__action:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+  @media (max-width: 900px) {
+    .ref-guide { grid-template-columns: minmax(0, 1fr); padding: 24px; }
+    .ref-guide__action { justify-self: start; }
+  }
+  @media (max-width: 620px) {
+    .ref-guide__action { width: 100%; }
+  }
+
   /* Program cards */
   .ref-programs { padding: 40px 0 24px; }
   .ref-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: stretch; }
@@ -360,7 +374,13 @@
   <section class="ref-intro">
     <div class="ref-wrap">
       <p>Referrals typically come from commercial finance brokers, accountants, commercial lawyers, SMSF advisers, business brokers, fit-out advisers and relocation advisers.</p>
-      <p style="font-family:var(--f-body);font-size:16px;line-height:1.7;text-transform:none;letter-spacing:normal;margin-top:18px;font-weight:400">For accountants, bankers, brokers, solicitors and other advisers, <a href="/referral-partners">explore 14 client premises situations and when to introduce Nick</a>.</p>
+      <aside class="ref-guide" aria-labelledby="ref-guide-title">
+        <div>
+          <h2 id="ref-guide-title">When should you introduce Nick?</h2>
+          <p class="ref-guide__copy">A practical guide for accountants, bankers, brokers, solicitors and other advisers.</p>
+        </div>
+        <a class="btn btn--lg btn--gold ref-guide__action" href="/referral-partners">Explore 14 client premises situations</a>
+      </aside>
     </div>
   </section>
 
