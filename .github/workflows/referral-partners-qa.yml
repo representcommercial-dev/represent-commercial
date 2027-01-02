@@ -3,9 +3,11 @@ on:
   pull_request:
     paths:
       - referral-partners.html
+      - refer-a-client.html
       - referral-partners.v1.js
       - referral-partners.v1.css
       - scripts/test-referral-partners.mjs
+      - scripts/test-referral-introduction.mjs
       - scripts/test_referral_partners.py
       - scripts/check_referral_partners_browser.py
       - .github/workflows/referral-partners-qa.yml
@@ -19,7 +21,7 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
-      - run: node --test scripts/test-referral-partners.mjs
+      - run: node --test scripts/test-referral-partners.mjs scripts/test-referral-introduction.mjs
       - run: python3 -m unittest discover -s scripts -p 'test_referral_partners.py' -v
   guarded-browser:
     if: github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'feat/referral-partners-resource'
