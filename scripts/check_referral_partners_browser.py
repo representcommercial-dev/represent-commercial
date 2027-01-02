@@ -10,6 +10,7 @@ import os
 from pathlib import Path
 import re
 import time
+import traceback
 from urllib.parse import urlsplit, parse_qs, unquote
 from urllib.request import Request, urlopen
 from playwright.sync_api import sync_playwright, expect
@@ -103,8 +104,10 @@ def visual(browser):
  for width,height in [(320,812),(375,812),(390,844),(430,932),(768,1024),(1024,900),(1440,1000)]:
   p.set_viewport_size({'width':width,'height':height});ready(p,PREVIEW+PAGE)
   assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),width
-  assert p.locator('h1').inner_text().strip()=='When can we help your clients?'
+  assert ' '.join(p.locator('h1').text_content().split())=='When can we help your clients?', 'H1 source wording changed'
   assert p.locator('.partner-jumps a').count()==4
+  assert 'Barlow Condensed' in p.locator('h1').evaluate('el=>getComputedStyle(el).fontFamily')
+  assert p.locator('summary h3').first.evaluate('el=>getComputedStyle(el).textTransform')=='none'
   for id in IDS:expect(p.locator('#'+id+' summary')).to_be_visible()
   p.locator('#expiry summary').focus();p.keyboard.press('Enter');expect(p.locator('#expiry')).to_have_attribute('open','')
   p.keyboard.press('Space');expect(p.locator('#expiry')).not_to_have_attribute('open','')
@@ -191,7 +194,7 @@ def main():
    for name,fn in [('visual',visual),('engagement',interactions),('attribution',attribution)]:
     try:fn(browser)
     except Exception as exc:
-     failures.append({'group':name,'reason':str(exc)})
+     failures.append({'group':name,'reason':str(exc),'traceback':traceback.format_exc()})
      for i,c in enumerate(contexts):
       for j,p in enumerate(c.pages):
        try:p.screenshot(path=str(OUT/f'failure-{name}-{i}-{j}.png'),full_page=True,animations='disabled')
