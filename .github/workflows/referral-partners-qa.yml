@@ -6,6 +6,7 @@ on:
       - refer-a-client.html
       - referral-partners.v1.js
       - referral-partners.v1.css
+      - referral-partners.v2.css
       - scripts/test-referral-partners.mjs
       - scripts/test-referral-introduction.mjs
       - scripts/test_referral_partners.py

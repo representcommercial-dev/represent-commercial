@@ -52,6 +52,11 @@ class ReferralPartnersTests(unittest.TestCase):
   self.assertEqual(len(forms),2);self.assertTrue(all(a['href']=='/refer-a-client' for a in forms))
   self.assertEqual(len(re.findall(r'data-referral-contact="introduction"[^>]*>Introduce by Email</a>',self.text)),2)
   self.assertTrue((ROOT/'refer-a-client.html').is_file())
+ def test_cache_safe_referral_stylesheet(self):
+  styles=[a['href'] for tag,a in self.page.tags if tag=='link' and a.get('rel')=='stylesheet' and 'referral-partners' in a.get('href','')]
+  self.assertEqual(styles,['/referral-partners.v2.css'])
+  css=(ROOT/'referral-partners.v2.css').read_text();self.assertIn('.partner-form-link',css);self.assertIn('min-height:44px',css)
+  self.assertTrue((ROOT/'referral-partners.v1.css').is_file(),'Keep the old asset available for cached HTML')
  def test_no_internal_utm_or_navigation_enrolment(self):
   for tag,a in self.page.tags:
    if tag=='a' and a.get('href','').startswith('/'):self.assertNotIn('utm_',a['href'])

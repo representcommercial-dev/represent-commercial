@@ -1,0 +1,43 @@
+/* Scoped referral resource components, using the existing RC brand system. */
+.partner-page .partner-hero{padding-top:48px;padding-bottom:32px}
+.partner-page h1{margin:12px 0 20px;max-width:17ch;color:#fff}
+.partner-page .partner-lead{max-width:760px;font-size:17px;line-height:1.65;color:#fff}
+.partner-page .partner-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.partner-page .btn{white-space:normal;min-height:48px;display:inline-flex;align-items:center;justify-content:center;text-align:center;line-height:1.4}
+.partner-page .partner-note{font-size:14px;line-height:1.6;margin-top:14px;color:#e5ece7}
+.partner-page .partner-form-link{display:inline-flex;align-items:center;min-height:44px;color:#fff;text-decoration:underline;text-underline-offset:3px}
+.partner-page .partner-jumps{padding:24px 48px;background:#f4f3ec;border-bottom:1px solid var(--border-light)}
+.partner-page .partner-jumps ol{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.partner-page .partner-jumps a{display:flex;align-items:center;gap:12px;padding:12px 14px;min-height:60px;height:100%;border:1px solid #d8ded8;border-radius:8px;background:#fff;color:var(--green);font-size:15px;font-weight:700;text-decoration:none;line-height:1.4}
+.partner-page .partner-jumps a:hover{border-color:var(--green);background:#edf3ef}
+.partner-page .partner-index{font-size:13px;letter-spacing:.08em;color:#806318;font-weight:700}
+.partner-page .partner-group{padding-top:52px;padding-bottom:52px;scroll-margin-top:84px}
+.partner-page .partner-group:nth-child(even){background:#f4f3ec}
+.partner-page .partner-group-grid{display:grid;grid-template-columns:minmax(180px,1fr) minmax(0,3fr);gap:32px 56px;align-items:start}
+.partner-page .partner-group h2{font-family:var(--f-display);font-size:clamp(30px,3vw,38px);text-transform:uppercase;line-height:1.1;color:var(--green);margin-top:10px}
+.partner-page .partner-scenarios{min-width:0}
+.partner-page details{border-top:1px solid #bbc8bf;scroll-margin-top:88px}
+.partner-page details:last-child{border-bottom:1px solid #bbc8bf}
+.partner-page summary{display:grid;grid-template-columns:28px minmax(0,1fr) 24px;align-items:center;gap:10px;min-height:76px;padding:20px 4px;cursor:pointer;list-style:none;color:var(--green)}
+.partner-page summary::-webkit-details-marker{display:none}
+.partner-page summary h3{font-family:var(--f-body);font-size:18px;font-weight:600;line-height:1.45;margin:0;text-transform:none;letter-spacing:0}
+.partner-page .partner-toggle{font-size:27px;line-height:1;text-align:center;font-weight:400}
+.partner-page details[open] .partner-toggle{transform:rotate(45deg)}
+.partner-page .partner-answer{padding:0 38px 24px;max-width:850px;font-size:16px;line-height:1.65;color:#34473d}
+.partner-page .partner-answer p+p{margin-top:12px}
+.partner-page .partner-answer strong{font-weight:700;color:var(--green)}
+.partner-page .partner-resource{display:inline-block;padding:8px 0;min-height:44px;color:var(--green);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;font-weight:600}
+.partner-page :is(a,summary):focus-visible{outline:3px solid #896b1b;outline-offset:4px;border-radius:4px}
+.partner-page details:target{outline:2px solid #896b1b;outline-offset:6px}
+.partner-page .partner-close{padding-top:56px;padding-bottom:56px}
+.partner-page .partner-close-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(220px,1fr);gap:36px 64px;align-items:start}
+.partner-page .partner-close h2{font-family:var(--f-display);font-size:clamp(32px,3.5vw,44px);text-transform:uppercase;line-height:1.1;margin:0 0 18px}
+.partner-page .partner-close p{font-size:17px;line-height:1.65;max-width:650px}
+.partner-page .partner-contact{font-style:normal;border-top:2px solid var(--gold);padding-top:20px;line-height:1.7}
+.partner-page .partner-contact strong{font-size:20px}
+.partner-page .partner-contact a{display:inline-flex;align-items:center;min-height:44px;max-width:100%;overflow-wrap:anywhere;text-underline-offset:4px}
+.partner-page .partner-close .partner-note{font-size:14px}
+.partner-page .partner-fine{padding:24px 48px;font-size:14px;line-height:1.65;color:#4a504a;background:#f4f3ec}
+@media(max-width:900px){.partner-page .partner-group-grid{grid-template-columns:minmax(0,1fr);gap:20px}.partner-page .partner-jumps ol{grid-template-columns:repeat(2,minmax(0,1fr))}.partner-page .partner-close-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.partner-page .partner-hero{padding:28px 24px}.partner-page .partner-lead{font-size:16px}.partner-page .partner-jumps{padding:20px 24px}.partner-page .partner-jumps a{font-size:14px;padding:10px;gap:8px}.partner-page .partner-group{padding:32px 24px}.partner-page .partner-actions{display:grid;grid-template-columns:minmax(0,1fr);margin-top:20px}.partner-page .partner-actions .btn{width:100%;padding:13px 16px}.partner-page summary{gap:8px;grid-template-columns:22px minmax(0,1fr) 20px;min-height:72px;padding:18px 0}.partner-page summary h3{font-size:17px}.partner-page .partner-answer{padding:0 0 20px 30px}.partner-page .partner-close{padding:36px 24px}.partner-page .partner-close p{font-size:16px}.partner-page .partner-fine{padding:24px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.partner-page *{transition:none!important}}
