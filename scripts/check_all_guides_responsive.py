@@ -61,7 +61,9 @@ CHECK = r"""() => {
  let indentedListsChecked=0;
  const proseLists=[...main.querySelectorAll('article ul.guide-bullets,article ol.guide-bullets')];
  if(['/commercial-tenant-onboarding-queensland','/commercial-property-budget-queensland'].includes(location.pathname)){
-  const ordinary=[...main.querySelectorAll('article .ar-sec > ul,article .ar-sec > ol')];
+  // Related guides is a separate navigation component, added sitewide by #266.
+  // Its native marker and indentation are still checked by proseLists below.
+  const ordinary=[...main.querySelectorAll('article .ar-sec:not(#related-guides) > ul,article .ar-sec:not(#related-guides) > ol')];
   if(ordinary.length!==2||ordinary.some(l=>!l.classList.contains('guide-bullets')))errors.push('new guide prose list missing approved indentation component');
  }
  for(const list of proseLists){
