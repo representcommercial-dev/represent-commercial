@@ -78,106 +78,66 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png" />
 <link rel="stylesheet" href="styles.v3.css" />
 <style>
-  :root {
-    --ref-green: #004225;
-    --ref-gold: #B8935A;
-    --ref-gold-cta: #D4AF37;
-    --ref-bg: #F7F5F0;
-    --ref-ink: #0E1A14;
-    --f-cond: 'Barlow Condensed', 'Arial Narrow', sans-serif;
-    --f-serif: 'Cormorant Garamond', Georgia, serif;
-    --f-sans: 'DM Sans', system-ui, sans-serif;
-  }
-  .ref-page { background: var(--ref-bg); color: var(--ref-ink); }
+  .ref-page { --ref-green: var(--green, #004225); --ref-bg: #F7F5F0; --ref-ink: #26302B; --ref-muted: #4A5850; --ref-gold-ink: #705518; background: var(--ref-bg); color: var(--ref-ink); }
   .ref-wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
-
-  /* Header band */
-  .ref-hero { background: var(--ref-green); color: #fff; padding: 132px 0 76px; }
-  .ref-eyebrow { font-family: var(--f-cond); font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.22em; color: var(--ref-gold); margin: 0 0 22px; }
-  .ref-hero h1 { font-family: var(--f-cond); font-weight: 700; text-transform: uppercase; font-size: clamp(38px, 6vw, 68px); line-height: 0.98; letter-spacing: 0.02em; margin: 0 0 24px; max-width: 16ch; }
-  .ref-hero p { font-family: var(--f-sans); font-size: clamp(15px, 1.7vw, 18px); line-height: 1.7; color: rgba(255,255,255,0.74); max-width: 680px; margin: 0; }
-
-  /* Referral pathways */
-  .ref-lines { padding: 64px 0 8px; }
-  .ref-lines__eyebrow { font-family: var(--f-cond); font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.2em; color: var(--ref-gold); margin: 0 0 28px; }
-  .ref-lines__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-  .ref-line { background: #fff; border: 1px solid #E6E1D6; border-radius: 16px; padding: 36px 34px; display: flex; flex-direction: column; }
-  .ref-line__k { font-family: var(--f-cond); font-size: 12.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.16em; color: var(--ref-gold); margin: 0 0 14px; }
-  .ref-line__t { font-family: var(--f-cond); font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; font-size: 28px; line-height: 1.05; color: var(--ref-green); margin: 0 0 16px; }
-  .ref-line__d { font-family: var(--f-sans); font-size: 14.5px; line-height: 1.72; color: #4A5850; margin: 0 0 26px; }
-  .ref-line__back { margin-top: auto; border-top: 2px solid rgba(184,147,90,0.4); padding-top: 18px; }
-  .ref-line__back dt { font-family: var(--f-cond); font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.18em; color: var(--ref-gold); margin: 0 0 8px; }
-  .ref-line__back dd { font-family: var(--f-sans); font-size: 14px; line-height: 1.68; color: var(--ref-green); margin: 0; }
-
-  /* Intro */
-  .ref-intro { padding: 56px 0 4px; }
-  .ref-intro p { font-family: var(--f-cond); font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; font-size: clamp(22px, 3vw, 30px); line-height: 1.1; color: var(--ref-green); margin: 0; }
-
-  /* Adviser resource callout, contained within the existing intro section. */
-  .ref-guide { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 24px; margin-top: 28px; padding: 30px; border-top: 3px solid var(--ref-gold-cta); border-radius: 12px; background: var(--ref-green); color: #fff; }
-  .ref-guide h2 { margin: 0 0 10px; font-family: var(--f-cond); font-size: clamp(28px, 3vw, 34px); font-weight: 700; line-height: 1.08; text-transform: uppercase; letter-spacing: .02em; color: #fff; }
-  .ref-intro .ref-guide__copy { margin: 0; font-family: var(--f-sans); font-size: 16px; font-weight: 400; line-height: 1.65; text-transform: none; letter-spacing: normal; color: rgba(255,255,255,.88); }
-  .ref-guide__action { max-width: 100%; min-height: 48px; white-space: normal; text-align: center; }
-  .ref-guide__action:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+  .ref-page main { font-family: var(--f-body, 'DM Sans', sans-serif); font-size: 16px; line-height: 1.65; }
+  .ref-page main *, .ref-page main *::before, .ref-page main *::after { box-sizing: border-box; }
+  .ref-section { padding: 56px 0; }
+  .ref-surface--white { background: #fff; }
+  .ref-surface--tint { background: var(--ref-bg); }
+  .ref-eyebrow { margin: 0 0 12px; font-size: 12px; font-weight: 700; line-height: 1.5; letter-spacing: .16em; text-transform: uppercase; color: var(--ref-gold-ink); }
+  .ref-heading { margin: 0 0 24px; font-family: var(--f-display, 'Barlow Condensed', sans-serif); font-size: clamp(28px, 3.2vw, 38px); font-weight: 700; line-height: 1.08; letter-spacing: .015em; text-transform: uppercase; color: var(--ref-green); }
+  .ref-page main .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; max-width: 100%; white-space: normal; text-align: center; }
+  .ref-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+  .ref-hero { position: relative; overflow: hidden; padding: 64px 0 48px; background: var(--ref-green); color: #fff; }
+  .ref-hero .ref-wrap { position: relative; z-index: 1; }
+  .ref-hero h1 { max-width: 800px; margin: 0 0 20px; color: #fff; }
+  .ref-hero .ref-eyebrow { color: var(--gold); }
+  .ref-hero .lede { max-width: 720px; margin: 0; font-size: 18px; line-height: 1.65; color: rgba(255,255,255,.9); }
+  .ref-hero .ref-permission { margin: 16px 0 0; font-size: 14px; color: rgba(255,255,255,.86); }
+  .ref-resource-section { padding: 28px 0; }
+  .ref-guide { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 24px; padding: 28px; border-top: 3px solid var(--gold); border-radius: 12px; background: var(--ref-green); color: #fff; }
+  .ref-guide .ref-heading { margin-bottom: 10px; font-size: clamp(26px, 2.6vw, 32px); color: #fff; }
+  .ref-guide p { margin: 0; color: rgba(255,255,255,.9); }
+  .ref-guide__action { min-width: 0; }
+  .ref-page main :is(.ref-hero,.ref-guide,.ref-close) a:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+  .ref-lines__grid, .ref-why__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .ref-line { min-width: 0; padding: 26px 24px; background: #fff; border: 1px solid #E6E1D6; border-radius: 12px; }
+  .ref-line h3, .ref-why__item h3, .ref-steps h3 { margin: 0 0 12px; font-family: var(--f-display, 'Barlow Condensed', sans-serif); font-size: 24px; font-weight: 700; line-height: 1.1; letter-spacing: .015em; text-transform: uppercase; color: var(--ref-green); }
+  .ref-line p, .ref-why__item p, .ref-steps p { margin: 0; color: var(--ref-muted); }
+  .ref-lines__note { max-width: 820px; margin: 22px 0 0; color: var(--ref-muted); }
+  .ref-why__item { min-width: 0; padding-top: 20px; border-top: 2px solid var(--gold); }
+  .ref-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin: 0; padding: 0 0 0 24px; }
+  .ref-steps li { display: list-item; min-width: 0; padding-left: 4px; }
+  .ref-steps li::marker { font-size: 20px; font-weight: 700; color: var(--ref-gold-ink); }
+  .ref-scope-note { margin: 28px 0 0; padding: 20px 24px; border-left: 3px solid var(--gold); background: #fff; }
+  .ref-page main .ref-scope-note p { max-width: 980px; margin: 0; font-size: 14px; line-height: 1.7; color: var(--ref-muted); }
+  .ref-close { background: var(--ref-green); color: #fff; }
+  .ref-close__inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; }
+  .ref-close .ref-heading { margin-bottom: 12px; color: #fff; }
+  .ref-close p { max-width: 600px; margin: 0; color: rgba(255,255,255,.9); }
+  .ref-close .ref-actions { margin-top: 0; }
+  .ref-disclaimer { padding: 24px 0; background: var(--ref-bg); }
+  .ref-page main .ref-disclaimer p { max-width: 980px; margin: 0; font-size: 14px; line-height: 1.7; color: #526057; }
+  #ref-guide-title, .ref-section[id] { scroll-margin-top: 100px; }
   @media (max-width: 900px) {
-    .ref-guide { grid-template-columns: minmax(0, 1fr); padding: 24px; }
+    .ref-guide { grid-template-columns: minmax(0, 1fr); gap: 20px; }
     .ref-guide__action { justify-self: start; }
+    .ref-steps { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+    .ref-close__inner { align-items: flex-start; flex-direction: column; }
+  }
+  @media (max-width: 700px) {
+    .ref-section { padding: 40px 0; }
+    .ref-lines__grid, .ref-why__grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+    .ref-line { padding: 22px; }
+    .ref-hero { padding: 40px 0 32px; }
+    .ref-resource-section { padding: 24px 0; }
+    .ref-guide { padding: 24px; }
+    .ref-scope-note { padding: 18px; }
   }
   @media (max-width: 620px) {
-    .ref-guide__action { width: 100%; }
-  }
-
-  /* Program cards */
-  .ref-programs { padding: 40px 0 24px; }
-  .ref-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: stretch; }
-  .ref-card { display: flex; flex-direction: column; background: #fff; border: 1px solid #E6E1D6; border-radius: 16px; padding: 34px 32px 34px; position: relative; }
-  .ref-card--live { border-color: rgba(184,147,90,0.5); box-shadow: 0 14px 40px rgba(0,66,37,0.07); }
-  .ref-card--soon { background: #FBFAF6; opacity: 0.82; }
-  .ref-card__flag { position: absolute; top: 22px; right: 24px; font-family: var(--f-cond); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.16em; }
-  .ref-card--live .ref-card__flag { color: var(--ref-green); background: var(--ref-gold-cta); padding: 5px 11px; border-radius: 999px; }
-  .ref-card--soon .ref-card__flag { color: #A7A296; }
-  .ref-card__label { font-family: var(--f-cond); font-size: 12.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.16em; color: var(--ref-gold); margin: 0 0 16px; max-width: 20ch; }
-  .ref-card--soon .ref-card__label { color: #B4AF9F; }
-  .ref-icon { width: 52px; height: 52px; border-radius: 12px; background: rgba(0,66,37,0.07); display: flex; align-items: center; justify-content: center; color: var(--ref-green); margin: 0 0 24px; }
-  .ref-icon svg { width: 24px; height: 24px; stroke: currentColor; stroke-width: 1.7; fill: none; stroke-linecap: round; stroke-linejoin: round; }
-  .ref-card--soon .ref-icon { color: #8A9088; background: rgba(0,66,37,0.045); }
-  .ref-card__title { font-family: var(--f-cond); font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; font-size: 24px; line-height: 1.05; color: var(--ref-green); margin: 0 0 14px; }
-  .ref-card--soon .ref-card__title { color: #6E7A70; }
-  .ref-card__body { font-family: var(--f-sans); font-size: 14.5px; line-height: 1.72; color: #4A5850; margin: 0 0 26px; }
-  .ref-card--soon .ref-card__body { color: #8A9088; }
-  .ref-card__foot { margin-top: auto; }
-  .ref-cta { display: inline-flex; align-items: center; gap: 9px; background: var(--ref-gold-cta); color: var(--ref-green); font-family: var(--f-cond); font-weight: 700; font-size: 15px; text-transform: uppercase; letter-spacing: 0.08em; text-decoration: none; padding: 13px 24px; border-radius: 9px; transition: transform 0.18s, box-shadow 0.18s; }
-  .ref-cta:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(212,175,55,0.32); }
-  .ref-soon-text { font-family: var(--f-cond); font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em; color: #A7A296; }
-
-  /* Why refer */
-  .ref-why { padding: 72px 0 20px; }
-  .ref-why__eyebrow { font-family: var(--f-cond); font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.2em; color: var(--ref-gold); margin: 0 0 34px; }
-  .ref-why__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
-  .ref-why__item { border-top: 2px solid rgba(0,66,37,0.14); padding-top: 22px; }
-  .ref-why__n { font-family: var(--f-cond); font-size: 12px; font-weight: 700; letter-spacing: 0.2em; color: var(--ref-gold); margin: 0 0 12px; }
-  .ref-why__t { font-family: var(--f-cond); font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; font-size: 23px; line-height: 1.05; color: var(--ref-green); margin: 0 0 10px; }
-  .ref-why__d { font-family: var(--f-sans); font-size: 14px; line-height: 1.7; color: #4A5850; margin: 0; }
-
-  /* CTA band */
-  .ref-band { background: var(--ref-green); color: #fff; margin-top: 84px; }
-  .ref-band__inner { max-width: 1180px; margin: 0 auto; padding: 64px 24px; display: flex; justify-content: space-between; align-items: center; gap: 36px; flex-wrap: wrap; }
-  .ref-band h2 { font-family: var(--f-cond); font-weight: 700; text-transform: uppercase; letter-spacing: 0.02em; font-size: clamp(30px, 4vw, 46px); line-height: 1.0; margin: 0 0 10px; }
-  .ref-band p { font-family: var(--f-sans); font-size: 17px; color: rgba(255,255,255,0.7); margin: 0; }
-  .ref-band .ref-cta { font-size: 16px; padding: 15px 30px; }
-
-  /* Disclaimer */
-  .ref-disclaimer { background: var(--ref-bg); padding: 40px 0 56px; }
-  .ref-disclaimer p { font-family: var(--f-sans); font-size: 12.5px; line-height: 1.7; color: #9A958A; margin: 0; max-width: 900px; }
-
-  @media (max-width: 900px) {
-    .ref-grid { grid-template-columns: 1fr; }
-    .ref-lines__grid { grid-template-columns: 1fr; }
-    .ref-why__grid { grid-template-columns: 1fr; gap: 28px; }
-  }
-  @media (max-width: 620px) {
-    .ref-hero { padding: 108px 0 56px; }
-    .ref-band__inner { padding: 48px 24px; }
+    .ref-actions { width: 100%; }
+    .ref-actions .btn, .ref-guide__action { width: 100%; }
   }
 </style>
 <script type="application/ld+json">
@@ -285,19 +245,6 @@
 }
 </script>
 <link rel="stylesheet" href="/accessibility.v1.css" />
-<style id="a11y-state-contrast">
-/* Scoped supporting-text and placeholder contrast corrections. */
-#main-content > section:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1){color:#705518 !important;}
-#main-content > section:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(1) > p:nth-of-type(1){color:#705518 !important;}
-#main-content > section:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(2) > p:nth-of-type(1){color:#705518 !important;}
-#main-content > section:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(3) > p:nth-of-type(1){color:#705518 !important;}
-#main-content > section:nth-of-type(4) > div:nth-of-type(1) > p:nth-of-type(1){color:#705518 !important;}
-#main-content > section:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1){color:#705518 !important;}
-#main-content > section:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1){color:#705518 !important;}
-#main-content > section:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1){color:#705518 !important;}
-#main-content > section:nth-of-type(5) > div:nth-of-type(1) > h2:nth-of-type(1) > span:nth-of-type(1){color:#705518 !important;}
-#main-content > section:nth-of-type(7) > div:nth-of-type(1) > p:nth-of-type(1){color:#526057 !important;}
-</style>
 <link rel="stylesheet" href="/styles.v4-typography.css" />
 </head>
 <body class="ref-page">
@@ -323,124 +270,117 @@
   </div>
 </header>
 <main id="main-content" tabindex="-1">
-
-
-<!-- ─── HERO BAND ─── -->
-  <section class="section section--green section--hero">
+  <section class="ref-hero" aria-labelledby="referral-title">
     <div class="circle" style="top: -112px; right: -112px; transform: none; width: 560px; height: 560px;"></div>
     <div class="circle" style="top: -76px; right: -76px; transform: none; width: 380px; height: 380px;"></div>
     <div class="circle" style="top: -44px; right: -44px; transform: none; width: 220px; height: 220px;"></div>
-    <div class="container" style="position: relative; z-index: 1;">
-      <h1 class="h-1 rc-page-title rc-page-title--standard" style="color: #fff; margin-bottom: 32px; max-width: 980px;">
-        REFER A BUSINESS FACING A PREMISES <span class="italic" style="color: var(--gold);">decision.</span>
-      </h1>
-      <hr class="gold-rule" style="margin-bottom: 28px;" />
-      <p class="lede" style="max-width: 700px;">
-        If a client is approaching a lease expiry, considering relocation or asking whether it should buy, Represent Commercial can provide independent property advice and representation from the occupier’s side.
-      </p>
-      <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 36px;">
+    <div class="ref-wrap">
+      <p class="ref-eyebrow">Business premises referrals</p>
+      <h1 class="h-1 rc-page-title rc-page-title--standard" id="referral-title">Introduce <span class="italic">a client to Nick.</span></h1>
+      <p class="lede">Introduce your client to Nick O’Toole for independent representation when renewing, relocating or buying business premises in Brisbane and South East Queensland.</p>
+      <div class="ref-actions">
         <a href="/refer-a-client" class="btn btn--lg btn--gold">Introduce a Client</a>
         <a href="tel:+61401825999" class="btn btn--lg btn--outline">Discuss a Referral with Nick</a>
       </div>
+      <p class="ref-permission">Please get your client’s permission before sharing their details.</p>
     </div>
   </section>
 
-  <!-- ─── REFERRAL PATHWAYS ─── -->
-  <section class="ref-lines">
+  <section class="ref-resource-section ref-surface--white" aria-labelledby="ref-guide-title">
     <div class="ref-wrap">
-      <p class="ref-lines__eyebrow">Three situations you can refer</p>
-      <div class="ref-lines__grid">
-        <article class="ref-line">
-          <p class="ref-line__k">Refer when</p>
-          <h2 class="ref-line__t">Lease renewal</h2>
-          <p class="ref-line__d">A business has a renewal proposal, an option date or an approaching expiry and wants to test the terms before committing to another lease.</p>
-        </article>
-        <article class="ref-line">
-          <p class="ref-line__k">Refer when</p>
-          <h2 class="ref-line__t">Business relocation</h2>
-          <p class="ref-line__d">A business has outgrown its premises, needs a different location or wants to compare suitable alternatives on total occupancy cost.</p>
-        </article>
-        <article class="ref-line">
-          <p class="ref-line__k">Refer when</p>
-          <h2 class="ref-line__t">Buying business premises</h2>
-          <p class="ref-line__d">A business wants to buy the premises it operates from and needs buyer-side representation through the search, assessment and negotiation.</p>
-        </article>
-      </div>
-      <p class="ref-line__d" style="margin-top: 24px; max-width: 820px;">A client does not need to have decided between leasing and buying; that comparison is often where the conversation starts. Where a purchase may be made through an SMSF, Represent Commercial focuses on the property and the acquisition, while the SMSF, tax and lending advice stays with the client’s qualified advisers.</p>
-    </div>
-  </section>
-
-  <!-- ─── PARTNERS ─── -->
-  <section class="ref-intro">
-    <div class="ref-wrap">
-      <p>Referrals typically come from commercial finance brokers, accountants, commercial lawyers, SMSF advisers, business brokers, fit-out advisers and relocation advisers.</p>
       <aside class="ref-guide" aria-labelledby="ref-guide-title">
         <div>
-          <h2 id="ref-guide-title">When should you introduce Nick?</h2>
-          <p class="ref-guide__copy">A practical guide for accountants, bankers, brokers, solicitors and other advisers.</p>
+          <h2 class="ref-heading" id="ref-guide-title">When should you introduce Nick?</h2>
+          <p>For accountants, bankers, brokers, solicitors and other advisers.</p>
         </div>
         <a class="btn btn--lg btn--gold ref-guide__action" href="/referral-partners">Explore 14 client premises situations</a>
       </aside>
     </div>
   </section>
 
-  <!-- ─── WHY REFER ─── -->
-<section class="ref-why">
-  <div class="ref-wrap">
-    <p class="ref-why__eyebrow">Why refer to us</p>
-    <div class="ref-why__grid">
-      <div class="ref-why__item">
-        <div class="ref-why__n">01</div>
-        <h3 class="ref-why__t">Principal-led</h3>
-        <p class="ref-why__d">You deal with Nick directly, not a call centre.</p>
+  <section class="ref-section ref-surface--tint" id="referral-situations" aria-labelledby="referral-situations-title">
+    <div class="ref-wrap">
+      <p class="ref-eyebrow">Renew · Relocate · Buy</p>
+      <h2 class="ref-heading" id="referral-situations-title">When can we help your client?</h2>
+      <div class="ref-lines__grid">
+        <article class="ref-line">
+          <h3>Lease renewal</h3>
+          <p>A lease expiry, option date or renewal proposal is approaching. Your client wants to assess the terms before committing.</p>
+        </article>
+        <article class="ref-line">
+          <h3>Business relocation</h3>
+          <p>The business needs more space, a different location or better premises. Your client wants to compare alternatives and occupancy costs.</p>
+        </article>
+        <article class="ref-line">
+          <h3>Buying business premises</h3>
+          <p>Your client wants to buy operating premises and needs representation through property search, assessment and negotiation.</p>
+        </article>
       </div>
-      <div class="ref-why__item">
-        <div class="ref-why__n">02</div>
-        <h3 class="ref-why__t">On the client’s side</h3>
-        <p class="ref-why__d">When appointed by a business, we act for that business as tenant or buyer. We hold no sale listings to steer a client into.</p>
-      </div>
-      <div class="ref-why__item">
-        <div class="ref-why__n">03</div>
-        <h3 class="ref-why__t">Refer with confidence</h3>
-        <p class="ref-why__d">20+ years of commercial property experience behind every instruction, and a licensed principal accountable for the advice.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ─── CTA BAND ─── -->
-<section class="section" data-screen-label="How an introduction works">
-    <div class="container" style="max-width: 900px;">
-      <div class="eyebrow eyebrow--dim-light">How an introduction works</div>
-      <h2 class="h-3" style="color: var(--green); margin: 8px 0 20px;">FROM INTRODUCTION TO <span class="italic" style="color: var(--gold);">appointment.</span></h2>
-      <ol style="margin: 0; padding-left: 22px; font-family: var(--f-body); font-size: 16px; line-height: 1.7; color: #26302B;">
-        <li style="margin-bottom: 10px;"><b>With your client’s consent,</b> share their name, contact details and the decision they face, such as a lease expiry or option date, a planned relocation or a possible purchase.</li>
-        <li style="margin-bottom: 10px;"><b>Nick contacts your client directly</b> for an initial discussion. The initial discussion is complimentary.</li>
-        <li style="margin-bottom: 10px;"><b>Any appointment is agreed with the client,</b> including the scope and fees, in writing. Advice and representation begin under that separately agreed appointment.</li>
-      </ol>
-      <p style="font-family: var(--f-body); font-size: 16px; line-height: 1.7; color: #26302B; margin: 18px 0 0;">Financial, tax, SMSF, lending and legal advice remain with the client’s own advisers, including you where you advise them. Represent Commercial provides the property advice and representation set out in its appointment.</p>
+      <p class="ref-lines__note">Your client does not need to have chosen between leasing and buying. Nick can help them compare their property options.</p>
     </div>
   </section>
-  <section class="ref-band">
-  <div class="ref-band__inner">
-    <div>
-      <h2>Not sure which fits?</h2>
-      <p>Talk to Nick directly.</p>
+
+  <section class="ref-section ref-surface--white" id="why-refer" aria-labelledby="why-refer-title">
+    <div class="ref-wrap">
+      <h2 class="ref-heading" id="why-refer-title">Why introduce Nick?</h2>
+      <div class="ref-why__grid">
+        <div class="ref-why__item">
+          <h3>Principal-led</h3>
+          <p>Your client works directly with Nick throughout the agreed engagement.</p>
+        </div>
+        <div class="ref-why__item">
+          <h3>On the client’s side</h3>
+          <p>When appointed by a business, Represent Commercial acts for that business as tenant or buyer.</p>
+        </div>
+        <div class="ref-why__item">
+          <h3>20+ years of experience</h3>
+          <p>Commercial property experience across leasing, asset management and development, led by a licensed principal.</p>
+        </div>
+      </div>
     </div>
-    <a class="ref-cta" href="tel:+61401825999">Call Nick O'Toole
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-    </a>
-  </div>
-</section>
+  </section>
 
-<!-- ─── DISCLAIMER ─── -->
-<section class="ref-disclaimer">
-  <div class="ref-wrap">
-    <p>An introduction does not create an agency, partnership or fee obligation between the parties. Any appointment of Represent Commercial is agreed directly with the client. Represent Commercial. Real Estate Agent Licence 4949809.</p>
-  </div>
-</section>
+  <section class="ref-section ref-surface--tint" id="introduction-process" data-screen-label="How an introduction works" aria-labelledby="introduction-process-title">
+    <div class="ref-wrap">
+      <h2 class="ref-heading" id="introduction-process-title">How an introduction works</h2>
+      <ol class="ref-steps">
+        <li>
+          <h3>Get permission</h3>
+          <p>Confirm your client is happy for you to share their details and the premises decision they face.</p>
+        </li>
+        <li>
+          <h3>Introduce your client</h3>
+          <p>Share their name, contact details, premises decision and any relevant lease or purchase deadlines.</p>
+        </li>
+        <li>
+          <h3>Nick contacts them</h3>
+          <p>Nick arranges a complimentary initial discussion to understand their requirements and possible next steps.</p>
+        </li>
+      </ol>
+      <div class="ref-scope-note">
+        <p>Scope and fees are agreed directly with the client before an appointment proceeds. Financial, tax, SMSF, lending, legal and technical advice remain with the client’s qualified advisers.</p>
+      </div>
+    </div>
+  </section>
 
-<!-- ─── FOOTER ─── -->
+  <section class="ref-section ref-close" id="referral-close" aria-labelledby="referral-close-title">
+    <div class="ref-wrap ref-close__inner">
+      <div>
+        <h2 class="ref-heading" id="referral-close-title">Have a client in mind?</h2>
+        <p>With their permission, introduce your client before they commit to lease or purchase terms.</p>
+      </div>
+      <div class="ref-actions">
+        <a href="/refer-a-client" class="btn btn--lg btn--gold">Introduce a Client</a>
+        <a href="tel:+61401825999" class="btn btn--lg btn--outline">Call Nick O’Toole</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ref-disclaimer" aria-label="Referral and appointment information">
+    <div class="ref-wrap">
+      <p>An introduction does not create an agency, partnership or fee obligation between the parties. Any appointment of Represent Commercial is agreed directly with the client. Represent Commercial. Real Estate Agent Licence 4949809.</p>
+    </div>
+  </section>
 </main>
 
 <footer class="site-footer">
